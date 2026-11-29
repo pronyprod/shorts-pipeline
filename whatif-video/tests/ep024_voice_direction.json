@@ -1,0 +1,16 @@
+{
+  "episode": "ep024",
+  "model": "gemini-3.8-flash-tts",
+  "notes": "Built from ep024.ts lines: only CAPITALS added; words identical to say. Clear and unhurried, punch only on the key line.",
+  "persona": "You are a clear, unhurried YouTube storyteller telling one friend a true survival story. Conversational, warm and curious, an easy pace with short natural pauses between sentences, no audible breaths. Extra punch only on the key line of each beat. Words in CAPITALS get extra emphasis. Each line starts with a direction in parentheses: follow it, but never read the directions aloud.",
+  "lines": [
+    { "n": 1, "style": "clear and gripping, a hard-to-believe fact", "tagged": "A seventeen year old fell three KILOMETERS out of the sky, still strapped to her seat. And she LIVED." },
+    { "n": 2, "style": "steady, setting the scene", "tagged": "This REALLY happened in Peru, on Christmas Eve, nineteen seventy one. LIGHTNING tore her plane apart." },
+    { "n": 3, "style": "quiet and tense, a little slower", "tagged": "She woke up ALONE in the rainforest. Broken collarbone, one sandal, no GLASSES." },
+    { "n": 4, "style": "leaning in, a turning point", "tagged": "Then she remembered her father's LESSON. Find moving water, and FOLLOW it." },
+    { "n": 5, "style": "friendly and explaining, a little amused", "tagged": "Streams lead to rivers, and rivers lead to PEOPLE. It's like following a DRAIN out to the street." },
+    { "n": 6, "style": "the key line: steady, building, then a heavy pause", "tagged": "She walked and SWAM for ELEVEN days, until she reached a camp of forest WORKERS." },
+    { "n": 7, "style": "warm and impressed, a wry smile", "tagged": "Years later, she became a BIOLOGIST, and then the director of a research station in that same Peruvian RAINFOREST." },
+    { "n": 8, "style": "warm and friendly, inviting", "tagged": "What should you SURVIVE next? The BEST comment becomes the next video." }
+  ]
+}

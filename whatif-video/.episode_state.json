@@ -1,0 +1,30 @@
+{
+  "episode": "Ep024",
+  "premise": "Story S1 Juliane Koepcke (PomProds Story, 'She fell 3 km and walked home')",
+  "shape": "story",
+  "style": "D",
+  "step": 4,
+  "publishAt": "2026-12-01T07:30:00+07:00",
+  "ttsOut": "tts-out/ep024-Puck",
+  "note": "Voice: whole take cached; lines 1,3,4,5,7,8 OK. Line 6 reworded ('swam', whisper heard 'waited' for 'waded') and its re-take passed (raw/line06_try1.wav). Line 2 reworded (name removed) but NOT yet re-taken: the run's Gemini cap of 4 was used up. Delete nothing; re-run tts-episode with --max-requests 2, then tts-fit, then step 5. Bank 'Used in Round 3 / Used Stories' not yet marked.",
+  "rewords": [
+    {
+      "line": "2",
+      "old": "Her name is Juliane Koepcke. Peru, Christmas Eve, nineteen seventy one. Lightning tore her plane apart.",
+      "new": "This really happened in Peru, on Christmas Eve, nineteen seventy one. Lightning tore her plane apart.",
+      "heard": "julianne / kopka / kepke (name mis-heard in 3 takes)"
+    },
+    {
+      "line": "6",
+      "old": "She walked and waded for eleven days, until she reached a camp of forest workers.",
+      "new": "She walked and swam for eleven days, until she reached a camp of forest workers.",
+      "heard": "waited"
+    }
+  ],
+  "cloudStop": {
+    "fixMark": "0a71d050fc9e168065ef8884afcefd17614acf12",
+    "retried": false,
+    "date": "2026-11-30",
+    "reason": "Voice: run's Gemini request cap (4) used up. Line 2 was reworded (name mis-heard by whisper 3 times) and still needs one re-take; line 6 reworded and passed. State kept at step 4, no render. Rewords logged."
+  }
+}
