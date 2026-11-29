@@ -1,0 +1,50 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 4.938,
+    "words": 9
+  },
+  {
+    "id": "height",
+    "start": 5.238,
+    "end": 11.535,
+    "words": 14
+  },
+  {
+    "id": "first",
+    "start": 11.835,
+    "end": 15.798,
+    "words": 9
+  },
+  {
+    "id": "tebak",
+    "start": 16.098,
+    "end": 19.268,
+    "words": 8
+  },
+  {
+    "id": "reveal",
+    "start": 19.568,
+    "end": 26.998,
+    "words": 13
+  },
+  {
+    "id": "cube",
+    "start": 27.298,
+    "end": 33.381,
+    "words": 13
+  },
+  {
+    "id": "flame",
+    "start": 33.681,
+    "end": 37.276,
+    "words": 8
+  },
+  {
+    "id": "question",
+    "start": 37.576,
+    "end": 39.956,
+    "words": 8
+  }
+]
