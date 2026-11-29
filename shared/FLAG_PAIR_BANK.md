@@ -57,6 +57,10 @@ Created 2026-10-29. Every pair below was checked visually against the flag-icons
 | 35 | ML Mali | GH Ghana | Same green-yellow-red, stripes lie down, black star added (added by weekly review 2026-11-22; verify visually) | "I lay down and got a star." | confused | smug |
 | 36 | SE Sweden | FI Finland | Blue field with yellow cross → white field with blue cross (added by weekly review 2026-11-22; verify visually) | "I swapped my colours." | shocked | innocent |
 | 37 | AR Argentina | NI Nicaragua | Light blue-white-light blue → blue-white-blue, sun → triangle emblem (added by weekly review 2026-11-22; verify visually) | "I traded the sun for a triangle." | disappointed | defiant |
+| 38 | BE Belgium | RO Romania | Black-yellow-red vertical → blue-yellow-red vertical (added by weekly review 2026-11-29; verify visually) | "I swapped black for blue." | squint | smug |
+| 39 | TR Turkey | PK Pakistan | Red field with crescent and star → green field, white stripe at the hoist (added by weekly review 2026-11-29; verify visually) | "I went green." | confused | proud |
+| 40 | FR France | IT Italy | Blue-white-red vertical → green-white-red vertical (added by weekly review 2026-11-29; verify visually) | "I traded blue for green." | disappointed | innocent |
+| 41 | AT Austria | PL Poland | Red-white-red → white over red (added by weekly review 2026-11-29; verify visually) | "I lost a stripe." | shocked | defiant |
 
 ## Suggested episodes (4 rounds each, varied colours and reactions)
 | Episode | Rounds |
@@ -68,7 +72,7 @@ Created 2026-10-29. Every pair below was checked visually against the flag-icons
 | Ep006 | #13 JP→GL half · #5 DE→BE stood up · #29 AR→HN stars · #16 RO→MD bird **(DONE: Ep006)** |
 | Ep007 | #21 LI→HT Olympics · #4 AT→LV diet · #15 ML→GN backwards · #26 PE→CA leaf **(DONE: Ep007)** |
 | Ep008 | #14 SN→ML star · #28 AR→GT bird · #7 RU→SK badge · #30 HU→BG shuffled **(DONE: Ep008)** |
-| Spare | #9 **(DONE: Ep021)**, #17 **(DONE: Ep023)**, #31 **(DONE: Ep021)**, #32, #33 **(DONE: Ep021)**, #34 **(DONE: Ep021)**, #35-#37 **(DONE: Ep023)** (added by weekly review 2026-11-22) |
+| Spare | #9 **(DONE: Ep021)**, #17 **(DONE: Ep023)**, #31 **(DONE: Ep021)**, #32, #33 **(DONE: Ep021)**, #34 **(DONE: Ep021)**, #35-#37 **(DONE: Ep023)** (added by weekly review 2026-11-22), #38-#41 (added by weekly review 2026-11-29) |
 
 Check before each episode: no reaction repeats in consecutive rounds (adjust if needed), and
 background colours alternate (avoid two red-reveal rounds back to back).
@@ -147,24 +151,23 @@ Ball area is proportional to country area. The winner says the line.
 
 Left out on purpose: Italian guanto and patata, and Spanish mariquita, because of their slang meanings.
 
-## Order for Ep020-Ep033 (weekly review 2026-11-22)
-Evidence (`shared/WHAT_WORKS.md`): classic Flag Family is the base (6 of 8 above 11,000 views; Ep008 31,214, Ep002 26,952), Twins Ep010 21,672 and Reverse quiz Ep009 14,658 are early signs, Size duel Ep011 7,298 is the weakest format (early sign). Words has no numbers yet. Rules kept: no format twice in a row, timely slot (Ep020, Ep025, Ep030), series (Part 1 Ep027, Part 2 Ep028), every pair compared by eye in the flag-icons 4x3 SVGs before use. Size duel drops to at most 1 in 5 until a second data point exists.
-Titles: "[This/Their kid] + a concrete visual verb + CAPS word + one emoji + Guess the flag/parents" (like Ep008, Ep002, Ep007, Ep004); no meme phrases, no "Can you guess?" without an object.
-- Ep020: Words (rows above; timely slot, one round needs a news hook or a current date)
-- Ep021: Classic Flag Family: #9, #33, #31, #34
-- Ep022: Twins (new pairs, verify) **(DONE: Ep022: PL→CZ, CH→TO, IE→IN, CL→CU)**
-- Ep023: Classic Flag Family: #17, #35, #36, #37 **(DONE: Ep023)**
-- Ep024: Reverse quiz (new pairs, verify)
-- Ep025: Timely (classic style or twins, whichever has a news hook)
-- Ep026: Reverse quiz or Size duel (new rows; the Size duel only if Ep019's numbers are at least the median)
-- Ep027: Series Part 1, "Twins: can you tell them apart?" (new twin pairs, verify)
-- Ep028: Series Part 2 (reveal + 3 new twin pairs)
-- Ep029: Classic Flag Family (new pairs, verify; #32 only if #17 is unused)
-- Ep030: Timely
-- Ep031: Twins (new pairs)
+## Order for Ep024-Ep037 (weekly review 2026-11-29)
+Evidence (`shared/WHAT_WORKS.md`, 2026-11-29): classic Flag Family is the only format with big numbers (Ep008 31,214, Ep002 26,952, Ep007 20,865), but it was last posted 13 Nov and every later format fell (Ep013 1,849, Ep014 2,726, Ep015 3,442, Ep012 1,138, Ep016 1,047, Ep017 1,342), so format and date are confounded; the classic Ep021 and Ep023 numbers are the test. Lean: classic as the base, Words and Size duel paused (Words at 1,138 and 1,047), Twins and Reverse quiz about 1 in 5. Rules kept: no format twice in a row, timely slot (Ep025, Ep030, Ep035), series (Part 1 Ep027, Part 2 Ep028; Part 1 Ep037, Part 2 Ep038), every pair compared by eye in the flag-icons 4x3 SVGs before use. Titles: "[This/Their kid] + a concrete visual verb + CAPS word + one emoji + Guess the flag/parents"; do not open with a country name (Ep011-017 all 7,298 or fewer).
+- Ep024: Reverse quiz (new pairs, verify; kept as before)
+- Ep025: Timely (classic style, or twins if the news hook is a flag twin)
+- Ep026: Classic Flag Family: #38, #39, #40, #41 (verify each)
+- Ep027: Series Part 1, "The family reunion" (3 classic rounds, new pairs, then the mystery kid)
+- Ep028: Series Part 2 (reveal + 3 more classic rounds, new pairs)
+- Ep029: Twins (new pairs, verify)
+- Ep030: Timely (classic style)
+- Ep031: Classic Flag Family (new pairs, verify; #32 only if #17 is unused, and #17 is DONE, so skip #32)
 - Ep032: Reverse quiz (new pairs)
 - Ep033: Classic Flag Family (new pairs)
-Pairs #33-#37 were added by this review and listed in the "Spare" row.
+- Ep034: Twins (new pairs)
+- Ep035: Timely (classic style)
+- Ep036: Classic Flag Family (new pairs)
+- Ep037: Series Part 1, "Twins: can you tell them apart?" (new twin pairs, verify)
+Words and Size duel: no slot until Ep020's (Words) and Ep019's (Size duel) numbers are in; Size duel only if Ep019 reaches at least 7,298 views. The classic pairs #38-#41 are listed in the "Spare" row; Ep026 takes all four, so Ep031-Ep036 need new pairs found at make time.
 
 ## Next ideas once pairs run out
 - "Flag Family" variants: grandparents, twins (TD/RO), "my evil twin", "my cousin".
