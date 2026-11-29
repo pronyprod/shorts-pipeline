@@ -1,0 +1,17 @@
+{
+  "episode": "ep023",
+  "model": "gemini-3.8-flash-tts",
+  "notes": "Built from ep023.ts lines: only CAPITALS added; words identical to say. Clear and unhurried, punch only on the key line.",
+  "persona": "You are a clear, unhurried YouTube science narrator talking straight to one friend who is looking at a table of absurdly hot peppers. Conversational, warm and curious, an easy pace with short natural pauses between sentences, no audible breaths. Extra punch only on the key line of each beat. Words in CAPITALS get extra emphasis. Each line starts with a direction in parentheses: follow it, but never read the directions aloud.",
+  "lines": [
+    { "n": 1, "style": "clear and gripping, a playful warning", "tagged": "One hundred Carolina REAPERS sit on your table. Please DON'T eat them." },
+    { "n": 2, "style": "calm and steady, a little amused", "tagged": "Just one has about one point six million SCOVILLE units. Your mouth already BURNS." },
+    { "n": 3, "style": "steady, building", "tagged": "Ten peppers. Sixteen million UNITS. Your tongue is SCREAMING." },
+    { "n": 4, "style": "building excitement", "tagged": "Fifty peppers. Eighty-two million UNITS. It only gets WORSE." },
+    { "n": 5, "style": "the key line: big, clear punch, then a heavy pause", "tagged": "One hundred peppers. One hundred sixty-four million UNITS. Your whole mouth is on FIRE." },
+    { "n": 6, "style": "clear and a little wry, a beat of suspense", "tagged": "But here's the TWIST. Nothing is actually BURNING." },
+    { "n": 7, "style": "leaning in, amazed, sharing a true fact", "tagged": "Chilli just FOOLS a heat sensor in your body, one that switches on near forty-three degrees CELSIUS." },
+    { "n": 8, "style": "warm and impressed", "tagged": "That sensor is called TRPV1, and finding it won a NOBEL Prize in twenty twenty-one." },
+    { "n": 9, "style": "warm and friendly, inviting", "tagged": "What should you SURVIVE next? The BEST comment becomes the next video." }
+  ]
+}
