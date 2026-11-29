@@ -154,7 +154,7 @@ Left out on purpose: Italian guanto and patata, and Spanish mariquita, because o
 ## Order for Ep024-Ep037 (weekly review 2026-11-29)
 Evidence (`shared/WHAT_WORKS.md`, 2026-11-29): classic Flag Family is the only format with big numbers (Ep008 31,214, Ep002 26,952, Ep007 20,865), but it was last posted 13 Nov and every later format fell (Ep013 1,849, Ep014 2,726, Ep015 3,442, Ep012 1,138, Ep016 1,047, Ep017 1,342), so format and date are confounded; the classic Ep021 and Ep023 numbers are the test. Lean: classic as the base, Words and Size duel paused (Words at 1,138 and 1,047), Twins and Reverse quiz about 1 in 5. Rules kept: no format twice in a row, timely slot (Ep025, Ep030, Ep035), series (Part 1 Ep027, Part 2 Ep028; Part 1 Ep037, Part 2 Ep038), every pair compared by eye in the flag-icons 4x3 SVGs before use. Titles: "[This/Their kid] + a concrete visual verb + CAPS word + one emoji + Guess the flag/parents"; do not open with a country name (Ep011-017 all 7,298 or fewer).
 - Ep024: Reverse quiz (new pairs, verify; kept as before) **(DONE: Ep024: US→CL, CH→TO, BG→MG, SN→GW)**
-- Ep025: Timely (classic style, or twins if the news hook is a flag twin)
+- Ep025: Timely (classic style, or twins if the news hook is a flag twin) **(DONE: Ep025: AE→KW Timely UAE National Day 2 Dec (source 16 Nov 2026), EG→IQ, CO→VE, RU→LU; new pairs, not in the 32)**
 - Ep026: Classic Flag Family: #38, #39, #40, #41 (verify each)
 - Ep027: Series Part 1, "The family reunion" (3 classic rounds, new pairs, then the mystery kid)
 - Ep028: Series Part 2 (reveal + 3 more classic rounds, new pairs)

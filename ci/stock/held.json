@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "channel": "countryballs",
+    "episode": "Ep025",
+    "url": "https://github.com/pronyprod/shorts-pipeline/releases/download/test-countryballs-Ep025-r46320657950/Ep025.mp4",
+    "topic": "Timely UAE National Day: AE→KW, EG→IQ, CO→VE, RU→LU",
+    "made": "2026-11-30",
+    "run": "46320657950",
+    "test": true
+  }
+]
