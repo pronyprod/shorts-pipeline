@@ -533,6 +533,10 @@ AUTO-REWORD: Countryballs Ep018 punch4: "I swapped stars for a moon." -> "I trad
 AUTO-REWORD: Countryballs Ep020 punch1: "Germany: Nile horse." -> "Germany: river horse." (whisper heard "Germany, Niall Horse."; passed; on-screen word Nilpferd -> Flusspferd, same meaning, Wiktionary)
 AUTO-REWORD: Countryballs Ep020 punch2: "Italy: zucchini's mom." -> "Italy: mother of zucchini." (whisper heard "Italy, Zakina's mom."; passed)
 
+- **TEST RUN (cloud): Countryballs Ep024 (2026-11-30):** reverse quiz, US→CL, CH→TO, BG→MG, SN→GW; music "Claudio The Worm" (The Green Orbs).
+  File: countryballs-video/renders/Ep024.mp4, 23.2 s, -14.1 LUFS (ffmpeg -13.94, true peak -1.32 dBTP); whisper 7/7 lines match, no silence over 1 s, 0 decode errors, 4 round stills + 4 final-MP4 frames checked; ready for 2026-12-01T07:30:00+07:00.
+  Nothing uncertain (new pairs, visual claims only; no series or timely slot; Part 1 not due until Ep027).
+
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
 - Formats #2 and #3: pending the ID scan.
@@ -859,3 +863,4 @@ AUTO-REWORD: Countryballs Ep023 punch2: "I swapped my colours." -> "I swapped my
   Uncertain: length 40.3 s is close to the 40 s minimum; Monas height 132 m from Wikipedia (its parts add to ~135 m); gold 35 -> 50 kg from Antara (13 Jul 2026) and Wikipedia; screen Monas is a simplified shape.
 - **Fakta Unik Ep023 held as stock (2026-11-29):** made, checked and released, not queued yet (last queue row added 11-29 16:41 WIB; the next may go from 11-29 18:41 WIB (at least 2 h between any two rows)); the queue-later job queues it when the gap and the upload window allow (needed: it goes first); video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep023/Fakta_Ep023.mp4
 - **Fakta Unik Ep023 queued from held stock (2026-11-29):** queued for 2026-11-30T18:00:00+07:00; Queue Fakta row 27, Uploads row 73; nothing was queued for tomorrow; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep023/Fakta_Ep023.mp4
+- **Countryballs Ep024 cloud delivery (TEST, not for upload) (2026-11-30):** queued for 2026-12-01T07:30:00+07:00; Queue Test row 13, Uploads Test row 13; video https://github.com/pronyprod/shorts-pipeline/releases/download/test-countryballs-Ep024-r46320657950/Ep024.mp4
