@@ -18,6 +18,8 @@ import { ep020 } from "../episodes/ep020";
 import ep020Voices from "../episodes/ep020.voices.json";
 import { ep019 } from "../episodes/ep019";
 import ep019Voices from "../episodes/ep019.voices.json";
+import { ep024 } from "../episodes/ep024";
+import ep024Voices from "../episodes/ep024.voices.json";
 import type { FormatEpisodeData, FormatVoices } from "./types";
 
 // Register episodes that use the optional formats here (twins are normal episodes).
@@ -32,4 +34,5 @@ export const FORMAT_EPISODES: Record<string, { episode: FormatEpisodeData; voice
   ep017: { episode: ep017, voices: ep017Voices },
   ep019: { episode: ep019, voices: ep019Voices },
   ep020: { episode: ep020, voices: ep020Voices },
+  ep024: { episode: ep024, voices: ep024Voices },
 };

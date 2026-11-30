@@ -99,6 +99,10 @@ Every flag below was compared by eye against the flag-icons 4x3 SVGs in `public/
 | Ep017 | ML → CM | Green-red-yellow + gold star in the middle | "I found a star." | proud | innocent | **(DONE: Ep017)**
 | Ep017 | EC → VE | Yellow-blue-red, condor arms → arc of eight stars | "I swapped birds for stars." | confused | smug | **(DONE: Ep017)**
 | Ep017 | SE → AX | Blue with yellow cross + red cross inside it | "Red joined my cross." | squint | defiant | **(DONE: Ep017)**
+| Ep024 | GN → BJ | Red-yellow-green verticals → green band + yellow over red | "I stacked two stripes." | confused | smug | **(DONE: Ep024)**
+| Ep024 | CN → VN | Red with five yellow stars → one big yellow star | "My stars merged into one." | shocked | proud | **(DONE: Ep024)**
+| Ep024 | US → CU | Stripes + stars → blue/white stripes, red triangle with white star | "My stars hid in a triangle." | squint | innocent | **(DONE: Ep024)**
+| Ep024 | KW → JO | Green-white-red + black wedge → black-white-green + red triangle with star | "My black wedge turned red." | disappointed | defiant | **(DONE: Ep024)**
 
 ### Twins: spot the difference
 | Episode | Parents → twin | What changed (verified) | Punchline | Parents | Twin |

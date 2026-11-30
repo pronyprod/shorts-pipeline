@@ -533,6 +533,10 @@ AUTO-REWORD: Countryballs Ep018 punch4: "I swapped stars for a moon." -> "I trad
 AUTO-REWORD: Countryballs Ep020 punch1: "Germany: Nile horse." -> "Germany: river horse." (whisper heard "Germany, Niall Horse."; passed; on-screen word Nilpferd -> Flusspferd, same meaning, Wiktionary)
 AUTO-REWORD: Countryballs Ep020 punch2: "Italy: zucchini's mom." -> "Italy: mother of zucchini." (whisper heard "Italy, Zakina's mom."; passed)
 
+- **Countryballs Ep024 (2026-11-30):** reverse quiz GN→BJ, CN→VN, US→CU, KW→JO; music "Claudio The Worm".
+  File: countryballs-video/renders/Ep024.mp4, 24.2 s, -14.1 LUFS (true peak -1.16 dBTP); ready for 2026-12-01T07:30:00+07:00. Checks run by Claude on the final MP4: whisper 7/7 (punch2 one retry), no silence over 1 s, 0 decode errors, 4 round frames reviewed.
+  Uncertain: nothing uncertain (not a timely or series slot; newFormats off).
+
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
 - Formats #2 and #3: pending the ID scan.
@@ -861,3 +865,4 @@ AUTO-REWORD: Countryballs Ep023 punch2: "I swapped my colours." -> "I swapped my
 - **Fakta Unik Ep023 queued from held stock (2026-11-29):** queued for 2026-11-30T18:00:00+07:00; Queue Fakta row 27, Uploads row 73; nothing was queued for tomorrow; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep023/Fakta_Ep023.mp4
 - **CATCH-UP (2026-11-30 07:44 WIB):** Country Flux had nothing queued for 2026-12-01 (latest 2026-11-30, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
 - **HEALTH ALERT (2026-11-30):** Country Flux had NO video on 2026-11-27; Country Flux has nothing for 2026-12-01 yet; Country Flux stock is 0 day(s) (below 2); PomProds has nothing for 2026-12-01 yet; PomProds stock is 0 day(s) (below 2); FaktaMantra has nothing for 2026-12-01 yet; FaktaMantra stock is 0 day(s) (below 2).
+- **Countryballs Ep024 cloud delivery (2026-11-30):** queued for 2026-12-01T07:30:00+07:00; Queue Countryballs row 27, Uploads row 74; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep024/Ep024.mp4
