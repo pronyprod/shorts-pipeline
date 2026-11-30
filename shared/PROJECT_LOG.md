@@ -884,3 +884,4 @@ AUTO-REWORD: Countryballs Ep023 punch2: "I swapped my colours." -> "I swapped my
   File: whatif-video/renders/WhatIf_Ep024.mp4, uploads/Ep024.txt. Checks run by Claude on the new MP4: whisper 9/9 lines, joins OK (9 lines), no silence over 1 s, 0 decode errors, facts self-test OK, visual 9 beats clean (cube now level with pyramid in beat 5).
   Uncertain: the 250 ml glass is a stated assumption; the 1 km3 block is faint in the haze (the tag carries it).
 - **PomProds Ep024 cloud delivery (2026-12-01):** queued for 2026-12-01T07:30:00+07:00; Queue PomProds row 29, Uploads row 77; video https://github.com/pronyprod/shorts-pipeline/releases/download/whatif-Ep024/WhatIf_Ep024.mp4
+- **HEALTH ALERT (2026-12-01):** Country Flux stock is 1 day(s) (below 2); PomProds has nothing for 2026-12-02 yet; PomProds stock is 0 day(s) (below 2); FaktaMantra has nothing for 2026-12-02 yet; FaktaMantra stock is 0 day(s) (below 2).
