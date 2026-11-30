@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-11-26 (Thursday), Fakta Ep021
+Last updated: 2026-11-30 (Monday), Fakta Ep024
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -859,3 +859,7 @@ AUTO-REWORD: Countryballs Ep023 punch2: "I swapped my colours." -> "I swapped my
   Uncertain: length 40.3 s is close to the 40 s minimum; Monas height 132 m from Wikipedia (its parts add to ~135 m); gold 35 -> 50 kg from Antara (13 Jul 2026) and Wikipedia; screen Monas is a simplified shape.
 - **Fakta Unik Ep023 held as stock (2026-11-29):** made, checked and released, not queued yet (last queue row added 11-29 16:41 WIB; the next may go from 11-29 18:41 WIB (at least 2 h between any two rows)); the queue-later job queues it when the gap and the upload window allow (needed: it goes first); video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep023/Fakta_Ep023.mp4
 - **Fakta Unik Ep023 queued from held stock (2026-11-29):** queued for 2026-11-30T18:00:00+07:00; Queue Fakta row 27, Uploads row 73; nothing was queued for tomorrow; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep023/Fakta_Ep023.mp4
+- **TEST RUN (cloud): Fakta Ep024 (2026-11-30):** Sunda Kelapa dan empat nama Jakarta (history, bank V15), 44.2 s, -14.0 LUFS, true peak -1.86 dBTP, 4 Gemini requests, ready for 2026-12-01T18:00:00+07:00. No series story (24 is not a series slot); not a timely slot.
+  File: fakta-video/renders/Fakta_Ep024.mp4, uploads/Ep024.txt. Music: The Curious Kitten. Checks run by Claude on the final MP4: whisper 9/9 lines (quirks listed in Ep024.md), joins OK, no silence over 1 s, 0 decode errors, visual 9 beats clean (a "11 JUNI" caption bug and a pill over the caption were fixed before release).
+  Uncertain: "sejak abad ketiga belas" follows the Sunda Kelapa article (History of Jakarta says major port by the 14th century); who chose 22 June not stated; "1621" (official Batavia name) is on screen only; block re-taken once because of a stray burst in line 6.
+- **Fakta Unik Ep024 cloud delivery (TEST, not for upload) (2026-11-30):** queued for 2026-12-01T18:00:00+07:00; Queue Test row 14, Uploads Test row 14; video https://github.com/pronyprod/shorts-pipeline/releases/download/test-fakta-Ep024-r46324835378/Fakta_Ep024.mp4

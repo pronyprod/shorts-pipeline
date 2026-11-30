@@ -45,6 +45,7 @@ Tracks from the **YouTube Audio Library**, downloaded on 30 Oct 2026 (320 kbps) 
 | Ep021 (`renders/Fakta_Ep021.mp4`, pelaut Makassar dan teripang) | Good Starts | Jingle Punks | Music: "Good Starts" by Jingle Punks (YouTube Audio Library) |
 | Ep022 (`renders/Fakta_Ep022.mp4`, kenapa penanak nasi tahu nasinya matang) | Mr. Sunny Face | Wayne Jones | Music: "Mr. Sunny Face" by Wayne Jones (YouTube Audio Library) |
 | Ep023 (`renders/Fakta_Ep023.mp4`, emas puncak Monas) | Sneaky Business | Biz Baz Studio | Music: "Sneaky Business" by Biz Baz Studio (YouTube Audio Library) |
+| Ep024 (`renders/Fakta_Ep024.mp4`, Sunda Kelapa empat nama Jakarta) | The Curious Kitten | Aaron Kenny | Music: "The Curious Kitten" by Aaron Kenny (YouTube Audio Library) |
 | Ep001 V1 / V2 (published files) | "Peta Pulse" (generated, retired) | channel | none needed |
 
 All tracks:

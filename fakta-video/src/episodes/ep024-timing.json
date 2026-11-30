@@ -1,0 +1,56 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 5.118,
+    "words": 9
+  },
+  {
+    "id": "old",
+    "start": 5.418,
+    "end": 10.077,
+    "words": 10
+  },
+  {
+    "id": "tebak",
+    "start": 10.377,
+    "end": 13.913,
+    "words": 9
+  },
+  {
+    "id": "reveal",
+    "start": 14.213,
+    "end": 21.387,
+    "words": 18
+  },
+  {
+    "id": "next",
+    "start": 21.687,
+    "end": 24.807,
+    "words": 7
+  },
+  {
+    "id": "batavia",
+    "start": 25.107,
+    "end": 32.757,
+    "words": 17
+  },
+  {
+    "id": "pinisi",
+    "start": 33.057,
+    "end": 36.882,
+    "words": 10
+  },
+  {
+    "id": "ship",
+    "start": 37.182,
+    "end": 41.221,
+    "words": 10
+  },
+  {
+    "id": "question",
+    "start": 41.521,
+    "end": 43.931,
+    "words": 8
+  }
+]
