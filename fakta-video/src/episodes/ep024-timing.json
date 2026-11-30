@@ -1,0 +1,50 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 5.045,
+    "words": 9
+  },
+  {
+    "id": "port",
+    "start": 5.345,
+    "end": 10.777,
+    "words": 13
+  },
+  {
+    "id": "treaty",
+    "start": 11.077,
+    "end": 17.763,
+    "words": 19
+  },
+  {
+    "id": "rename",
+    "start": 18.063,
+    "end": 25.834,
+    "words": 15
+  },
+  {
+    "id": "twist",
+    "start": 26.134,
+    "end": 31.373,
+    "words": 13
+  },
+  {
+    "id": "tebak",
+    "start": 31.673,
+    "end": 35,
+    "words": 9
+  },
+  {
+    "id": "reveal",
+    "start": 35.3,
+    "end": 37.571,
+    "words": 6
+  },
+  {
+    "id": "question",
+    "start": 37.871,
+    "end": 40.563,
+    "words": 9
+  }
+]
