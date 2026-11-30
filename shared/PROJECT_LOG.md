@@ -536,6 +536,9 @@ AUTO-REWORD: Countryballs Ep020 punch2: "Italy: zucchini's mom." -> "Italy: moth
 - **Countryballs Ep024 (2026-11-30):** reverse quiz GN→BJ, CN→VN, US→CU, KW→JO; music "Claudio The Worm".
   File: countryballs-video/renders/Ep024.mp4, 24.2 s, -14.1 LUFS (true peak -1.16 dBTP); ready for 2026-12-01T07:30:00+07:00. Checks run by Claude on the final MP4: whisper 7/7 (punch2 one retry), no silence over 1 s, 0 decode errors, 4 round frames reviewed.
   Uncertain: nothing uncertain (not a timely or series slot; newFormats off).
+- **Countryballs Ep025 (2026-11-30):** GR→FI, TR→PK, AT→PL, FR→IT (timely: Finland Independence Day 6 Dec); music "Bubble Bath".
+  File: countryballs-video/renders/Ep025.mp4, 19.2 s, -14.0 LUFS, true peak -1.12 dBTP; ready for 2026-12-02T07:30:00+07:00.
+  Bank #38 left for Ep026 (used GR→FI new pair instead); punch1 needed 1 Kokoro retry; nothing else uncertain.
 
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
@@ -866,3 +869,4 @@ AUTO-REWORD: Countryballs Ep023 punch2: "I swapped my colours." -> "I swapped my
 - **CATCH-UP (2026-11-30 07:44 WIB):** Country Flux had nothing queued for 2026-12-01 (latest 2026-11-30, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
 - **HEALTH ALERT (2026-11-30):** Country Flux had NO video on 2026-11-27; Country Flux has nothing for 2026-12-01 yet; Country Flux stock is 0 day(s) (below 2); PomProds has nothing for 2026-12-01 yet; PomProds stock is 0 day(s) (below 2); FaktaMantra has nothing for 2026-12-01 yet; FaktaMantra stock is 0 day(s) (below 2).
 - **Countryballs Ep024 cloud delivery (2026-11-30):** queued for 2026-12-01T07:30:00+07:00; Queue Countryballs row 27, Uploads row 74; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep024/Ep024.mp4
+- **Countryballs Ep025 held as stock (2026-11-30):** made, checked and released, not queued yet (last queue row added 11-30 07:51 WIB; the next may go from 11-30 09:51 WIB (at least 2 h between any two rows)); the queue-later job queues it when the gap and the upload window allow; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep025/Ep025.mp4
