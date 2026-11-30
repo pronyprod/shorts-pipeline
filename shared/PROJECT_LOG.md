@@ -880,3 +880,7 @@ AUTO-REWORD: Countryballs Ep023 punch2: "I swapped my colours." -> "I swapped my
   Uncertain: 22 Jun 1527 is the traditional date (Sukanto: Feb 1527); true peak -1.3 is above the style target -1.5 but within the gate (<= -1); length 40.9 s is near the 40 s floor.
 - **Fakta Unik Ep024 cloud delivery (2026-11-30):** queued for 2026-12-01T18:00:00+07:00; Queue Fakta row 28, Uploads row 76; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep024/Fakta_Ep024.mp4
 - **CATCH-UP (2026-12-01 03:32 WIB):** PomProds had nothing queued for 2026-12-01 (latest 2026-11-30, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
+- **PomProds Ep024 (2026-12-01, part 2):** "What if everyone poured one glass into one pool?" (Round 3 #41, Absurd scale, style B), 45.2 s, -14.3 LUFS, true peak -1.76 dBTP, ready for 2026-12-01T07:30:00+07:00.
+  File: whatif-video/renders/WhatIf_Ep024.mp4, uploads/Ep024.txt. Checks run by Claude on the new MP4: whisper 9/9 lines, joins OK (9 lines), no silence over 1 s, 0 decode errors, facts self-test OK, visual 9 beats clean (cube now level with pyramid in beat 5).
+  Uncertain: the 250 ml glass is a stated assumption; the 1 km3 block is faint in the haze (the tag carries it).
+- **PomProds Ep024 cloud delivery (2026-12-01):** queued for 2026-12-01T07:30:00+07:00; Queue PomProds row 29, Uploads row 77; video https://github.com/pronyprod/shorts-pipeline/releases/download/whatif-Ep024/WhatIf_Ep024.mp4
