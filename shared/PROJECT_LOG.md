@@ -879,3 +879,4 @@ AUTO-REWORD: Countryballs Ep023 punch2: "I swapped my colours." -> "I swapped my
   File: fakta-video/renders/Fakta_Ep024.mp4, uploads/Ep024.txt. Music: The Curious Kitten. Checks run by Claude on the final MP4: whisper 8/8 lines (quirks in Ep024.md), joins OK, no silence over 1 s, 0 decode errors, visual 8 beats clean.
   Uncertain: 22 Jun 1527 is the traditional date (Sukanto: Feb 1527); true peak -1.3 is above the style target -1.5 but within the gate (<= -1); length 40.9 s is near the 40 s floor.
 - **Fakta Unik Ep024 cloud delivery (2026-11-30):** queued for 2026-12-01T18:00:00+07:00; Queue Fakta row 28, Uploads row 76; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep024/Fakta_Ep024.mp4
+- **CATCH-UP (2026-12-01 03:32 WIB):** PomProds had nothing queued for 2026-12-01 (latest 2026-11-30, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
