@@ -72,7 +72,7 @@ Created 2026-10-29. Every pair below was checked visually against the flag-icons
 | Ep006 | #13 JP→GL half · #5 DE→BE stood up · #29 AR→HN stars · #16 RO→MD bird **(DONE: Ep006)** |
 | Ep007 | #21 LI→HT Olympics · #4 AT→LV diet · #15 ML→GN backwards · #26 PE→CA leaf **(DONE: Ep007)** |
 | Ep008 | #14 SN→ML star · #28 AR→GT bird · #7 RU→SK badge · #30 HU→BG shuffled **(DONE: Ep008)** |
-| Spare | #9 **(DONE: Ep021)**, #17 **(DONE: Ep023)**, #31 **(DONE: Ep021)**, #32, #33 **(DONE: Ep021)**, #34 **(DONE: Ep021)**, #35-#37 **(DONE: Ep023)** (added by weekly review 2026-11-22), #38 (added by weekly review 2026-11-29), #39 **(DONE: Ep025)**, #40 **(DONE: Ep025)**, #41 **(DONE: Ep025)** (added by weekly review 2026-11-29; Ep025 also used GR→FI, Finland Independence Day) |
+| Spare | #9 **(DONE: Ep021)**, #17 **(DONE: Ep023)**, #31 **(DONE: Ep021)**, #32, #33 **(DONE: Ep021)**, #34 **(DONE: Ep021)**, #35-#37 **(DONE: Ep023)** (added by weekly review 2026-11-22), #38 **(DONE: Ep026)** (added by weekly review 2026-11-29), #39 **(DONE: Ep025)**, #40 **(DONE: Ep025)**, #41 **(DONE: Ep025)** (added by weekly review 2026-11-29; Ep025 also used GR→FI, Finland Independence Day) |
 
 Check before each episode: no reaction repeats in consecutive rounds (adjust if needed), and
 background colours alternate (avoid two red-reveal rounds back to back).
@@ -212,3 +212,18 @@ last line to the comment it posts at publish time: "Tomorrow: <title of the next
 (the next episode's title from its Uploads row; "Next:" when it is not the next day). So: write the pinned-comment
 question so it reads well with that line after it, and write titles that also work as a teaser for yesterday's
 viewers. Two more ideas, not yet in use: the 2-part series (already 1 in 5) and a recurring character or running gag.
+
+## Auto-added 2026-12-01
+Only #38 was unused, so Ep026 needed new pairs. Sources for flags: flag-icons SVGs in `public/flags/4x3/` and the Wikipedia flag pages.
+| # | Parents | Child | What changed (verified in stills) | Punchline | Parents | Child | Tag |
+|---|---|---|---|---|---|---|---|
+| 42 | MX Mexico | IT Italy | Same green-white-red, eagle emblem gone | "I dropped the eagle." | shocked | innocent | ready **(DONE: Ep026)** auto-added, not yet reviewed by owner |
+| 43 | CH Switzerland | TO Tonga | White cross on red becomes red cross on a white corner | "My cross turned red." | squint | proud | ready **(DONE: Ep026)** auto-added, not yet reviewed by owner |
+| 44 | PE Peru | AT Austria | Vertical red-white-red becomes horizontal | "I took a nap." | disappointed | defiant | ready **(DONE: Ep026)** auto-added, not yet reviewed by owner |
+| 45 | PE Peru | CA Canada (already #26) | n/a | n/a | n/a | n/a | idea only (duplicate, skip) |
+| 46 | ML Mali | BO Bolivia | Vertical green-yellow-red becomes horizontal red-yellow-green (verify emblem version) | "I lay down." | confused | smug | needs verification, auto-added, not yet reviewed by owner |
+| 47 | IT Italy | NG Nigeria | Green-white-red becomes green-white-green (verify) | "I lost my red." | disappointed | innocent | needs verification, auto-added, not yet reviewed by owner |
+| 48 | CL Chile | CZ Czechia | Blue square with star becomes blue triangle; Czechia already used as a child in Ep022 | "My square became a triangle." | proud | smug | needs verification, auto-added, not yet reviewed by owner |
+| 49 | LT Lithuania | GA Gabon | Yellow-green-red becomes green-yellow-blue (verify) | "I went to the sea." | squint | proud | needs verification, auto-added, not yet reviewed by owner |
+| 50 | DE Germany | AM Armenia | Idea only | n/a | n/a | n/a | needs template (idea only) |
+| 51 | Grandparents variant | n/a | Idea only | n/a | n/a | n/a | needs template (idea only) |

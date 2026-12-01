@@ -539,6 +539,9 @@ AUTO-REWORD: Countryballs Ep020 punch2: "Italy: zucchini's mom." -> "Italy: moth
 - **Countryballs Ep025 (2026-11-30):** GR→FI, TR→PK, AT→PL, FR→IT (timely: Finland Independence Day 6 Dec); music "Bubble Bath".
   File: countryballs-video/renders/Ep025.mp4, 19.2 s, -14.0 LUFS, true peak -1.12 dBTP; ready for 2026-12-02T07:30:00+07:00.
   Bank #38 left for Ep026 (used GR→FI new pair instead); punch1 needed 1 Kokoro retry; nothing else uncertain.
+- **Countryballs Ep026 (2026-12-01):** MX→IT, CH→TO, BE→RO, PE→AT; music "Ukulele Beach".
+  File: countryballs-video/renders/Ep026.mp4, 19.1 s, -14.1 LUFS (true peak -1.35 dBTP); ready for 2026-12-03T17:30:00+07:00. Checks run by Claude on the final MP4: whisper 7/7, no silence over 1 s, 0 decode errors, 4 round frames reviewed.
+  Uncertain: nothing uncertain (not timely or series slot). Only #38 was left in the bank, so a top-up added #42-#44 (new pairs, ready) plus ideas; PE→AT punchline changed from "badge" to "took a nap" because the Peru flag has no emblem.
 
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
@@ -891,3 +894,4 @@ AUTO-REWORD: Countryballs Ep023 punch2: "I swapped my colours." -> "I swapped my
   3. Returning viewers ~0%: ideas (a) the comment names the next episode, (b) the 2-part series (already 1 in 5), (c) a recurring character / running gag. Done: (a), cheapest and always correct: the comment job appends `Tomorrow: "<next episode's title>"` + "Follow so you don't miss it." (Fakta: `Besok: ...` / "Follow biar nggak ketinggalan.") from the next Uploads row; rule in all three banks ("Come-back line"). [undo: revert withNext in ci/youtube.mjs]
   Found and fixed on the way: a held episode queued again kept its "Held" Uploads row (no date), so comment, tracking and snapshot skipped it; sheet.mjs deliver now sets such a row back (status "Re-queued ...", planned date, slot). Repaired by hand: Uploads rows 63 (PomProds Ep020, 28 Nov 08:00), 64 (Country Flux Ep021, 29 Nov 07:30), 65 (Fakta Ep020, 29 Nov 18:00). Their missed comments were not posted afterwards.
   Tested: slot picking 11 cases (incl. tonight: Country Flux 3 Dec 17:30, Fakta 2 Dec 18:00 / 3 Dec 19:30, PomProds 2 Dec 07:30 / 3 Dec 20:00; second daily video unaffected); snapshot dry run (6 rows incl. Ep021 17,904 @49h); comment dry run with the next-episode line; review data with slot fields; slot status and the decision at a simulated 19 Dec (no data: back to the usual times).
+- **Countryballs Ep026 cloud delivery (2026-12-01):** queued for 2026-12-03T17:30:00+07:00; Queue Countryballs row 29, Uploads row 78; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep026/Ep026.mp4
