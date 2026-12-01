@@ -24,7 +24,7 @@ export const ANCHORS: Record<PlaceId, Anchors> = {
   nightTown: { pom: [0.5, 0, 3.2], board: { p: [3.2, 0, 1.8], yaw: -0.12 }, focus: [0, 1.8, 0] },
   body: { pom: [0, 0.35, 2.2], board: { p: [3.0, 0, 1.4], yaw: -0.15 }, focus: [0, 1.6, 0] },
 };
-export type PlaceOpts = { tide?: number; waves?: number; moon?: number; orbit?: number; earthShift?: number; chamber?: number; collapse?: number; sag?: number; dark?: number; breath?: number; boil?: number; mars?: boolean };
+export type PlaceOpts = { tide?: number; waves?: number; moon?: number; orbit?: number; earthShift?: number; chamber?: number; collapse?: number; sag?: number; dark?: number; breath?: number; boil?: number; mars?: boolean; noStation?: boolean };
 
 const T3 = (env: EnvState, day: string, night: string) => interpolateColors(env.lamps, [0, 1], [day, night]);
 
@@ -254,14 +254,14 @@ const Space: React.FC<{ frame: number; o: PlaceOpts }> = ({ frame, o }) => {
         <sphereGeometry args={[7, 16, 12]} />
         <meshBasicMaterial color="#FFE6A8" toneMapped={false} />
       </mesh>
-      {/* a small station */}
-      <group position={[-4.2, 3.2, -3]} rotation={[0.2, frame * 0.004, 0.3]}>
+      {/* a small station (noStation hides it, e.g. far from Earth) */}
+      {o.noStation ? null : <group position={[-4.2, 3.2, -3]} rotation={[0.2, frame * 0.004, 0.3]}>
         <mesh>
           <cylinderGeometry args={[0.45, 0.45, 2.2, 8]} />
           <Mat color="#DDE3EC" />
         </mesh>
         <Box s={[3.6, 0.04, 0.9]} p={[0, 0.3, 0]} color="#2E4E8F" emissive="#3E6BC0" ei={0.3} />
-      </group>
+      </group>}
       {SPACE_ROCKS.map((p, i) => (
         <mesh key={i} position={p} rotation={[i, frame * 0.01 + i, 0]}>
           <icosahedronGeometry args={[0.25 + (i % 3) * 0.2, 0]} />
