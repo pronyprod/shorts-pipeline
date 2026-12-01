@@ -904,3 +904,4 @@ CHECK NEEDED: Fakta Unik cloud run ended without a result file (Claude: "You've 
 - **CATCH-UP (2026-12-01 18:43 WIB):** PomProds had nothing queued for 2026-12-02 (latest 2026-12-01, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
 CHECK NEEDED: PomProds cloud run ended without a result file (Claude: "Waiting on the monitor event.") (2026-12-01, https://github.com/pronyprod/shorts-pipeline/actions/runs/46639207876)
 - **PARKED (2026-12-01):** whatif-video Ep025: stopped again after its retry: Claude left no result file (no-result): Waiting on the monitor event.. The next run makes the next topic; one repair attempt per day while tomorrow is covered, dropped after 3 days.
+- **CATCH-UP (2026-12-01 18:48 WIB):** FaktaMantra had nothing queued for 2026-12-02 (latest 2026-12-01, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
