@@ -1,0 +1,19 @@
+{
+  "episode": "Ep025",
+  "premise": "What if you stood on a new world beyond Pluto? (Timely, 2026 ED138)",
+  "style": "B",
+  "step": 4,
+  "publishAt": "2026-12-02T07:30:00+07:00",
+  "cloudStop": {
+    "fixMark": "466c33a92dda1b5e3446e35625bf080bec504967",
+    "retried": true,
+    "date": "2026-12-01",
+    "reason": "Claude left no result file (no-result): Waiting on the monitor event."
+  },
+  "parked": {
+    "since": "2026-12-01",
+    "attempts": 0,
+    "lastAttempt": "2026-12-01",
+    "reason": "stopped again after its retry: Claude left no result file (no-result): Waiting on the monitor event."
+  }
+}
