@@ -41,6 +41,7 @@ jobs:
           SHEET_ID: ${{ secrets.SHEET_ID }}
         run: |
           node ci/review-data.mjs
+          node ci/slot-test.mjs status --out ci-out/review/slots.md || true
           printf '{ "test": %s, "date": "%s" }\n' "$TEST" "$(date +%F)" > ci-out/context.json
 
       - name: Claude reviews and leans the banks

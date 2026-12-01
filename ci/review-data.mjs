@@ -14,7 +14,7 @@ const num = (v) => {
   return String(v ?? "").trim() === "" || Number.isNaN(n) ? null : n;
 };
 const tracking = await sheetGet("Tracking!A1:J");
-const uploads = await sheetGet("Uploads!A1:Q");
+const uploads = await sheetGet("Uploads!A1:T");
 const th = tracking[0];
 const uh = uploads[0];
 if (th[4] !== "Views at 48h" || th[6] !== "Average % viewed" || uh[2] !== "Topic" || uh[4] !== "Title") throw new Error(`unexpected headers: ${th.join("|")} / ${uh.join("|")}`);
@@ -29,10 +29,12 @@ for (const r of tracking.slice(1)) {
     posted: r[0], channel: r[1], episode: r[2],
     views48h: num(r[4]), avgPctViewed: num(r[6]), stayedPct: num(r[5]), subs: num(r[7]), avgViewSec: num(r[9]),
     topic: u[2] ?? "", title: u[4] ?? "", hook: u[5] ?? "", music: u[6] ?? "", hashtags: u[7] ?? "", pinned: u[16] ?? "",
+    // posting-time test (owner 1 Dec 2026): publish slot (WIB) and the public view count at ~48 h after the real publish time
+    slot: u[18] ?? "", views48hExact: num(String(u[19] ?? "").split("@")[0]), exactAgeH: num(String(u[19] ?? "").split("@")[1]?.replace("h", "")),
   });
 }
 writeFileSync(path.join(dir, "episodes.json"), `${JSON.stringify(out, null, 2)}\n`);
-const cols = ["posted", "channel", "episode", "views48h", "avgPctViewed", "subs", "avgViewSec", "title", "topic", "hook"];
+const cols = ["posted", "channel", "episode", "slot", "views48h", "views48hExact", "avgPctViewed", "subs", "avgViewSec", "title", "topic", "hook"];
 const csv = [cols.join(","), ...out.map((o) => cols.map((c) => JSON.stringify(o[c] ?? "")).join(","))].join("\n");
 writeFileSync(path.join(dir, "episodes.csv"), `${csv}\n`);
 console.log(`review-data: ${out.length} YouTube rows (${out.filter((o) => o.views48h !== null).length} with numbers) -> ci-out/review/`);

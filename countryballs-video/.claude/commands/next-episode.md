@@ -33,7 +33,7 @@ Bank: `C:\Users\<user>\claude video\FLAG_PAIR_BANK.md`.
 
 ### Bank top-up (only when step 1 sends you here)
 Add 10 new items to the bank, in a new section "Auto-added YYYY-MM-DD", each marked **auto-added, not yet reviewed by owner**. Re-read the bank right before editing.
-- Follow the bank's rules: original pairs and jokes (none from Ep001's or GeoTurk's excluded lists, none already in the bank), no disputed pairs, verifiable facts, a clear payoff, nothing depressing. Vary the sub-formats, and don't put two of the same next to each other.
+- Follow the bank's rules: original pairs and jokes (none from Ep001's or GeoTurk's excluded lists, none already in the bank), no disputed pairs, verifiable facts, a clear payoff, nothing depressing. Follow the bank's format rule and order (`shared/FLAG_PAIR_BANK.md`, "Format rule and order", owner 1 Dec 2026): at least 4 of every 5 episodes are classic Flag Family or Twins, paused formats get no episode, and classic may follow classic.
 - Sub-formats: **twins** (near-identical flags), **reverse quiz**, **size duel**, **words in different languages** (with our own puns; never offensive or political mishearings).
 - Tag each item:
   - `ready`: fits a normal round or a format in `formats/`. Give it the same columns as its section in the bank.
@@ -70,7 +70,7 @@ If `CLAUDE.md` ever gains a quota rule, it replaces this step: only its model an
 6. Write `uploads/EpNNN.txt` with exactly these five labels, one per line, and nothing else:
    - `Title:` a hook under 60 characters, not used by an earlier episode
    - `Hook line:` one short sentence
-   - `Episode hashtags:` 1-2 only (the spreadsheet adds the core ones)
+   - `Episode hashtags:` 1-2 only (the spreadsheet adds the core ones): the two best-known countries in the episode, e.g. `#mali #guatemala` (owner 1 Dec 2026; not `#flags #geography`)
    - `Music:` "Track" by Artist
    - `Pinned comment:` a question that makes people comment; never "like/share/subscribe if", "tag a friend" or vote-bait
 

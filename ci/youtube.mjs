@@ -180,9 +180,9 @@ const findVideo = (videos, row) => {
 
 // ---------- Uploads tab ----------
 const readUploads = async () => {
-  const rows = await getRows("Uploads!A1:R");
+  const rows = await getRows("Uploads!A1:T");
   if (rows[0]?.[16] !== "Pinned comment") fail(`Uploads column Q is "${rows[0]?.[16]}", expected "Pinned comment"; the tab layout changed, nothing done`);
-  return rows.map((r, i) => ({ row: i + 1, channel: r[0] ?? "", episode: r[1] ?? "", title: r[4] ?? "", status: r[9] ?? "", date: String(r[10] ?? "").slice(0, 10), link: r[12] ?? "", pinned: (r[16] ?? "").trim(), record: r[17] ?? "" }));
+  return rows.map((r, i) => ({ row: i + 1, channel: r[0] ?? "", episode: r[1] ?? "", title: r[4] ?? "", status: r[9] ?? "", date: String(r[10] ?? "").slice(0, 10), link: r[12] ?? "", pinned: (r[16] ?? "").trim(), record: r[17] ?? "", slot: /^\d{2}:\d{2}$/.test(r[18] ?? "") ? r[18] : "", exact: r[19] ?? "" }));
 };
 const wanted = Object.keys(CHANNELS).filter((k) => !opt("channel") || k === opt("channel"));
 if (opt("channel") && !wanted.length) fail(`--channel must be one of ${Object.keys(CHANNELS).join(", ")}`);
@@ -261,15 +261,49 @@ else if (cmd === "missing") {
   if (found.length) process.exitCode = 3; // the health job turns this into an alert
 }
 // ---------- recent (read only): the newest uploads with their privacy and publish time ----------
-//   node tools/yt-local.mjs recent --channel whatif [--count 8]
+//   node tools/yt-local.mjs recent --channel whatif [--count 8]   (views = lifetime count now, not at 48 h)
 else if (cmd === "recent") {
   for (const key of wanted) {
     const vids = (await videosOf(key, 1)).slice(0, Number(opt("count") ?? 8));
     say(`${key}: ${vids.length} newest uploads`);
     const len = {};
-    if (vids.length) for (const v of (await yt(key, 1, "videos", { part: "contentDetails", id: vids.map((x) => x.id).join(",") })).items ?? []) len[v.id] = v.contentDetails.duration;
-    for (const v of vids) say(`  ${v.id}  ${v.privacy.padEnd(8)} ${v.publishedAt ? wib(new Date(v.publishedAt)).slice(0, 16).replace("T", " ") + " WIB" : "-"}  ${(len[v.id] ?? "").padEnd(8)} ${v.title}`);
+    const views = {};
+    if (vids.length) for (const v of (await yt(key, 1, "videos", { part: "contentDetails,statistics", id: vids.map((x) => x.id).join(",") })).items ?? []) [len[v.id], views[v.id]] = [v.contentDetails.duration, v.statistics?.viewCount ?? ""];
+    for (const v of vids) say(`  ${v.id}  ${v.privacy.padEnd(8)} ${v.publishedAt ? wib(new Date(v.publishedAt)).slice(0, 16).replace("T", " ") + " WIB" : "-"}  ${(len[v.id] ?? "").padEnd(8)} ${String(views[v.id] ?? "").padStart(7)} views  ${v.title}`);
   }
+}
+
+// ---------- snap48: views at exactly ~48 h (posting-time test, owner 1 Dec 2026) ----------
+//   node ci/youtube.mjs snap48 [--dry-run]
+// YouTube Analytics counts whole days, so "Views at 48h" in Tracking gives a 07:30 video ~40 h and a 19:30 video ~28 h.
+// This writes the public view count once a video is 48-96 h old into Uploads T ("1234 @49h"), from the real publish
+// time (Uploads K date + S slot); the health heartbeat runs it. Fills an empty S with the channel's usual time.
+else if (cmd === "snap48") {
+  const uploads = await readUploads();
+  const head = await getRows("Uploads!S1:T1");
+  if (!DRY && (head[0]?.[0] ?? "") !== "Publish slot (WIB)") await putCells([["Uploads!S1", "Publish slot (WIB)"], ["Uploads!T1", "Views at 48h (exact)"]]);
+  let n = 0;
+  for (const key of wanted) {
+    const c = CHANNELS[key];
+    const ageOf = (u) => (now.getTime() - Date.parse(`${u.date}T${u.slot || c.time}:00+07:00`)) / 3600000;
+    const due = uploads.filter((u) => u.row > 1 && u.channel === c.sheetName && /^\d{4}-\d{2}-\d{2}$/.test(u.date) && !/^(removed|held)/i.test(u.status) && !u.exact && ageOf(u) >= 48 && ageOf(u) < 96);
+    if (!due.length) continue;
+    const videos = await videosOf(key, 1);
+    for (const u of due) {
+      const { video } = findVideo(videos, u);
+      if (!video || video.privacy !== "public") {
+        say(`snap48: ${c.yt} ${u.episode}: no public video found; skipped`);
+        continue;
+      }
+      const st = (await yt(key, 1, "videos", { part: "statistics", id: video.id })).items?.[0]?.statistics;
+      if (!st) continue;
+      const value = `${st.viewCount} @${Math.round(ageOf(u))}h`;
+      say(`snap48: ${c.yt} ${u.episode} (${u.date} ${u.slot || c.time}): ${value}${DRY ? " [dry run]" : ""}`);
+      if (!DRY) await putCells([[`Uploads!T${u.row}`, value], ...(u.slot ? [] : [[`Uploads!S${u.row}`, c.time]])]);
+      n++;
+    }
+  }
+  say(`snap48: ${n} snapshot(s)`);
 }
 
 // ---------- comment ----------
@@ -280,9 +314,21 @@ else if (cmd === "comment") {
   if (!header && !DRY) await putCells([["Uploads!R1", COMMENT_HEADER]]);
   const days = opt("date") ? [opt("date")] : [today, addDays(today, -1)];
   let late = 0;
+  // Come-back line (owner 1 Dec 2026: ~0% returning viewers): the comment names the channel's NEXT episode (its title
+  // from its Uploads row; with 3 days of stock it is nearly always queued already), so a viewer knows what comes next.
+  const NEXT_WORD = { fakta: ["Besok", "Berikutnya", "Follow biar nggak ketinggalan."], other: ["Tomorrow", "Next", "Follow so you don't miss it."] };
+  const withNext = (key, u) => {
+    const sheetName = CHANNELS[key].sheetName;
+    const next = uploads
+      .filter((x) => x.row > 1 && x.channel === sheetName && /^\d{4}-\d{2}-\d{2}$/.test(x.date) && x.date > u.date && x.title && !/^(removed|held)/i.test(x.status))
+      .sort((a, b) => `${a.date}${a.slot}`.localeCompare(`${b.date}${b.slot}`))[0];
+    if (!next) return u.pinned;
+    const w = NEXT_WORD[key] ?? NEXT_WORD.other;
+    return `${u.pinned}\n\n${next.date === addDays(u.date, 1) ? w[0] : w[1]}: "${next.title}"\n${w[2]}`;
+  };
   for (const key of wanted) {
     const c = CHANNELS[key];
-    const due = uploads.filter((u) => u.row > 1 && u.channel === c.sheetName && days.includes(u.date) && !/^removed/i.test(u.status) && u.pinned && !u.record && now.getTime() >= Date.parse(`${u.date}T${c.time}:00+07:00`));
+    const due = uploads.filter((u) => u.row > 1 && u.channel === c.sheetName && days.includes(u.date) && !/^removed/i.test(u.status) && u.pinned && !u.record && now.getTime() >= Date.parse(`${u.date}T${u.slot || c.time}:00+07:00`));
     if (!due.length) {
       console.log(`${c.yt}: nothing due`);
       continue;
@@ -291,7 +337,7 @@ else if (cmd === "comment") {
     const videos = await videosOf(key, 1);
     for (const u of due) {
       const name = `${c.yt} ${u.episode}`;
-      const minutesLate = (now.getTime() - Date.parse(`${u.date}T${c.time}:00+07:00`)) / 60000;
+      const minutesLate = (now.getTime() - Date.parse(`${u.date}T${u.slot || c.time}:00+07:00`)) / 60000;
       const wait = (why) => {
         if (minutesLate > 90) late++;
         note(minutesLate > 90 ? "error" : "warning", `${name}: ${why}; no comment yet (publish time was ${Math.round(minutesLate)} min ago). The next run tries again.`);
@@ -337,11 +383,12 @@ else if (cmd === "comment") {
         say(`${name}: the channel already has a comment on ${shortLink(video.id)} ("${own.snippet.topLevelComment.snippet.textDisplay.slice(0, 50)}..."); nothing posted${DRY ? "" : ", recorded in column R"}`);
         continue;
       }
+      const text = withNext(key, u);
       if (DRY) {
-        say(`${name}: WOULD post on ${shortLink(video.id)} (found by ${how}): "${u.pinned}"`);
+        say(`${name}: WOULD post on ${shortLink(video.id)} (found by ${how}): "${text}"`);
         continue;
       }
-      const posted = await yt(key, 50, "commentThreads", { part: "snippet" }, { snippet: { channelId: ch.id, videoId: video.id, topLevelComment: { snippet: { textOriginal: u.pinned } } } });
+      const posted = await yt(key, 50, "commentThreads", { part: "snippet" }, { snippet: { channelId: ch.id, videoId: video.id, topLevelComment: { snippet: { textOriginal: text } } } });
       await record(`Posted ${stamp}, not pinned (the API cannot pin)`);
       say(`${name}: comment posted on ${shortLink(video.id)} (found by ${how}): https://www.youtube.com/watch?v=${video.id}&lc=${posted.id}`);
     }
@@ -431,7 +478,7 @@ else if (cmd === "track" || cmd === "compare") {
     if (wrong.length) fail(`Tracking read-back differs in ${wrong.map((w) => w.range).join(", ")}`);
   }
   if (cmd === "track") say(`Tracking: ${filled} row(s) filled${DRY ? " (dry run)" : ""}, ${todo.length - filled} waiting or skipped`);
-} else fail("usage: youtube.mjs whoami | comment [--dry-run] [--channel X] [--date D] | track [--dry-run] [--channel X] [--limit N] | compare | missing [--fix]");
+} else fail("usage: youtube.mjs snap48 [--dry-run] | whoami | comment [--dry-run] [--channel X] [--date D] | track [--dry-run] [--channel X] [--limit N] | compare | missing [--fix]");
 
 console.log(`YouTube Data API quota used by this run: about ${quota} of 10,000 units`);
 if (process.env.GITHUB_STEP_SUMMARY && summary.length) (await import("node:fs")).appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary.map((l) => `- ${l}`).join("\n") + "\n");

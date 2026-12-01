@@ -155,23 +155,41 @@ Ball area is proportional to country area. The winner says the line.
 
 Left out on purpose: Italian guanto and patata, and Spanish mariquita, because of their slang meanings.
 
-## Order for Ep024-Ep037 (weekly review 2026-11-29)
-Evidence (`shared/WHAT_WORKS.md`, 2026-11-29): classic Flag Family is the only format with big numbers (Ep008 31,214, Ep002 26,952, Ep007 20,865), but it was last posted 13 Nov and every later format fell (Ep013 1,849, Ep014 2,726, Ep015 3,442, Ep012 1,138, Ep016 1,047, Ep017 1,342), so format and date are confounded; the classic Ep021 and Ep023 numbers are the test. Lean: classic as the base, Words and Size duel paused (Words at 1,138 and 1,047), Twins and Reverse quiz about 1 in 5. Rules kept: no format twice in a row, timely slot (Ep025, Ep030, Ep035), series (Part 1 Ep027, Part 2 Ep028; Part 1 Ep037, Part 2 Ep038), every pair compared by eye in the flag-icons 4x3 SVGs before use. Titles: "[This/Their kid] + a concrete visual verb + CAPS word + one emoji + Guess the flag/parents"; do not open with a country name (Ep011-017 all 7,298 or fewer).
-- Ep024: Reverse quiz (new pairs, verify; kept as before)
-- Ep025: Timely (classic style, or twins if the news hook is a flag twin)
+## Format rule and order for Ep026-Ep040 (owner, 1 Dec 2026)
+**Rule (owner):** at least 4 of every 5 episodes are classic Flag Family or Twins. A format whose episodes since 17 Nov
+average under 3,000 views at 48 h is PAUSED (no slot). The weekly review recomputes this (`ci/WEEKLY_REVIEW.md` §0).
+Classic is the base: it may run several times in a row (Ep001-008 were all classic and are the channel's best).
+
+Evidence (Tracking, views at 48 h, avg % viewed; lifetime views from YouTube on 1 Dec):
+| Format | Episodes | Mean 48 h views (all) | Mean since 17 Nov | Mean avg % viewed | Status |
+|---|---|---|---|---|---|
+| Classic Flag Family | Ep001-008, Ep021, Ep023 | 16,651 (Ep001-008) | Ep021: 17,891 lifetime after 2.5 days | 99.1 | base |
+| Twins | Ep010, Ep014, Ep018, Ep022 | 9,660 | 3,655 (Ep014 2,726, Ep018 4,583) | 98.9 | keep, about 1 in 4 |
+| Reverse quiz | Ep009, Ep013, Ep017, Ep024 | 5,950 | 1,596 (Ep013 1,849, Ep017 1,342) | 88.3 | PAUSED |
+| Size duel | Ep011, Ep015, Ep019 | 4,353 | 2,881 (Ep015 3,442, Ep019 2,320) | 94.4 | PAUSED |
+| Words | Ep012, Ep016, Ep020 | 1,161 | 1,161 | 82.0 | PAUSED |
+
+Order (keeps the timely slot on numbers divisible by 5 and the series slots; timely and series rounds are classic or
+twins, so they count for the rule):
 - Ep026: Classic Flag Family: #38, #39, #40, #41 (verify each)
 - Ep027: Series Part 1, "The family reunion" (3 classic rounds, new pairs, then the mystery kid)
 - Ep028: Series Part 2 (reveal + 3 more classic rounds, new pairs)
 - Ep029: Twins (new pairs, verify)
 - Ep030: Timely (classic style)
-- Ep031: Classic Flag Family (new pairs, verify; #32 only if #17 is unused, and #17 is DONE, so skip #32)
-- Ep032: Reverse quiz (new pairs)
-- Ep033: Classic Flag Family (new pairs)
-- Ep034: Twins (new pairs)
+- Ep031: Classic Flag Family (new pairs)
+- Ep032: Classic Flag Family (new pairs)
+- Ep033: Twins (new pairs)
+- Ep034: Classic Flag Family (new pairs)
 - Ep035: Timely (classic style)
 - Ep036: Classic Flag Family (new pairs)
 - Ep037: Series Part 1, "Twins: can you tell them apart?" (new twin pairs, verify)
-Words and Size duel: no slot until Ep020's (Words) and Ep019's (Size duel) numbers are in; Size duel only if Ep019 reaches at least 7,298 views. The classic pairs #38-#41 are listed in the "Spare" row; Ep026 takes all four, so Ep031-Ep036 need new pairs found at make time.
+- Ep038: Series Part 2 (reveal + 3 new twin pairs)
+- Ep039: Classic Flag Family (new pairs)
+- Ep040: Timely (classic style)
+Titles: "[This/Their kid] + a concrete visual verb + CAPS word + one emoji + Guess the flag/parents" is still the best
+pattern (Ep002, Ep007, Ep008); a title opening with a country can work too (Ep021 "Denmark's kid ADDED A BLUE STRIPE",
+17,891). Episode hashtags: the two best-known countries in the episode (as Ep001-011 did, e.g. #mali #guatemala), not the
+generic #flags #geography (used since Ep013; the channel hashtags already cover those).
 
 ## Next ideas once pairs run out
 - "Flag Family" variants: grandparents, twins (TD/RO), "my evil twin", "my cousin".
@@ -187,3 +205,10 @@ Series ideas (owner, 22 Nov 2026; each part is a normal 4-round episode):
 - **"The family reunion"**: Part 1 = 3 Flag Family rounds, then round 4 shows a mystery kid's silhouette and colours only: "Whose kid is this? Part 2 tomorrow." Part 2 = "Yesterday: a mystery kid…", reveal it in round 1 (e.g. Liechtenstein → Haiti), then 3 more rounds. Every pair from the verified pair list or checked as usual.
 - **"Size duel tournament"**: Part 1 = 4 duels, the 4 winners announced; ends "The final is tomorrow." Part 2 = recap, semi-finals and the final between the two biggest; true areas from the same source.
 - **"Twins: can you tell them apart?"**: Part 1 = 3 twin pairs plus a 4th where the difference is NOT shown ("Spot it before tomorrow"). Part 2 = reveal it, then 3 new twin pairs.
+
+## Come-back line (owner, 1 Dec 2026)
+Viewers are 98.9-99.8% new on all three channels, so every episode points to the next one. The comment job adds a
+last line to the comment it posts at publish time: "Tomorrow: <title of the next episode> Follow so you don't miss it."
+(the next episode's title from its Uploads row; "Next:" when it is not the next day). So: write the pinned-comment
+question so it reads well with that line after it, and write titles that also work as a teaser for yesterday's
+viewers. Two more ideas, not yet in use: the 2-part series (already 1 in 5) and a recurring character or running gag.

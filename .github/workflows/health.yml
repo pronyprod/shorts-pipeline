@@ -87,6 +87,11 @@ jobs:
       - name: 5. Reels job when it is overdue
         if: env.JOB == 'auto'
         run: node ci/health.mjs reels || true
+      - name: 5b. Views at ~48 h (exact) and the posting-time decision (owner 1 Dec 2026)
+        if: env.JOB == 'auto'
+        run: |
+          if [ "$HEALTH_DRY" = true ]; then node ci/youtube.mjs snap48 --dry-run || true; node ci/slot-test.mjs decide --dry-run || true
+          else node ci/youtube.mjs snap48 || echo "::warning::snap48 failed"; node ci/slot-test.mjs decide || echo "::warning::slot decide failed"; fi
       - name: 6. Morning check (once a day from 06:30 WIB; red + issue on a problem)
         id: check
         if: env.JOB == 'auto' || env.JOB == 'check'
@@ -97,7 +102,7 @@ jobs:
       - name: Commit the log and the stock files
         if: always() && env.HEALTH_DRY != 'true'
         run: |
-          git add shared/PROJECT_LOG.md ci/stock/ 2>/dev/null || true
+          git add shared/PROJECT_LOG.md ci/stock/ ci/slot-test.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

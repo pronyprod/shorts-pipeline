@@ -11,6 +11,15 @@ Owner, 22 Nov 2026: more views, zero daily work. You run unattended on a Linux r
   the format in the bank), the banks `shared/FLAG_PAIR_BANK.md`, `shared/WHATIF_BANK.md`, `shared/FAKTA_BANK.md`, and the
   previous `shared/WHAT_WORKS.md` if it exists.
 - `ci-out/context.json`: `{ "test": true|false, "date": "YYYY-MM-DD" }`.
+- `ci-out/review/slots.md` and the `slot` / `views48hExact` fields: the posting-time test (owner, 1 Dec 2026; slots in
+  `ci/slot-test.json`). Tracking's "views at 48 h" counts whole Analytics days, so it favours morning slots; compare slots
+  with `views48hExact` (public view count ~48 h after the real publish time) and average % viewed.
+
+## 0. Country Flux format rule (owner, 1 Dec 2026)
+At least 4 of every 5 Country Flux episodes are classic Flag Family or Twins. Any other format whose episodes since
+17 Nov 2026 average under 3,000 views at 48 h is PAUSED (no slot in the order). Recompute these averages every week,
+name the paused formats in WHAT_WORKS.md, and keep the order in `shared/FLAG_PAIR_BANK.md` within this rule; a paused
+format comes back for one test slot only when its last episode reached 3,000.
 
 ## 1. Write `shared/WHAT_WORKS.md` (replace it every week)
 Per channel (Country Flux = Countryballs, PomProds (called "What If" before 22 Nov 2026), Fakta Unik):
@@ -44,6 +53,11 @@ For each of the three banks:
   (Part 1 on numbers ending in 7, Part 2 on the next), PomProds Stories (about 2 a week).
 - Keep everything the owner wrote. If the evidence is too thin (fewer than 5 episodes with numbers for a channel),
   change nothing in that bank's order, add only 2 ideas, and say so.
+
+## 2b. Posting-time test
+In WHAT_WORKS.md add a short "Posting time" part per channel: per slot the episodes, median `views48hExact` and median
+average % viewed (from slots.md). Early sign below 4 episodes per slot. The decision itself is automatic
+(`ci/slot-test.mjs decide`, 3 days after the test end); just report it.
 
 ## 3. Log
 Append to `shared/PROJECT_LOG.md` one entry: `- **Weekly review (YYYY-MM-DD, cloud):**` with 2-4 lines: best and worst

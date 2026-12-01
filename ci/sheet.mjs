@@ -77,9 +77,33 @@ export const doubleActive = (channel, publishAtsByChannel, D, env = process.env)
     return latest && (Date.parse(latest) - Date.parse(D)) / 86400000 >= 3;
   });
 };
+// Posting-time test (owner, 1 Dec 2026): ci/slot-test.json gives each channel two slots for a 2-week test. A day's
+// slot follows a fixed pattern from the test start ("alternate": A/B every other day; a week has 7 days, so over two
+// weeks every weekday gets both; "thirds": A on every third day, B on the others). Once ci/slot-test.mjs has decided, the
+// channel's "final" slot is used every day. Outside the test (or with a second daily video) the usual time applies.
+export const slotTest = () => {
+  try {
+    return JSON.parse(readFileSync(new URL("./slot-test.json", import.meta.url), "utf8"));
+  } catch {
+    return null;
+  }
+};
+export const slotFor = (channel, day, cfg = slotTest()) => {
+  const t = cfg?.channels?.[channel];
+  if (!t || !day || day < cfg.start) return null;
+  if (t.final) return t.final;
+  const i = Math.round((Date.parse(`${day}T00:00:00Z`) - Date.parse(`${cfg.start}T00:00:00Z`)) / 86400000);
+  if (t.pattern === "thirds") return i % 3 === 0 ? t.slots[0] : t.slots[1];
+  return i % 2 === 0 ? t.slots[0] : t.slots[1]; // 7 is odd: each weekday flips between the weeks
+};
+// the slot times of a day (a function of the WIB date)
 export const slotTimes = (channel, double) => {
   const c = CHANNELS[channel];
-  return double && c.time2 ? [c.time, c.time2].sort() : [c.time];
+  const base = double && c.time2 ? [c.time, c.time2].sort() : [c.time];
+  return (day) => {
+    const s = double ? null : slotFor(channel, day);
+    return s ? [s] : base;
+  };
 };
 // The first free slot after the latest queued one, never today (same rule as publishAtFor, with 1 or 2 slots a day).
 export const nextSlot = (publishAts, runStart, times) => {
@@ -95,8 +119,9 @@ export const nextSlot = (publishAts, runStart, times) => {
     const latestDay = wibDate(new Date(latest));
     if (latestDay > day) day = latestDay;
   }
+  const timesOf = typeof times === "function" ? times : () => times;
   for (let i = 0; i < 400; i++) {
-    for (const t of times) {
+    for (const t of timesOf(day)) {
       const slot = `${day}T${t}:00+07:00`;
       if (toMs(slot) > latest && toMs(slot) >= earliest) return slot;
     }
@@ -242,7 +267,7 @@ if (!isMain) {
   for (const [k, ch] of Object.entries(CHANNELS)) all[k] = k === opt("channel") ? fulls : (await get(`'${ch.queueTab}'!E:E`)).slice(2).map((r) => String(r[0] ?? ""));
   const double = doubleActive(opt("channel"), all, wibDate(runStart));
   const times = slotTimes(opt("channel"), double);
-  if (double) console.error(`sheet: ${c.sheetName} has two daily slots now (${times.join(", ")})`);
+  if (double) console.error(`sheet: ${c.sheetName} has two daily slots now (${times(wibDate(runStart)).join(", ")})`);
   const redo = opt("redo");
   if (redo) {
     const rows = await get(`'${c.queueTab}'!A:E`);
@@ -339,9 +364,23 @@ if (!isMain) {
   const q = await writeRow(queueTab, [`'${testName}`, up.title, description, url, `'${publishAt}`, added], (row) => row[0] === testName);
   const u = await writeRow(
     uploadsTab,
-    [c.sheetName, `'${episode}`, topic, `${c.project}/renders/${c.file(episode)}`, up.title, up.hook, up.music, up.tags, description, "Ready", `'${publishAt.slice(0, 10)}`, "", "", "", "", "", up.pinned],
+    // S = the publish slot (WIB) for the posting-time test and the comment job; T (views at 48 h, exact) is filled later
+    [c.sheetName, `'${episode}`, topic, `${c.project}/renders/${c.file(episode)}`, up.title, up.hook, up.music, up.tags, description, "Ready", `'${publishAt.slice(0, 10)}`, "", "", "", "", "", up.pinned, "", `'${publishAt.slice(11, 16)}`],
     (row) => row[0] === c.sheetName && row[1] === episode && !/^Removed/i.test(row[9] ?? ""),
   );
+  // A held episode that is queued again keeps its Uploads row: set it back to live (status, planned date, slot), else
+  // the comment, tracking and snapshot jobs skip it (27-29 Nov: three re-queued episodes stayed "Held" with no date).
+  if (!u.written) {
+    const cur = (await get(`'${uploadsTab}'!J${u.row}:J${u.row}`))[0]?.[0] ?? "";
+    if (/^Held/i.test(cur)) {
+      const status = `Re-queued ${wibDate(new Date()).slice(5)} (was: ${cur})`.slice(0, 120);
+      await put(`'${uploadsTab}'!J${u.row}:K${u.row}`, [status, `'${publishAt.slice(0, 10)}`]);
+      await put(`'${uploadsTab}'!S${u.row}:S${u.row}`, [`'${publishAt.slice(11, 16)}`]);
+      const back = (await get(`'${uploadsTab}'!J${u.row}:K${u.row}`))[0] ?? [];
+      if (back[0] !== status || back[1] !== publishAt.slice(0, 10)) fail(`"${uploadsTab}" row ${u.row}: re-queue update read back wrong: ${JSON.stringify(back)}`, 2);
+      console.log(`sheet: "${uploadsTab}" row ${u.row} was held: set to "${status}", planned ${publishAt.slice(0, 10)} ${publishAt.slice(11, 16)}`);
+    }
+  }
   console.log(JSON.stringify({ queueTab, queueRow: q.row, uploadsTab, uploadsRow: u.row, publishAt }));
 } else {
   fail("usage: sheet.mjs check | publish-at --channel X | deliver --channel X --episode EpNNN --url U --publish-at T --topic S [--test]");
