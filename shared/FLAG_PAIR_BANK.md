@@ -221,9 +221,24 @@ Only #38 was unused, so Ep026 needed new pairs. Sources for flags: flag-icons SV
 | 43 | CH Switzerland | TO Tonga | White cross on red becomes red cross on a white corner | "My cross turned red." | squint | proud | ready **(DONE: Ep026)** auto-added, not yet reviewed by owner |
 | 44 | PE Peru | AT Austria | Vertical red-white-red becomes horizontal | "I took a nap." | disappointed | defiant | ready **(DONE: Ep026)** auto-added, not yet reviewed by owner |
 | 45 | PE Peru | CA Canada (already #26) | n/a | n/a | n/a | n/a | idea only (duplicate, skip) |
-| 46 | ML Mali | BO Bolivia | Vertical green-yellow-red becomes horizontal red-yellow-green (verify emblem version) | "I lay down." | confused | smug | needs verification, auto-added, not yet reviewed by owner |
-| 47 | IT Italy | NG Nigeria | Green-white-red becomes green-white-green (verify) | "I lost my red." | disappointed | innocent | needs verification, auto-added, not yet reviewed by owner |
-| 48 | CL Chile | CZ Czechia | Blue square with star becomes blue triangle; Czechia already used as a child in Ep022 | "My square became a triangle." | proud | smug | needs verification, auto-added, not yet reviewed by owner |
-| 49 | LT Lithuania | GA Gabon | Yellow-green-red becomes green-yellow-blue (verify) | "I went to the sea." | squint | proud | needs verification, auto-added, not yet reviewed by owner |
+| 46 | ML Mali | BO Bolivia | Vertical green-yellow-red becomes horizontal red-yellow-green (verify emblem version) | "I lay down and got fancy." (Bolivia flag has the coat of arms) | confused | smug | ready, verified in stills **(DONE: Ep027)**, auto-added, not yet reviewed by owner |
+| 47 | IT Italy | NG Nigeria | Green-white-red becomes green-white-green (verify) | "I swapped red for green." (Nigeria is white with green sides; "My red turned green" gave a true-peak overshoot) | disappointed | innocent | ready, verified in stills **(DONE: Ep027)**, auto-added, not yet reviewed by owner |
+| 48 | CL Chile | CZ Czechia | Blue square with star becomes blue triangle; Czechia already used as a child in Ep022 | "My square became a triangle." | proud | smug | ready, verified in stills **(DONE: Ep027)**, auto-added, not yet reviewed by owner |
+| 49 | LT Lithuania | GA Gabon | Yellow-green-red becomes green-yellow-blue (verify) | "I went to the sea." (Gabon green-yellow-blue, blue at the bottom) | squint | proud | ready, verified in stills **(DONE: Ep027)**, auto-added, not yet reviewed by owner |
 | 50 | DE Germany | AM Armenia | Idea only | n/a | n/a | n/a | needs template (idea only) |
 | 51 | Grandparents variant | n/a | Idea only | n/a | n/a | n/a | needs template (idea only) |
+
+## Auto-added 2026-12-01 (second top-up, Ep027 run)
+Ep027 used #46-#49 (verified in stills), so 10 more items. Flags checked against `public/flags/4x3/` SVGs; sources for flag descriptions: Wikipedia flag pages.
+| # | Parents | Child | What changed (verified in SVG) | Punchline | Parents | Child | Tag |
+|---|---|---|---|---|---|---|---|
+| 52 | EG Egypt | IQ Iraq | Red-white-black, golden eagle becomes green Arabic writing | "I swapped my eagle for writing." | shocked | proud | ready, auto-added, not yet reviewed by owner |
+| 53 | RU Russia | RS Serbia | White-blue-red becomes red-blue-white, plus a crest | "I flipped and got a crest." | squint | smug | ready, auto-added, not yet reviewed by owner |
+| 54 | CO Colombia | AM Armenia | Yellow-blue-red (2:1:1) becomes red-blue-orange in equal thirds | "My yellow turned red." | confused | innocent | ready, auto-added, not yet reviewed by owner |
+| 55 | RU Russia | BG Bulgaria | White-blue-red becomes white-green-red | "I swapped blue for green." | disappointed | defiant | ready, auto-added, not yet reviewed by owner |
+| 56 | IR Iran | TJ Tajikistan | idea: verify stripe colours and emblem | n/a | n/a | n/a | needs verification, auto-added, not yet reviewed by owner |
+| 57 | EE Estonia | SL Sierra Leone | idea: verify | n/a | n/a | n/a | needs verification, auto-added, not yet reviewed by owner |
+| 58 | FR France | LU Luxembourg | idea: vertical to horizontal, blue lighter (verify) | n/a | n/a | n/a | needs verification, auto-added, not yet reviewed by owner |
+| 59 | LV Latvia | PE Peru | idea: verify | n/a | n/a | n/a | needs verification, auto-added, not yet reviewed by owner |
+| 60 | Grandparents variant | n/a | Idea only | n/a | n/a | n/a | needs template (idea only) |
+| 61 | "My cousin" variant | n/a | Idea only | n/a | n/a | n/a | needs template (idea only) |

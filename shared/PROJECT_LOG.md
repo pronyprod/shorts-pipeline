@@ -543,6 +543,9 @@ AUTO-REWORD: Countryballs Ep020 punch2: "Italy: zucchini's mom." -> "Italy: moth
   File: countryballs-video/renders/Ep026.mp4, 19.1 s, -14.1 LUFS (true peak -1.35 dBTP); ready for 2026-12-03T17:30:00+07:00. Checks run by Claude on the final MP4: whisper 7/7, no silence over 1 s, 0 decode errors, 4 round frames reviewed.
   Uncertain: nothing uncertain (not timely or series slot). Only #38 was left in the bank, so a top-up added #42-#44 (new pairs, ready) plus ideas; PE→AT punchline changed from "badge" to "took a nap" because the Peru flag has no emblem.
 
+- **Countryballs Ep027 (2026-12-01):** classic Flag Family, CL→CZ, IT→NG, ML→BO, LT→GA (bank #48, #47, #46, #49; the bank was topped up first, #52-#61 added), music Sand Castle, no series story (newFormats off), not a timely slot.
+  File: countryballs-video/renders/Ep027.mp4, 20.2 s, -14.0 LUFS (true peak -1.23 dBTP); ready for 2026-12-04T17:30:00+07:00. Checks run by Claude on the final MP4: whisper 7/7, no silence over 1 s, 0 decode errors, 4 round frames reviewed.
+  Uncertain: the IT→NG punchline was reworded before release from "My red turned green." to "I swapped red for green." because the first wording gave a true-peak overshoot (+0.2 to +0.7 dBTP) in every round order; Bolivia's flag in the pack carries the coat of arms (the civil flag has none).
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
 - Formats #2 and #3: pending the ID scan.
@@ -895,3 +898,4 @@ AUTO-REWORD: Countryballs Ep023 punch2: "I swapped my colours." -> "I swapped my
   Found and fixed on the way: a held episode queued again kept its "Held" Uploads row (no date), so comment, tracking and snapshot skipped it; sheet.mjs deliver now sets such a row back (status "Re-queued ...", planned date, slot). Repaired by hand: Uploads rows 63 (PomProds Ep020, 28 Nov 08:00), 64 (Country Flux Ep021, 29 Nov 07:30), 65 (Fakta Ep020, 29 Nov 18:00). Their missed comments were not posted afterwards.
   Tested: slot picking 11 cases (incl. tonight: Country Flux 3 Dec 17:30, Fakta 2 Dec 18:00 / 3 Dec 19:30, PomProds 2 Dec 07:30 / 3 Dec 20:00; second daily video unaffected); snapshot dry run (6 rows incl. Ep021 17,904 @49h); comment dry run with the next-episode line; review data with slot fields; slot status and the decision at a simulated 19 Dec (no data: back to the usual times).
 - **Countryballs Ep026 cloud delivery (2026-12-01):** queued for 2026-12-03T17:30:00+07:00; Queue Countryballs row 29, Uploads row 78; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep026/Ep026.mp4
+- **Countryballs Ep027 held as stock (2026-12-01):** made, checked and released, not queued yet (last queue row added 12-01 09:44 WIB; the next may go from 12-01 11:44 WIB (at least 2 h between any two rows)); the queue-later job queues it when the gap and the upload window allow; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep027/Ep027.mp4
