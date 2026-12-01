@@ -909,3 +909,4 @@ CHECK NEEDED: PomProds cloud run ended without a result file (Claude: "Waiting o
   File: fakta-video/renders/Fakta_Ep025.mp4, uploads/Ep025.txt. Music: Brain Trust. Checks run by Claude on the final MP4: whisper 8/8 lines (quirks in Ep025.md), joins OK, no silence over 1 s, 0 decode errors, visual 8 beats clean.
   Uncertain: first Timely pick (Geminid) dropped because Ep020 already made it; day lengths are computed (NOAA formulas), not from a website; more Gemini requests than usual.
 - **Fakta Unik Ep025 cloud delivery (2026-12-01):** queued for 2026-12-02T18:00:00+07:00; Queue Fakta row 29, Uploads row 79; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep025/Fakta_Ep025.mp4
+- **CATCH-UP (2026-12-01 23:36 WIB):** PomProds had nothing queued for 2026-12-02 (latest 2026-12-01, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
