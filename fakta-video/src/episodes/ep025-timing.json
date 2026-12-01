@@ -1,0 +1,50 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 3.045,
+    "words": 10
+  },
+  {
+    "id": "north",
+    "start": 3.345,
+    "end": 11.143,
+    "words": 16
+  },
+  {
+    "id": "twist",
+    "start": 11.443,
+    "end": 15.01,
+    "words": 9
+  },
+  {
+    "id": "tebak",
+    "start": 15.31,
+    "end": 20.37,
+    "words": 13
+  },
+  {
+    "id": "reveal",
+    "start": 20.67,
+    "end": 26.274,
+    "words": 12
+  },
+  {
+    "id": "south",
+    "start": 26.574,
+    "end": 32.56,
+    "words": 14
+  },
+  {
+    "id": "why",
+    "start": 32.86,
+    "end": 42.068,
+    "words": 21
+  },
+  {
+    "id": "question",
+    "start": 42.368,
+    "end": 44.823,
+    "words": 8
+  }
+]

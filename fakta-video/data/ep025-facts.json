@@ -1,0 +1,61 @@
+{
+ "Oslo": {
+  "lat": 59.91,
+  "decMin": 354.1,
+  "junMin": 1130.4,
+  "hm": "5j 54m",
+  "diffMin": 776.3
+ },
+ "London": {
+  "lat": 51.51,
+  "decMin": 469.6,
+  "junMin": 998.6,
+  "hm": "7j 50m",
+  "diffMin": 529
+ },
+ "Jakarta": {
+  "lat": -6.2,
+  "decMin": 748.9,
+  "junMin": 705.7,
+  "hm": "12j 29m",
+  "diffMin": 43.2
+ },
+ "Merauke": {
+  "lat": -8.49,
+  "decMin": 757,
+  "junMin": 697.6,
+  "hm": "12j 37m",
+  "diffMin": 59.4
+ },
+ "Medan": {
+  "lat": 3.59,
+  "decMin": 714.8,
+  "junMin": 739.8,
+  "hm": "11j 55m",
+  "diffMin": 24.9
+ },
+ "Kupang": {
+  "lat": -10.17,
+  "decMin": 763.1,
+  "junMin": 691.7,
+  "hm": "12j 43m",
+  "diffMin": 71.4
+ },
+ "Sabang": {
+  "lat": 5.89,
+  "decMin": 706.8,
+  "junMin": 747.8,
+  "hm": "11j 47m",
+  "diffMin": 41
+ },
+ "JakartaYear": {
+  "minMin": 705.7,
+  "maxMin": 748.9,
+  "spread": 43.2
+ },
+ "LondonYear": {
+  "minMin": 469.6,
+  "maxMin": 998.6,
+  "spread": 529
+ }
+}

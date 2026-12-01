@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-11-26 (Thursday), Fakta Ep021
+Last updated: 2026-12-01 (Tuesday), Fakta Ep025
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -905,3 +905,7 @@ CHECK NEEDED: Fakta Unik cloud run ended without a result file (Claude: "You've 
 CHECK NEEDED: PomProds cloud run ended without a result file (Claude: "Waiting on the monitor event.") (2026-12-01, https://github.com/pronyprod/shorts-pipeline/actions/runs/46639207876)
 - **PARKED (2026-12-01):** whatif-video Ep025: stopped again after its retry: Claude left no result file (no-result): Waiting on the monitor event.. The next run makes the next topic; one repair attempt per day while tomorrow is covered, dropped after 3 days.
 - **CATCH-UP (2026-12-01 18:48 WIB):** FaktaMantra had nothing queued for 2026-12-02 (latest 2026-12-01, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
+- **Fakta Ep025 (2026-12-01):** Titik balik Matahari 22 Des: siang London 7 j 50 m vs Jakarta 12 j 29 m, selisih setahun 43 menit vs 529 (science, Timely: CNN Indonesia 1 Des 2026), 45.1 s, -14.0 LUFS, true peak -1.9 dBTP, 5 Gemini requests counted (400 error, SAFETY block, short take, whole re-take for length, 1 line retry), ready for 2026-12-02T18:00:00+07:00.
+  File: fakta-video/renders/Fakta_Ep025.mp4, uploads/Ep025.txt. Music: Brain Trust. Checks run by Claude on the final MP4: whisper 8/8 lines (quirks in Ep025.md), joins OK, no silence over 1 s, 0 decode errors, visual 8 beats clean.
+  Uncertain: first Timely pick (Geminid) dropped because Ep020 already made it; day lengths are computed (NOAA formulas), not from a website; more Gemini requests than usual.
+- **Fakta Unik Ep025 cloud delivery (2026-12-01):** queued for 2026-12-02T18:00:00+07:00; Queue Fakta row 29, Uploads row 79; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep025/Fakta_Ep025.mp4
