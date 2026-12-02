@@ -1,0 +1,21 @@
+{
+  "episode": "Ep026",
+  "premise": "What if you fell through the clouds of Jupiter? (Round 3 #39, Deadly place)",
+  "style": "B",
+  "step": 5,
+  "publishAt": "2026-12-03T20:00:00+07:00",
+  "ttsOut": "tts-out/ep026-Puck",
+  "note": "render handed to workflow",
+  "cloudStop": {
+    "fixMark": "466c33a92dda1b5e3446e35625bf080bec504967",
+    "retried": true,
+    "date": "2026-12-02",
+    "reason": "Claude left no result file (error): You've hit your 5-hour limit · resets 6:40pm (Asia/Jakarta)"
+  },
+  "parked": {
+    "since": "2026-12-02",
+    "attempts": 0,
+    "lastAttempt": "2026-12-02",
+    "reason": "stopped again after its retry: Claude left no result file (error): You've hit your 5-hour limit · resets 6:40pm (Asia/Jakarta)"
+  }
+}
