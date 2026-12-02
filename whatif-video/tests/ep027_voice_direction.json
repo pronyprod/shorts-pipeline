@@ -1,0 +1,18 @@
+{
+  "episode": "ep027",
+  "model": "gemini-3.8-flash-tts",
+  "notes": "Built from ep027.ts lines: only CAPITALS added; words identical to say. Clear and unhurried, punch only on the key line.",
+  "persona": "You are a clear, unhurried YouTube science narrator talking straight to one friend who is trying something absurdly long. Conversational, warm and curious, an easy pace with short natural pauses between sentences, no audible breaths. Extra punch only on the key line of each beat. Words in CAPITALS get extra emphasis. Each line starts with a direction in parentheses: follow it, but never read the directions aloud.",
+  "lines": [
+    { "n": 1, "style": "clear and gripping", "tagged": "You start counting out loud to one BILLION, one number every second." },
+    { "n": 2, "style": "calm and steady", "tagged": "After one HOUR, you have only reached three thousand six hundred." },
+    { "n": 3, "style": "steady and building", "tagged": "After a whole DAY without sleep, you are at eighty six thousand four hundred." },
+    { "n": 4, "style": "a little amused, steady", "tagged": "After a whole YEAR, you are only at thirty one million." },
+    { "n": 5, "style": "the key line: big, clear punch, then a heavy pause", "tagged": "One billion takes over thirty one YEARS, without ever stopping." },
+    { "n": 6, "style": "soft and matter-of-fact", "tagged": "Start at age twenty, and you would finish past fifty ONE." },
+    { "n": 7, "style": "wry and knowing", "tagged": "And big numbers take LONGER to say, so the real time is even worse." },
+    { "n": 8, "style": "leaning in, amazed", "tagged": "Now try one TRILLION. That takes about thirty one thousand seven hundred YEARS." },
+    { "n": 9, "style": "warm and impressed", "tagged": "That is almost SIX times longer than all of written history." },
+    { "n": 10, "style": "friendly, inviting", "tagged": "What should you survive NEXT? The best comment becomes the next video." }
+  ]
+}

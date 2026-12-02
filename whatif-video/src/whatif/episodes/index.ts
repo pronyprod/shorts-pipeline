@@ -50,6 +50,8 @@ import { ep024 } from "./ep024";
 import ep024Voices from "./ep024.voices.json";
 import { ep026 } from "./ep026";
 import ep026Voices from "./ep026.voices.json";
+import { ep027 } from "./ep027";
+import ep027Voices from "./ep027.voices.json";
 import ep023Voices from "./ep023.voices.json";
 import ep019Voices from "./ep019.voices.json";
 
@@ -81,4 +83,5 @@ export const EPISODES = {
   ep023: { episode: ep023, voices: ep023Voices },
   ep024: { episode: ep024, voices: ep024Voices },
   ep026: { episode: ep026, voices: ep026Voices },
+  ep027: { episode: ep027, voices: ep027Voices },
 };
