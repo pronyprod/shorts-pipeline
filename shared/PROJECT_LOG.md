@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-01 (Tuesday), Fakta Ep025
+Last updated: 2026-12-02 (Wednesday), Fakta Ep026
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -923,3 +923,7 @@ CHECK NEEDED: Fakta Unik cloud run ended without a result file (Claude: "You've 
 - **PomProds Ep027 (2026-12-02, part 1):** "What if you counted out loud to one billion?" (Round 3 #42, Absurd scale; Ep025 and Ep026 parked, so this is the next topic; no series, newFormats off). Style: A because it is a big-number ladder (seconds to years). 46.3 s voice, 1 Gemini request. Files: whatif-video/src/whatif/episodes/ep027.ts, src/kit/episodes/k027.tsx, uploads/Ep027.txt. Render handed to workflow.
 - **PomProds Ep027 (2026-12-02, part 2):** checks on the rendered MP4 whatif-video/renders/WhatIf_Ep027.mp4: whisper 10/10, -14.3 LUFS, -1.99 dBTP, 46.3 s, no silence, line joins ok, facts 8 sources/self-test ok, h264 1080x1920 + aac 0 decode errors, 10 frames checked. Ready for 2026-12-03T20:00:00+07:00.
 - **PomProds Ep027 cloud delivery (2026-12-02):** queued for 2026-12-03T20:00:00+07:00; Queue PomProds row 30, Uploads row 81; video https://github.com/pronyprod/shorts-pipeline/releases/download/whatif-Ep027/WhatIf_Ep027.mp4
+- **Fakta Ep026 (2026-12-02):** Danau Toba 1.130 km² vs Singapura 744 km², Pulau Samosir 630 km² hampir sebesar Singapura (geography, bank V17), 40.3 s (take 39.1 s + 1.5 s end hold, no requests left to re-take longer), -14.1 LUFS, true peak -1.98 dBTP, 4 Gemini requests, ready for 2026-12-03T19:30:00+07:00.
+  File: fakta-video/renders/Fakta_Ep026.mp4, uploads/Ep026.txt.
+  Uncertain: Singapore area differs by date (736.3 June vs 744.3 Dec 2025, ratio ~1.5 either way); Jakarta comparison dropped (unsourced). No series story (newFormats off); not a timely slot.
+- **Fakta Unik Ep026 held as stock (2026-12-02):** made, checked and released, not queued yet (last queue row added 12-02 19:16 WIB; the next may go from 12-02 21:16 WIB (at least 2 h between any two rows)); the queue-later job queues it when the gap and the upload window allow (needed: it goes first); video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep026/Fakta_Ep026.mp4

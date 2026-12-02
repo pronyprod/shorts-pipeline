@@ -47,6 +47,7 @@ Tracks from the **YouTube Audio Library**, downloaded on 30 Oct 2026 (320 kbps) 
 | Ep023 (`renders/Fakta_Ep023.mp4`, emas puncak Monas) | Sneaky Business | Biz Baz Studio | Music: "Sneaky Business" by Biz Baz Studio (YouTube Audio Library) |
 | Ep024 (`renders/Fakta_Ep024.mp4`, Sunda Kelapa) | The Curious Kitten | Aaron Kenny | Music: "The Curious Kitten" by Aaron Kenny (YouTube Audio Library) |
 | Ep025 (`renders/Fakta_Ep025.mp4`, titik balik Matahari) | Brain Trust | Wayne Jones | Music: "Brain Trust" by Wayne Jones (YouTube Audio Library) |
+| Ep026 (`renders/Fakta_Ep026.mp4`, Danau Toba vs Singapura) | Cooper Ave | The Westerlies | Music: "Cooper Ave" by The Westerlies (YouTube Audio Library) |
 | Ep001 V1 / V2 (published files) | "Peta Pulse" (generated, retired) | channel | none needed |
 
 All tracks:

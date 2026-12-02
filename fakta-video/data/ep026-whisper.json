@@ -1,0 +1,422 @@
+[
+  {
+    "text": "Danau",
+    "startMs": 30,
+    "endMs": 550,
+    "timestampMs": 240,
+    "confidence": 0.882145
+  },
+  {
+    "text": " Toba,",
+    "startMs": 550,
+    "endMs": 1440,
+    "timestampMs": 580,
+    "confidence": 0.447587
+  },
+  {
+    "text": " lebih",
+    "startMs": 1440,
+    "endMs": 1600,
+    "timestampMs": 1660,
+    "confidence": 0.884803
+  },
+  {
+    "text": " luas",
+    "startMs": 1600,
+    "endMs": 1940,
+    "timestampMs": 1960,
+    "confidence": 0.991353
+  },
+  {
+    "text": " dari",
+    "startMs": 1940,
+    "endMs": 2290,
+    "timestampMs": 2300,
+    "confidence": 0.998087
+  },
+  {
+    "text": " satu",
+    "startMs": 2290,
+    "endMs": 2660,
+    "timestampMs": 2700,
+    "confidence": 0.851702
+  },
+  {
+    "text": " negara.",
+    "startMs": 2660,
+    "endMs": 3460,
+    "timestampMs": 2980,
+    "confidence": 0.973964
+  },
+  {
+    "text": " Negara",
+    "startMs": 3460,
+    "endMs": 4070,
+    "timestampMs": 4100,
+    "confidence": 0.977152
+  },
+  {
+    "text": " apa?",
+    "startMs": 4070,
+    "endMs": 4700,
+    "timestampMs": 4520,
+    "confidence": 0.99503
+  },
+  {
+    "text": " Luas",
+    "startMs": 4700,
+    "endMs": 5220,
+    "timestampMs": 5060,
+    "confidence": 0.897332
+  },
+  {
+    "text": " Danau",
+    "startMs": 5220,
+    "endMs": 5870,
+    "timestampMs": 5320,
+    "confidence": 0.954223
+  },
+  {
+    "text": " ini",
+    "startMs": 5870,
+    "endMs": 6270,
+    "timestampMs": 5700,
+    "confidence": 0.989451
+  },
+  {
+    "text": " 1130",
+    "startMs": 6270,
+    "endMs": 7840,
+    "timestampMs": 6500,
+    "confidence": 0.600211
+  },
+  {
+    "text": " km",
+    "startMs": 7840,
+    "endMs": 8140,
+    "timestampMs": 8360,
+    "confidence": 0.698378
+  },
+  {
+    "text": " persegi.",
+    "startMs": 8140,
+    "endMs": 9000,
+    "timestampMs": 8740,
+    "confidence": 0.916608
+  },
+  {
+    "text": " Panjangnya",
+    "startMs": 9000,
+    "endMs": 9910,
+    "timestampMs": 9780,
+    "confidence": 0.967966
+  },
+  {
+    "text": " sekitar",
+    "startMs": 9910,
+    "endMs": 10590,
+    "timestampMs": 10460,
+    "confidence": 0.919868
+  },
+  {
+    "text": " 100",
+    "startMs": 10590,
+    "endMs": 11400,
+    "timestampMs": 10920,
+    "confidence": 0.994448
+  },
+  {
+    "text": " km.",
+    "startMs": 11400,
+    "endMs": 11600,
+    "timestampMs": 11340,
+    "confidence": 0.827763
+  },
+  {
+    "text": " Singapura.",
+    "startMs": 11600,
+    "endMs": 12820,
+    "timestampMs": 12100,
+    "confidence": 0.989687
+  },
+  {
+    "text": " Cuma",
+    "startMs": 12820,
+    "endMs": 13430,
+    "timestampMs": 13500,
+    "confidence": 0.988303
+  },
+  {
+    "text": " 744",
+    "startMs": 13430,
+    "endMs": 14550,
+    "timestampMs": 13920,
+    "confidence": 0.716275
+  },
+  {
+    "text": " km",
+    "startMs": 14550,
+    "endMs": 14810,
+    "timestampMs": 15200,
+    "confidence": 0.940321
+  },
+  {
+    "text": " persegi,",
+    "startMs": 14810,
+    "endMs": 16020,
+    "timestampMs": 15580,
+    "confidence": 0.989578
+  },
+  {
+    "text": " tapi",
+    "startMs": 16020,
+    "endMs": 16130,
+    "timestampMs": 16180,
+    "confidence": 0.749183
+  },
+  {
+    "text": " tunggu.",
+    "startMs": 16130,
+    "endMs": 16620,
+    "timestampMs": 16400,
+    "confidence": 0.927995
+  },
+  {
+    "text": " Di",
+    "startMs": 16620,
+    "endMs": 17370,
+    "timestampMs": 17580,
+    "confidence": 0.970645
+  },
+  {
+    "text": " tengah",
+    "startMs": 17370,
+    "endMs": 17630,
+    "timestampMs": 17760,
+    "confidence": 0.99794
+  },
+  {
+    "text": " Danau,",
+    "startMs": 17630,
+    "endMs": 18750,
+    "timestampMs": 18220,
+    "confidence": 0.978405
+  },
+  {
+    "text": " ada",
+    "startMs": 18750,
+    "endMs": 18830,
+    "timestampMs": 18980,
+    "confidence": 0.97717
+  },
+  {
+    "text": " pulau",
+    "startMs": 18830,
+    "endMs": 19340,
+    "timestampMs": 19240,
+    "confidence": 0.583798
+  },
+  {
+    "text": " Samosir.",
+    "startMs": 19340,
+    "endMs": 20080,
+    "timestampMs": 19560,
+    "confidence": 0.292326
+  },
+  {
+    "text": " Luasnya",
+    "startMs": 20080,
+    "endMs": 21060,
+    "timestampMs": 21180,
+    "confidence": 0.905264
+  },
+  {
+    "text": " 630",
+    "startMs": 21060,
+    "endMs": 22320,
+    "timestampMs": 22200,
+    "confidence": 0.929207
+  },
+  {
+    "text": " km",
+    "startMs": 22320,
+    "endMs": 22690,
+    "timestampMs": 23400,
+    "confidence": 0.987088
+  },
+  {
+    "text": " persegi.",
+    "startMs": 22690,
+    "endMs": 24040,
+    "timestampMs": 23760,
+    "confidence": 0.996633
+  },
+  {
+    "text": " Hampir",
+    "startMs": 24040,
+    "endMs": 24610,
+    "timestampMs": 25200,
+    "confidence": 0.928137
+  },
+  {
+    "text": " sebesar",
+    "startMs": 24610,
+    "endMs": 25270,
+    "timestampMs": 25520,
+    "confidence": 0.918739
+  },
+  {
+    "text": " Singapura.",
+    "startMs": 25270,
+    "endMs": 26420,
+    "timestampMs": 25900,
+    "confidence": 0.964562
+  },
+  {
+    "text": " Kebak",
+    "startMs": 26420,
+    "endMs": 26920,
+    "timestampMs": 26780,
+    "confidence": 0.197745
+  },
+  {
+    "text": " dulu",
+    "startMs": 26920,
+    "endMs": 27320,
+    "timestampMs": 27340,
+    "confidence": 0.992517
+  },
+  {
+    "text": " di",
+    "startMs": 27320,
+    "endMs": 27520,
+    "timestampMs": 27680,
+    "confidence": 0.913413
+  },
+  {
+    "text": " komentar.",
+    "startMs": 27520,
+    "endMs": 28660,
+    "timestampMs": 27800,
+    "confidence": 0.920034
+  },
+  {
+    "text": " Danau",
+    "startMs": 28920,
+    "endMs": 29270,
+    "timestampMs": 29340,
+    "confidence": 0.608279
+  },
+  {
+    "text": " Toba",
+    "startMs": 29270,
+    "endMs": 29560,
+    "timestampMs": 29340,
+    "confidence": 0.954406
+  },
+  {
+    "text": " berapa",
+    "startMs": 29560,
+    "endMs": 30040,
+    "timestampMs": 29740,
+    "confidence": 0.945199
+  },
+  {
+    "text": " kali",
+    "startMs": 30040,
+    "endMs": 30300,
+    "timestampMs": 30380,
+    "confidence": 0.989978
+  },
+  {
+    "text": " lipat",
+    "startMs": 30300,
+    "endMs": 30720,
+    "timestampMs": 30700,
+    "confidence": 0.850415
+  },
+  {
+    "text": " Singapura?",
+    "startMs": 30720,
+    "endMs": 31620,
+    "timestampMs": 31000,
+    "confidence": 0.992437
+  },
+  {
+    "text": " Sekitar",
+    "startMs": 31620,
+    "endMs": 32760,
+    "timestampMs": 32200,
+    "confidence": 0.960891
+  },
+  {
+    "text": " 1.5",
+    "startMs": 32760,
+    "endMs": 34260,
+    "timestampMs": 33440,
+    "confidence": 0.832969
+  },
+  {
+    "text": " kali.",
+    "startMs": 34260,
+    "endMs": 34940,
+    "timestampMs": 34700,
+    "confidence": 0.962698
+  },
+  {
+    "text": " Kamu",
+    "startMs": 34940,
+    "endMs": 35300,
+    "timestampMs": 35340,
+    "confidence": 0.920195
+  },
+  {
+    "text": " pernah",
+    "startMs": 35300,
+    "endMs": 35840,
+    "timestampMs": 36080,
+    "confidence": 0.997248
+  },
+  {
+    "text": " ke",
+    "startMs": 35840,
+    "endMs": 36020,
+    "timestampMs": 36360,
+    "confidence": 0.907835
+  },
+  {
+    "text": " Danau",
+    "startMs": 36020,
+    "endMs": 36470,
+    "timestampMs": 36500,
+    "confidence": 0.980381
+  },
+  {
+    "text": " Toba?",
+    "startMs": 36470,
+    "endMs": 37140,
+    "timestampMs": 36720,
+    "confidence": 0.996537
+  },
+  {
+    "text": " Tulis",
+    "startMs": 37140,
+    "endMs": 37730,
+    "timestampMs": 37760,
+    "confidence": 0.930876
+  },
+  {
+    "text": " di",
+    "startMs": 37730,
+    "endMs": 37970,
+    "timestampMs": 38100,
+    "confidence": 0.994086
+  },
+  {
+    "text": " komentar.",
+    "startMs": 37970,
+    "endMs": 38940,
+    "timestampMs": 38240,
+    "confidence": 0.986461
+  }
+]
