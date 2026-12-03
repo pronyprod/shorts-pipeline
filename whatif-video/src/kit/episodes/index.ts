@@ -21,6 +21,7 @@ import { k024 } from "./k024";
 import { k025 } from "./k025";
 import { k026 } from "./k026";
 import { k027 } from "./k027";
+import { k028 } from "./k028";
 import { showcase } from "./showcase";
 import { tFlatA, tFlatC, tLiveB, tLiveBbed, tLiveBdry, tLiveBvoice, tPixelP, tShadeD } from "./tests";
 
@@ -46,6 +47,7 @@ export const KIT_EPISODES: Record<string, KitEp> = {
   k025,
   k026,
   k027,
+  k028,
   tShadeD,
   tFlatA,
   tPixelP,
