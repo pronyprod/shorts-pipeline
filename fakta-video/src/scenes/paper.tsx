@@ -1,0 +1,301 @@
+// 2.5D paper cut-out places (owner, 3 Dec 2026), in the paper look of PomProds' style D: every shape is a card with a
+// white cut edge and a real offset shadow, shaded on the side away from the light, on parallax planes, with light that
+// changes over the shot (dawn / day / dusk / night). Drawn as SVG (no 3D engine, so renders stay fast).
+//   <PaperScene kind="sea" ships={2} light={["day", "dusk"]} from to />
+//   kinds: sea (pinisi ships sailing), harbour, temple (stupa terraces) or candi (tall spires), volcano (erupt={t}),
+//          city (lit windows at night, moving cars), village (rumah panggung, palms, rice terraces)
+import React from "react";
+import { C, W } from "../theme";
+import { Grade, Layer, Shot, clamp01, lerp, ramp, useShot, type Enter, type Move } from "./shot";
+
+export type TimeOfDay = "dawn" | "day" | "dusk" | "night";
+export type PaperKind = "sea" | "harbour" | "temple" | "candi" | "volcano" | "city" | "village";
+const SKY: Record<TimeOfDay, { top: string; bottom: string; sun: string; ambient: string; dark: number }> = {
+  dawn: { top: "#5B4B9A", bottom: "#FFB38A", sun: "#FFD08A", ambient: "#FFC7AE", dark: 0.1 },
+  day: { top: "#3FA9F5", bottom: "#BFE8FF", sun: "#FFF1B8", ambient: "#FFFFFF", dark: 0 },
+  dusk: { top: "#2A1E5C", bottom: "#FF7A4D", sun: "#FFB000", ambient: "#FF9A6B", dark: 0.25 },
+  night: { top: "#07061A", bottom: "#1B2550", sun: "#F4F1E0", ambient: "#6C7BD9", dark: 0.6 },
+};
+// "#RRGGBB" or "rgb(r,g,b)" (mix returns rgb(), and colours are mixed twice: light, then eruption)
+const hex = (h: string) => (h.startsWith("rgb") ? (h.match(/\d+/g) ?? ["0", "0", "0"]).slice(0, 3).map(Number) : [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)));
+const mix = (a: string, b: string, k: number) => `rgb(${hex(a).map((v, i) => Math.round(lerp(v, hex(b)[i], k))).join(",")})`;
+const rnd = (i: number) => {
+  const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+const EDGE = "#FDF8EE";
+const HORIZON = 1060;
+
+/** a paper card: shadow copy, the shape with a white cut edge, and an optional shade overlay */
+const Card: React.FC<{ d: string; fill: string; shade?: string; edge?: number; sh?: number }> = ({ d, fill, shade, edge = 6, sh = 1 }) => (
+  <>
+    <path d={d} fill="rgba(10,6,20,0.38)" transform={`translate(${10 * sh},${14 * sh})`} />
+    <path d={d} fill={fill} stroke={EDGE} strokeWidth={edge} strokeLinejoin="round" />
+    {shade && <path d={shade} fill="rgba(10,6,30,0.28)" />}
+  </>
+);
+
+export const PaperScene: React.FC<{
+  from: number;
+  to: number;
+  kind: PaperKind;
+  light?: [TimeOfDay, TimeOfDay];
+  erupt?: number; // volcano: time of the eruption
+  ships?: number; // sea / harbour: how many ships sail by
+  enter?: Enter;
+  move?: Move;
+  first?: boolean;
+  children?: React.ReactNode; // extra layers (e.g. a pin or a label in the scene)
+}> = ({ from, to, kind, light = ["day", "day"], erupt, ships = 2, enter = "zoom", move = "panR", first, children }) => (
+  <Shot from={from} to={to} look="paper" enter={enter} move={move} first={first} amount={1.2}>
+    <PaperInner kind={kind} light={light} erupt={erupt} ships={ships} />
+    {children}
+    <Grade tint="rgba(255,176,0,0.12)" strength={0.8} />
+  </Shot>
+);
+
+const PaperInner: React.FC<{ kind: PaperKind; light: [TimeOfDay, TimeOfDay]; erupt?: number; ships: number }> = ({ kind, light, erupt, ships }) => {
+  const { t, p } = useShot();
+  const k = ramp(p, 0.15, 0.85);
+  const a = SKY[light[0]];
+  const b = SKY[light[1]];
+  const boom = erupt !== undefined ? ramp(t, erupt, erupt + 1.2) : 0;
+  const top = mix(mix(a.top, b.top, k), "#3A0D12", boom * 0.6);
+  const bottom = mix(mix(a.bottom, b.bottom, k), "#FF5A1F", boom * 0.5);
+  const dark = lerp(a.dark, b.dark, k);
+  const sunY = lerp(560, 1000, light[1] === "night" || light[1] === "dusk" ? k : 0) - (light[0] === "dawn" ? 300 * k : 0);
+  const night = clamp01((dark - 0.2) / 0.4);
+  const water = kind === "sea" || kind === "harbour";
+  return (
+    <>
+      {/* sky */}
+      <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, ${top} 0%, ${bottom} 58%, ${bottom} 100%)` }} />
+      <Layer depth={0.15}>
+        <svg width={W} height={1920} style={{ position: "absolute", inset: 0 }}>
+          {Array.from({ length: 60 }, (_, i) => (
+            <circle key={i} cx={rnd(i) * W} cy={rnd(i + 99) * 900} r={2 + rnd(i + 7) * 3} fill="#FFF" opacity={night * (0.5 + 0.5 * Math.sin(t * 2 + i))} />
+          ))}
+          <circle cx={760} cy={sunY} r={110} fill={mix(a.sun, b.sun, k)} opacity={0.95} />
+          <circle cx={760} cy={sunY} r={190} fill={mix(a.sun, b.sun, k)} opacity={0.18} />
+        </svg>
+      </Layer>
+      {/* clouds */}
+      <Layer depth={0.3}>
+        <svg width={W} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+          {[0, 1, 2].map((i) => {
+            const x = ((i * 430 + t * (18 + i * 6)) % 1500) - 250;
+            const y = 260 + i * 150;
+            return <Card key={i} sh={0.5} d={`M ${x} ${y} a 60 50 0 0 1 100 -30 a 70 60 0 0 1 120 10 a 50 45 0 0 1 60 60 z`} fill={mix("#FFFFFF", "#5A6290", dark)} />;
+          })}
+        </svg>
+      </Layer>
+      {/* far hills */}
+      <Layer depth={0.45}>
+        <svg width={W} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+          <Card d={`M -200 ${HORIZON} L 80 ${HORIZON - 260} L 300 ${HORIZON - 150} L 520 ${HORIZON - 330} L 800 ${HORIZON - 170} L 1050 ${HORIZON - 290} L 1300 ${HORIZON} Z`} fill={mix("#4E8A6A", "#1E2A44", dark)} shade={`M 520 ${HORIZON - 330} L 800 ${HORIZON - 170} L 800 ${HORIZON} L 560 ${HORIZON} Z`} />
+        </svg>
+      </Layer>
+      {/* the place */}
+      <Layer depth={0.8}>
+        <svg width={W} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+          <g transform={`translate(540,${HORIZON}) scale(1.22) translate(-540,${-HORIZON})`}>
+          {kind === "volcano" && <Volcano t={t} boom={boom} dark={dark} />}
+          {(kind === "temple" || kind === "candi") && <Temple candi={kind === "candi"} dark={dark} />}
+          {kind === "city" && <City t={t} night={night} dark={dark} />}
+          {kind === "village" && <Village t={t} dark={dark} />}
+          {kind === "harbour" && <Harbour dark={dark} night={night} />}
+          {water && <Water t={t} dark={dark} />}
+          {water && Array.from({ length: ships }, (_, i) => <Ship key={i} t={t} i={i} dark={dark} />)}
+          </g>
+          {!water && (
+            <>
+              <Card sh={0.6} d={`M -200 ${HORIZON + 60} Q 540 ${HORIZON + 10} 1300 ${HORIZON + 60} L 1300 2000 L -200 2000 Z`} fill={mix(kind === "volcano" ? "#5C4A3D" : "#5FA35A", "#16202E", dark)} />
+              {/* field strips and a path, so the ground has depth */}
+              {[0, 1, 2, 3].map((i) => (
+                <path key={i} d={`M -200 ${HORIZON + 150 + i * 95} Q 540 ${HORIZON + 95 + i * 105} 1300 ${HORIZON + 160 + i * 95}`} stroke={mix(kind === "volcano" ? "#4A3B31" : "#4C8C48", "#10161F", dark)} strokeWidth={34 + i * 10} fill="none" opacity={0.75} />
+              ))}
+              <path d={`M 470 ${HORIZON + 70} Q 520 ${HORIZON + 300} 380 2000 L 700 2000 Q 600 ${HORIZON + 300} 610 ${HORIZON + 70} Z`} fill={mix("#D9B98A", "#2A2630", dark)} stroke={EDGE} strokeWidth={4} />
+            </>
+          )}
+        </svg>
+      </Layer>
+      {/* near foreground */}
+      <Layer depth={1.3}>
+        <svg width={W} height={1920} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+          {water ? (
+            <Card d={`M -200 1560 Q 200 1500 540 1540 T 1300 1530 L 1300 2100 L -200 2100 Z`} fill={mix("#1C6E8C", "#0B1A2E", dark)} />
+          ) : (
+            <>
+              <Palm x={-30} y={1600} s={1.3} t={t} dark={dark} />
+              <Palm x={1080} y={1640} s={1.1} t={t + 1} dark={dark} flip />
+              <Card d={`M -200 1580 Q 540 1500 1300 1600 L 1300 2100 L -200 2100 Z`} fill={mix("#3E7D44", "#0E1A20", dark)} />
+            </>
+          )}
+        </svg>
+      </Layer>
+      {/* light: ambient tint over everything (multiply) + glow from the eruption */}
+      <div style={{ position: "absolute", inset: 0, background: mix(a.ambient, b.ambient, k), mixBlendMode: "multiply", opacity: 0.35 }} />
+      {boom > 0 && <div style={{ position: "absolute", inset: 0, background: `radial-gradient(circle at 50% 50%, rgba(255,120,30,${0.45 * boom}) 0%, rgba(0,0,0,0) 60%)` }} />}
+    </>
+  );
+};
+
+const Water: React.FC<{ t: number; dark: number }> = ({ t, dark }) => (
+  <>
+    {[0, 1, 2].map((i) => {
+      const y = HORIZON + 40 + i * 120;
+      const off = ((t * (30 + i * 25) * (i % 2 ? -1 : 1)) % 160) - 160;
+      let d = `M ${-200 + off} ${y}`;
+      for (let x = -200; x < 1400; x += 80) d += ` q 40 -26 80 0`;
+      d += ` L 1500 2000 L -200 2000 Z`;
+      return <Card key={i} sh={0.5} d={d} fill={mix(["#3FB4D6", "#2A93BD", "#1F78A3"][i], "#0C1C36", dark)} />;
+    })}
+  </>
+);
+
+const Ship: React.FC<{ t: number; i: number; dark: number }> = ({ t, i, dark }) => {
+  const dir = i % 2 ? -1 : 1;
+  const x = dir > 0 ? ((t * 45 + i * 520) % 1600) - 300 : 1300 - ((t * 38 + i * 520) % 1600);
+  const y = HORIZON + 70 + (i % 2) * 150 + 8 * Math.sin(t * 2 + i);
+  const s = 0.9 + (i % 2) * 0.35;
+  const hull = "M -150 0 L 150 0 Q 130 50 90 60 L -100 60 Q -140 40 -150 0 Z";
+  return (
+    <g transform={`translate(${x},${y}) rotate(${2.5 * Math.sin(t * 1.7 + i)}) scale(${s * dir},${s})`}>
+      <Card d={hull} fill={mix("#8B4A2B", "#2A1A20", dark)} shade="M -100 40 L 110 40 L 90 60 L -100 60 Z" />
+      <path d="M -20 0 L -20 -230 M 60 0 L 60 -190" stroke={mix("#5A3420", "#1A1018", dark)} strokeWidth={8} />
+      {/* pinisi-style sails: several triangles */}
+      <Card d="M -16 -220 L -16 -30 L -120 -30 Z" fill={mix(C.krim, "#7A7A9A", dark)} shade="M -16 -220 L -16 -30 L -60 -30 Z" />
+      <Card d="M -16 -220 L -16 -60 L 50 -60 Z" fill={mix(C.krim, "#7A7A9A", dark)} />
+      <Card d="M 64 -180 L 64 -30 L 150 -30 Z" fill={mix(C.krim, "#7A7A9A", dark)} shade="M 64 -180 L 64 -30 L 100 -30 Z" />
+      <path d={`M -20 -230 l 50 ${10 + 8 * Math.sin(t * 6 + i)} l -50 14 z`} fill={C.koral} />
+    </g>
+  );
+};
+
+const Harbour: React.FC<{ dark: number; night: number }> = ({ dark, night }) => (
+  <>
+    {[0, 1, 2].map((i) => (
+      <g key={i}>
+        <Card d={`M ${40 + i * 170} ${HORIZON - 150 - i * 20} h 150 v ${190 + i * 20} h -150 Z`} fill={mix(["#C8553D", "#E0A458", "#5B8E7D"][i], "#1B2033", dark)} shade={`M ${130 + i * 170} ${HORIZON - 150 - i * 20} h 60 v ${190 + i * 20} h -60 Z`} />
+        <rect x={70 + i * 170} y={HORIZON - 100} width={40} height={30} fill={night > 0.3 ? "#FFD27A" : "rgba(10,10,30,0.4)"} />
+      </g>
+    ))}
+    <path d={`M 700 ${HORIZON + 30} L 700 ${HORIZON - 330} L 960 ${HORIZON - 330} M 700 ${HORIZON - 260} L 880 ${HORIZON - 330} M 930 ${HORIZON - 330} L 930 ${HORIZON - 180}`} stroke={mix("#F2B134", "#3A3040", dark)} strokeWidth={14} fill="none" strokeLinecap="round" />
+    <Card d={`M -100 ${HORIZON + 10} h 760 v 34 h -760 Z`} fill={mix("#9C6B43", "#2A1E22", dark)} />
+    {Array.from({ length: 9 }, (_, i) => (
+      <rect key={i} x={-60 + i * 85} y={HORIZON + 40} width={16} height={90} fill={mix("#6B4426", "#1A1218", dark)} />
+    ))}
+  </>
+);
+
+const Temple: React.FC<{ candi: boolean; dark: number }> = ({ candi, dark }) => {
+  const stone = mix("#9A9384", "#2B2C3A", dark);
+  const cx = 540;
+  if (candi) {
+    // tall spires (Prambanan-like silhouette, generic)
+    const spire = (x: number, h: number, w: number, key: number) => (
+      <g key={key}>
+        <Card d={`M ${x - w} ${HORIZON + 20} L ${x - w * 0.8} ${HORIZON - h * 0.45} L ${x - w * 0.45} ${HORIZON - h * 0.8} L ${x} ${HORIZON - h} L ${x + w * 0.45} ${HORIZON - h * 0.8} L ${x + w * 0.8} ${HORIZON - h * 0.45} L ${x + w} ${HORIZON + 20} Z`} fill={stone} shade={`M ${x} ${HORIZON - h} L ${x + w * 0.45} ${HORIZON - h * 0.8} L ${x + w * 0.8} ${HORIZON - h * 0.45} L ${x + w} ${HORIZON + 20} L ${x} ${HORIZON + 20} Z`} />
+        {[0.25, 0.5, 0.7].map((f) => (
+          <path key={f} d={`M ${x - w * (0.9 - f * 0.5)} ${HORIZON - h * f} h ${w * 2 * (0.9 - f * 0.5)}`} stroke={EDGE} strokeWidth={4} opacity={0.6} />
+        ))}
+      </g>
+    );
+    return <>{[spire(260, 380, 110, 0), spire(820, 380, 110, 1), spire(cx, 560, 160, 2)]}</>;
+  }
+  // stupa terraces (Borobudur-like silhouette, generic)
+  const levels = [460, 400, 340, 270, 200];
+  return (
+    <>
+      {levels.map((w, i) => {
+        const y = HORIZON - 40 - i * 62;
+        return <Card key={i} d={`M ${cx - w} ${y + 62} L ${cx - w + 14} ${y} L ${cx + w - 14} ${y} L ${cx + w} ${y + 62} Z`} fill={stone} shade={`M ${cx + w * 0.35} ${y} L ${cx + w - 14} ${y} L ${cx + w} ${y + 62} L ${cx + w * 0.35} ${y + 62} Z`} />;
+      })}
+      {[2, 3, 4].map((lv) => {
+        const w = levels[lv];
+        const y = HORIZON - 40 - lv * 62;
+        const n = 7 - (lv - 2) * 2;
+        return Array.from({ length: n }, (_, j) => {
+          const x = cx - w + 40 + (j * (2 * w - 80)) / (n - 1);
+          return <Card key={`${lv}-${j}`} sh={0.5} edge={4} d={`M ${x - 26} ${y} a 26 30 0 0 1 52 0 Z M ${x - 4} ${y - 30} l 4 -22 l 4 22 Z`} fill={stone} />;
+        });
+      })}
+      <Card d={`M ${cx - 80} ${HORIZON - 350} a 80 90 0 0 1 160 0 Z M ${cx - 8} ${HORIZON - 440} l 8 -70 l 8 70 Z`} fill={stone} shade={`M ${cx} ${HORIZON - 440} a 80 90 0 0 1 80 90 L ${cx} ${HORIZON - 350} Z`} />
+    </>
+  );
+};
+
+const Volcano: React.FC<{ t: number; boom: number; dark: number }> = ({ t, boom, dark }) => {
+  const rock = mix("#6E5A4E", "#221C26", dark);
+  return (
+    <>
+      {/* smoke / ash */}
+      {Array.from({ length: 10 }, (_, i) => {
+        const life = ((t * 0.35 + i / 10) % 1);
+        const big = 1 + boom * 2.2;
+        return <circle key={i} cx={540 + 60 * Math.sin(i * 2.1 + t * 0.3) * life * big} cy={HORIZON - 520 - life * 520 * big} r={(40 + life * 110) * big} fill={mix("#D8D2CC", "#3A3036", Math.min(1, dark + boom * 0.6))} opacity={(1 - life) * 0.85} />;
+      })}
+      <Card d={`M 120 ${HORIZON + 40} L 450 ${HORIZON - 500} L 630 ${HORIZON - 500} L 980 ${HORIZON + 40} Z`} fill={rock} shade={`M 540 ${HORIZON - 500} L 630 ${HORIZON - 500} L 980 ${HORIZON + 40} L 600 ${HORIZON + 40} Z`} />
+      <path d={`M 450 ${HORIZON - 500} Q 540 ${HORIZON - 470} 630 ${HORIZON - 500}`} stroke={boom > 0 ? "#FF7A1A" : EDGE} strokeWidth={10} fill="none" />
+      {boom > 0 &&
+        [-1, 1, 0].map((s, i) => (
+          <path key={i} d={`M ${540 + s * 50} ${HORIZON - 495} Q ${540 + s * 140} ${HORIZON - 300} ${540 + s * 260 + i * 20} ${HORIZON - 500 + 540 * boom}`} stroke="#FF6A00" strokeWidth={22} fill="none" strokeLinecap="round" strokeDasharray={900} strokeDashoffset={900 * (1 - boom)} style={{ filter: "drop-shadow(0 0 14px #FFB000)" }} />
+        ))}
+      {boom > 0 &&
+        Array.from({ length: 8 }, (_, i) => {
+          const q = (t * 0.8 + i * 0.13) % 1;
+          return <circle key={i} cx={540 + (rnd(i) - 0.5) * 700 * q} cy={HORIZON - 520 - 400 * Math.sin(q * Math.PI)} r={12} fill="#FFB000" opacity={boom} />;
+        })}
+    </>
+  );
+};
+
+const City: React.FC<{ t: number; night: number; dark: number }> = ({ t, night, dark }) => {
+  const blocks = Array.from({ length: 11 }, (_, i) => ({ x: -40 + i * 105, w: 90 + rnd(i) * 30, h: 180 + rnd(i + 5) * 380 }));
+  return (
+    <>
+      {blocks.map((b, i) => (
+        <g key={i}>
+          <Card d={`M ${b.x} ${HORIZON + 20} v ${-b.h} h ${b.w} v ${b.h} Z`} fill={mix(["#5B7DB1", "#7A6FB0", "#4F9DA6"][i % 3], "#141A2E", dark)} shade={`M ${b.x + b.w * 0.65} ${HORIZON + 20} v ${-b.h} h ${b.w * 0.35} v ${b.h} Z`} edge={5} />
+          {Array.from({ length: Math.floor(b.h / 60) * 2 }, (_, j) => {
+            const on = rnd(i * 31 + j) < 0.55;
+            return <rect key={j} x={b.x + 14 + (j % 2) * (b.w / 2 - 6)} y={HORIZON - b.h + 30 + Math.floor(j / 2) * 60} width={b.w / 2 - 26} height={26} fill={on && night > 0.2 ? "#FFD27A" : "rgba(255,255,255,0.18)"} opacity={on ? 0.4 + 0.6 * night : 1} />;
+          })}
+        </g>
+      ))}
+      <Card d={`M -200 ${HORIZON + 20} h 1500 v 60 h -1500 Z`} fill={mix("#3A3A48", "#111118", dark)} />
+      {Array.from({ length: 6 }, (_, i) => {
+        const x = ((t * (90 + i * 20) + i * 300) % 1500) - 200;
+        return <rect key={i} x={i % 2 ? 1080 - x : x} y={HORIZON + 32 + (i % 2) * 24} width={56} height={20} rx={8} fill={["#FF5D73", "#FFB000", "#3DDBD9"][i % 3]} />;
+      })}
+    </>
+  );
+};
+
+const Palm: React.FC<{ x: number; y: number; s: number; t: number; dark: number; flip?: boolean }> = ({ x, y, s, t, dark, flip }) => (
+  <g transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`}>
+    <path d="M 0 0 Q 40 -200 90 -380" stroke={mix("#8A5A3B", "#1E1418", dark)} strokeWidth={26} fill="none" />
+    {[0, 1, 2, 3, 4].map((i) => (
+      <Card key={i} sh={0.5} edge={4} d={`M 90 -380 q ${60 + i * 10} ${-60 + i * 35 + 6 * Math.sin(t * 2 + i)} ${150 - i * 70} ${40 + i * 30} q -60 -40 ${-150 + i * 70} ${-40 - i * 30} Z`} fill={mix("#3C9A4E", "#10221A", dark)} />
+    ))}
+  </g>
+);
+
+const Village: React.FC<{ t: number; dark: number }> = ({ t, dark }) => (
+  <>
+    {/* rice terraces */}
+    {[0, 1, 2, 3].map((i) => (
+      <Card key={i} sh={0.4} d={`M -200 ${HORIZON - 60 + i * 50} Q 540 ${HORIZON - 110 + i * 50} 1300 ${HORIZON - 60 + i * 50} L 1300 ${HORIZON + 20 + i * 50} L -200 ${HORIZON + 20 + i * 50} Z`} fill={mix(["#9BC53D", "#7FB13A", "#6AA034", "#5A9030"][i], "#14201A", dark)} />
+    ))}
+    {[250, 700].map((x, i) => (
+      <g key={i} transform={`translate(${x},${HORIZON - 40})`}>
+        {[-90, -30, 30, 90].map((px) => (
+          <rect key={px} x={px - 6} y={-60} width={12} height={90} fill={mix("#6B4426", "#1A1218", dark)} />
+        ))}
+        <Card d="M -120 -60 h 240 v -120 h -240 Z" fill={mix("#C98B4F", "#2A1E1C", dark)} shade="M 40 -60 h 80 v -120 h -80 Z" />
+        <Card d="M -170 -170 L 0 -330 L 170 -170 Z" fill={mix("#7A3B2E", "#1E1014", dark)} shade="M 0 -330 L 170 -170 L 0 -170 Z" />
+      </g>
+    ))}
+    <Palm x={470} y={HORIZON + 20} s={0.8} t={t} dark={dark} />
+  </>
+);

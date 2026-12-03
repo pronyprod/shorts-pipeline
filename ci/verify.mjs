@@ -28,8 +28,17 @@ const proj = path.join(repo, c.project);
 const RULES = {
   countryballs: { need: ["voice", "loudness", "truePeak", "length", "silence", "facts", "file", "visual"], len: [15, 25], noise: -45, resumeStep: 4 },
   whatif: { need: ["voice", "loudness", "truePeak", "length", "silence", "lineJoins", "facts", "file", "visual"], len: [40, 60], noise: -50, resumeStep: 5 },
-  fakta: { need: ["voice", "loudness", "truePeak", "length", "silence", "lineJoins", "facts", "file", "visual"], len: [40, 60], noise: -50, resumeStep: 5 },
+  fakta: { need: ["voice", "loudness", "truePeak", "length", "silence", "lineJoins", "facts", "file", "visual"], len: [40, 60], noise: -50, resumeStep: 5 }, // 30-45 s with the scene library (below)
 }[channel];
+// FaktaMantra scene library (owner 3 Dec 2026): 30-45 s instead of 40-60 s, plus the scene check below
+const SCENES = (() => {
+  try {
+    return JSON.parse(readFileSync(path.join(repo, "ci-out", "context.json"), "utf8")).scenes === true;
+  } catch {
+    return false;
+  }
+})();
+if (channel === "fakta" && SCENES) RULES.len = [30, 46];
 // numbers each check must report
 const NUMBERS = { voice: ["lines", "matched"], loudness: ["lufs"], truePeak: ["dbtp"], length: ["seconds"], silence: ["longestSeconds"], facts: ["sources"], visual: ["stills", "beats"] };
 
@@ -119,6 +128,9 @@ if (channel === "whatif") {
   if (/\byou see\b/i.test(spoken)) bad('script uses the banned phrase "You see"');
   else ok('no "You see" in the script');
 }
+// owner, 3 Dec 2026: FaktaMantra episodes made with the scene library (context.json "scenes": true; test runs, and live
+// runs once FAKTA_SCENES=on) need 4-6 looks, never the same look twice in a row
+if (channel === "fakta" && SCENES) script("scene variety", ["scripts/scene-check.mjs", result.episode], /scene-check ok/);
 if (channel === "countryballs") script("voice check (whisper)", ["--no-warnings", "scripts/check-voices.mjs", ep], /All \d+ lines match/);
 
 // ---------- verdict ----------

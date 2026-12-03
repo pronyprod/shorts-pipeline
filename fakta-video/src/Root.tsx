@@ -32,6 +32,7 @@ import { Ep028, EP028_SECONDS } from "./episodes/Ep028";
 import { MixTest, MIXTEST_SECONDS } from "./episodes/MixTest";
 import { LiveTest, LIVETEST_SECONDS } from "./episodes/LiveTest";
 import { LiveTest2, LIVETEST2_SECONDS } from "./episodes/LiveTest2";
+import { SceneShowcase, SHOWCASE_SECONDS } from "./episodes/SceneShowcase";
 import { H, W } from "./theme";
 
 const FPS = 30;
@@ -42,6 +43,7 @@ export const RemotionRoot: React.FC = () => {
       {/* TEST ONLY (12 Nov 2026): lively captions + SFX layer */}
       <Composition id="LiveTest" component={LiveTest} durationInFrames={Math.ceil(LIVETEST_SECONDS * FPS)} fps={FPS} width={W} height={H} />
       {/* TEST ONLY (14 Nov 2026): captions v2 + SfxLayer2 + v2 mix; Voice/Bed = level-check stems */}
+      <Composition id="SceneShowcase" component={SceneShowcase} durationInFrames={Math.ceil(SHOWCASE_SECONDS * FPS)} fps={FPS} width={W} height={H} />
       <Composition id="LiveTest2" component={LiveTest2} durationInFrames={Math.ceil(LIVETEST2_SECONDS * FPS)} fps={FPS} width={W} height={H} />
       <Composition id="LiveTest2Voice" component={LiveTest2} durationInFrames={Math.ceil(LIVETEST2_SECONDS * FPS)} fps={FPS} width={W} height={H} defaultProps={{ mute: "bed" as const }} />
       <Composition id="LiveTest2Bed" component={LiveTest2} durationInFrames={Math.ceil(LIVETEST2_SECONDS * FPS)} fps={FPS} width={W} height={H} defaultProps={{ mute: "voice" as const }} />

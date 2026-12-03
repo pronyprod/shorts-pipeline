@@ -61,6 +61,13 @@ In WHAT_WORKS.md add a short "Posting time" part per channel: per slot the episo
 average % viewed (from slots.md). Early sign below 4 episodes per slot. The decision itself is automatic
 (`ci/slot-test.mjs decide`, 3 days after the test end); just report it.
 
+## 2c. FaktaMantra categories (owner, 3 Dec 2026)
+In WHAT_WORKS.md add a "FaktaMantra by category" table: per category (sejarah, vs dunia, Kenapa/flag, geography, horor,
+mitos, kasus, science, language, timely; the category is in the episode log of shared/FAKTA_BANK.md) the episodes, median
+views at 48 h and median average % viewed. Then re-order the next 10 slots of "Order for Ep..." in FAKTA_BANK.md so the
+two best categories get more slots (keep: no category twice in a row, timely slots, science/language at most 1 in 10, a
+new category gets at least 2 episodes before it is judged).
+
 ## 3. Log
 Append to `shared/PROJECT_LOG.md` one entry: `- **Weekly review (YYYY-MM-DD, cloud):**` with 2-4 lines: best and worst
 per channel with numbers, what changed in each bank (moved/added counts), and the top instruction per channel.

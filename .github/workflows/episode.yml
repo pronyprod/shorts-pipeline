@@ -32,6 +32,10 @@ on:
         description: "Redo: what the owner wants fixed"
         type: string
         default: ""
+      brief:
+        description: "Test mode only: the topic to make (e.g. 'sejarah S7 from FAKTA_BANK'), instead of the bank order"
+        type: string
+        default: ""
       stock_test:
         description: "Test mode only: force the second (stock) episode, ignoring the target and order gates"
         type: boolean
@@ -62,6 +66,8 @@ jobs:
       TEST: ${{ (github.event_name == 'workflow_dispatch' && inputs.test) && 'true' || 'false' }}
       REDO: ${{ github.event_name == 'workflow_dispatch' && inputs.redo || '' }}
       REDO_NOTE: ${{ github.event_name == 'workflow_dispatch' && inputs.redo_note || '' }}
+      BRIEF: ${{ (github.event_name == 'workflow_dispatch' && inputs.test) && inputs.brief || '' }}
+      FAKTA_SCENES: ${{ vars.FAKTA_SCENES || 'off' }}
       ROUND: ${{ matrix.round }}
       STOCK: ${{ vars.STOCK || 'off' }}
       STOCK_FORCE: ${{ (github.event_name == 'workflow_dispatch' && inputs.test && inputs.stock_test) && 'true' || 'false' }}
@@ -152,6 +158,14 @@ jobs:
           if [ -n "$REDO" ]; then
             node -e 'const fs=require("fs");const f="ci-out/context.json";const c=JSON.parse(fs.readFileSync(f,"utf8"));c.redo=process.argv[1];c.redoNote=process.argv[2];fs.writeFileSync(f,JSON.stringify(c,null,2))' "$REDO" "$REDO_NOTE"
           fi
+          # FaktaMantra scene library (owner 3 Dec 2026): test runs always; live runs once FAKTA_SCENES=on (after the owner
+          # approved the test episodes). context.json "scenes": true tells Claude and ci/verify.mjs.
+          if [ "$CHANNEL" = fakta ] && { [ "$TEST" = true ] || [ "$FAKTA_SCENES" = on ]; }; then
+            node -e 'const fs=require("fs");const f="ci-out/context.json";const c=JSON.parse(fs.readFileSync(f,"utf8"));c.scenes=true;fs.writeFileSync(f,JSON.stringify(c,null,2))'
+          fi
+          if [ -n "$BRIEF" ] && [ "$TEST" = true ]; then
+            node -e 'const fs=require("fs");const f="ci-out/context.json";const c=JSON.parse(fs.readFileSync(f,"utf8"));c.brief=process.argv[1];fs.writeFileSync(f,JSON.stringify(c,null,2))' "$BRIEF"
+          fi
           cat ci-out/context.json
           if [ -f "$PROJECT/.episode_state.json" ]; then
             node -e 'const f=process.argv[1],fs=require("fs"),s=JSON.parse(fs.readFileSync(f,"utf8"));if(s.publishAt!==process.argv[2]){console.log(`state publishAt ${s.publishAt} -> ${process.argv[2]}`);s.publishAt=process.argv[2];fs.writeFileSync(f,JSON.stringify(s,null,2)+"\n")}' "$PROJECT/.episode_state.json" "$PUBLISH_AT"
@@ -240,6 +254,7 @@ jobs:
             Test run: ${{ env.TEST }}
 
             Redo: ${{ env.REDO || 'no' }}
+            Test brief (topic to make, test runs only): ${{ env.BRIEF || 'none' }}
 
             Read ci/CLOUD_RULES.md first and follow it exactly. It tells you which files hold this channel's
             instructions and what is different on this Linux runner.

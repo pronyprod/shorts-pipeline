@@ -92,8 +92,116 @@ The owner records the voice for each script (VOICEOVER_SCRIPT format); Gemini TT
 | V17 | Geography | "Danau Toba lebih luas dari Singapura?" **(DONE: Ep026)** (added by weekly review 2026-11-29) | Lake Toba laid over Singapore at true scale; Samosir island on top | A lake bigger than a whole country; a size bar next to well-known Jakarta areas | Guess the ratio · "Kamu pernah ke Danau Toba?" | Lake Toba area ~1,130 km2 vs Singapore ~735 km2 (BPS / Singapore Department of Statistics, check; lake surface vs total area) |
 | V18 | Geography | "Pulau Jawa cuma 7 persen luas Indonesia, tapi isinya berapa persen penduduk?" **(DONE: Ep028)** (added by weekly review 2026-11-29) | Java shrunk beside the archipelago; population dots filling it | A small island with more than half of the people; keep it neutral, no doom framing | Guess the share · "Kamu tinggal di pulau apa?" | BPS land area and Census 2020 population by island (check exact shares) |
 
-**Order (weekly review 2026-11-29, Ep023-Ep037):** Evidence (`shared/WHAT_WORKS.md`, 2026-11-29): history with a hidden-for-centuries twist (Ep007 19,524) and geography with a size comparison (Ep001 4,968, Ep011 4,864) lead; Kenapa with a flag comparison (Ep018 6,049) is second; animals (Ep009 2,008 at 40.5%, Ep012 1,363) and food (Ep016 1,357) trail; timely is mixed (Ep010 3,602, Ep015 958). No category twice in a row, timely slots Ep025/030/035 (category at make time, not stored ahead).
+**Order (weekly review 2026-11-29, Ep023-Ep037; replaced from Ep028 by "Data order and new categories", 3 Dec 2026):** Evidence (`shared/WHAT_WORKS.md`, 2026-11-29): history with a hidden-for-centuries twist (Ep007 19,524) and geography with a size comparison (Ep001 4,968, Ep011 4,864) lead; Kenapa with a flag comparison (Ep018 6,049) is second; animals (Ep009 2,008 at 40.5%, Ep012 1,363) and food (Ep016 1,357) trail; timely is mixed (Ep010 3,602, Ep015 958). No category twice in a row, timely slots Ep025/030/035 (category at make time, not stored ahead).
 Ep023 V14 (geography) · Ep024 V15 (history) · Ep025 Timely · Ep026 V17 (geography) · Ep027 Series Part 1: Krakatau 1883 vs Tambora 1815 · Ep028 Series Part 2 · Ep029 V11 (records) · Ep030 Timely · Ep031 V16 (history) · Ep032 K3 (Kenapa, sink) · Ep033 V18 (geography) · Ep034 K8 (Kenapa, AC) · Ep035 Timely · Ep036 #8 (geography, volcanoes) · Ep037 Series Part 1: Garis Wallace (Part 2 = Ep038). Later: #9 Toba (the bottleneck theory stays out; V17 covers the lake). Use Krakatau + Tambora, not the Rempah/Manhattan series (Ep004's angle was weak). No animal topic unless it has a place and a hidden twist; no second-person opening for the next 3 episodes.
+
+## Data order and new categories (owner, 3 Dec 2026: "full gas", more varied)
+**Evidence (YouTube, views):** winners: Borobudur hidden for centuries (Ep007, 20.9K), Indonesia wider than the USA
+(Ep001, 7.3K), the flag twin with Monaco (Ep018, 7.3K), Kalimantan one island three countries (Ep011, 5.6K). Weak:
+science/astronomy (Ep008, Ep010, Ep015, Ep020, Ep025) and language (Ep005, Ep014), 1K-3.6K.
+**Rules from now on:**
+- Most slots go to the winners' shapes: **sejarah** stories with a hidden/forgotten twist, **Indonesia vs dunia** size or
+  number comparisons, flag/Kenapa comparisons, and island/border geography.
+- Science/astronomy and language: at most 1 in 10 episodes, and only when it is a strong timely slot.
+- New categories mixed into the rotation: **horor** (ghost stories, urban legends), **mitos** (Nusantara myths and folk
+  tales), **sejarah** (history stories), **kasus** (famous old cases, historical mysteries). Story rules and limits:
+  `fakta-video/CLAUDE.md` "Scene library and story rules" (legends always "legenda / konon / menurut cerita rakyat", never
+  fact; no gore; kasus only old, documented or court-decided, no victims' names in recent cases, no speculation about guilt).
+- No category twice in a row still holds. The weekly review compares categories (median views at 48 h) and moves slots to
+  the winners (`ci/WEEKLY_REVIEW.md` §2c).
+- Sources below are where to START: the episode run verifies every fact in its own sources and drops what fails.
+  Myth and horror items need sources for the REAL facts in them (place, building, date) and for "this is the legend".
+
+**Order for Ep028-Ep040** (timely slots Ep030/035/040 decided at make time):
+Ep028 sejarah S7 · Ep029 vs dunia D1 · Ep030 timely · Ep031 mitos M4 · Ep032 vs dunia D10 · Ep033 kasus K1 ·
+Ep034 sejarah S16 · Ep035 timely · Ep036 horor H1 · Ep037 vs dunia D13 · Ep038 Kenapa flag (Polandia: bendera terbalik, a
+follow-up to the Monaco winner) · Ep039 sejarah S14 · Ep040 timely. After Ep040: keep the same mix (about 4 in 10
+sejarah/kasus/mitos/horor stories, 3 in 10 vs dunia, the rest Kenapa-flag, geography and timely).
+
+### Sejarah: history stories (S1-S20)
+| # | Hook | Story beats / scenes | Sources to start from |
+|---|---|---|---|
+| S1 | "Tahun 671, biksu dari Cina belajar di Sumatra" | I-Tsing sails to Sriwijaya, 1.000+ biksu; map zoom to Palembang, sea + ships, timeline | Wikipedia "Yijing (monk)", "Srivijaya"; I-Tsing's own account |
+| S2 | "Sumpah yang menyatukan Nusantara: Palapa" | Gajah Mada 1336, oath not to eat palapa until Nusantara united; map of Majapahit's claimed reach | Wikipedia "Gajah Mada", "Palapa Oath"; Pararaton |
+| S3 | "Candi yang dibangun ulang batu demi batu" | Prambanan 9th c., fell in an earthquake, main temple reconstruction finished 1953; before/after | UNESCO "Prambanan Temple Compounds"; Wikipedia "Prambanan" |
+| S4 | "Armada raksasa Cheng Ho mampir ke Semarang" | 1405-1433 voyages, ships far bigger than Columbus's; Sam Poo Kong; split ship sizes (⚠ ship size disputed: say "konon" or compare fleet size instead) | Wikipedia "Zheng He", "Sam Poo Kong" |
+| S5 | "Tulisan tertua di Indonesia ada di tiang batu" | Kutai Yupa inscriptions ~400 M, Mulawarman; timeline | Wikipedia "Kutai Martadipura", "Yupa"; Museum Nasional |
+| S6 | "Raja yang meninggalkan jejak kaki di batu" | Prasasti Ciaruteun, Purnawarman of Tarumanagara, footprints like Wisnu | Wikipedia "Ciaruteun inscription", "Tarumanagara" |
+| S7 | "Kapal dari relief Borobudur berlayar sampai Afrika" | 2003-2004 the replica Samudra Raksa sailed Jakarta to Ghana (Cinnamon Route); relief > paper sea > map route > today in museum | Wikipedia "Samudra Raksa"; Borobudur Ship Expedition; Museum Samudra Raksa |
+| S8 | "Teks proklamasi diketik malam hari, bukan siang" | 16-17 Aug 1945 at Maeda's house, handwritten draft, typed by Sayuti Melik, read 10:00 at Pegangsaan Timur 56; timeline | Wikipedia "Proclamation of Indonesian Independence"; Museum Perumusan Naskah Proklamasi |
+| S9 | "Indonesia Raya pertama kali dimainkan pakai biola" | 28 Oct 1928, W.R. Supratman played it on violin at the Youth Congress; split then/now | Wikipedia "Indonesia Raya", "Wage Rudolf Supratman" |
+| S10 | "Surat seorang perempuan yang jadi buku" | Kartini's letters published 1911 ("Door Duisternis tot Licht"), later "Habis Gelap Terbitlah Terang"; timeline | Wikipedia "Kartini" |
+| S11 | "Manusia 1 meter dari Flores" | Homo floresiensis found 2003 at Liang Bua; adult about 1,1 m; map zoom + split heights | Brown et al. 2004 Nature; Wikipedia "Homo floresiensis" |
+| S12 | "Fosil manusia purba Jawa ada di Belanda" | Dubois found "Java Man" at Trinil 1891; the fossils went to Leiden (Naturalis); check the latest on any return | Wikipedia "Java Man"; Naturalis; news on the Dubois collection |
+| S13 | "Jalan 1.000 km yang dibangun dalam 3 tahun" | Jalan Raya Pos Anyer-Panarukan 1808-1811 under Daendels; map route draws itself (keep the forced-labour deaths off the voice) | Wikipedia "Great Post Road" |
+| S14 | "Kapal pertama keliling dunia pulang bawa cengkih dari Tidore" | Magellan's expedition: Victoria loaded cloves in Tidore 1521, home 1522; route map + paper sea | Wikipedia "Magellan expedition", "Tidore"; Pigafetta's journal |
+| S15 | "Buku tata bahasa Melayu dari pulau kecil" | Raja Ali Haji, Pulau Penyengat, Gurindam Dua Belas 1847, Malay grammar; map zoom to Penyengat | Wikipedia "Raja Ali Haji", "Penyengat" |
+| S16 | "Lukisan tertua di dunia ada di Sulawesi" | Leang Tedongnge pig ≥45.500 tahun (2021), Leang Karampuang ≥51.200 tahun (2024); timeline vs Lascaux | Brumm et al. 2021 Sci. Adv.; Oktaviana et al. 2024 Nature |
+| S17 | "Benteng Belanda di Makassar awalnya milik Gowa" | Benteng Ujung Pandang built by Gowa 1545, taken and renamed Fort Rotterdam 1667; before/after | Wikipedia "Fort Rotterdam" |
+| S18 | "29 negara datang ke Bandung" | Konferensi Asia-Afrika April 1955; map with 29 countries lighting up; numbers | Wikipedia "Asian-African Conference"; Museum KAA |
+| S19 | "Kapal tanpa gambar teknik, tapi masuk UNESCO" | Pinisi art of boatbuilding, UNESCO intangible heritage 2017; paper harbour | UNESCO ICH "Pinisi, art of boatbuilding in South Sulawesi" |
+| S20 | "Kenapa ada Hari Batik tanggal 2 Oktober?" | UNESCO listed batik 2 Oct 2009; timeline + paper village | UNESCO ICH "Indonesian Batik" |
+
+### Indonesia vs dunia (D1-D15)
+| # | Hook | Comparison / scene | Sources |
+|---|---|---|---|
+| D1 | "Pulau Papua hampir sebesar Turki!" | New Guinea ~785.750 km² vs Turki ~783.560 km²; split overlay to scale | Wikipedia "New Guinea", "Turkey" (areas) |
+| D2 | "Sumatra lebih luas dari Swedia" | Sumatra ~473.000 km² vs Swedia ~450.000 km²; split overlay | Wikipedia "Sumatra", "Sweden" |
+| D3 | "Penduduk Pulau Jawa lebih banyak dari Rusia" | Jawa ~150+ juta vs Rusia ~146 juta (check years); numbers bars | BPS; UN World Population Prospects |
+| D4 | "Jabodetabek vs seluruh Australia" | metro population ~30+ juta vs Australia ~27 juta (check definitions); dot grid | BPS; ABS |
+| D5 | "Borobudur 300 tahun lebih tua dari Angkor Wat" | 9th c. vs 12th c.; timeline both | UNESCO pages for both |
+| D6 | "17.000 pulau vs Filipina 7.641" | island counts; numbers + map | BIG/Kemendagri island count; NAMRIA (Philippines) |
+| D7 | "Gunung api aktif: Indonesia vs Jepang" | ~127 vs ~111 active volcanoes; paper volcano + bars | PVMBG; Japan Meteorological Agency |
+| D8 | "Monas lebih tinggi dari Big Ben" | 132 m vs 96 m (Elizabeth Tower); split bars + paper city | Wikipedia "National Monument (Indonesia)", "Big Ben" |
+| D9 | "Suramadu 2 kali Golden Gate" | ~5,4 km vs ~2,7 km; split bars | Wikipedia "Suramadu Bridge", "Golden Gate Bridge" |
+| D10 | "Pulau Jawa = Inggris?" | Java ~128.300 km² vs England ~130.300 km²; split overlay to scale | Wikipedia "Java", "England" |
+| D11 | "Masjid Istiqlal vs Stadion Wembley" | capacity ~200.000 vs 90.000; dot grid | Wikipedia "Istiqlal Mosque", "Wembley Stadium" |
+| D12 | "Kebun Raya Bogor lebih tua dari Kebun Raya Singapura" | 1817 vs 1859; timeline + paper | Wikipedia "Bogor Botanical Gardens", "Singapore Botanic Gardens" |
+| D13 | "Puncak Jaya lebih tinggi dari puncak Pegunungan Alpen" | 4.884 m vs Mont Blanc ~4.806 m; split bars + map zoom | Wikipedia "Puncak Jaya", "Mont Blanc" |
+| D14 | "Bali 8 kali Singapura" | ~5.780 km² vs ~735 km²; split overlay | Wikipedia "Bali", "Singapore" |
+| D15 | "Sungai Kapuas 3 kali Sungai Thames" | ~1.143 km vs ~346 km; map + bars | Wikipedia "Kapuas River", "River Thames" |
+
+### Horor: ghost stories and urban legends (H1-H10), ALWAYS "legenda / konon / menurut cerita"
+| # | Hook | Real facts + the legend | Sources |
+|---|---|---|---|
+| H1 | "Gedung seribu pintu di Semarang" | Lawang Sewu built 1904-1907 for the NIS rail company; konon haunted; real door count (check, often cited ~400+) | Wikipedia "Lawang Sewu"; KAI heritage |
+| H2 | "Kuntilanak: kenapa nama kota Pontianak?" | legend says the sultan chased off kuntilanak when founding the city 1771; real founding date | Wikipedia "Pontianak", "Kuntilanak" |
+| H3 | "Kenapa pocong melompat? (menurut cerita)" | the folk explanation (tied shroud); burial custom described respectfully, no corpse imagery | Wikipedia "Pocong"; folklore studies |
+| H4 | "Tuyul: tuyul 'pencuri uang' dalam cerita rakyat" | the legend; what it says about old village economies (sourced folklore study) | Wikipedia "Tuyul" |
+| H5 | "Leak Bali" | legend of leak; it is also part of Calonarang dance; paper village at night | Wikipedia "Leyak", "Calon Arang" |
+| H6 | "Kereta hantu Manggarai" | urban legend; the real Manggarai station history (1918) | Wikipedia "Manggarai railway station"; the 2020s film is NOT a source |
+| H7 | "Genderuwo" | Javanese legend; how the stories describe it (no gore) | Wikipedia "Genderuwo" |
+| H8 | "Wewe Gombel: hantu yang 'menyembunyikan' anak" | legend of Bukit Gombel, Semarang; a folk warning to keep kids home at dusk | Wikipedia "Wewe Gombel" |
+| H9 | "Palasik dari Minangkabau" | legend; Minang folklore context | folklore sources (check) |
+| H10 | "Banaspati: bola api dalam cerita Jawa" | legend; possible natural explanations told as possibilities, not fact | folklore sources (check) |
+
+### Mitos: Nusantara myths and folk tales (M1-M10), ALWAYS "legenda / menurut cerita rakyat"
+| # | Hook | Legend + the real place | Sources |
+|---|---|---|---|
+| M1 | "Batu Malin Kundang memang ada di Padang" | the tale; the rock at Pantai Air Manis (a sculpture from the 1980s, check) | Wikipedia "Malin Kundang" |
+| M2 | "Gunung yang bentuknya perahu terbalik" | Sangkuriang legend; Tangkuban Perahu's real shape and height (2.084 m) | Wikipedia "Sangkuriang", "Tangkuban Perahu" |
+| M3 | "Danau Toba dari seekor ikan?" | the legend of Toba; the real caldera (pairs with Ep026 facts, no repeat of its numbers) | Wikipedia "Lake Toba" (legend section) |
+| M4 | "1.000 candi dalam satu malam?" | Roro Jonggrang legend; real Candi Sewu has 249 temples; Prambanan | Wikipedia "Roro Jonggrang", "Sewu" |
+| M5 | "Kamar hotel yang disiapkan untuk Nyi Roro Kidul" | legend; Room 308 at Samudra Beach Hotel kept for her (documented) | Wikipedia "Nyai Roro Kidul" |
+| M6 | "Kenapa namanya Banyuwangi: air yang harum" | the legend of Sri Tanjung; the real city | Wikipedia "Banyuwangi" |
+| M7 | "Timun Mas dan raksasa" | the tale; told with paper scenes | folklore collections |
+| M8 | "Batu Menangis dari Kalimantan Barat" | the tale; the real place (check) | folklore collections |
+| M9 | "Ande-Ande Lumut" | the tale | folklore collections |
+| M10 | "Si Pitung: legenda atau orang nyata?" | the Betawi folk hero; what records show (Dutch newspapers 1890s) vs the legend | Wikipedia "Si Pitung"; Margreet van Till's study |
+
+### Kasus: famous old cases and historical mysteries (K1-K10), sourced, no speculation about guilt
+| # | Hook | Case | Sources |
+|---|---|---|---|
+| K1 | "Kitab kuno yang dibawa ke Belanda lalu pulang" | Nagarakretagama taken from Lombok 1894, returned to Indonesia 1973 | Wikipedia "Nagarakretagama" |
+| K2 | "Tongkat Diponegoro pulang setelah 180 tahun" | Kiai Cokro returned from the Netherlands 2015 | Wikipedia "Diponegoro"; news 2015 |
+| K3 | "Keris Diponegoro: asli atau bukan?" | returned 2020; the debate about identification (report both sides, no verdict) | news 2020; Rijksmuseum statements |
+| K4 | "Harta karun kapal karam Cirebon" | 10th-century wreck found 2003; the 2010 auction that drew few bids | Wikipedia "Cirebon shipwreck" |
+| K5 | "Kapal Arab abad ke-9 penuh keramik Tiongkok di Belitung" | Batu Hitam wreck found 1998, cargo now in Singapore | Wikipedia "Belitung shipwreck" |
+| K6 | "Kasus yang melahirkan 'peninjauan kembali'" | Sengkon and Karta (1974-1980): court-decided, led to case review in Indonesian law; no victims' names | Wikipedia "Sengkon dan Karta"; Mahkamah Agung |
+| K7 | "Lukisan Raden Saleh yang 'membalas' pelukis Belanda" | "Penangkapan Pangeran Diponegoro" (1857) vs Pieneman's version; came to Indonesia 1978 | Wikipedia "The Arrest of Pangeran Diponegoro" |
+| K8 | "Buku yang membongkar Lebak" | Multatuli's Max Havelaar 1860 | Wikipedia "Max Havelaar" |
+| K9 | "Kerajaan palsu di Purworejo" | Keraton Agung Sejagat 2020, court-decided (no victims) | news 2020; court ruling |
+| K10 | "Arca museum yang diganti palsu" | Museum Radya Pustaka Solo 2007, statues swapped for fakes, court-decided (check details) | news 2007-2008 (check) |
 
 ## Series (2-part stories) — owner, 22 Nov 2026
 About 1 in 5 episodes: Part 1 on episode numbers ending in 7, Part 2 on the next one (rules in `ci/CLOUD_RULES.md`,

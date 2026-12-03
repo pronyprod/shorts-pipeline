@@ -1,5 +1,7 @@
-> **TEMPLATE LOCKED 2026-10-31: no template changes until test results, only new episode content.**
-> The locked template is Fakta_Ep001V3 (owner-approved, Puck voice). New episodes reuse its components, layout rules, voice, music system and finalize settings unchanged.
+> **TEMPLATE (unlocked for visuals by the owner, 3 Dec 2026):** when `ci-out/context.json` has `"scenes": true` (test runs,
+> and live runs once the owner has approved the test episodes) the picture is built from the scene library
+> (`src/scenes`, section "Scene library and story rules" below). The voice (Puck, 3.1), captions v2, SFX v2, music
+> system, palette, font, layout rules and finalize settings stay as they are. Published episodes are never changed.
 >
 > **Quota rule:** this project uses ONLY `gemini-3.1-flash-tts` (API id `gemini-3.1-flash-tts-preview`). The what-if project uses 3.8: never call 3.8 from here and never touch the what-if project. At most **10 requests per day** (Pacific day; resets ~14:00 WIB), at least **20 s between calls**. Each request is counted in `.tts-quota.json`.
 
@@ -23,7 +25,7 @@ This project is separate from `my-video` (countryballs) and `whatif-video`. Neve
 |---|---|
 | language | Indonesian, casual register ("nggak", "nyemplung", "ayo"), telegraphic: one fact per clause |
 | frame | vertical 1080x1920, 30 fps |
-| length | 40-60 s (owner, 12 Nov 2026; was 45-90 s) |
+| length | 30-45 s with the scene library ("scenes": true; owner, 3 Dec 2026), else 40-60 s |
 | visuals | ONLY our own: animated maps, infographics, icons, counters, flags. NEVER other people's footage, clips, photos of real people or re-uploaded animation |
 | map base | NASA Blue Marble (public domain) and/or Natural Earth (public domain). Every source goes in `CREDITS.md` |
 | hook | a number or a question on screen in the FIRST SECOND, no intro, no logo |
@@ -50,7 +52,7 @@ Use the same *kinds* of elements, never their look:
 - **Stamps**: rotated outlined boxes that slam in (1.6x -> 1x) for twists ("TANPA TRIK", "TETAP KALAH") (`<Stamp>`).
 - **Number counters**: big numbers ticking up with an Indonesian thousands dot: 5.240 KM (`<Counter>`, `fmt()`).
 - **Flag rows**: flags appearing one by one (`<FlagRow>`, flag-icons SVGs in `public/flags`).
-- **Continuous camera**: ONE map shot per video, no hard cuts. The camera pans/zooms continuously (`camera(t)` in the episode).
+- **Continuous camera**: no hard cuts. Up to Ep027: ONE map shot per video (`camera(t)`). With "scenes": true: several scenes from the scene library with eased transitions and an always-moving camera (see "Scene library and story rules").
 - **Infographics**: bars and squares that are TO SCALE (bar length ∝ km, square side ∝ √area).
 
 ### Design system (ours, do not copy Andai Peta's navy/yellow/red)
@@ -77,6 +79,40 @@ Use the same *kinds* of elements, never their look:
 - **Animated rows** (flags etc.) must finish popping in at least 0.5 s before the scene ends. With 12 flags, use a step of about 0.07 s.
 - **Check before rendering:** render a contact sheet of ~12 frames with a line drawn at y = 1536, and look for overlaps and clipped text.
 - Map grade: Blue Marble slightly darkened and cooled (`grade()` in `MapView.tsx`) so overlays pop.
+
+## Scene library and story rules (owner, 3 Dec 2026: "keep the identity, make it more varied and richer")
+The identity stays: surprising Indonesia facts, maps, the casual Indonesian voice (Puck), captions v2, SFX v2, the
+palette and font. What changes when `ci-out/context.json` has `"scenes": true`: the picture is built from SCENES of
+`src/scenes` instead of one static background, the episode is 30-45 s, and the story rules below apply. Without it,
+make the episode the old way (40-60 s, the Ep026 style) and pick a topic that suits a map/infographic episode.
+
+**Scenes** (`import { ... } from "../scenes"`; example with every scene: `src/episodes/SceneShowcase.tsx`):
+| scene | look | use it for |
+|---|---|---|
+| `<MapZoomScene target endKm highlight pins>` | map | where it is: from space down to the place (Blue Marble), glowing country, pins with labels |
+| `<SplitScene left right overlayAt vertical>` | split | Indonesia vs another country/object: two sides, shapes TO SCALE (`shape: "IDN"`, ISO3, `"USA48"`) or `bar`, counters; `overlayAt` slides the right shape onto the left at the same scale |
+| `<TimelineScene events>` | timeline | history: the camera travels along the years, a big year counter ticks between events (negative year = SM) |
+| `<PaperScene kind light erupt ships>` | paper:<kind> | 2.5D paper cut-out places (PomProds style-D paper look): `sea` (pinisi ships), `harbour`, `temple` (stupa terraces), `candi` (spires), `volcano` (`erupt` = time), `city`, `village`; `light={["day","dusk"]}` changes the light over the shot (dawn/day/dusk/night) |
+| `<FaceScene shape moods says>` | face | a map shape with a face reacting (happy, shocked, smug, sad, neutral) and a speech bubble |
+| `<NumbersScene bars grid>` | numbers | animated numbers and diagrams: bars to scale, or a dot grid ("1 dari 10") |
+| `<BeforeAfterScene at before after>` | beforeAfter | then vs now: a glowing wipe from one picture to the other (before/after = scene constants with `from={0} to={99} first`) |
+Rules (checked by `node scripts/scene-check.mjs EpNNN`, which the workflow runs; a failure stops the delivery):
+- **4-6 different looks per episode, never the same look twice in a row** (two PaperScenes of different kinds are different looks). Write the scenes in the file in time order.
+- **No hard static cuts:** consecutive scenes share their boundary (`to` of one = `from` of the next); the library adds an eased 0.5 s transition. Vary `enter` (zoom, slide, rise, wipe, iris, fade) and `move` (push, pull, panL, panR, rise, drift). The first scene has `first`.
+- **Always moving:** every scene has a moving camera plus parallax layers; objects move (ships, smoke, cars, waves, counters). Use light changes where they fit the story (dusk for an ending, an eruption turning the sky red).
+- Text (Headline, Pill, Stamp, MapLabel) stays OUTSIDE the scenes, on the fixed layout (headline y 110-560, pills/stamps 1150-1300, nothing below 1536), so it is readable while the picture moves. One scene per beat, cut on the beat's first word (`at(segment, word)`).
+- New scene types or paper kinds may be added to `src/scenes` (keep the paper look, the palette and the API style), never by copying anyone's footage or art.
+
+**Story shape:**
+- History (sejarah), myths (mitos / kisah rakyat), ghost stories (horor) and cases (kasus) are told as a mini story, 30-45 s: surprising hook (first second) -> who / when -> the mystery or conflict -> twist -> link to today -> identity question. Still one "Tebak dulu" before the big reveal when there is a number or an answer to guess.
+- Fact topics keep the punchy reveal arc (question -> measure -> twist -> reveal -> question).
+- Length 30-45 s: about 60-85 spoken words (Gemini reads ~105-115 wpm; never speed past 1.05x).
+
+**New categories (owner, 3 Dec 2026), mixed into the rotation:** horor, mitos (myths and folk tales), sejarah, kasus.
+- Myths, legends and ghost stories are ALWAYS framed as "legenda / konon / menurut cerita rakyat", never as fact (in the voice and on screen).
+- Scary is fine; no gore, blood or graphic violence, in words or pictures.
+- Kasus: only old, well-documented or court-decided cases, sourced; no names of victims in recent cases, no speculation about guilt, nothing about fresh tragedies.
+- The TTS safety rule still applies (no numbers of people who died in the voice; such facts go on screen as text, or are left out).
 
 ## Honest maps (important for "true size" topics)
 - Moving a country = **rotating it on the sphere** (`moveGeo` in `src/lib/geo.ts`), never shifting it on a flat map.

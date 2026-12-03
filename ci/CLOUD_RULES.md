@@ -265,3 +265,6 @@ Always leave a `ci-out/result.json`, whatever happens: the workflow treats a mis
 Everything above is the same: a real episode, real checks, real Gemini requests within the limits.
 The differences are handled by the workflow (a "Queue Test" tab that Zapier does not watch, a pre-release, a separate
 `test/...` branch instead of `main`). You only add the `TEST RUN (cloud):` prefix to the log entry.
+- **Brief (owner, 3 Dec 2026):** when `ci-out/context.json` has `"brief"` (test runs only), make THAT topic instead of
+  the next one in the bank order (all other rules still apply: sources, length, checks, scene library). Don't mark the
+  bank item DONE in a test run.

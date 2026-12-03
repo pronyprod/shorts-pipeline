@@ -2,7 +2,7 @@
 description: Make the next fakta episode unattended, end to end (resume, topic, sources, voice, render, checks, Drive, queue, tracking, log)
 ---
 
-Make the NEXT fakta episode from start to finish, unattended. Do not ask the owner anything: decide, and record anything uncertain in the log entry. Read `CLAUDE.md` first; its rules apply in full. The template is LOCKED: new episode content only, no changes to components, layout, voice, music system or finalize settings. Never edit `my-video` or `whatif-video`.
+Make the NEXT fakta episode from start to finish, unattended. Do not ask the owner anything: decide, and record anything uncertain in the log entry. Read `CLAUDE.md` first; its rules apply in full. The picture uses the scene library (owner, 3 Dec 2026; `CLAUDE.md` "Scene library and story rules"); the voice, captions v2, SFX v2, music system, layout rules and finalize settings stay unchanged. Never edit `my-video` or `whatif-video`.
 
 "NNN" = the next number after the highest `src/episodes/epNNN-script.ts`, unless step 0 resumes one.
 
@@ -40,8 +40,8 @@ Mark it in the bank (`**(DONE: EpNNN)**` plus the episode log line) only after s
 
 ## 2. Research and source
 - Check every fact against a real source; prefer primary or academic sources. Compute distances, ratios and times in a script.
-- Drop or rephrase anything you can't verify. Never print a number you can't source or compute. If too little survives for 40 s, take the next topic.
-- **Length and pace (owner, 12 Nov 2026):** 40-60 s. Write to about 2.3 words per second, and remember Gemini reads Indonesian slower (about 105-115 words per minute), while the voice may be sped up at most 1.05x: so about 100-120 spoken words for a 60 s episode. Too long = cut words, never speed up.
+- Drop or rephrase anything you can't verify. Never print a number you can't source or compute. If too little survives for 30 s, take the next topic.
+- **Length and pace (owner, 3 Dec 2026):** with `"scenes": true` 30-45 s, about 60-85 spoken words (else 40-60 s as before). Story topics (sejarah, mitos, horor, kasus) follow the mini-story shape in `CLAUDE.md` "Scene library and story rules"; myths and ghost stories are always "legenda / konon / menurut cerita rakyat", never fact; no gore; kasus only old, documented or court-decided. (Was 40-60 s:) Write to about 2.3 words per second, and remember Gemini reads Indonesian slower (about 105-115 words per minute), while the voice may be sped up at most 1.05x: so about 100-120 spoken words for a 60 s episode. Too long = cut words, never speed up.
 - Write `src/episodes/epNNN-script.ts` (SEGMENTS, VERSIONS, VOICE, NUM, SOURCES) and `episodes/EpNNN.md` (script, sources for every fact, "Checked and dropped / changed", voice notes).
 - Every script needs: a hook on screen in the first second, a twist every 5-8 s, a "Tebak dulu di komentar…" line right before the big number, and an identity question at the end.
 - Before spending a request, scan the spoken text against the TTS safety rule in `CLAUDE.md`. Facts that break it go on screen as text.
@@ -57,7 +57,7 @@ Mark it in the bank (`**(DONE: EpNNN)**` plus the episode log line) only after s
 - Then `node scripts/make-voice.mts --ep=epNNN --own --tts --from=data/tts/epNNN/lines` (tempo at most 1.05x; every line cleaned the same way: shared noise floor, end bursts and breaths removed, short fades, same level; then the join check). Exit 4 = TOO LONG: cut words and re-take. A short burst or breath left at a line's edges is now cut automatically (an `AUTO-TRIM line N` line in the output, owner 26 Nov 2026): never re-record for that. Exit 1 = JOIN CHECK FAILED for another reason (click, hiss, tone change, level): re-take the whole block (one request) instead of splicing a single line; if it persists, CHECK NEEDED: <episode> line joins, then stop. Never call the voice script for any episode other than the one in the state file (the workflow refuses it and counts it nowhere). After it passes, then `node scripts/make-captions.mts --ep=epNNN`. Measure the voice LUFS for the `voiceLufs` prop.
 
 ## 4. Build and render
-- Build `src/episodes/EpNNN.tsx` from the closest existing episode, same components, beats on `at(segment, word)`. Register it in `src/Root.tsx`.
+- When `ci-out/context.json` has `"scenes": true` (else build it like Ep026, 40-60 s): build `src/episodes/EpNNN.tsx` with the SCENE LIBRARY (`src/scenes`; owner 3 Dec 2026; example `src/episodes/SceneShowcase.tsx`): 4-6 different scene looks, never the same look twice in a row, one scene per beat cut on `at(segment, word)`, eased transitions (consecutive scenes share their boundary), always-moving camera, light changes where they fit. Text (Headline/Pill/Stamp) outside the scenes on the fixed layout. Captions v2, SFX v2 and the mix as below (pass each scene start as a `zooms` moment). Register it in `src/Root.tsx`. Run `node scripts/scene-check.mjs EpNNN` and fix until it passes (the workflow runs it too).
 - **Captions and sound effects v2 (owner, 14 Nov 2026; new episodes):**
   - **Key phrases by meaning:** in `epNNN-script.ts` export `KEYS: Partial<Record<segmentId, string[]>>`, the words a
     person would stress, copied exactly as written in that segment's text. Whole units only (`"lima pulau"`, not `"lima"`;
@@ -80,7 +80,7 @@ Mark it in the bank (`**(DONE: EpNNN)**` plus the episode log line) only after s
 
 ## 5. Check the result
 All of these must pass, or fix and re-render:
-- Length 40-60 s; line joins clean (`node scripts/voice-clean.mjs check public/voice/epNNN --pattern "[a-z]*.wav"`); loudness -14 LUFS (±0.5); true peak <= -1.5 dBTP; 15-30 MB; SSIM >= 0.98.
+- Length 30-45 s and the scene check passes (with "scenes": true; else 40-60 s); line joins clean (`node scripts/voice-clean.mjs check public/voice/epNNN --pattern "[a-z]*.wav"`); loudness -14 LUFS (±0.5); true peak <= -1.5 dBTP; 15-30 MB; SSIM >= 0.98.
 - Captions: compare `epNNN-captions.json` with the script (same words, in order, no gap over ~1 s while speaking) and check them on the frames.
 - Final question on screen 2-3 s.
 - Write `uploads/EpNNN.txt`, in Indonesian, exactly these 5 labels, one per line:
@@ -96,7 +96,7 @@ Pinned comment: (a guess or identity question; no begging for likes or shares)
 Measure these on the final `renders/Fakta_EpNNN.mp4`. All must pass:
 - **Voice:** every voice line matches the script (Whisper). A Whisper spelling or number-format quirk counts only if it's listed in `episodes/EpNNN.md`; a wrong number never passes.
 - **Loudness:** -14 LUFS ±1, and true peak <= -1 dBTP.
-- **Length:** 40-60 s (owner, 12 Nov 2026), so also under 3 minutes.
+- **Length:** 30-45 s with "scenes": true, else 40-60 s, so also under 3 minutes.
 - **Silence:** no gap over 1 s between the first and last spoken word (from the voice timing), and no `silencedetect` stretch over 1 s anywhere in the MP4 (music runs under the voice, so the MP4 alone isn't enough).
 - **Facts:** every fact in the script has a source in `episodes/EpNNN.md`.
 - **File:** `ffprobe` reads it, with one video stream, one audio stream and the expected duration.
