@@ -14,6 +14,8 @@
     "since": "2026-12-01",
     "attempts": 0,
     "lastAttempt": "2026-12-01",
-    "reason": "stopped again after its retry: Claude left no result file (no-result): Waiting on the monitor event."
+    "reason": "stopped again after its retry: Claude left no result file (no-result): Waiting on the monitor event.",
+    "unpark": true,
+    "unparkedBy": "owner 2026-12-03: parked by a Claude usage limit, not broken"
   }
 }

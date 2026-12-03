@@ -6,9 +6,12 @@
 //   limit = Claude usage / rate limit or an overloaded API: not an episode problem; nothing to fix, the next run
 //           makes the episode (ci/deliver.mjs logs "CLAUDE LIMIT", not "CHECK NEEDED")
 //   error = anything else (ci/deliver.mjs logs CHECK NEEDED with this text)
-// Writes ci-out/claude-error.json { kind, text }. Never fails the job itself.
+// Writes ci-out/claude-error.json { kind, text, resetAt }. Never fails the job itself.
+// (3 Dec 2026) A limit is recognised by ci/claude-limit.mjs in ANY ending, failed or not: on 2 Dec "You've hit your
+// 5-hour limit · resets 6:40pm (Asia/Jakarta)" ended the step without failing it and was sorted as an episode stop.
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { isLimit, resetAt } from "./claude-limit.mjs";
 
 const repo = path.resolve(import.meta.dirname, "..");
 const failed = process.argv.includes("--failed"); // the Claude step itself failed (else: it ended without a result file)
@@ -36,10 +39,9 @@ text = String(text || "no error text in the execution file")
   .replace(/\s+/g, " ")
   .trim()
   .slice(0, 300);
-// only a FAILED step can be a usage limit; a normal ending's last words may mention limits for other reasons
-const kind = failed && /usage limit|rate.?limit|limit reached|too many requests|\b429\b|overloaded|\b529\b|quota/i.test(text) ? "limit" : failed ? "error" : "no-result";
+const kind = isLimit(text) ? "limit" : failed ? "error" : "no-result";
 mkdirSync(path.join(repo, "ci-out"), { recursive: true });
-writeFileSync(path.join(repo, "ci-out", "claude-error.json"), `${JSON.stringify({ kind, text }, null, 2)}\n`);
+writeFileSync(path.join(repo, "ci-out", "claude-error.json"), `${JSON.stringify({ kind, text, ...(kind === "limit" ? { resetAt: resetAt(text) } : {}) }, null, 2)}\n`);
 const line = kind === "no-result" ? `Claude ended without a result file; its last message: ${text}` : `Claude stopped (${kind === "limit" ? "usage/rate limit, not an episode problem" : "error"}): ${text}`;
 console.log(line);
 if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `**${line}**\n\n`);

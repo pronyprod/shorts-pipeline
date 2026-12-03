@@ -16,6 +16,8 @@
     "since": "2026-12-02",
     "attempts": 0,
     "lastAttempt": "2026-12-02",
-    "reason": "stopped again after its retry: Claude left no result file (error): You've hit your 5-hour limit · resets 6:40pm (Asia/Jakarta)"
+    "reason": "stopped again after its retry: Claude left no result file (error): You've hit your 5-hour limit · resets 6:40pm (Asia/Jakarta)",
+    "unpark": true,
+    "unparkedBy": "owner 2026-12-03: parked by a Claude usage limit, not broken"
   }
 }

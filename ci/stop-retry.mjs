@@ -45,6 +45,7 @@ const fixMark = () => {
 // (moved to <project>/parked/dropped/, kept for the owner). Fakta Ep020 blocked its channel 25-26 Nov under the old
 // rule (wait for a human commit).
 import { mkdirSync, readdirSync, renameSync, rmSync } from "node:fs";
+import { isLimit } from "./claude-limit.mjs";
 const PARKED = path.join(repo, project, "parked");
 const today = () => new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10);
 const logLine = (t) => appendFileSync(path.join(repo, "shared", "PROJECT_LOG.md"), `${t}\n`);
@@ -66,8 +67,20 @@ if (cmd === "start") {
   if (!existsSync(STATE)) {
     out("skip", "false");
     out("retry", "false");
+    // Unparked by the owner (parked.unpark = true; 3 Dec 2026, PomProds Ep025/Ep026 parked by a Claude limit): back
+    // as the normal unfinished episode, lowest number first, with fresh counters; never dropped, no "covered" wait.
+    const back = parkedList().filter((p) => p.s.parked?.unpark).sort((a, b) => a.s.episode.localeCompare(b.s.episode))[0];
+    if (back && process.env.KIND !== "redo") {
+      const { parked, cloudStop, voiceAttempts, ...st } = back.s;
+      writeJson(STATE, st);
+      rmSync(back.f, { force: true });
+      logLine(`- **UNPARKED (${today()}):** ${project} ${st.episode} is made again as the normal next episode (parked ${parked?.since}: ${parked?.reason ?? ""}).`);
+      summary(`Unparked ${st.episode}: made again as the normal next episode.`);
+      process.exit(0);
+    }
     // drop parked episodes older than 3 days; repair one per day when tomorrow is covered (COVERED=true from the plan)
     for (const p of parkedList()) {
+      if (p.s.parked?.unpark) continue;
       if ((Date.parse(today()) - Date.parse(p.s.parked?.since ?? today())) / 86400000 >= 3) {
         mkdirSync(path.join(PARKED, "dropped"), { recursive: true });
         renameSync(p.f, path.join(PARKED, "dropped", path.basename(p.f)));
@@ -87,7 +100,14 @@ if (cmd === "start") {
   } else {
     const state = readJson(STATE);
     const stop = state.cloudStop;
-    if (stop && stop.retried) {
+    if (stop && isLimit(stop.reason)) {
+      // a Claude usage limit is never a stop (3 Dec 2026): forget it and carry on normally
+      delete state.cloudStop;
+      writeJson(STATE, state);
+      out("skip", "false");
+      out("retry", "false");
+      summary(`${state.episode}: its earlier stop was a Claude usage limit, not counted.`);
+    } else if (stop && stop.retried) {
       park(state, `stopped twice (${String(stop.reason ?? "").slice(0, 160)})`);
       out("skip", "false");
       out("retry", "false");
@@ -109,7 +129,7 @@ if (cmd === "start") {
 } else if (cmd === "end") {
   if (!existsSync(STATE) || !existsSync(RESULT)) process.exit(0);
   const result = readJson(RESULT);
-  if (result.status !== "check-needed") process.exit(0);
+  if (result.status !== "check-needed" || isLimit(result.reason)) process.exit(0); // a Claude limit is never a stop
   const state = readJson(STATE);
   if (state.cloudStop) process.exit(0); // a skipped run: keep the stop as it was
   const today = new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10);

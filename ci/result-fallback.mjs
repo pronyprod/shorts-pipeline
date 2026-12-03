@@ -7,6 +7,7 @@
 // Only when there is an unfinished episode (state file); with none there is nothing to retry or park.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { isLimit } from "./claude-limit.mjs";
 
 const repo = path.resolve(import.meta.dirname, "..");
 const RESULT = path.join(repo, "ci-out", "result.json");
@@ -19,6 +20,6 @@ if (!state) {
   console.log(`result-fallback: no result file and no unfinished episode (${err.kind}: ${String(err.text).slice(0, 160)})`);
   process.exit(0);
 }
-const status = err.kind === "limit" ? "claude-limit" : "check-needed";
+const status = err.kind === "limit" || isLimit(err.text) ? "claude-limit" : "check-needed";
 writeFileSync(RESULT, `${JSON.stringify({ status, episode: state.episode, reason: `Claude left no result file (${err.kind}): ${String(err.text).slice(0, 240)}` }, null, 2)}\n`);
 console.log(`result-fallback: wrote ${status} for ${state.episode}`);

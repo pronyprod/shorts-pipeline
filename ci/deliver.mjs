@@ -13,6 +13,7 @@ import { createHash } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { CHANNELS } from "./sheet.mjs";
+import { LIMIT_FILE, isLimit, resetAt } from "./claude-limit.mjs";
 import { GAP_H, HARD_CAP, aheadOf, gapCheck, queueLaterActive, readyHeld, urgency, loadQueues, readHeld, wibDate, windowCheck, writeHeld } from "./stock.mjs";
 
 const repo = path.resolve(import.meta.dirname, "..");
@@ -57,7 +58,10 @@ if (!existsSync(RESULT)) {
   // nothing to fix, nothing kept, the next run makes the episode, so it is logged as CLAUDE LIMIT, not CHECK NEEDED.
   const ERR = path.join(repo, "ci-out", "claude-error.json");
   const err = existsSync(ERR) ? JSON.parse(readFileSync(ERR, "utf8")) : null;
-  if (err?.kind === "limit") {
+  if (err && (err.kind === "limit" || isLimit(err.text))) {
+    // remembered for the catch-up runs: ci/health.mjs catchup starts nothing before the reset (owner 3 Dec 2026).
+    // Live runs only (a test run's commit goes to its test branch).
+    if (!test) writeFileSync(LIMIT_FILE, `${JSON.stringify({ at: new Date().toISOString(), resetAt: err.resetAt ?? resetAt(err.text), text: String(err.text).slice(0, 200), channel, run: runUrl }, null, 2)}\n`);
     logLine(`CLAUDE LIMIT: ${c.sheetName} cloud run${test ? " (TEST)" : ""} stopped before making the episode: Claude usage/rate limit ("${err.text.slice(0, 160)}"). Not an episode problem, nothing to fix; the next run makes it (${today}, ${runUrl})`);
     summary(`**CLAUDE LIMIT** ${c.sheetName}: ${err.text}. Nothing to fix; the next run makes the episode.`);
     process.exit(1);

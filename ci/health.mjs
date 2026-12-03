@@ -23,6 +23,7 @@
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { CHANNELS, sheetGet } from "./sheet.mjs";
+import { activeLimit } from "./claude-limit.mjs";
 
 const repo = path.resolve(import.meta.dirname, "..");
 const cmd = process.argv[2];
@@ -131,7 +132,8 @@ if (cmd === "check") {
   const log = readFileSync(path.join(repo, "shared", "PROJECT_LOG.md"), "utf8").split("\n");
   const recent = [addDays(today, -1), today];
   const stops = log.filter((l) => /^(CHECK NEEDED|CLAUDE LIMIT)/.test(l) && recent.some((d) => l.includes(d)));
-  for (const s of stops) say(`- stop: ${s.slice(0, 220)}`);
+  // a Claude usage limit is not a stop (owner 3 Dec 2026): listed apart
+  for (const s of stops) say(`- ${/^CLAUDE LIMIT/.test(s) ? "Claude limit (not a stop)" : "stop"}: ${s.slice(0, 220)}`);
   const warn = log.filter((l) => /REELS WARNING/.test(l) && recent.some((d) => l.includes(d)));
   for (const w of warn) say(`- ${w.slice(0, 220)}`);
   if (env.HEALTH_DRY !== "true") saveH({ lastCheck: today });
@@ -158,6 +160,15 @@ if (cmd === "check") {
   const h = wibHour(now);
   if ((await activeRuns()) > 0) {
     say("catch-up: an episode run is going or waiting; nothing started");
+    summary();
+    process.exit(0);
+  }
+  // (owner 3 Dec 2026) the last run hit a Claude usage limit: start nothing before its reset time (+5 min), so a
+  // catch-up does not burn the limit again (ci/stock/claude-limit.json, written by ci/deliver.mjs)
+  const lim = activeLimit(now.getTime());
+  if (lim) {
+    const wib = (iso) => new Date(Date.parse(iso) + WIB).toISOString().slice(5, 16).replace("T", " ");
+    say(`catch-up: the last run hit a Claude usage limit ("${String(lim.text).slice(0, 90)}"); nothing started before ${wib(lim.until)} WIB`);
     summary();
     process.exit(0);
   }
