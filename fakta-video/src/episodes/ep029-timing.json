@@ -1,0 +1,44 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 5.262,
+    "words": 11
+  },
+  {
+    "id": "build",
+    "start": 5.562,
+    "end": 15.872,
+    "words": 16
+  },
+  {
+    "id": "route",
+    "start": 16.172,
+    "end": 21.239,
+    "words": 10
+  },
+  {
+    "id": "tebak",
+    "start": 21.539,
+    "end": 24.289,
+    "words": 7
+  },
+  {
+    "id": "reveal",
+    "start": 24.589,
+    "end": 29.456,
+    "words": 12
+  },
+  {
+    "id": "today",
+    "start": 29.756,
+    "end": 32.928,
+    "words": 7
+  },
+  {
+    "id": "question",
+    "start": 33.228,
+    "end": 35.808,
+    "words": 7
+  }
+]
