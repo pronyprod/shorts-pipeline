@@ -1,0 +1,44 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 8.247,
+    "words": 15
+  },
+  {
+    "id": "land",
+    "start": 8.547,
+    "end": 20.28,
+    "words": 20
+  },
+  {
+    "id": "people",
+    "start": 20.58,
+    "end": 24.227,
+    "words": 9
+  },
+  {
+    "id": "twist",
+    "start": 24.527,
+    "end": 31.881,
+    "words": 15
+  },
+  {
+    "id": "tebak",
+    "start": 32.181,
+    "end": 35.918,
+    "words": 11
+  },
+  {
+    "id": "reveal",
+    "start": 36.218,
+    "end": 42.254,
+    "words": 12
+  },
+  {
+    "id": "question",
+    "start": 42.554,
+    "end": 44.815,
+    "words": 8
+  }
+]

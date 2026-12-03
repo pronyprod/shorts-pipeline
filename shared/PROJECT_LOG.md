@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-03 (Thursday), Fakta Ep027
+Last updated: 2026-12-04 (Friday), Fakta Ep028
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -966,3 +966,7 @@ AUTO-REWORD: PomProds Ep025 line 4: "Yet that dot is still over a hundred times 
   Uncertain: 127 C is NASA's "up to" figure (other sources ~120 C equator); length 41.9 s is close to the 40 s floor.
 - **PomProds Ep028 (2026-12-03, part 2):** `whatif-video/renders/WhatIf_Ep028.mp4`, 41.9 s, -14.2 LUFS, -2.1 dBTP, whisper 9/9 lines, join check passed, no silence over 1 s, h264 1080x1920 + aac, 0 decode errors, 9 beat frames checked by eye (Moon only, no plants/water; counter 59 to 127 °C while line 1 is spoken, by design). 3 Gemini requests (part 1), tempo 1.0; ready for 2026-12-05T20:00:00+07:00 (may be held as stock).
 - **PomProds Ep028 held as stock (2026-12-03):** made, checked and released, not queued yet (last queue row added 12-03 22:14 WIB; the next may go from 12-04 00:14 WIB (at least 2 h between any two rows)); the queue-later job queues it when the gap and the upload window allow; video https://github.com/pronyprod/shorts-pipeline/releases/download/whatif-Ep028/WhatIf_Ep028.mp4
+- **Fakta Ep028 (2026-12-04):** Pulau Jawa cuma 7% luas Indonesia tapi 56% penduduk, geography (bank V18; no series story: series not enabled), 46.3 s, -13.9 LUFS (finalize -14.0), true peak -1.9 dBTP, 3 Gemini requests, ready for 2026-12-05T19:30:00+07:00.
+  File: fakta-video/renders/Fakta_Ep028.mp4, uploads/Ep028.txt.
+  Uncertain: area and census figures taken from Wikipedia articles quoting BPS/CIA (BPS table not opened); land share 6.9-7.0% depending on water, said as "sekitar tujuh persen".
+- **Fakta Unik Ep028 cloud delivery (2026-12-04):** queued for 2026-12-05T19:30:00+07:00; Queue Fakta row 32, Uploads row 86; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep028/Fakta_Ep028.mp4
