@@ -1,10 +1,36 @@
 {
-  "note": "Posting-time test (owner, 1 Dec 2026). 2 weeks, publish days start..end. Pattern 'alternate': A/B every other day (a week has 7 days, so over two weeks every weekday gets both). 'thirds': A on every third day, B on the others (Country Flux mostly at 17:30). ci/slot-test.mjs decide writes 'final' after the test (median views at exactly ~48 h, then average % viewed). Undo: delete this file (every channel back to its usual time).",
+  "note": "Posting-time test (owner, 1 Dec 2026). 2 weeks, publish days start..end. Pattern 'alternate': A/B every other day (a week has 7 days, so over two weeks every weekday gets both). 'thirds': A on every third day, B on the others (Country Flux mostly at 17:30). ci/slot-test.mjs decide writes 'final' after the test (median views at exactly ~48 h, then average % viewed). Undo: delete this file (every channel back to its usual time). Second daily video (owner 3 Dec 2026): 'double' lists the two slots of a day ('test' = that day's test slot). Country Flux posts at both test slots every day, so the test compares the two directly.",
   "start": "2026-12-02",
   "end": "2026-12-15",
   "channels": {
-    "countryballs": { "slots": ["07:30", "17:30"], "pattern": "thirds" },
-    "fakta": { "slots": ["18:00", "19:30"], "pattern": "alternate" },
-    "whatif": { "slots": ["07:30", "20:00"], "pattern": "alternate" }
+    "countryballs": {
+      "slots": [
+        "07:30",
+        "17:30"
+      ],
+      "pattern": "thirds",
+      "double": [
+        "07:30",
+        "17:30"
+      ]
+    },
+    "fakta": {
+      "slots": [
+        "18:00",
+        "19:30"
+      ],
+      "pattern": "alternate",
+      "double": [
+        "12:00",
+        "test"
+      ]
+    },
+    "whatif": {
+      "slots": [
+        "07:30",
+        "20:00"
+      ],
+      "pattern": "alternate"
+    }
   }
 }

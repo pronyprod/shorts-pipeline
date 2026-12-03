@@ -156,7 +156,7 @@ Ball area is proportional to country area. The winner says the line.
 Left out on purpose: Italian guanto and patata, and Spanish mariquita, because of their slang meanings.
 
 ## Format rule and order for Ep026-Ep040 (owner, 1 Dec 2026)
-**Rule (owner):** at least 4 of every 5 episodes are classic Flag Family or Twins. A format whose episodes since 17 Nov
+**Rule (owner, 1 Dec; made stricter 3 Dec, see below):** at least 4 of every 5 episodes are classic Flag Family or Twins. A format whose episodes since 17 Nov
 average under 3,000 views at 48 h is PAUSED (no slot). The weekly review recomputes this (`ci/WEEKLY_REVIEW.md` §0).
 Classic is the base: it may run several times in a row (Ep001-008 were all classic and are the channel's best).
 
@@ -169,23 +169,31 @@ Evidence (Tracking, views at 48 h, avg % viewed; lifetime views from YouTube on 
 | Size duel | Ep011, Ep015, Ep019 | 4,353 | 2,881 (Ep015 3,442, Ep019 2,320) | 94.4 | PAUSED |
 | Words | Ep012, Ep016, Ep020 | 1,161 | 1,161 | 82.0 | PAUSED |
 
-Order (keeps the timely slot on numbers divisible by 5 and the series slots; timely and series rounds are classic or
-twins, so they count for the rule):
-- Ep026: Classic Flag Family: #38, #39, #40, #41 (verify each)
-- Ep027: Series Part 1, "The family reunion" (3 classic rounds, new pairs, then the mystery kid)
-- Ep028: Series Part 2 (reveal + 3 more classic rounds, new pairs)
-- Ep029: Twins (new pairs, verify) **(DONE: Ep029)**
-- Ep030: Timely (classic style)
-- Ep031: Classic Flag Family (new pairs)
-- Ep032: Classic Flag Family (new pairs)
-- Ep033: Twins (new pairs)
-- Ep034: Classic Flag Family (new pairs)
-- Ep035: Timely (classic style)
-- Ep036: Classic Flag Family (new pairs)
-- Ep037: Series Part 1, "Twins: can you tell them apart?" (new twin pairs, verify)
-- Ep038: Series Part 2 (reveal + 3 new twin pairs)
-- Ep039: Classic Flag Family (new pairs)
-- Ep040: Timely (classic style)
+**Stricter rule (owner, 3 Dec 2026, "full gas"): ONLY classic Flag Family and Twins.** Reverse quiz, size duel, words
+and 2-part series get no slot until the owner says otherwise. The timely slot (numbers divisible by 5) stays, always in
+classic style (a timely round inside a classic Flag Family episode). Country Flux now makes two a day, so the bank
+empties twice as fast: top it up (10 new pairs) whenever fewer than 8 ready pairs are left.
+
+Order Ep028-Ep045 (Twins about 1 in 3, never twice in a row):
+- Ep028: Classic Flag Family **(DONE: Ep028)**
+- Ep029: Twins **(DONE: Ep029)**
+- Ep030: Classic Flag Family (timely round)
+- Ep031: Classic Flag Family
+- Ep032: Twins
+- Ep033: Classic Flag Family
+- Ep034: Classic Flag Family
+- Ep035: Classic Flag Family (timely round)
+- Ep036: Twins
+- Ep037: Classic Flag Family
+- Ep038: Classic Flag Family
+- Ep039: Twins
+- Ep040: Classic Flag Family (timely round)
+- Ep041: Classic Flag Family
+- Ep042: Twins
+- Ep043: Classic Flag Family
+- Ep044: Classic Flag Family
+- Ep045: Classic Flag Family (timely round)
+(The 1 Dec order with series slots is replaced; Ep026 and Ep027 were classic.)
 Titles: "[This/Their kid] + a concrete visual verb + CAPS word + one emoji + Guess the flag/parents" is still the best
 pattern (Ep002, Ep007, Ep008); a title opening with a country can work too (Ep021 "Denmark's kid ADDED A BLUE STRIPE",
 17,891). Episode hashtags: the two best-known countries in the episode (as Ep001-011 did, e.g. #mali #guatemala), not the

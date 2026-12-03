@@ -33,7 +33,7 @@ Bank: `C:\Users\<user>\claude video\FLAG_PAIR_BANK.md`.
 
 ### Bank top-up (only when step 1 sends you here)
 Add 10 new items to the bank, in a new section "Auto-added YYYY-MM-DD", each marked **auto-added, not yet reviewed by owner**. Re-read the bank right before editing.
-- Follow the bank's rules: original pairs and jokes (none from Ep001's or GeoTurk's excluded lists, none already in the bank), no disputed pairs, verifiable facts, a clear payoff, nothing depressing. Follow the bank's format rule and order (`shared/FLAG_PAIR_BANK.md`, "Format rule and order", owner 1 Dec 2026): at least 4 of every 5 episodes are classic Flag Family or Twins, paused formats get no episode, and classic may follow classic.
+- Follow the bank's rules: original pairs and jokes (none from Ep001's or GeoTurk's excluded lists, none already in the bank), no disputed pairs, verifiable facts, a clear payoff, nothing depressing. Follow the bank's format rule and order (`shared/FLAG_PAIR_BANK.md`, "Format rule and order"; owner 3 Dec 2026: ONLY classic Flag Family and Twins, top-ups add only those two kinds): earlier rule: at least 4 of every 5 episodes are classic Flag Family or Twins, paused formats get no episode, and classic may follow classic.
 - Sub-formats: **twins** (near-identical flags), **reverse quiz**, **size duel**, **words in different languages** (with our own puns; never offensive or political mishearings).
 - Tag each item:
   - `ready`: fits a normal round or a format in `formats/`. Give it the same columns as its section in the bank.

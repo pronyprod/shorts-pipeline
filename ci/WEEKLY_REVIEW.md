@@ -15,8 +15,10 @@ Owner, 22 Nov 2026: more views, zero daily work. You run unattended on a Linux r
   `ci/slot-test.json`). Tracking's "views at 48 h" counts whole Analytics days, so it favours morning slots; compare slots
   with `views48hExact` (public view count ~48 h after the real publish time) and average % viewed.
 
-## 0. Country Flux format rule (owner, 1 Dec 2026)
-At least 4 of every 5 Country Flux episodes are classic Flag Family or Twins. Any other format whose episodes since
+## 0. Country Flux format rule (owner, 1 Dec 2026; stricter 3 Dec 2026)
+Since 3 Dec 2026 ONLY classic Flag Family and Twins are made (timely rounds in classic style); report classic vs twins
+(views at 48 h, average % viewed) and suggest the classic:twins ratio, but never add another format to the order.
+Earlier rule, kept for the record: at least 4 of every 5 Country Flux episodes are classic Flag Family or Twins. Any other format whose episodes since
 17 Nov 2026 average under 3,000 views at 48 h is PAUSED (no slot in the order). Recompute these averages every week,
 name the paused formats in WHAT_WORKS.md, and keep the order in `shared/FLAG_PAIR_BANK.md` within this rule; a paused
 format comes back for one test slot only when its last episode reached 3,000.
