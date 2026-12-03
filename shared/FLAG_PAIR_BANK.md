@@ -174,7 +174,7 @@ twins, so they count for the rule):
 - Ep026: Classic Flag Family: #38, #39, #40, #41 (verify each)
 - Ep027: Series Part 1, "The family reunion" (3 classic rounds, new pairs, then the mystery kid)
 - Ep028: Series Part 2 (reveal + 3 more classic rounds, new pairs)
-- Ep029: Twins (new pairs, verify)
+- Ep029: Twins (new pairs, verify) **(DONE: Ep029)**
 - Ep030: Timely (classic style)
 - Ep031: Classic Flag Family (new pairs)
 - Ep032: Classic Flag Family (new pairs)
@@ -242,3 +242,12 @@ Ep027 used #46-#49 (verified in stills), so 10 more items. Flags checked against
 | 59 | LV Latvia | PE Peru | idea: verify | n/a | n/a | n/a | needs verification, auto-added, not yet reviewed by owner |
 | 60 | Grandparents variant | n/a | Idea only | n/a | n/a | n/a | needs template (idea only) |
 | 61 | "My cousin" variant | n/a | Idea only | n/a | n/a | n/a | needs template (idea only) |
+
+## Ep029 twins (2026-12-03)
+Flags checked against `public/flags/4x3/` SVGs and stills. All **(DONE: Ep029)**.
+| # | Parents | Twin | What changed | Punchline |
+|---|---|---|---|---|
+| 62 | HN Honduras | SV El Salvador | Blue-white-blue, five stars become a coat of arms **(DONE: Ep029)** | "I swapped stars for a badge." |
+| 63 | HU Hungary | IR Iran | Red-white-green flipped to green-white-red, plus a red emblem **(DONE: Ep029)** | "I flipped and got a logo." |
+| 64 | CI Côte d'Ivoire | NE Niger | Vertical orange-white-green lies down, orange disc added **(DONE: Ep029)** | "I lay down and grew a dot." |
+| 65 | MD Moldova | AD Andorra | Blue-yellow-red, eagle arms become a quartered shield **(DONE: Ep029)** | "My eagle became a shield." |
