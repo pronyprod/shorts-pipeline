@@ -1,0 +1,44 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 3.37,
+    "words": 9
+  },
+  {
+    "id": "why",
+    "start": 3.67,
+    "end": 14.448,
+    "words": 28
+  },
+  {
+    "id": "twist",
+    "start": 14.748,
+    "end": 21.634,
+    "words": 16
+  },
+  {
+    "id": "fix",
+    "start": 21.934,
+    "end": 27.97,
+    "words": 13
+  },
+  {
+    "id": "tebak",
+    "start": 28.27,
+    "end": 31.88,
+    "words": 10
+  },
+  {
+    "id": "reveal",
+    "start": 32.18,
+    "end": 34.737,
+    "words": 4
+  },
+  {
+    "id": "question",
+    "start": 35.037,
+    "end": 37.516,
+    "words": 9
+  }
+]

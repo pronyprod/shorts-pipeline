@@ -124,6 +124,11 @@
       "gemini-3.1-flash-tts-preview": {
         "used": 4
       }
+    },
+    "2026-12-03": {
+      "gemini-3.1-flash-tts-preview": {
+        "used": 3
+      }
     }
   },
   "note": "Fakta's Gemini TTS requests per model per Pacific-time day (the other channels keep their own files)."

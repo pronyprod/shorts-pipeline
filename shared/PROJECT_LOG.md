@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-02 (Wednesday), Fakta Ep026
+Last updated: 2026-12-03 (Thursday), Fakta Ep027
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -943,3 +943,7 @@ AUTO-REWORD: PomProds Ep025 line 4: "Yet that dot is still over a hundred times 
 - **PomProds Ep025 (2026-12-03, part 2):** checks on the final MP4 (renders/WhatIf_Ep025.mp4): whisper 9/9, -14.11 LUFS, -1.68 dBTP, 53.57 s, no silence, joins OK, facts OK, h264 1080x1920 + aac, 0 decode errors, 9 frames checked by eye (distance counter counts up while line 1 is spoken; by design). Ready for 2026-12-04T07:30:00+07:00.
 - **PomProds Ep025 cloud delivery (2026-12-03):** queued for 2026-12-04T07:30:00+07:00; Queue PomProds row 31, Uploads row 83; video https://github.com/pronyprod/shorts-pipeline/releases/download/whatif-Ep025/WhatIf_Ep025.mp4
 - **CATCH-UP (2026-12-03 17:13 WIB):** FaktaMantra had nothing queued for 2026-12-04 (latest 2026-12-03, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
+- **Fakta Ep027 (2026-12-03):** Kenapa pipa wastafel melengkung: sumbat air menahan bau selokan, minimal 5 cm (2 inci), Kenapa (bank K3; no series story: series not enabled), 40.3 s, -13.8 LUFS (finalize -14.0), true peak -1.70 dBTP, 3 Gemini requests, ready for 2026-12-04T18:00:00+07:00.
+  File: fakta-video/renders/Fakta_Ep027.mp4, uploads/Ep027.txt.
+  Uncertain: no Indonesian (SNI) seal depth found, 5 cm is the international model-code minimum; voice was 37.5 s so the end question holds 2.8 s to reach 40 s.
+- **Fakta Unik Ep027 held as stock (2026-12-03):** made, checked and released, not queued yet (last queue row added 12-03 17:12 WIB; the next may go from 12-03 19:12 WIB (at least 2 h between any two rows)); the queue-later job queues it when the gap and the upload window allow (needed: it goes first); video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep027/Fakta_Ep027.mp4

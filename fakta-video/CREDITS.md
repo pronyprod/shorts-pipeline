@@ -48,6 +48,7 @@ Tracks from the **YouTube Audio Library**, downloaded on 30 Oct 2026 (320 kbps) 
 | Ep024 (`renders/Fakta_Ep024.mp4`, Sunda Kelapa) | The Curious Kitten | Aaron Kenny | Music: "The Curious Kitten" by Aaron Kenny (YouTube Audio Library) |
 | Ep025 (`renders/Fakta_Ep025.mp4`, titik balik Matahari) | Brain Trust | Wayne Jones | Music: "Brain Trust" by Wayne Jones (YouTube Audio Library) |
 | Ep026 (`renders/Fakta_Ep026.mp4`, Danau Toba vs Singapura) | Cooper Ave | The Westerlies | Music: "Cooper Ave" by The Westerlies (YouTube Audio Library) |
+| Ep027 (`renders/Fakta_Ep027.mp4`, pipa wastafel) | Dog Park | Silent Partner | Music: "Dog Park" by Silent Partner (YouTube Audio Library) |
 | Ep001 V1 / V2 (published files) | "Peta Pulse" (generated, retired) | channel | none needed |
 
 All tracks:
