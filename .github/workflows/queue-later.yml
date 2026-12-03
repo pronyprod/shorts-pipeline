@@ -37,6 +37,7 @@ jobs:
       HARD_UPLOADS_24H: ${{ vars.HARD_UPLOADS_24H || '4' }}
       QUEUE_GAP_H: ${{ vars.QUEUE_GAP_H || '2' }}
       DOUBLE_CHANNELS: ${{ vars.DOUBLE_CHANNELS || '' }}
+      PAUSED_CHANNELS: ${{ vars.PAUSED_CHANNELS || '' }}
       QUEUE_LATER: "true"
       TEST: "false"
       WHY: ${{ inputs.why }}

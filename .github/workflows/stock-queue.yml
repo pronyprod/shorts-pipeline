@@ -37,6 +37,7 @@ jobs:
       TEST: ${{ (github.event_name == 'workflow_dispatch' && inputs.test) && 'true' || 'false' }}
       MAX_UPLOADS_24H: ${{ vars.MAX_UPLOADS_24H || '4' }}
       DOUBLE_CHANNELS: ${{ vars.DOUBLE_CHANNELS || '' }}
+      PAUSED_CHANNELS: ${{ vars.PAUSED_CHANNELS || '' }}
     steps:
       - uses: actions/checkout@v4
         with:

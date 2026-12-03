@@ -56,6 +56,7 @@ jobs:
       HARD_UPLOADS_24H: ${{ vars.HARD_UPLOADS_24H || '4' }}
       QUEUE_GAP_H: ${{ vars.QUEUE_GAP_H || '2' }}
       DOUBLE_CHANNELS: ${{ vars.DOUBLE_CHANNELS || '' }}
+      PAUSED_CHANNELS: ${{ vars.PAUSED_CHANNELS || '' }}
       META_POSTING: ${{ vars.META_POSTING || 'off' }}
       STOCK: ${{ vars.STOCK || 'off' }}
       HEALTH_DRY: ${{ (github.event_name == 'workflow_dispatch' && inputs.dry) && 'true' || 'false' }}

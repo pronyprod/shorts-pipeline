@@ -28,7 +28,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } fr
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { CHANNELS, doubleActive, nextSlot, sheetGet, slotTimes } from "./sheet.mjs";
+import { CHANNELS, activeChannels, doubleActive, nextSlot, pausedChannels, sheetGet, slotTimes } from "./sheet.mjs";
 
 const repo = path.resolve(import.meta.dirname, "..");
 const env = process.env;
@@ -231,6 +231,9 @@ if (cmd === "plan") {
   const urg = urgency(queues, channel, runStart.toISOString());
   const late = { skip: env.GITHUB_EVENT_NAME === "schedule" && env.TEST !== "true" && urg.lateNight && !urg.needed,
     reason: `Late scheduled run (started after midnight WIB): this night's ${c.sheetName} episode is already queued (latest ${latestOf(queues, channel) || "none"}); the evening run makes the next one.` };
+  if (env.REDO && round === 1) decide(true, "redo", `Redo of ${env.REDO}.`);
+  if (pausedChannels().includes(channel) && env.TEST !== "true")
+    decide(false, "paused", `${c.sheetName} is paused (repository variable PAUSED_CHANNELS): no new episodes. Queued videos still go out.`);
   if (round === 1) {
     if (env.REDO) decide(true, "redo", `Redo of ${env.REDO}.`);
     if (existsSync(state)) decide(true, "resume", "An unfinished episode is in the state file: it is finished first.");
@@ -255,7 +258,7 @@ if (cmd === "plan") {
     if (emergencyOf(channel) >= 2) decide(false, "at-target", `${c.sheetName} already has ${level(channel)} days (queued + held) and ${emergencyOf(channel)} emergency episodes.`);
     // stock first (owner 27 Nov 2026): emergency episodes only once EVERY channel has its 3 days, so Claude's usage
     // and the run time go to the channels that are still short
-    const short = Object.keys(CHANNELS).filter((k) => level(k) < TARGET_DAYS);
+    const short = activeChannels().filter((k) => level(k) < TARGET_DAYS);
     if (short.length) decide(false, "stock-first", `${c.sheetName} is at its target; emergency episodes wait until every channel has ${TARGET_DAYS} days (short: ${short.map((k) => `${CHANNELS[k].sheetName} ${level(k)}`).join(", ")}).`);
     wantEmergency = true;
   }

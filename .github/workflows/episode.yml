@@ -70,6 +70,7 @@ jobs:
       QUEUE_GAP_H: ${{ vars.QUEUE_GAP_H || '2' }}
       NEW_FORMATS: ${{ vars.NEW_FORMATS || 'off' }}
       DOUBLE_CHANNELS: ${{ vars.DOUBLE_CHANNELS || '' }}
+      PAUSED_CHANNELS: ${{ vars.PAUSED_CHANNELS || '' }}
     steps:
       - uses: actions/checkout@v4
         with:

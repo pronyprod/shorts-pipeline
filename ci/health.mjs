@@ -22,7 +22,7 @@
 // Environment: GOOGLE_SA_JSON, SHEET_ID, GH_TOKEN, GITHUB_REPOSITORY (+ GITHUB_RUN_ID for links).
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { CHANNELS, sheetGet } from "./sheet.mjs";
+import { CHANNELS, activeChannels, pausedChannels, sheetGet } from "./sheet.mjs";
 import { activeLimit } from "./claude-limit.mjs";
 
 const repo = path.resolve(import.meta.dirname, "..");
@@ -57,7 +57,8 @@ const gh = async (method, url, body) => {
 const coverage = async () => {
   const held = existsSync(path.join(repo, "ci/stock/held.json")) ? JSON.parse(readFileSync(path.join(repo, "ci/stock/held.json"), "utf8")).filter((h) => !h.test) : [];
   const res = {};
-  for (const [k, c] of Object.entries(CHANNELS)) {
+  // paused channels (PAUSED_CHANNELS) are left out: no alerts, no catch-up, no emergency (owner 3 Dec 2026)
+  for (const [k, c] of Object.entries(CHANNELS).filter(([k]) => activeChannels().includes(k))) {
     const rows = (await sheetGet(`'${c.queueTab}'!A3:E`)).filter((r) => /^Ep\d{3}$/.test(r[0] ?? "") && /^\d{4}-\d{2}-\d{2}T/.test(r[4] ?? ""));
     const days = new Set(rows.map((r) => r[4].slice(0, 10)));
     const latest = [...days].sort().pop() ?? "";
@@ -102,6 +103,7 @@ if (cmd === "check") {
   const cov = await coverage();
   const alerts = [];
   say(`## Health check ${today} (WIB)`);
+  if (pausedChannels().length) say(`- paused (no new episodes): ${pausedChannels().map((k) => NAME[k]).join(", ")}`);
   for (const [k, c] of Object.entries(cov)) {
     const look = [-3, -2, -1, 0, 1, 2].map((d) => addDays(today, d));
     const line = look.map((d) => `${d.slice(5)} ${c.days.has(d) ? "ok" : d > today ? (d === addDays(today, 1) && coveredTomorrow(c) ? "held" : "--") : "MISSING"}`).join(" | ");
@@ -173,7 +175,7 @@ if (cmd === "check") {
     process.exit(0);
   }
   // order: the channel with the earliest missing day first (Country Flux first on ties)
-  const order = Object.keys(CHANNELS).sort((a, b) => (cov[a].latest || "").localeCompare(cov[b].latest || ""));
+  const order = Object.keys(cov).sort((a, b) => (cov[a].latest || "").localeCompare(cov[b].latest || ""));
   for (const k of order) {
     const c = cov[k];
     if (coveredTomorrow(c)) continue;
@@ -220,7 +222,7 @@ if (cmd === "check") {
   const h = wibHour(now);
   const held = readArr(path.join(repo, "ci", "stock", "held.json"));
   let emerg = readArr(EMERG);
-  for (const k of Object.keys(NAME)) {
+  for (const k of Object.keys(cov)) {
     const deadline = k === "fakta" ? 12 : 15;
     const tomorrow = addDays(today, 1);
     if (h < deadline || cov[k].days.has(tomorrow) || held.some((x) => x.channel === k && !x.test && (!x.notBefore || Date.parse(x.notBefore) <= Date.parse(`${tomorrow}T06:00:00+07:00`)))) continue;

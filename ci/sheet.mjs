@@ -33,6 +33,12 @@ export const CHANNELS = {
   whatif: { project: "whatif-video", queueTab: "Queue PomProds", sheetName: "PomProds", time: "07:30", file: (ep) => `WhatIf_${ep}.mp4` },
   fakta: { project: "fakta-video", queueTab: "Queue Fakta", sheetName: "Fakta Unik", time: "18:00", time2: "12:00", file: (ep) => `Fakta_${ep}.mp4` },
 };
+// Paused channels (owner 3 Dec 2026: PomProds paused, full gas on Country Flux and FaktaMantra): the repository
+// variable PAUSED_CHANNELS (e.g. "whatif") stops NEW production for a channel: no episode runs (test runs and redos
+// still work), no catch-ups, no stock, no emergency episodes, no health alerts. Its queued videos, held stock, comments,
+// Reels and tracking go on as before. Undo: empty the variable.
+export const pausedChannels = (env = process.env) => String(env.PAUSED_CHANNELS ?? "").split(/[\s,]+/).filter((k) => CHANNELS[k]);
+export const activeChannels = (env = process.env) => Object.keys(CHANNELS).filter((k) => !pausedChannels(env).includes(k));
 const TEST_QUEUE = "Queue Test";
 const TEST_UPLOADS = "Uploads Test";
 const QUEUE_HEADER = ["Episode", "Title", "Description", "Video URL", "Publish at", "Added"];
@@ -66,15 +72,18 @@ export const publishAtFor = (queueDates, runStart, time) => {
 };
 
 // Second daily video (owner, 22 Nov 2026): a channel listed in the repository variable DOUBLE_CHANNELS gets two slots a
-// day (its usual time + time2: Country Flux 18:00, PomProds 18:00, Fakta 12:00), but only once EVERY channel's queue
-// reaches 3 days ahead. `queues` = live Publish at strings per channel; D = today's date (WIB).
+// day (its usual time + time2, or the 'double' slots of ci/slot-test.json), but only once its own queue is 3 days and
+// every other active channel's 2 days ahead. `queues` = live Publish at strings per channel; D = today (WIB).
 export const doubleActive = (channel, publishAtsByChannel, D, env = process.env) => {
   const list = String(env.DOUBLE_CHANNELS ?? "").split(/[\s,]+/).filter(Boolean);
   if (!list.includes(channel) || !CHANNELS[channel].time2) return false;
   const day = (s) => String(s ?? "").slice(0, 10);
-  return Object.values(publishAtsByChannel).every((arr) => {
+  // paused channels make nothing, so they never hold the others back (owner 3 Dec 2026)
+  const paused = pausedChannels(env);
+  // (owner 3 Dec 2026, "full gas") the channel itself needs 3 days queued ahead, every other active channel 2
+  return Object.entries(publishAtsByChannel).filter(([k]) => !paused.includes(k)).every(([k, arr]) => {
     const latest = arr.map(day).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort().pop();
-    return latest && (Date.parse(latest) - Date.parse(D)) / 86400000 >= 3;
+    return latest && (Date.parse(latest) - Date.parse(D)) / 86400000 >= (k === channel ? 3 : 2);
   });
 };
 // Posting-time test (owner, 1 Dec 2026): ci/slot-test.json gives each channel two slots for a 2-week test. A day's
@@ -97,11 +106,20 @@ export const slotFor = (channel, day, cfg = slotTest()) => {
   return i % 2 === 0 ? t.slots[0] : t.slots[1]; // 7 is odd: each weekday flips between the weeks
 };
 // the slot times of a day (a function of the WIB date)
+// With a second daily video (owner 3 Dec 2026) the posting-time test goes on: the channel's "double" list in
+// ci/slot-test.json gives the day's two slots ("test" = that day's test slot), e.g. Country Flux both test slots every
+// day (07:30 + 17:30), Fakta 12:00 + its test slot. Without a "double" list: the usual time + time2.
 export const slotTimes = (channel, double) => {
   const c = CHANNELS[channel];
   const base = double && c.time2 ? [c.time, c.time2].sort() : [c.time];
+  const cfg = slotTest();
   return (day) => {
-    const s = double ? null : slotFor(channel, day);
+    const s = slotFor(channel, day, cfg);
+    if (double) {
+      const list = cfg?.channels?.[channel]?.double;
+      if (s && Array.isArray(list) && list.length) return [...new Set(list.map((x) => (x === "test" ? s : x)))].sort();
+      return base;
+    }
     return s ? [s] : base;
   };
 };
