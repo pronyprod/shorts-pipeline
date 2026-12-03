@@ -947,3 +947,4 @@ AUTO-REWORD: PomProds Ep025 line 4: "Yet that dot is still over a hundred times 
   File: fakta-video/renders/Fakta_Ep027.mp4, uploads/Ep027.txt.
   Uncertain: no Indonesian (SNI) seal depth found, 5 cm is the international model-code minimum; voice was 37.5 s so the end question holds 2.8 s to reach 40 s.
 - **Fakta Unik Ep027 held as stock (2026-12-03):** made, checked and released, not queued yet (last queue row added 12-03 17:12 WIB; the next may go from 12-03 19:12 WIB (at least 2 h between any two rows)); the queue-later job queues it when the gap and the upload window allow (needed: it goes first); video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep027/Fakta_Ep027.mp4
+- **Fakta Unik Ep027 queued from held stock (2026-12-03):** queued for 2026-12-04T18:00:00+07:00; Queue Fakta row 31, Uploads row 84; nothing was queued for tomorrow; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep027/Fakta_Ep027.mp4
