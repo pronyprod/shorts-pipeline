@@ -1,0 +1,23 @@
+{
+  "narrator": {
+    "engine": "gemini",
+    "voice": "Puck",
+    "models": [
+      "gemini-3.8-flash-tts"
+    ],
+    "tempo": 1,
+    "innerPauseCap": 0.45,
+    "requests": 2
+  },
+  "durations": [
+    6.37,
+    6.03,
+    5.75,
+    5.51,
+    7.5,
+    5.29,
+    6.31,
+    3.42,
+    4.11
+  ]
+}

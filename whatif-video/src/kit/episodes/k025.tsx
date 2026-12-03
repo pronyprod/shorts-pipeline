@@ -64,7 +64,7 @@ export const k025: KitEp = {
   style: "B",
   base: { episode: ep025, voices },
   beats: [
-    { line: 0, place: "desert", shot: "medium", env: "night", pom: { expr: "shocked", pose: "armsUp" } },
+    { line: 0, place: "desert", shot: "wide", env: "night", pom: { expr: "shocked", pose: "armsUp" } },
     { line: 1, place: "desert", shot: "wide", env: "night", pom: { expr: "neutral", pose: "pointUp" } },
     { line: 2, place: "desert", shot: "wide", env: "night", pom: { expr: "amazed", pose: "pointUp" } },
     { line: 3, place: "desert", shot: "medium", env: "night", pom: { expr: "amazed", pose: "idle" } },

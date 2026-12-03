@@ -11,9 +11,10 @@ export const FACTS = {
   sizeKmLow: { value: 600, note: "Preliminary diameter estimate, low end: 600 km. UNCERTAIN: it depends on distance, brightness and an assumed reflectivity; infrared data are still needed.", source: "Sky at Night Magazine, 30 Oct 2026; Nature World News, 2 Nov 2026" },
   sizeKmHigh: { value: 1500, note: "Preliminary diameter estimate, high end: 1,500 km. UNCERTAIN (see above).", source: "Sky at Night Magazine, 30 Oct 2026; Nature World News, 2 Nov 2026" },
   plutoKm: { value: 2377, note: "Pluto's mean diameter is 2,377 km ('nearly twenty-four hundred').", source: "NASA Pluto fact sheet (mean radius 1,188.3 km)" },
-  fullMoonLux: { value: 0.3, note: "A bright full Moon gives at most about 0.3 lux; direct sunlight on Earth is about 100,000 lux or more. Used for 'over a hundred times brighter than a full Moon' (computed ratio is about 150 or more, using the most generous Moon value).", source: "Wikipedia 'Orders of magnitude (illuminance)' (full moon 0.05-0.3 lux, direct sunlight 100,000 lux); NOAA/NASA sunlight figures" },
+  fullMoonLux: { value: 0.3, note: "A bright full Moon gives at most about 0.3 lux; direct sunlight on Earth is about 100,000 lux or more. Used for 'over one hundred times brighter than a full Moon' (computed ratio is about 150 or more, using the most generous Moon value).", source: "Wikipedia 'Orders of magnitude (illuminance)' (full moon 0.05-0.3 lux, direct sunlight 100,000 lux); NOAA/NASA sunlight figures" },
   sunLux: { value: 100000, note: "Direct sunlight at Earth, lower end of the usual 100,000-130,000 lux range.", source: "Wikipedia 'Sunlight' / 'Lux' illuminance table" },
   found: { value: 13, note: "Matthew Holman (Harvard & Smithsonian) found the object on 13 Oct 2026 by running Rubin Observatory data through a search code that links detections of moving objects across billions of observations. It lies near the crowded Milky Way, where millions of stars hide faint movers.", source: "Sky at Night Magazine, 30 Oct 2026; Nature World News, 2 Nov 2026" },
+  ceresKm: { value: 940, note: "Ceres, the dwarf planet in the asteroid belt, has a mean diameter of about 940 km (939.4 km). Shown only as a size comparison ball.", source: "NASA Solar System Exploration, Ceres facts (diameter 939.4 km)" },
   many: { value: 1, note: "Reporting says there could be many more such worlds.", source: "Sky at Night Magazine headline, 30 Oct 2026" },
 } as const;
 
@@ -25,7 +26,7 @@ export const lightHours = (FACTS.distAu.value * FACTS.lightMinPerAu.value) / 360
 export const dimFactor = FACTS.distAu.value ** 2;
 export const moonTimes = FACTS.sunLux.value / dimFactor / FACTS.fullMoonLux.value;
 
-const KNOTS: [number, number][] = [[0.1, 1], [1.8, FACTS.distAu.value]];
+const KNOTS: [number, number][] = [[0.1, 1], [0.85, FACTS.distAu.value]];
 export const auAt = (t: number) => {
   if (t <= KNOTS[0][0]) return KNOTS[0][1];
   if (t >= KNOTS[1][0]) return KNOTS[1][1];
@@ -62,7 +63,7 @@ export const ep025: Episode = {
     { t: 0, to: 1, say: "You step onto a possible new dwarf planet, forty-six times farther from the Sun than home.", text: "You step onto a possible new dwarf planet, 46 times farther from the Sun than home.", keys: ["possible new dwarf planet", "46 times farther"] },
     { t: 1, to: CLIMAX_T, say: "Sunlight takes over six hours to get here. Call home, and the answer takes nearly thirteen.", text: "Sunlight takes over six hours to get here. Call home, and the answer takes nearly 13.", keys: ["over six hours", "nearly 13"], pause: 0.3 },
     { t: CLIMAX_T, to: 3, say: "The Sun is a tiny, sharp dot, about two thousand times dimmer than at home.", text: "The Sun is a tiny, sharp dot, about 2,000 times dimmer than at home.", keys: ["tiny, sharp dot", "2,000 times dimmer"], beat: "climax", pause: 0.35 },
-    { t: 3, to: 4, say: "Yet that dot is still over a hundred times brighter than our full Moon.", text: "Yet that dot is still over 100 times brighter than our full Moon.", keys: ["over 100 times brighter"], pause: 0.3 },
+    { t: 3, to: 4, say: "Yet that dot is still over one hundred times brighter than our full Moon.", text: "Yet that dot is still over 100 times brighter than our full Moon.", keys: ["over 100 times brighter"], pause: 0.3 },
     { t: 4, to: TWIST_T, say: "Your world may be six hundred to fifteen hundred kilometres wide. Pluto is nearly twenty-four hundred.", text: "Your world may be 600 to 1,500 kilometres wide. Pluto is nearly 2,400.", keys: ["600 to 1,500 kilometres", "nearly 2,400"], pause: 0.3 },
     { t: TWIST_T, to: 6, say: "And astronomers only found it this October, hidden among millions of stars.", text: "And astronomers only found it this October, hidden among millions of stars.", keys: ["this October", "millions of stars"], beat: "twist", pause: 0.4 },
     { t: 6, to: 7, say: "A search code sifted billions of detections, until one slow dot stood out.", text: "A search code sifted billions of detections, until one slow dot stood out.", keys: ["billions of detections", "one slow dot"], pause: 0.3 },
@@ -83,12 +84,12 @@ if (typeof process !== "undefined" && process.argv?.[1]?.endsWith("ep025.ts")) {
   check(lightHours > 6 && lightHours < 7, `sunlight takes ${lightHours.toFixed(2)} h ("over six hours")`);
   check(2 * lightHours > 12 && 2 * lightHours < 13, `call + answer ${(2 * lightHours).toFixed(2)} h ("nearly thirteen")`);
   check(dimFactor > 2000 && dimFactor < 2200, `${dimFactor} times dimmer ("about two thousand"; counter says 1 in 2,100)`);
-  check(moonTimes > 100, `sunlight there is ${moonTimes.toFixed(0)}x a full Moon at its brightest ("over a hundred")`);
+  check(moonTimes > 100, `sunlight there is ${moonTimes.toFixed(0)}x a full Moon at its brightest ("over one hundred")`);
   check(FACTS.sizeKmHigh.value < FACTS.plutoKm.value, "even the high estimate is smaller than Pluto");
   check(FACTS.plutoKm.value > 2300 && FACTS.plutoKm.value < 2400, `Pluto ${FACTS.plutoKm.value} km ("nearly twenty-four hundred")`);
   let last = -1, rising = true;
   for (let t = 0; t < CLIMAX_T; t += 0.01) { const h = auAt(t); if (h < last - 1e-6) rising = false; last = h; }
-  check(rising && Math.abs(auAt(1.8) - 46) < 1e-6, "AU counter only climbs and ends at 46");
+  check(rising && Math.abs(auAt(0.85) - 46) < 1e-6, "AU counter only climbs and ends at 46");
   for (const l of ep025.lines) for (const k of l.keys ?? []) check(l.text.toLowerCase().includes(k.toLowerCase()), `key "${k}" is in its line`);
   for (const l of ep025.lines) check(!/you see/i.test(l.say), "no 'You see'");
   for (const [name, f] of Object.entries(FACTS)) check(!!f.source, `${name} has a source`);
