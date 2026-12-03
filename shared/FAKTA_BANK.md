@@ -112,10 +112,13 @@ science/astronomy (Ep008, Ep010, Ep015, Ep020, Ep025) and language (Ep005, Ep014
 - Sources below are where to START: the episode run verifies every fact in its own sources and drops what fails.
   Myth and horror items need sources for the REAL facts in them (place, building, date) and for "this is the legend".
 
-**Order for Ep028-Ep040** (timely slots Ep030/035/040 decided at make time):
-Ep028 sejarah S7 · Ep029 vs dunia D1 · Ep030 timely · Ep031 mitos M4 · Ep032 vs dunia D10 · Ep033 kasus K1 ·
-Ep034 sejarah S16 · Ep035 timely · Ep036 horor H1 · Ep037 vs dunia D13 · Ep038 Kenapa flag (Polandia: bendera terbalik, a
-follow-up to the Monaco winner) · Ep039 sejarah S14 · Ep040 timely. After Ep040: keep the same mix (about 4 in 10
+**Order for Ep029-Ep040** (Ep028 was V18, made on 3 Dec before this order went live; timely slots Ep030/035/040
+decided at make time):
+Ep029 sejarah S7 · Ep030 timely · Ep031 vs dunia D1 · Ep032 mitos M4 · Ep033 vs dunia D10 · Ep034 kasus K1 ·
+Ep035 timely · Ep036 sejarah S16 · Ep037 horor H1 · Ep038 vs dunia D13 · Ep039 Kenapa flag (Polandia: bendera terbalik,
+a follow-up to the Monaco winner) · Ep040 timely; then sejarah S14 first.
+While FAKTA_SCENES is off (old style), live episodes take the next topic in this order that suits a map/infographic
+episode (vs dunia, Kenapa flag, geography) and leave the story topics for the scene library. After Ep040: keep the same mix (about 4 in 10
 sejarah/kasus/mitos/horor stories, 3 in 10 vs dunia, the rest Kenapa-flag, geography and timely).
 
 ### Sejarah: history stories (S1-S20)
