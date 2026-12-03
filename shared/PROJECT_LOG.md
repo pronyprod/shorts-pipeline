@@ -546,6 +546,10 @@ AUTO-REWORD: Countryballs Ep020 punch2: "Italy: zucchini's mom." -> "Italy: moth
 - **Countryballs Ep027 (2026-12-01):** classic Flag Family, CL→CZ, IT→NG, ML→BO, LT→GA (bank #48, #47, #46, #49; the bank was topped up first, #52-#61 added), music Sand Castle, no series story (newFormats off), not a timely slot.
   File: countryballs-video/renders/Ep027.mp4, 20.2 s, -14.0 LUFS (true peak -1.23 dBTP); ready for 2026-12-04T17:30:00+07:00. Checks run by Claude on the final MP4: whisper 7/7, no silence over 1 s, 0 decode errors, 4 round frames reviewed.
   Uncertain: the IT→NG punchline was reworded before release from "My red turned green." to "I swapped red for green." because the first wording gave a true-peak overshoot (+0.2 to +0.7 dBTP) in every round order; Bolivia's flag in the pack carries the coat of arms (the civil flag has none).
+- **Countryballs Ep028 (2026-12-03):** classic Flag Family, CO→AM, RU→BG, EG→IQ, RU→RS (bank #54, #55, #52, #53), music At The Fair, no series story (newFormats off), not a timely slot; ready for 2026-12-05T07:30:00+07:00.
+  File: countryballs-video/renders/Ep028.mp4, 20.3 s, -14.0 LUFS (ffmpeg -13.86, true peak -1.25 dBTP); whisper 7/7 (punch3 needed 2 retries).
+  Nothing uncertain.
+
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
 - Formats #2 and #3: pending the ID scan.
@@ -948,3 +952,4 @@ AUTO-REWORD: PomProds Ep025 line 4: "Yet that dot is still over a hundred times 
   Uncertain: no Indonesian (SNI) seal depth found, 5 cm is the international model-code minimum; voice was 37.5 s so the end question holds 2.8 s to reach 40 s.
 - **Fakta Unik Ep027 held as stock (2026-12-03):** made, checked and released, not queued yet (last queue row added 12-03 17:12 WIB; the next may go from 12-03 19:12 WIB (at least 2 h between any two rows)); the queue-later job queues it when the gap and the upload window allow (needed: it goes first); video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep027/Fakta_Ep027.mp4
 - **Fakta Unik Ep027 queued from held stock (2026-12-03):** queued for 2026-12-04T18:00:00+07:00; Queue Fakta row 31, Uploads row 84; nothing was queued for tomorrow; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep027/Fakta_Ep027.mp4
+- **Countryballs Ep028 cloud delivery (2026-12-03):** queued for 2026-12-05T07:30:00+07:00; Queue Countryballs row 31, Uploads row 85; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep028/Ep028.mp4

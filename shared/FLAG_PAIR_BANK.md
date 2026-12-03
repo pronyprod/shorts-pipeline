@@ -232,10 +232,10 @@ Only #38 was unused, so Ep026 needed new pairs. Sources for flags: flag-icons SV
 Ep027 used #46-#49 (verified in stills), so 10 more items. Flags checked against `public/flags/4x3/` SVGs; sources for flag descriptions: Wikipedia flag pages.
 | # | Parents | Child | What changed (verified in SVG) | Punchline | Parents | Child | Tag |
 |---|---|---|---|---|---|---|---|
-| 52 | EG Egypt | IQ Iraq | Red-white-black, golden eagle becomes green Arabic writing | "I swapped my eagle for writing." | shocked | proud | ready, auto-added, not yet reviewed by owner |
-| 53 | RU Russia | RS Serbia | White-blue-red becomes red-blue-white, plus a crest | "I flipped and got a crest." | squint | smug | ready, auto-added, not yet reviewed by owner |
-| 54 | CO Colombia | AM Armenia | Yellow-blue-red (2:1:1) becomes red-blue-orange in equal thirds | "My yellow turned red." | confused | innocent | ready, auto-added, not yet reviewed by owner |
-| 55 | RU Russia | BG Bulgaria | White-blue-red becomes white-green-red | "I swapped blue for green." | disappointed | defiant | ready, auto-added, not yet reviewed by owner |
+| 52 | EG Egypt | IQ Iraq | Red-white-black, golden eagle becomes green Arabic writing | "I swapped my eagle for writing." | shocked | proud | ready **(DONE: Ep028)**, auto-added, not yet reviewed by owner |
+| 53 | RU Russia | RS Serbia | White-blue-red becomes red-blue-white, plus a crest | "I flipped and got a crest." | squint | smug | ready **(DONE: Ep028)**, auto-added, not yet reviewed by owner |
+| 54 | CO Colombia | AM Armenia | Yellow-blue-red (2:1:1) becomes red-blue-orange in equal thirds | "My yellow turned red." | confused | innocent | ready **(DONE: Ep028)**, auto-added, not yet reviewed by owner |
+| 55 | RU Russia | BG Bulgaria | White-blue-red becomes white-green-red | "I swapped blue for green." | disappointed | defiant | ready **(DONE: Ep028)**, auto-added, not yet reviewed by owner |
 | 56 | IR Iran | TJ Tajikistan | idea: verify stripe colours and emblem | n/a | n/a | n/a | needs verification, auto-added, not yet reviewed by owner |
 | 57 | EE Estonia | SL Sierra Leone | idea: verify | n/a | n/a | n/a | needs verification, auto-added, not yet reviewed by owner |
 | 58 | FR France | LU Luxembourg | idea: vertical to horizontal, blue lighter (verify) | n/a | n/a | n/a | needs verification, auto-added, not yet reviewed by owner |
