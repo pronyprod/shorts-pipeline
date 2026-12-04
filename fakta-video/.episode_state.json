@@ -1,0 +1,15 @@
+{
+  "episode": "Ep029",
+  "topic": "Pulau Papua hampir sebesar Turki (geography, bank D1, test brief)",
+  "step": 3,
+  "status": "check-needed",
+  "reason": "voice: the run's 4-request Gemini cap was used up on a stale cache (old Borobudur Ep029 take restored under data/tts/ep029); no usable take for the Papua script",
+  "publishAt": "2026-12-06T18:00:00+07:00",
+  "note": "Done and checked: facts (scripts/facts-ep029.mjs, 785.753 vs 783.562 km2, map-shape ratio 1.005), src/data/newguinea.json + shapeOf('NGI') in src/scenes/scenes.tsx, src/episodes/ep029-script.ts (8 lines, all 6 parts, ~72 words). NOT done: voice and everything after. Resume: FIRST run `rm -rf data/tts/ep029` (the voice cache is keyed by episode id, not text, and restores the old Borobudur take: that burned all 4 requests of the previous run), then `node scripts/gemini-voice.mts --ep=ep029 --max-requests=4`, make-voice --own --tts, make-captions, write src/episodes/Ep029.tsx (plan: MapZoomScene NGI from space [hook] > PaperScene village [context] > MapZoomScene pins Indonesia/Papua Nugini [owners] > SplitScene vertical NGI vs TUR with overlayAt [measure, shapes to scale] > FaceScene NGI smug [tebak] > NumbersScene bars 785.753 vs 783.562 [reveal] > MapZoomScene pin Papua [today]; icons every 2-3 s; hideCaptions where labels repeat words), register in Root.tsx, render:ep029 in package.json, USED[29] in music.ts, CREDITS.md, scene-check, story-check, render, checks, uploads/Ep029.txt, episodes/Ep029.md.",
+  "cloudStop": {
+    "fixMark": "657b687523d6e1c79b822eb1143e45832610429d",
+    "retried": false,
+    "date": "2026-12-04",
+    "reason": "voice: 4-request Gemini cap used up on a stale voice cache (old Borobudur Ep029 take restored in data/tts/ep029); script, facts and shape are ready, resume note in the state file says to delete data/tts/ep029 first"
+  }
+}

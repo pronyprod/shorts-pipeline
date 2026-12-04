@@ -17,6 +17,7 @@ import { C, FONT, SHADOW, W, fmt } from "../theme";
 import countriesJson from "../data/countries.json";
 import indonesiaJson from "../data/indonesia.json";
 import usa48Json from "../data/usa48.json";
+import newGuineaJson from "../data/newguinea.json";
 import { Grade, Layer, Shot, clamp01, lerp, ramp, useShot, type Enter, type Move } from "./shot";
 
 type Common = { from: number; to: number; enter?: Enter; move?: Move; first?: boolean };
@@ -27,6 +28,7 @@ const INDONESIA = indonesiaJson as unknown as Feat;
 export const shapeOf = (iso: string): Feat => {
   if (iso === "IDN") return INDONESIA;
   if (iso === "USA48") return usa48Json as unknown as Feat; // the 48 contiguous states (cleaner for width comparisons)
+  if (iso === "NGI") return newGuineaJson as unknown as Feat; // island of New Guinea (Indonesian Papua + PNG mainland; scripts/facts-ep029.mjs)
   const f = COUNTRIES.find((c) => c.properties?.iso === iso);
   if (!f) throw new Error(`country ${iso} not in countries.json`);
   return f;
