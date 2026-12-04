@@ -107,6 +107,13 @@ jobs:
       - name: 8. STATUS.md (one phone-readable page; saved only when something changed)
         if: always() && env.JOB == 'auto'
         run: node ci/health.mjs status || echo "::warning::status page failed"
+      - name: 9. Heartbeat ping (optional; only when the secret HEALTHCHECKS_URL exists)
+        # (owner 4 Dec 2026) a free healthchecks.io check emails the owner when THIS job stops running at all (GitHub
+        # dropping the schedule), the one failure nothing inside GitHub can report. No secret = this step does nothing.
+        if: always() && env.JOB == 'auto' && env.HEALTH_DRY != 'true'
+        env:
+          HC: ${{ secrets.HEALTHCHECKS_URL }}
+        run: if [ -n "$HC" ]; then curl -fsS -m 10 --retry 3 -o /dev/null "$HC" || echo "::warning::heartbeat ping failed"; else echo "no HEALTHCHECKS_URL secret: skipped"; fi
       - name: Commit the log and the stock files
         if: always() && env.HEALTH_DRY != 'true'
         run: |
