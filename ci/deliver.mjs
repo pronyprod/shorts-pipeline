@@ -72,6 +72,15 @@ if (!existsSync(RESULT)) {
   process.exit(1);
 }
 result = JSON.parse(readFileSync(RESULT, "utf8"));
+// (owner 4 Dec 2026, "no more errors") a stop caused only by the Gemini quota or the per-run request cap is not an
+// episode problem: the next run (after the reset) continues from the state file. It becomes "waiting-quota" (green,
+// never counted as a stop by ci/stop-retry.mjs, so it can never park the episode).
+if (result.status === "check-needed" && /\b(quota|429|RESOURCE_EXHAUSTED|request cap|requests? cap|cap reached|cap\b[^.;]{0,40}\bused up)\b/i.test(String(result.reason ?? ""))) {
+  result.status = "waiting-quota";
+  result.reason = `Gemini quota or per-run request cap (the next run continues): ${result.reason}`;
+  writeFileSync(RESULT, `${JSON.stringify(result, null, 2)}\n`);
+  logLine(`WAITING FOR QUOTA: ${c.sheetName} ${result.episode ?? ""} cloud run${test ? " (TEST)" : ""}: ${String(result.reason).slice(0, 200)} (${today}, ${runUrl})`);
+}
 if (result.status !== "ready") {
   // Claude already wrote its own log line (CHECK NEEDED or waiting for quota) and kept its state file.
   summary(`${c.sheetName}: nothing to deliver. Status **${result.status}**${result.reason ? `: ${result.reason}` : ""}`);
