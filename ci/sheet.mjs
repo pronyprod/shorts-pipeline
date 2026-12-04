@@ -37,7 +37,10 @@ export const CHANNELS = {
 // variable PAUSED_CHANNELS (e.g. "whatif") stops NEW production for a channel: no episode runs (test runs and redos
 // still work), no catch-ups, no stock, no emergency episodes, no health alerts. Its queued videos, held stock, comments,
 // Reels and tracking go on as before. Undo: empty the variable.
-export const pausedChannels = (env = process.env) => String(env.PAUSED_CHANNELS ?? "").split(/[\s,]+/).filter((k) => CHANNELS[k]);
+// An entry may end by itself: "fakta@2026-12-05T15:10:00+07:00" pauses FaktaMantra until that time (owner 4 Dec 2026:
+// skip one night so the Gemini quota goes to the test episodes); after it the entry is ignored.
+export const pausedChannels = (env = process.env, now = Date.now()) => String(env.PAUSED_CHANNELS ?? "").split(/[\s,]+/)
+  .map((e) => e.split("@")).filter(([k, until]) => CHANNELS[k] && (!until || !(Date.parse(until) <= now))).map(([k]) => k);
 export const activeChannels = (env = process.env) => Object.keys(CHANNELS).filter((k) => !pausedChannels(env).includes(k));
 const TEST_QUEUE = "Queue Test";
 const TEST_UPLOADS = "Uploads Test";

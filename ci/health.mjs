@@ -226,6 +226,13 @@ if (cmd === "check") {
     const deadline = k === "fakta" ? 12 : 15;
     const tomorrow = addDays(today, 1);
     if (h < deadline || cov[k].days.has(tomorrow) || held.some((x) => x.channel === k && !x.test && (!x.notBefore || Date.parse(x.notBefore) <= Date.parse(`${tomorrow}T06:00:00+07:00`)))) continue;
+    // (owner 4 Dec 2026) a catch-up run started less than 4 h ago is still making tomorrow's episode: no evergreen yet
+    const cu = path.join(repo, "ci", "stock", "catchup.json");
+    const lastCu = existsSync(cu) ? JSON.parse(readFileSync(cu, "utf8"))[k] : null;
+    if (lastCu && now.getTime() - Date.parse(lastCu) < 4 * 3600000) {
+      say(`emergency: ${NAME[k]} has nothing for ${tomorrow} yet, but its catch-up run started at ${lastCu}; waiting for it`);
+      continue;
+    }
     const e = emerg.find((x) => x.channel === k);
     if (!e) {
       say(`emergency: ${NAME[k]} has nothing for ${tomorrow} and no emergency episode left`);
