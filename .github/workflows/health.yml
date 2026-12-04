@@ -113,7 +113,9 @@ jobs:
         if: always() && env.JOB == 'auto' && env.HEALTH_DRY != 'true'
         env:
           HC: ${{ secrets.HEALTHCHECKS_URL }}
-        run: if [ -n "$HC" ]; then curl -fsS -m 10 --retry 3 -o /dev/null "$HC" || echo "::warning::heartbeat ping failed"; else echo "no HEALTHCHECKS_URL secret: skipped"; fi
+        run: |
+          if [ -n "$HC" ]; then curl -fsS -m 10 --retry 3 -o /dev/null "$HC" || echo "::warning::heartbeat ping failed"
+          else echo "no HEALTHCHECKS_URL secret, skipped"; fi
       - name: Commit the log and the stock files
         if: always() && env.HEALTH_DRY != 'true'
         run: |
