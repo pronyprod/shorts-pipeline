@@ -241,6 +241,10 @@ jobs:
       - name: Claude makes the episode
         id: claude1
         if: env.GO == 'true' && steps.pending.outputs.skip != 'true' && steps.retry.outputs.skip != 'true'
+        # (owner 4 Dec 2026, honest run colours) a Claude stop does not turn the run red by itself: the Deliver step
+        # decides (green for a Claude usage limit, "CLAUDE LIMIT"; red for anything unexpected, "CHECK NEEDED").
+        # The later steps look at steps.claude1.outcome, which still says "failure".
+        continue-on-error: true
         uses: anthropics/claude-code-action@v1
         env:
           GEMINI_API_KEY: ${{ env.CHANNEL != 'countryballs' && secrets.GEMINI_API_KEY || '' }}
@@ -313,6 +317,7 @@ jobs:
       - name: Claude finishes the episode (checks after the workflow's render)
         id: claude2
         if: env.GO == 'true' && steps.render.outputs.rendered == 'true'
+        continue-on-error: true # see claude1: the Deliver step decides the colour
         uses: anthropics/claude-code-action@v1
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

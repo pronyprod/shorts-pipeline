@@ -64,7 +64,8 @@ if (!existsSync(RESULT)) {
     if (!test) writeFileSync(LIMIT_FILE, `${JSON.stringify({ at: new Date().toISOString(), resetAt: err.resetAt ?? resetAt(err.text), text: String(err.text).slice(0, 200), channel, run: runUrl }, null, 2)}\n`);
     logLine(`CLAUDE LIMIT: ${c.sheetName} cloud run${test ? " (TEST)" : ""} stopped before making the episode: Claude usage/rate limit ("${err.text.slice(0, 160)}"). Not an episode problem, nothing to fix; the next run makes it (${today}, ${runUrl})`);
     summary(`**CLAUDE LIMIT** ${c.sheetName}: ${err.text}. Nothing to fix; the next run makes the episode.`);
-    process.exit(1);
+    // (owner 4 Dec 2026, honest run colours) a planned stop: the run ends green with this summary line
+    process.exit(0);
   }
   logLine(`CHECK NEEDED: ${c.sheetName} cloud run${test ? " (TEST)" : ""} ended without a result file${err ? ` (Claude: "${err.text.slice(0, 160)}")` : ""} (${today}, ${runUrl})`);
   summary(`**CHECK NEEDED** ${c.sheetName}: the Claude step ended without ci-out/result.json${err ? `: ${err.text}` : ". Open the run log."}`);
@@ -74,7 +75,8 @@ result = JSON.parse(readFileSync(RESULT, "utf8"));
 if (result.status !== "ready") {
   // Claude already wrote its own log line (CHECK NEEDED or waiting for quota) and kept its state file.
   summary(`${c.sheetName}: nothing to deliver. Status **${result.status}**${result.reason ? `: ${result.reason}` : ""}`);
-  process.exit(result.status === "waiting-quota" ? 0 : 1);
+  // planned stops end green (owner 4 Dec 2026): waiting for the Gemini quota, a Claude usage limit
+  process.exit(result.status === "waiting-quota" || result.status === "claude-limit" || isLimit(result.reason) ? 0 : 1);
 }
 
 const episode = result.episode;

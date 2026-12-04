@@ -45,6 +45,8 @@ jobs:
           printf '{ "test": %s, "date": "%s" }\n' "$TEST" "$(date +%F)" > ci-out/context.json
 
       - name: Claude reviews and leans the banks
+        id: claude
+        continue-on-error: true # the next step decides the colour (owner 4 Dec 2026)
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -57,7 +59,22 @@ jobs:
             --allowedTools Bash,Read,Edit,Write,Glob,Grep
             --max-turns 120
 
+      - name: Why did Claude stop? (only when the Claude step failed; green for a usage limit)
+        id: why
+        if: steps.claude.outcome == 'failure'
+        run: |
+          node ci/claude-error.mjs "${{ steps.claude.outputs.execution_file }}" --failed || true
+          # (owner 4 Dec 2026, honest run colours) a Claude usage limit is a planned stop: green with a summary line;
+          # any other Claude error stays red
+          if [ "$(node -p 'require("./ci-out/claude-error.json").kind' 2>/dev/null)" = limit ]; then
+            echo "**CLAUDE LIMIT:** no weekly review this time (the banks stay as they are); start the workflow by hand after the reset, or it runs next Sunday." >> "$GITHUB_STEP_SUMMARY"
+            echo "limit=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error title=Claude step failed::$(node -p 'require("./ci-out/claude-error.json").text' 2>/dev/null)"; exit 1
+          fi
+
       - name: Only the allowed files changed?
+        if: steps.why.outputs.limit != 'true'
         run: |
           git status --short
           bad=$(git status --porcelain | awk '{print $2}' | grep -vE '^(shared/WHAT_WORKS\.md|shared/(FLAG_PAIR|WHATIF|FAKTA)_BANK\.md|shared/PROJECT_LOG\.md|ci-out/.*)$' || true)

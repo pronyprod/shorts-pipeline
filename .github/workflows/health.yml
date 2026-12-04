@@ -93,7 +93,7 @@ jobs:
         run: |
           if [ "$HEALTH_DRY" = true ]; then node ci/youtube.mjs snap48 --dry-run || true; node ci/slot-test.mjs decide --dry-run || true
           else node ci/youtube.mjs snap48 || echo "::warning::snap48 failed"; node ci/slot-test.mjs decide || echo "::warning::slot decide failed"; fi
-      - name: 6. Morning check (once a day from 06:30 WIB; red + issue on a problem)
+      - name: 6. Morning check (once a day from 06:30 WIB; red + issue only for a NEW problem that needs the owner)
         id: check
         if: env.JOB == 'auto' || env.JOB == 'check'
         run: if [ "$JOB" = check ]; then node ci/health.mjs check; else node ci/health.mjs check --once; fi

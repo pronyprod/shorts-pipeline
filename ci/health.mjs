@@ -89,6 +89,25 @@ const needDay = () => (wibHour(now) < 6 ? today : addDays(today, 1));
 const coveredTomorrow = (c) => c.days.has(needDay()) || (c.heldReady > 0 && c.latest >= addDays(needDay(), -1));
 const waitingForFix = (st) => st?.cloudStop?.retried === true;
 
+// (owner 4 Dec 2026, honest run colours) problems that need the OWNER (the "Health alert" issue/email) vs. problems
+// the pipeline handles itself (catch-up, emergency episode, stock refill: a summary line only, the run stays green).
+// Each owner problem has a key; a key already reported (health-state.json "reported") is not reported again.
+const ownerProblems = (cov, log) => {
+  const list = [];
+  const emerg = readArr(EMERG);
+  const h = wibHour(now);
+  for (const [k, c] of Object.entries(cov)) {
+    for (const d of [-3, -2, -1, 0].map((n) => addDays(today, n)).filter((d) => !c.days.has(d)))
+      list.push({ key: `missed:${k}:${d}`, text: `${NAME[k]} had NO video on ${d}`, past: true });
+    if (waitingForFix(c.state))
+      list.push({ key: `fix:${k}:${c.state.episode}`, text: `${NAME[k]} ${c.state.episode} stopped twice and waits for a fix: ${String(c.state.cloudStop.reason ?? "").slice(0, 160)}` });
+    if (!coveredTomorrow(c) && h >= (k === "fakta" ? 12 : 15) && !emerg.some((e) => e.channel === k))
+      list.push({ key: `empty:${k}:${needDay()}`, text: `${NAME[k]} has nothing for ${needDay()} and no emergency episode left` });
+  }
+  const missingUp = log.filter((l) => l.includes("UPLOAD MISSING") && [addDays(today, -1), today].some((d) => l.includes(d.slice(5)) || l.includes(new Date(`${d}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short" }))));
+  if (missingUp.length >= 2) list.push({ key: `zapier:${today}`, text: `${missingUp.length} queued videos were not uploaded by Zapier (re-queued automatically; check Zapier)`, past: true });
+  return list;
+};
 const activeRuns = async () => {
   let n = 0;
   for (const s of ["in_progress", "queued", "waiting", "pending", "requested"]) n += (await gh("GET", `/actions/workflows/episode.yml/runs?status=${s}&per_page=1`)).total_count ?? 0;
@@ -101,23 +120,20 @@ if (cmd === "check") {
     process.exit(0);
   }
   const cov = await coverage();
-  const alerts = [];
+  const alerts = []; // handled automatically: summary lines only
   say(`## Health check ${today} (WIB)`);
   if (pausedChannels().length) say(`- paused (no new episodes): ${pausedChannels().map((k) => NAME[k]).join(", ")}`);
   for (const [k, c] of Object.entries(cov)) {
     const look = [-3, -2, -1, 0, 1, 2].map((d) => addDays(today, d));
     const line = look.map((d) => `${d.slice(5)} ${c.days.has(d) ? "ok" : d > today ? (d === addDays(today, 1) && coveredTomorrow(c) ? "held" : "--") : "MISSING"}`).join(" | ");
     say(`- **${NAME[k]}**: ${line}; held ${c.heldN}${c.state ? `; unfinished ${c.state.episode} (${c.state.status ?? `step ${c.state.step}`})` : ""}`);
-    const missed = look.filter((d) => d <= today && !c.days.has(d));
-    if (missed.length) alerts.push(`${NAME[k]} had NO video on ${missed.join(", ")}`);
-    if (!coveredTomorrow(c)) alerts.push(`${NAME[k]} has nothing for ${needDay()} yet`);
-    if (stockDays(c) < 2) alerts.push(`${NAME[k]} stock is ${stockDays(c)} day(s) (below 2)`);
-    if (waitingForFix(c.state)) alerts.push(`${NAME[k]} ${c.state.episode} stopped twice and waits for a fix: ${String(c.state.cloudStop.reason ?? "").slice(0, 160)}`);
+    if (!coveredTomorrow(c)) alerts.push(`${NAME[k]} has nothing for ${needDay()} yet (catch-up / emergency episode on it)`);
+    if (stockDays(c) < 2) alerts.push(`${NAME[k]} stock is ${stockDays(c)} day(s) (below 2; the next runs refill it)`);
   }
   say(`- **Stock:** ${Object.entries(cov).map(([k, c]) => `${NAME[k]} ${stockDays(c)} days`).join(", ")}; emergency episodes: ${Object.keys(NAME).map((k) => `${NAME[k]} ${readArr(EMERG).filter((e) => e.channel === k).length}`).join(", ")}`);
-  if (emergencyUsedToday()) alerts.push("an emergency episode was used today (see the log)");
+  if (emergencyUsedToday()) alerts.push("an emergency episode was used today (see the log); the next runs refill the emergency stock");
   const missingUp = readFileSync(path.join(repo, "shared", "PROJECT_LOG.md"), "utf8").split("\n").filter((l) => l.includes("UPLOAD MISSING") && [addDays(today, -1), today].some((d) => l.includes(d.slice(5)) || l.includes(new Date(`${d}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short" }))));
-  if (missingUp.length) alerts.push(`${missingUp.length} queued video(s) were not uploaded by Zapier and were re-queued (check Zapier if it repeats)`);
+  if (missingUp.length === 1) alerts.push("1 queued video was not uploaded by Zapier and was re-queued automatically");
   // Country Flux's second daily video is off (owner 27 Nov 2026); re-enable it only after all three channels held
   // 3 days of stock for 7 days in a row without a throttle. Counted once a day here; never re-enabled automatically.
   {
@@ -139,21 +155,30 @@ if (cmd === "check") {
   const warn = log.filter((l) => /REELS WARNING/.test(l) && recent.some((d) => l.includes(d)));
   for (const w of warn) say(`- ${w.slice(0, 220)}`);
   if (env.HEALTH_DRY !== "true") saveH({ lastCheck: today });
-  if (!alerts.length) {
-    say(`\nAll channels covered; no missed day in the last 3 days.`);
-    summary();
-    process.exit(0);
-  }
-  say(`\n### ALERT\n${alerts.map((a) => `- ${a}`).join("\n")}`);
+  // (owner 4 Dec 2026) the run is red only for a NEW problem that needs the owner (and then the issue/email says it);
+  // problems the pipeline handles itself, and owner problems already reported, end green with a summary line.
+  const owner = ownerProblems(cov, log);
+  const reported = hstate().reported ?? {};
+  const fresh = owner.filter((o) => !reported[o.key]);
+  if (alerts.length) say(`\n### Handled automatically (no action needed)\n${alerts.map((a) => `- ${a}`).join("\n")}`);
+  if (owner.length) say(`\n### Needs the owner\n${owner.map((o) => `- ${o.text}${reported[o.key] ? ` (already reported ${reported[o.key]})` : " (NEW)"}`).join("\n")}`);
+  if (!alerts.length && !owner.length) say(`\nAll channels covered; no missed day in the last 3 days.`);
+  else if (!fresh.length) say(`\n**Result: OK** (${owner.length ? "owner problems were already reported in the Health alert issue" : "nothing needs the owner"}).`);
   summary();
+  if (!fresh.length) process.exit(0);
   if (env.HEALTH_DRY !== "true") {
-    appendFileSync(path.join(repo, "shared", "PROJECT_LOG.md"), `- **HEALTH ALERT (${today}):** ${alerts.join("; ")}.\n`);
-    // one open issue, updated with a comment each day (GitHub emails the owner on both)
+    appendFileSync(path.join(repo, "shared", "PROJECT_LOG.md"), `- **HEALTH ALERT (${today}):** ${fresh.map((o) => o.text).join("; ")}.\n`);
+    // one open issue, updated with a comment for each NEW owner problem (GitHub emails the owner on both)
     const body = `${out.join("\n")}\n\nRun: ${env.GITHUB_SERVER_URL ?? "https://github.com"}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID ?? ""}`;
     const open = (await gh("GET", "/issues?state=open&labels=health&per_page=5")).filter((i) => !i.pull_request);
     if (open.length) await gh("POST", `/issues/${open[0].number}/comments`, { body });
-    else await gh("POST", "/issues", { title: `Health alert: ${alerts[0]}`, body, labels: ["health"] });
+    else await gh("POST", "/issues", { title: `Health alert: ${fresh[0].text}`, body, labels: ["health"] });
+    // keys of the last 10 days only
+    const keep = Object.fromEntries(Object.entries(reported).filter(([, d]) => d >= addDays(today, -10)));
+    for (const o of fresh) keep[o.key] = today;
+    saveH({ reported: keep });
   }
+  console.log(`::error title=Needs the owner::${fresh.map((o) => o.text).join("; ").slice(0, 300)}`);
   process.exit(1);
 } else if (cmd === "catchup") {
   const cov = await coverage();
@@ -255,12 +280,15 @@ if (cmd === "check") {
   const open = (await gh("GET", "/issues?state=open&labels=health&per_page=5")).filter((i) => !i.pull_request);
   if (!open.length) process.exit(0);
   const cov = await coverage();
-  const left = Object.entries(cov).filter(([, c]) => !coveredTomorrow(c)).map(([k]) => `${NAME[k]} has nothing for ${needDay()}`);
+  const left = [
+    ...Object.entries(cov).filter(([, c]) => !coveredTomorrow(c)).map(([k]) => `${NAME[k]} has nothing for ${needDay()}`),
+    ...ownerProblems(cov, readFileSync(path.join(repo, "shared", "PROJECT_LOG.md"), "utf8").split("\n")).filter((o) => !o.past && !o.key.startsWith("empty:")).map((o) => o.text),
+  ];
   const stock = Object.entries(cov).map(([k, c]) => `${NAME[k]} ${stockDays(c)} days`).join(", ");
   const issue = open[0];
   if (!left.length) {
     if (env.HEALTH_DRY !== "true") {
-      await gh("POST", `/issues/${issue.number}/comments`, { body: `Auto-repair succeeded: every channel is covered again (stock: ${stock}). Closing.` });
+      await gh("POST", `/issues/${issue.number}/comments`, { body: `Auto-repair succeeded: every channel is covered again and nothing waits for a fix (stock: ${stock}). Closing.` });
       await gh("PATCH", `/issues/${issue.number}`, { state: "closed" });
     }
     say(`resolve: issue #${issue.number} closed (auto-repair succeeded; stock ${stock})`);

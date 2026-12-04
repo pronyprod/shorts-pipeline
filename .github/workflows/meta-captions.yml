@@ -47,7 +47,9 @@ jobs:
           echo "n=$N" >> "$GITHUB_OUTPUT"
           echo "Episodes to caption: $N ($(node -p 'require("./ci-out/caption-todo.json").map(t=>t.channel+" "+t.episode).join(", ")'))" >> "$GITHUB_STEP_SUMMARY"
       - name: Claude writes the captions
+        id: claude
         if: steps.todo.outputs.n != '0'
+        continue-on-error: true # the next step decides the colour (owner 4 Dec 2026)
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -62,9 +64,18 @@ jobs:
             --permission-mode default
             --allowedTools Bash,Read,Write,Glob,Grep,WebSearch,WebFetch
             --max-turns 80
-      - name: Why did Claude stop? (only when the Claude step failed)
-        if: always() && steps.todo.outputs.n != '0' && failure()
-        run: node ci/claude-error.mjs || true
+      - name: Why did Claude stop? (only when the Claude step failed; green for a usage limit)
+        if: always() && steps.todo.outputs.n != '0' && steps.claude.outcome == 'failure'
+        run: |
+          node ci/claude-error.mjs "${{ steps.claude.outputs.execution_file }}" --failed || true
+          # (owner 4 Dec 2026, honest run colours) a Claude usage limit is a planned stop: green with a summary line;
+          # any other Claude error stays red
+          if [ "$(node -p 'require("./ci-out/claude-error.json").kind' 2>/dev/null)" = limit ]; then
+            echo "**CLAUDE LIMIT:** no new captions this time; the plain captions are used and the next run writes new ones." >> "$GITHUB_STEP_SUMMARY"
+            echo "limit=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error title=Claude step failed::$(node -p 'require("./ci-out/claude-error.json").text' 2>/dev/null)"; exit 1
+          fi
       - name: Check the captions (a broken variant is removed; the plain caption is used instead)
         if: always() && steps.todo.outputs.n != '0'
         run: |
