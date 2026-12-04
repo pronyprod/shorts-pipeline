@@ -56,7 +56,9 @@ if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith
       if (!git(["worktree", "add", "-q", "--detach", dir, "FETCH_HEAD"]).ok) throw new Error("worktree add failed");
       for (const u of updates) writeFileSync(path.join(dir, u.rel), `${JSON.stringify(u.merged, null, 2)}\n`);
       git(["add", ...updates.map((u) => u.rel)], dir);
-      const c = git(["commit", "-q", "-m", `quota: Gemini requests of test run ${env.GITHUB_RUN_ID ?? "(local)"} counted on main`], dir);
+      // a cloud job that never set a git identity (voice-ab.yml, 4 Dec 2026: "Author identity unknown") still commits
+      const who = env.GITHUB_ACTIONS === "true" ? ["-c", "user.name=github-actions[bot]", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com"] : [];
+      const c = git([...who, "commit", "-q", "-m", `quota: Gemini requests of run ${env.GITHUB_RUN_ID ?? "(local)"} counted on main`], dir);
       if (!c.ok) throw new Error(`commit failed: ${c.err.slice(0, 160)}`);
       const p = git(["push", "-q", REMOTE, "HEAD:refs/heads/main"], dir);
       if (p.ok) { console.log(`quota-sync: main updated (${updates.map((u) => u.rel).join(", ")})`); process.exit(0); }
