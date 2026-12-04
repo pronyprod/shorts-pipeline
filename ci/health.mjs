@@ -345,6 +345,48 @@ if (cmd === "check") {
   log(`TEST STARTED (${today} ${new Date(now.getTime() + WIB).toISOString().slice(11, 16)} WIB)`, `test "${t.id}" (${NAME[t.channel] ?? t.channel}) started from the test queue (ci/stock/test-queue.json), start ${queue[0].starts} of 3; it leaves the queue when its test release exists.`);
   say(`test queue: started "${t.id}" (${NAME[t.channel] ?? t.channel}), start ${queue[0].starts}; ${queue.length} in the queue`);
   summary();
+} else if (cmd === "status") {
+  // (owner 4 Dec 2026, "no more errors") STATUS.md at the repository root: one phone-readable page with what is
+  // ready per channel, the test queue, test videos, Gemini requests left today and anything that needs the owner.
+  // Written by every health run, but saved only when something in it changed (no hourly commit noise).
+  const file = path.join(repo, "STATUS.md");
+  const cov = await coverage();
+  const queued = (c) => [...c.days].filter((d) => d > today).sort();
+  const lines = [];
+  lines.push("## Channels");
+  for (const k of Object.keys(NAME)) {
+    const c = cov[k];
+    if (!c) { lines.push(`- **${NAME[k]}**: paused (no new episodes)`); continue; }
+    const q = queued(c);
+    lines.push(`- **${NAME[k]}**: ${coveredTomorrow(c) ? "tomorrow covered" : `NOTHING for ${needDay()} yet (catch-up on it)`}; queued ${q.length ? `up to ${q.at(-1)}` : "none"}, held ${c.heldN}, ${stockDays(c)} day(s) of stock, ${readArr(EMERG).filter((e) => e.channel === k).length} emergency episode(s)${c.state ? `; unfinished ${c.state.episode}` : ""}`);
+  }
+  const pday = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(now);
+  const days = (proj) => { const f = path.join(repo, proj, ".tts-quota.json"); return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")).days?.[pday] ?? {} : {}; };
+  const all = ["fakta-video", "whatif-video", "my-video"].map(days);
+  const models = [...new Set(all.flatMap((d) => Object.keys(d)))];
+  lines.push("", "## Gemini voice (free: 10 requests per model per day, resets 15:00 WIB)");
+  lines.push(models.length ? models.map((m) => `- ${m}: ${Math.max(0, 10 - all.reduce((a, d) => a + (d[m]?.used ?? 0), 0))} of 10 left`).join("\n") : "- nothing used yet today");
+  lines.push("", "## Test episodes");
+  const tq = readArr(path.join(repo, "ci", "stock", "test-queue.json"));
+  lines.push(tq.length ? tq.map((t, i) => `- ${i + 1}. ${t.id} (${NAME[t.channel] ?? t.channel}): ${t.startedAt ? `running since ${t.startedAt.slice(0, 16)} UTC (start ${t.starts} of 3)` : t.notBefore && Date.parse(t.notBefore) > now.getTime() ? `waits until ${t.notBefore}` : "next when the quota and live episodes allow"}`).join("\n") : "- queue empty");
+  const rels = (await gh("GET", "/releases?per_page=30")).filter((r) => r.tag_name?.startsWith("test-") && now.getTime() - Date.parse(r.created_at) < 7 * 86400000);
+  for (const r of rels.slice(0, 5)) {
+    const mp4s = (r.assets ?? []).filter((a) => a.name.endsWith(".mp4"));
+    const mp4 = mp4s.find((a) => !a.name.includes("reels")) ?? mp4s[0];
+    lines.push(`- video ${r.tag_name}: ${mp4?.browser_download_url ?? r.html_url}`);
+  }
+  const issues = (await gh("GET", "/issues?state=open&labels=health&per_page=5")).filter((i) => !i.pull_request);
+  lines.push("", "## Needs you", issues.length ? issues.map((i) => `- ${i.title}: ${i.html_url}`).join("\n") : "- nothing");
+  const body = lines.join("\n");
+  const old = existsSync(file) ? readFileSync(file, "utf8") : "";
+  if (old.split("\n").slice(4).join("\n").trim() === body.trim()) say("status: unchanged");
+  else {
+    const stamp = `${new Date(now.getTime() + WIB).toISOString().slice(0, 16).replace("T", " ")} WIB`;
+    const text = `# Pipeline status\n\nLast change seen ${stamp} (written by the hourly health job; nothing to do here unless "Needs you" lists something).\n\n${body}\n`;
+    if (env.HEALTH_DRY === "true") console.log(text);
+    else writeFileSync(file, text);
+    say("status: STATUS.md updated");
+  }
 } else if (cmd === "resolve") {
   const open = (await gh("GET", "/issues?state=open&labels=health&per_page=5")).filter((i) => !i.pull_request);
   if (!open.length) process.exit(0);
@@ -370,6 +412,6 @@ if (cmd === "check") {
   }
   summary();
 } else {
-  console.error("usage: node ci/health.mjs check [--once] | catchup | tests | reels | emergency | resolve");
+  console.error("usage: node ci/health.mjs check [--once] | catchup | tests | status | reels | emergency | resolve");
   process.exit(1);
 }

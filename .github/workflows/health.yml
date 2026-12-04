@@ -104,10 +104,13 @@ jobs:
       - name: 7. Close the alert issue when auto-repair worked
         if: always() && env.JOB == 'auto'
         run: node ci/health.mjs resolve || true
+      - name: 8. STATUS.md (one phone-readable page; saved only when something changed)
+        if: always() && env.JOB == 'auto'
+        run: node ci/health.mjs status || echo "::warning::status page failed"
       - name: Commit the log and the stock files
         if: always() && env.HEALTH_DRY != 'true'
         run: |
-          git add shared/PROJECT_LOG.md ci/stock/ ci/slot-test.json 2>/dev/null || true
+          git add shared/PROJECT_LOG.md ci/stock/ ci/slot-test.json STATUS.md 2>/dev/null || true
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
