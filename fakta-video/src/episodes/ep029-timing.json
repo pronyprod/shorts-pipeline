@@ -1,0 +1,50 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 5.725,
+    "words": 13
+  },
+  {
+    "id": "context",
+    "start": 6.225,
+    "end": 12.204,
+    "words": 12
+  },
+  {
+    "id": "build",
+    "start": 12.804,
+    "end": 18.24,
+    "words": 12
+  },
+  {
+    "id": "danger",
+    "start": 18.64,
+    "end": 23.766,
+    "words": 10
+  },
+  {
+    "id": "tebak",
+    "start": 24.466,
+    "end": 27.519,
+    "words": 10
+  },
+  {
+    "id": "reveal",
+    "start": 28.319,
+    "end": 31.463,
+    "words": 7
+  },
+  {
+    "id": "today",
+    "start": 32.063,
+    "end": 35.279,
+    "words": 7
+  },
+  {
+    "id": "question",
+    "start": 35.879,
+    "end": 38.33,
+    "words": 9
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "episode": "Ep029",
+  "topic": "Kapal relief Borobudur: Samudra Raksa Jakarta-Ghana (sejarah S7, test brief)",
+  "step": 3,
+  "status": "check-needed",
+  "reason": "story-check pacing: line 5 (tebak) 3.28 wps and line 8 (question) 3.67 wps (limit 3.0); the run's cap of 4 Gemini requests was used up (take, line-8 retry, one SAFETY block, final take), so no re-take was possible",
+  "publishAt": "2026-12-06T18:00:00+07:00",
+  "note": "Everything else is done and passes: script, Ep029.tsx (7 scenes, 6 looks, scene-check ok), story-check fails ONLY on those 2 pacing lines, 9 stills checked by eye. Resume: re-take the whole block with 1 request after changing the two lines so they read slower, e.g. tebak 'Tebak dulu di komentar... berapa bulan mereka di tengah laut?' and question 'Pernah ke Borobudur... ceritakan di komentar ya!' (dots = short pause; also update at('question','Tulis') in Ep029.tsx to 'ceritakan'). Do NOT use styles with 'savouring/stretching' (that take returned SAFETY). Delete data/tts/ep029/raw and lines first (the cache is keyed by episode id, not text). Then make-voice, make-captions, story-check, render, all mandatory checks. Pick the music track in src/music.ts USED[29] after the render (pickTrack(29) result).",
+  "cloudStop": {
+    "fixMark": "657b687523d6e1c79b822eb1143e45832610429d",
+    "retried": false,
+    "date": "2026-12-04",
+    "reason": "story-check voice pacing: tebak line 3.28 wps and question line 3.67 wps (limit 3.0); the 4-request Gemini cap of the run was used up (incl. one SAFETY block), so no re-take. Script, scenes (scene-check ok) and stills are done; resume note is in the state file."
+  }
+}
