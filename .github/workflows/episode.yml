@@ -205,7 +205,9 @@ jobs:
           key: nm-extras-${{ env.PROJECT }}-${{ hashFiles(format('{0}/package-lock.json', env.PROJECT)) }}-v1
 
       - name: Restore work in progress (voice takes, renders of an unfinished episode)
-        if: env.GO == 'true'
+        # never for a test run (owner 4 Dec 2026): every test is a new episode; test run 47299855687 (Papua vs Turki)
+        # restored the failed Ep029 test's voice cache (same episode number) and spent its 4 Gemini requests on it
+        if: env.GO == 'true' && env.TEST != 'true'
         uses: actions/cache/restore@v4
         with:
           path: |
