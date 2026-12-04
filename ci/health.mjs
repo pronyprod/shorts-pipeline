@@ -276,6 +276,75 @@ if (cmd === "check") {
   }
   if (!out.length) say("emergency: not needed");
   summary();
+} else if (cmd === "tests") {
+  // (owner 4 Dec 2026) test queue in the cloud, no laptop timers: ci/stock/test-queue.json holds the test episodes to
+  // make, in order: [{ "id", "channel", "brief", "notBefore" (ISO time), "minQuota" (Gemini requests needed, default 4) }].
+  // One test is started per health run, only when: its time has come, no episode run is going or waiting, every
+  // active channel has tomorrow covered (live episodes always come first), and enough Gemini quota is left today
+  // (one ledger: test runs add their requests to main's counters, ci/quota-sync.mjs).
+  // A started test stays in the queue (startedAt) until its test release exists; a started test whose run ended
+  // without a release (Claude limit, a stop, a cancelled run) is started again, at most 3 starts in all.
+  const file = path.join(repo, "ci", "stock", "test-queue.json");
+  let queue = readArr(file);
+  if (!queue.length) process.exit(0);
+  const save = () => writeFileSync(file, `${JSON.stringify(queue, null, 2)}\n`);
+  const log = (title, rest) => env.HEALTH_DRY !== "true" && appendFileSync(path.join(repo, "shared", "PROJECT_LOG.md"), `- **${title}:** ${rest}\n`);
+  const busy = (await activeRuns()) > 0;
+  if (queue[0].startedAt) {
+    const s = queue[0];
+    const rel = (await gh("GET", "/releases?per_page=20")).find((r) => r.tag_name?.startsWith(`test-${s.channel}-`) && Date.parse(r.created_at) > Date.parse(s.startedAt));
+    if (rel) {
+      say(`test queue: "${s.id}" is done: ${rel.html_url}`);
+      log(`TEST DONE (${today})`, `test "${s.id}" made ${rel.tag_name}: ${rel.html_url}`);
+      queue = queue.slice(1);
+      if (env.HEALTH_DRY !== "true") save();
+      if (!queue.length) { summary(); process.exit(0); }
+    } else if (busy || now.getTime() - Date.parse(s.startedAt) < 20 * 60000) {
+      say(`test queue: "${s.id}" is running (started ${s.startedAt})`);
+      summary();
+      process.exit(0);
+    } else {
+      const tries = s.starts ?? 1;
+      say(`test queue: "${s.id}" ended without a test release (start ${tries} of 3)`);
+      if (tries >= 3) {
+        log(`TEST GAVE UP (${today})`, `test "${s.id}" ended without a video 3 times; removed from the queue (see its runs)`);
+        queue = queue.slice(1);
+      } else delete queue[0].startedAt;
+      if (env.HEALTH_DRY !== "true") save();
+      if (!queue.length) { summary(); process.exit(0); }
+    }
+  }
+  const t = queue[0];
+  const waitFor = (why) => {
+    say(`test queue: "${t.id}" (${NAME[t.channel] ?? t.channel}) waits: ${why}; ${queue.length} in the queue`);
+    summary();
+    process.exit(0);
+  };
+  if (t.notBefore && Date.parse(t.notBefore) > now.getTime()) waitFor(`not before ${t.notBefore}`);
+  if (busy) waitFor("an episode run is going or waiting");
+  const cov = await coverage();
+  const open = Object.entries(cov).filter(([, c]) => !coveredTomorrow(c)).map(([k]) => NAME[k]);
+  if (open.length) waitFor(`live episodes first (${open.join(", ")} has nothing for ${needDay()} yet)`);
+  const lim = activeLimit(now.getTime());
+  if (lim) waitFor("the last run hit a Claude usage limit");
+  if (GEMINI.has(t.channel)) {
+    // today's Gemini requests (Pacific day), counted like gemini-voice.mts: per model, summed over every channel's
+    // counter file; the busiest model of this channel's own file decides
+    const pday = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(now);
+    const days = (proj) => { const f = path.join(repo, proj, ".tts-quota.json"); return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")).days?.[pday] ?? {} : {}; };
+    const own = days(CHANNELS[t.channel].project);
+    const all = ["fakta-video", "whatif-video", "my-video"].map(days);
+    const used = Math.max(0, ...Object.keys(own).map((m) => all.reduce((a, d) => a + (d[m]?.used ?? 0), 0)));
+    const need = t.minQuota ?? 4;
+    if (10 - used < need) waitFor(`Gemini quota: ${10 - used} of 10 left today, the test needs ${need} (resets 15:00 WIB)`);
+  }
+  if (env.HEALTH_DRY === "true") waitFor("dry run (would start it now)");
+  await gh("POST", "/actions/workflows/episode.yml/dispatches", { ref: "main", inputs: { channel: t.channel, test: true, brief: t.brief } });
+  queue[0] = { ...t, startedAt: now.toISOString(), starts: (t.starts ?? 0) + 1 };
+  save();
+  log(`TEST STARTED (${today} ${new Date(now.getTime() + WIB).toISOString().slice(11, 16)} WIB)`, `test "${t.id}" (${NAME[t.channel] ?? t.channel}) started from the test queue (ci/stock/test-queue.json), start ${queue[0].starts} of 3; it leaves the queue when its test release exists.`);
+  say(`test queue: started "${t.id}" (${NAME[t.channel] ?? t.channel}), start ${queue[0].starts}; ${queue.length} in the queue`);
+  summary();
 } else if (cmd === "resolve") {
   const open = (await gh("GET", "/issues?state=open&labels=health&per_page=5")).filter((i) => !i.pull_request);
   if (!open.length) process.exit(0);
@@ -301,6 +370,6 @@ if (cmd === "check") {
   }
   summary();
 } else {
-  console.error("usage: node ci/health.mjs check [--once] | catchup | reels | emergency | resolve");
+  console.error("usage: node ci/health.mjs check [--once] | catchup | tests | reels | emergency | resolve");
   process.exit(1);
 }

@@ -17,6 +17,7 @@ on:
     - cron: "37 * * * *"
     - cron: "11 23 * * *" # extra morning trigger (06:11 WIB)
     - cron: "53 7 * * *" # extra afternoon trigger (14:53 WIB)
+    - cron: "7 8 * * *" # 15:07 WIB, right after the Gemini reset: the test queue (owner 4 Dec 2026)
   workflow_dispatch:
     inputs:
       job:
@@ -69,6 +70,9 @@ jobs:
       - name: 1. Catch-up (start the episode run of a channel with nothing for tomorrow)
         if: env.JOB != 'check'
         run: node ci/health.mjs catchup
+      - name: 1b. Test queue (start the next queued test episode when live episodes are covered and the quota allows)
+        if: env.JOB == 'auto'
+        run: node ci/health.mjs tests || echo "::warning::test queue step failed"
       - name: 2. Upload watchdog (every queued video must be on YouTube)
         id: watchdog
         if: env.JOB == 'auto'

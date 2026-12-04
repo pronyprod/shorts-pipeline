@@ -200,13 +200,42 @@ const silences = (wav: string) => {
   const e = [...err.matchAll(/silence_end: ([\d.]+)/g)].map((x) => +x[1]);
   return s.map((a, i) => ({ a, b: e[i] ?? a, mid: (a + (e[i] ?? a)) / 2, len: (e[i] ?? a) - a }));
 };
+// (owner 4 Dec 2026, no rushing) speech length of a clip without the silence at its edges; a line spoken faster than
+// FAST words per second cannot be repaired by make-voice (it slows a line to x0.85 at most, target 2.8): re-take it slower
+const FAST = 3.25;
+const speechLen = (wav: string) => {
+  const f = path.join(work, "_speech.wav");
+  const edge = "silenceremove=start_periods=1:start_threshold=-38dB:start_silence=0.05";
+  execFileSync("ffmpeg", ["-y", "-v", "error", "-i", wav, "-af", `${edge},areverse,${edge},areverse`, f]);
+  return Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]).toString()) || 0.1;
+};
+const wordsOf = (say: string) => say.split(/\s+/).length;
+const tooFast = (say: string, wav: string) => wordsOf(say) >= 4 && wordsOf(say) / speechLen(wav) > FAST;
 const cut = (src: string, a: number, b: number, out: string) =>
   execFileSync("ffmpeg", ["-y", "-v", "error", "-i", src, "-ss", a.toFixed(3), "-to", b.toFixed(3), "-c:a", "pcm_s16le", out]);
 
 // ---------------- 1-3: whole take, split, check ----------------
 console.log(`${id}: ${SEGMENTS.length} lines, voice ${voice}, ${model}`);
-const take = await tts("episode", promptFor(SEGMENTS));
-const dur = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", take]).toString());
+// (owner 4 Dec 2026) Gemini TTS sometimes answers with no audio (finishReason OTHER / SAFETY on harmless narration) or
+// a cut-off take; the same request usually works the second time, so the whole take gets one automatic second try
+const probe = (f: string) => Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]).toString());
+const allWords = SEGMENTS.reduce((a, x) => a + wordsOf(x.say), 0);
+// only an empty / blocked answer (HTTP 200 without audio) or a server error is worth a second try; a quota answer
+// (429), the request cap, a missing key or the guard's refusal would fail the same way again
+const cutOff = (wav: string) => probe(wav) < allWords / 4;
+const retryable = (m: string) => /^HTTP (200|500|502|503|504)\b/.test(m) || /cut off/.test(m);
+let take: string;
+try {
+  take = await tts("episode", promptFor(SEGMENTS));
+  if (cutOff(take)) throw new Error(`take is only ${probe(take).toFixed(1)} s for ${allWords} words (cut off)`);
+} catch (e) {
+  const m = (e as Error).message;
+  if (!retryable(m)) throw e;
+  console.log(`  whole take failed (${m}); one second try`);
+  take = await tts("episode-2", promptFor(SEGMENTS));
+  if (cutOff(take)) throw new Error(`the second take is also cut off (${probe(take).toFixed(1)} s for ${allWords} words): stop as waiting-quota and try again after the reset`);
+}
+const dur = probe(take);
 console.log(`  take: ${dur.toFixed(1)} s`);
 
 const heard = transcribe(take);
@@ -227,36 +256,52 @@ for (let k = 0; k < SEGMENTS.length - 1; k++) {
 }
 cuts.push(dur);
 
-const result: { n: number; id: string; source: string; check: Check }[] = [];
+const result: { n: number; id: string; source: string; check: Check; fast: boolean }[] = [];
 for (let k = 0; k < SEGMENTS.length; k++) {
   const n = String(k + 1).padStart(2, "0");
   const out = path.join(linesDir, `${n}.wav`);
   cut(take, cuts[k], cuts[k + 1], out);
   const check = checkClip(SEGMENTS[k].say, out);
-  result.push({ n: k + 1, id: SEGMENTS[k].id, source: "episode take", check });
-  console.log(`  line ${n} ${SEGMENTS[k].id.padEnd(10)} ${check.ok ? "OK  " : "DIFF"} ${(cuts[k + 1] - cuts[k]).toFixed(2)} s ${check.notes.join("; ")}`);
+  const fast = tooFast(SEGMENTS[k].say, out);
+  result.push({ n: k + 1, id: SEGMENTS[k].id, source: "episode take", check, fast });
+  console.log(`  line ${n} ${SEGMENTS[k].id.padEnd(10)} ${check.ok ? "OK  " : "DIFF"} ${(cuts[k + 1] - cuts[k]).toFixed(2)} s ${check.notes.join("; ")}${fast ? ` TOO FAST (${(wordsOf(SEGMENTS[k].say) / speechLen(out)).toFixed(2)} words/s)` : ""}`);
 }
 
 // ---------------- 4: re-generate only the wrong lines ----------------
-for (const r of result.filter((x) => !x.check.ok)) {
-  const seg = SEGMENTS[r.n - 1];
-  let wav: string;
-  try {
-    wav = await tts(`line${String(r.n).padStart(2, "0")}`, promptFor([seg]).replace(" with a clear one-second pause between lines", ""));
-  } catch (e) {
-    console.log(`  ${(e as Error).message}: line ${r.n} stays as it is`);
-    break;
-  }
-  const check = checkClip(seg.say, wav);
-  console.log(`  line ${String(r.n).padStart(2, "0")} retry: ${check.ok ? "OK  " : "DIFF"} ${check.notes.join("; ")}`);
-  if (check.errors < r.check.errors) {
-    execFileSync("ffmpeg", ["-y", "-v", "error", "-i", wav, "-c:a", "pcm_s16le", path.join(linesDir, `${String(r.n).padStart(2, "0")}.wav`)]);
-    Object.assign(r, { source: "retry", check });
+const SLOWER = "lebih pelan dan santai, kasih napas di antara frasa";
+// wrong-word lines first, then lines that are right but too fast (also those that became right in the first pass)
+let stopped = false;
+for (const slow of [false, true]) {
+  for (const r of result.filter((x) => (slow ? x.check.ok && x.fast : !x.check.ok))) {
+    if (stopped) break;
+    const seg = SEGMENTS[r.n - 1];
+    const nn = String(r.n).padStart(2, "0");
+    const prompt = slow
+      ? `${persona}\n\n(${styles[seg.id as keyof typeof styles]}; ${SLOWER}) ${seg.say}\n`
+      : promptFor([seg]).replace(" with a clear one-second pause between lines", "");
+    let wav: string;
+    try {
+      wav = await tts(`line${nn}${slow ? "-slow" : ""}`, prompt);
+    } catch (e) {
+      console.log(`  ${(e as Error).message}: line ${r.n} stays as it is`);
+      stopped = true;
+      break;
+    }
+    const check = checkClip(seg.say, wav);
+    const fast = tooFast(seg.say, wav);
+    console.log(`  line ${nn} ${slow ? "slower " : ""}retry: ${check.ok ? "OK  " : "DIFF"} ${check.notes.join("; ")}${fast ? " still too fast" : ""}`);
+    const better = slow ? check.ok && wordsOf(seg.say) / speechLen(wav) < wordsOf(seg.say) / speechLen(path.join(linesDir, `${nn}.wav`)) : check.errors < r.check.errors;
+    if (better) {
+      execFileSync("ffmpeg", ["-y", "-v", "error", "-i", wav, "-c:a", "pcm_s16le", path.join(linesDir, `${nn}.wav`)]);
+      Object.assign(r, { source: slow ? "slower retry" : "retry", check, fast });
+    }
   }
 }
 
 writeFileSync(path.join(work, "report.json"), JSON.stringify({ id, voice, model, requests: sent, quotaLeft: left(), lines: result }, null, 2) + "\n");
 const bad = result.filter((r) => !r.check.ok).map((r) => r.n);
+const fastLeft = result.filter((r) => r.fast).map((r) => r.n);
+if (fastLeft.length) console.log(`STILL TOO FAST (over ${FAST} words/s): lines ${fastLeft.join(", ")}; make-voice slows them to x0.85 at most, story-check decides`);
 console.log(`requests this run: ${sent}; ${model} left today: ${left()}`);
 console.log(bad.length ? `STILL DIFFERENT: lines ${bad.join(", ")} (see report.json)` : "all lines match the script");
 console.log(`next: node scripts/make-voice.mts --ep=${id} --own --tts --from=data/tts/${id}/lines`);

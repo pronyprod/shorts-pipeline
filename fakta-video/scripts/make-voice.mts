@@ -41,6 +41,11 @@ const pauseAfter = (i: number) => (i < SEGMENTS.length - 1 ? (SEGMENTS[i] as { p
 const tts = process.argv.includes("--tts");
 const TARGET_WPM = 138; // about 2.3 words per second
 const MAX_TEMPO = 1.05;
+// (owner 4 Dec 2026, no rushing) a single line that comes out too fast is slowed on its own, down to x0.85 at most,
+// so it stays within the story-check range (1.6-3.0 words per second) without a new Gemini request
+// (2.75, not 3.0: the cleaning below can trim a line's edges a little, which makes it faster again)
+const PACE_MAX = 2.75, MIN_LINE_TEMPO = 0.85;
+const lineTempo: number[] = [];
 const MAX_VOICE = 58; // seconds of voice, so the video stays within 40-60 s
 
 const duration = (file: string) =>
@@ -76,6 +81,13 @@ if (own && tts) {
   const need = speech / ((words / TARGET_WPM) * 60 - gaps); // speed-up that would hit TARGET_WPM
   tempo = Number(Number(arg("tempo") ?? Math.min(MAX_TEMPO, Math.max(1, need))).toFixed(3));
   console.log(`TTS clips: ${speech.toFixed(1)} s of speech, ${words} words = ${Math.round((words / (speech + gaps)) * 60)} wpm; tempo x${tempo}` + (need > MAX_TEMPO ? ` (capped; ${TARGET_WPM} wpm would need x${need.toFixed(2)})` : ""));
+  SEGMENTS.forEach((seg, i) => {
+    const w = seg.say.split(/\s+/).length, d = duration(path.join(dir, `_trim_${seg.id}.wav`));
+    const fit = (PACE_MAX * d) / w; // the tempo at which this line is exactly PACE_MAX words per second
+    lineTempo[i] = w >= 4 && fit < tempo ? Number(Math.max(MIN_LINE_TEMPO, fit).toFixed(3)) : tempo;
+    if (lineTempo[i] !== tempo)
+      console.log(`PACE-FIX line ${i + 1} (${seg.id}): ${(w / (d / tempo)).toFixed(2)} words/s at x${tempo}; slowed to x${lineTempo[i]}` + (w / (d / lineTempo[i]) > 3.0 ? ` (limit x0.85: still ${(w / (d / lineTempo[i])).toFixed(2)} words/s, re-take this line slower)` : ""));
+  });
 }
 
 const timing: { id: string; start: number; end: number; words: number }[] = [];
@@ -92,7 +104,7 @@ const gapFile = (sec: number) => {
 SEGMENTS.forEach((seg, i) => {
   const wav = path.join(dir, `${seg.id}.wav`);
   if (own && tts) {
-    execFileSync("ffmpeg", ["-y", "-v", "error", "-i", path.join(dir, `_trim_${seg.id}.wav`), "-af", `atempo=${tempo}`, "-ar", "48000", "-ac", "1", wav]);
+    execFileSync("ffmpeg", ["-y", "-v", "error", "-i", path.join(dir, `_trim_${seg.id}.wav`), "-af", `atempo=${lineTempo[i] ?? tempo}`, "-ar", "48000", "-ac", "1", wav]);
     // same cleaning for every line, then the same speech level (80th percentile frame level -> -20 dB), then fades
     const { s, sr } = readMonoWav(wav);
     const c = cleanLine(s, sr);

@@ -421,6 +421,9 @@ jobs:
             git commit -q -m "TEST $CHANNEL run $GITHUB_RUN_ID round $ROUND ($KIND)" || die "git commit failed"
             $GIT push -q "$REMOTE" "HEAD:refs/heads/$BRANCH" 2> "$RUNNER_TEMP/push.txt" || die "git push failed: $(tail -1 "$RUNNER_TEMP/push.txt" | cut -c1-160)"
             echo "Test changes are on branch \`$BRANCH\` (main is untouched)." >> "$GITHUB_STEP_SUMMARY"
+            # one Gemini ledger (owner 4 Dec 2026): the test's Gemini requests also count on main, so live runs and the
+            # test queue see the real remaining quota (only the two counter files are pushed to main)
+            node ci/quota-sync.mjs || echo "::warning title=Gemini ledger::the test's Gemini requests could not be added to main's counter"
           else
             git commit -q -m "$CHANNEL: daily run $GITHUB_RUN_ID round $ROUND ($KIND)" || die "git commit failed"
             $GIT pull -q --rebase "$REMOTE" main 2> "$RUNNER_TEMP/pull.txt" || die "git pull --rebase failed: $(tail -1 "$RUNNER_TEMP/pull.txt" | cut -c1-160)"

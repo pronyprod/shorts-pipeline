@@ -3,7 +3,7 @@
 > (`src/scenes`, section "Scene library and story rules" below). The voice (Puck, 3.1), captions v2, SFX v2, music
 > system, palette, font, layout rules and finalize settings stay as they are. Published episodes are never changed.
 >
-> **Quota rule:** this project uses ONLY `gemini-3.1-flash-tts` (API id `gemini-3.1-flash-tts-preview`). The what-if project uses 3.8: never call 3.8 from here and never touch the what-if project. At most **10 requests per day** (Pacific day; resets ~14:00 WIB), at least **20 s between calls**. Each request is counted in `.tts-quota.json`.
+> **Quota rule:** this project uses ONLY `gemini-3.1-flash-tts` (API id `gemini-3.1-flash-tts-preview`). The what-if project uses 3.8: never call 3.8 from here and never touch the what-if project. At most **10 requests per day** (Pacific day; resets 15:00 WIB, 14:00 WIB in US summer time), at least **20 s between calls**. Each request is counted in `.tts-quota.json`.
 
 # Fakta video channel: style guide and working rules
 
@@ -141,6 +141,11 @@ they should care (not "Lalu tahun 2003, sekelompok orang..." before saying what 
   tense, relieved, proud), never a speed. No rushing or dragging.
 - The check: each sentence 1.6-3.0 words per second (lines of 4+ words), pauses as above, no silence over 0.75 s inside
   a sentence. If it fails, fix the script (shorter or longer sentence, pause values) or re-take; never speed past 1.05x.
+- Automatic repair (owner, 4 Dec 2026, "no more errors"): gemini-voice.mts re-takes a line spoken faster than 3.25
+  words/s with a slower direction (after the wrong-word lines, within the request cap), and gives the whole take one
+  second try when Gemini answers with no audio or a cut-off take (not on a quota answer); make-voice.mts slows any line still over 2.75 words/s
+  on its own, down to x0.85 (log "PACE-FIX"). Write short lines anyway: the Tebak line and the closing question at most
+  7 words (in the first try of the Ep029 remake both were too fast).
 
 **3. On-screen text: never the same words twice at once.**
 - The caption OR the label, never both: when a Headline / Pill / Stamp / pin / bubble shows words the narrator is saying,
