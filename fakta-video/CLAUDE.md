@@ -146,6 +146,9 @@ they should care (not "Lalu tahun 2003, sekelompok orang..." before saying what 
   second try when Gemini answers with no audio or a cut-off take (not on a quota answer); make-voice.mts slows any line still over 2.75 words/s
   on its own, down to x0.85 (log "PACE-FIX"). Write short lines anyway: the Tebak line and the closing question at most
   7 words (in the first try of the Ep029 remake both were too fast).
+- Script pre-check (owner, 4 Dec 2026): before its first Gemini request, gemini-voice.mts runs
+  `node scripts/story-check.mjs EpNNN --script` (story order, one sentence per line, Tebak/question at most 7 words,
+  at most 18 words a line) and stops WITHOUT sending a request when it fails: fix the lines it names, then run it again.
 
 **3. On-screen text: never the same words twice at once.**
 - The caption OR the label, never both: when a Headline / Pill / Stamp / pin / bubble shows words the narrator is saying,

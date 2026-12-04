@@ -32,6 +32,14 @@ for (const text of [persona, ...Object.values(styles as Record<string, string>)]
   const m = HURRY.exec(text);
   if (m) throw new Error(`voice direction asks for speed ("${m[0]}"): write it clear and unhurried, with punch on the key line`);
 }
+// script pre-check BEFORE any Gemini request (owner 4 Dec 2026, "no more errors"): a scene-library script that
+// story-check would refuse (story order, one sentence per line, Tebak/question at most 7 words, at most 18 words a
+// line) is fixed first, so the daily free requests are never spent on a take that cannot pass
+if (/^ep\d{3}$/i.test(id) && (EPI.segments as { part?: string }[]).some((s) => s.part)) {
+  const pre = spawnSync(process.execPath, [path.join(root, "scripts", "story-check.mjs"), `Ep${id.slice(2)}`, "--script"], { encoding: "utf8" });
+  console.log((pre.stdout ?? "").trim());
+  if (pre.status !== 0) throw new Error(`script pre-check failed, no Gemini request was sent: fix the script lines above, then run gemini-voice again`);
+}
 if (!model.startsWith("gemini-3.1")) throw new Error(`this project uses only gemini-3.1 TTS (got ${model})`);
 const work = path.resolve(root, arg("work") ?? `data/tts/${id}`);
 const rawDir = path.join(work, "raw"), linesDir = path.join(work, "lines");

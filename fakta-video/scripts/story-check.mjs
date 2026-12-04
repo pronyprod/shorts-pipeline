@@ -32,11 +32,43 @@ const file = path.join(root, "src", "episodes", `${ep}.tsx`);
 const scriptFile = path.join(root, "src", "episodes", `${lower}-script.ts`);
 const timingFile = path.join(root, "src", "episodes", `${lower}-timing.json`);
 const captionsFile = path.join(root, "src", "episodes", `${lower}-captions.json`);
-for (const f of [file, scriptFile, timingFile, captionsFile]) if (!existsSync(f)) { console.error(`story-check: ${f} not found`); process.exit(2); }
-
 const problems = [];
 const bad = (area, msg) => problems.push(`[${area}] ${msg}`);
 const r2 = (x) => Math.round(x * 100) / 100;
+
+// ---------------------------------------------------------------- 1. story structure + one sentence per line
+// (also the script-only check: `story-check.mjs EpNNN --script`, run by gemini-voice.mts BEFORE the first Gemini
+// request, so a script that would fail is fixed without spending the daily quota; owner 4 Dec 2026, "no more errors")
+const PARTS = ["hook", "context", "story", "twist", "today", "question"];
+const MAX_WORDS = 18; // one calm breath at 2.75 words/s is about 6.5 s
+const SHORT_IDS = /^(tebak|question)$/; // CLAUDE.md: the Tebak and question lines have at most 7 words
+const checkScript = (segs, words = false) => {
+  let last = -1;
+  segs.forEach((s, i) => {
+    const k = PARTS.indexOf(s.part);
+    if (k < 0) bad("story", `line ${i + 1} (${s.id}) has no valid part (one of ${PARTS.join(", ")})`);
+    else if (k < last) bad("story", `line ${i + 1} (${s.id}) is "${s.part}" after a "${PARTS[last]}" line: keep the order ${PARTS.join(" -> ")}`);
+    last = Math.max(last, k);
+    const sentences = s.say.split(/(?<=[.!?])\s+/).filter((x) => x.trim().split(/\s+/).length >= 3);
+    if (sentences.length > 1) bad("voice", `line ${i + 1} (${s.id}) has ${sentences.length} sentences: one sentence per line ("${s.say}")`);
+    const w = s.say.trim().split(/\s+/).length;
+    if (!words) return;
+    if ((SHORT_IDS.test(s.id) || s.part === "question") && w > 7) bad("voice", `line ${i + 1} (${s.id}) has ${w} words: the Tebak and question lines have at most 7 (they are read too fast otherwise)`);
+    else if (w > MAX_WORDS) bad("voice", `line ${i + 1} (${s.id}) has ${w} words: at most ${MAX_WORDS} per line, or it is read too fast`);
+  });
+  for (const p of PARTS) if (!segs.some((s) => s.part === p)) bad("story", `no "${p}" line`);
+  if (segs[0] && segs[0].part !== "hook") bad("story", "the first line must be the hook");
+};
+if (process.argv.includes("--script")) {
+  if (!existsSync(scriptFile)) { console.error(`story-check: ${scriptFile} not found`); process.exit(2); }
+  const segs = (await import(pathToFileURL(scriptFile).href)).SEGMENTS ?? [];
+  checkScript(segs, true);
+  console.log(`story-check ${ep} --script: ${segs.length} lines (${segs.map((s) => `${s.part}:${s.say.trim().split(/\s+/).length}w`).join(" > ")})`);
+  if (problems.length) { console.log(`story-check FAILED (${problems.length}):\n  ${problems.join("\n  ")}`); process.exit(1); }
+  console.log("story-check ok (script)");
+  process.exit(0);
+}
+for (const f of [file, scriptFile, timingFile, captionsFile]) if (!existsSync(f)) { console.error(`story-check: ${f} not found`); process.exit(2); }
 
 // ---------------------------------------------------------------- load the episode (bundled, so TSX + JSON import)
 const outDir = path.join(root, "node_modules", ".cache", "story-check");
@@ -79,19 +111,8 @@ try {
 }
 
 // ---------------------------------------------------------------- 1. story structure + one sentence per line
-const PARTS = ["hook", "context", "story", "twist", "today", "question"];
 const segs = script.SEGMENTS ?? [];
-let last = -1;
-segs.forEach((s, i) => {
-  const k = PARTS.indexOf(s.part);
-  if (k < 0) bad("story", `line ${i + 1} (${s.id}) has no valid part (one of ${PARTS.join(", ")})`);
-  else if (k < last) bad("story", `line ${i + 1} (${s.id}) is "${s.part}" after a "${PARTS[last]}" line: keep the order ${PARTS.join(" -> ")}`);
-  last = Math.max(last, k);
-  const sentences = s.say.split(/(?<=[.!?])\s+/).filter((x) => x.trim().split(/\s+/).length >= 3);
-  if (sentences.length > 1) bad("voice", `line ${i + 1} (${s.id}) has ${sentences.length} sentences: one sentence per line ("${s.say}")`);
-});
-for (const p of PARTS) if (!segs.some((s) => s.part === p)) bad("story", `no "${p}" line`);
-if (segs[0] && segs[0].part !== "hook") bad("story", "the first line must be the hook");
+checkScript(segs);
 
 // ---------------------------------------------------------------- 2. pacing
 const byId = Object.fromEntries(segs.map((s) => [s.id, s]));
