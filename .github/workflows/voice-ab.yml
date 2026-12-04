@@ -1,0 +1,57 @@
+name: Voice A/B samples
+
+# (owner, 4 Dec 2026, "no more errors") Three readings of the same FaktaMantra episode for the owner to compare:
+# A = 3.1 live prompt, B = 3.1 with pacing tags, C = 3.8 live prompt (fakta-video/scripts/voice-ab.mts).
+# Started by hand only. One Gemini request per sample, counted in the shared ledgers (pushed to main by
+# ci/quota-sync.mjs, only the two counter files). The MP3s go to a release "voice-ab-<run>". Changes nothing live.
+on:
+  workflow_dispatch:
+    inputs:
+      ep:
+        description: "Fakta episode id (lower case, e.g. ep028)"
+        default: ep028
+      only:
+        description: "Which samples (A,B,C)"
+        default: "A,B,C"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voice-ab
+  cancel-in-progress: false
+
+jobs:
+  ab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: No episode run going (live work always first)
+        run: |
+          for s in in_progress queued waiting pending; do
+            n=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/episode.yml/runs?status=$s&per_page=1" --jq .total_count)
+            if [ "$n" != 0 ]; then echo "::warning title=Voice A/B::an episode run is $s; try again later"; exit 1; fi
+          done
+      - name: ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+      - name: Make the samples
+        working-directory: fakta-video
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/voice-ab.mts --ep=${{ inputs.ep }} --only=${{ inputs.only }}
+      - name: Add the requests to main's Gemini ledger
+        if: always()
+        run: node ci/quota-sync.mjs || echo "::warning title=Gemini ledger::could not push the counters"
+      - name: Release the samples
+        run: |
+          d=fakta-video/data/voice-ab/${{ inputs.ep }}
+          ls "$d"/*.mp3 >/dev/null 2>&1 || { echo "::error::no sample was made"; cat "$d/report.md"; exit 1; }
+          gh release create "voice-ab-${{ inputs.ep }}-r${GITHUB_RUN_ID}" "$d"/*.mp3 --prerelease \
+            --title "Voice A/B ${{ inputs.ep }}" --notes-file "$d/report.md"
+          cat "$d/report.md" >> "$GITHUB_STEP_SUMMARY"
