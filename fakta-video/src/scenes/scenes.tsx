@@ -72,7 +72,7 @@ const MapZoomInner: React.FC<{ from: number; to: number; target: LonLat; startKm
     </MapView>
   );
 };
-const MapPin: React.FC<{ at: LonLat; text: string; from: number; dy?: number }> = ({ at, text, from, dy = -90 }) => {
+export const MapPin: React.FC<{ at: LonLat; text: string; from: number; dy?: number }> = ({ at, text, from, dy = -90 }) => {
   const { t } = useShot();
   const [x, y] = useXY(at);
   const k = ramp(t, from, from + 0.35);

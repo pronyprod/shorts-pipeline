@@ -2,4 +2,5 @@
 // same look twice in a row, eased transitions, always-moving camera).
 export { Grade, Layer, Shot, TRANS, lerp, ramp, useShot, type Enter, type Look, type Move } from "./shot";
 export { BeforeAfterScene, FaceScene, MapZoomScene, NumbersScene, SplitScene, TimelineScene, shapeOf, type Mood } from "./scenes";
-export { PaperScene, type PaperKind, type TimeOfDay } from "./paper";
+export { PaperScene, type CrewMood, type PaperKind, type TimeOfDay } from "./paper";
+export { CalendarScene, Icon, ReliefScene, RouteScene, type IconKind } from "./story";

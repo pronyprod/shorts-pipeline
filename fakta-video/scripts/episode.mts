@@ -3,7 +3,7 @@
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-export type Segment = { id: string; say: string };
+export type Segment = { id: string; say: string; pause?: number; part?: string; reveal?: boolean };
 export const loadEpisode = async (id: string) => {
   const base = id.match(/^ep\d{3}/)?.[0];
   if (!base) throw new Error(`bad episode id "${id}" (expected ep002, ep001v3, ...)`);

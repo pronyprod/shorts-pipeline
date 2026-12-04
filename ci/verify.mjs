@@ -131,6 +131,8 @@ if (channel === "whatif") {
 // owner, 3 Dec 2026: FaktaMantra episodes made with the scene library (context.json "scenes": true; test runs, and live
 // runs once FAKTA_SCENES=on) need 4-6 looks, never the same look twice in a row
 if (channel === "fakta" && SCENES) script("scene variety", ["scripts/scene-check.mjs", result.episode], /scene-check ok/);
+// story, voice pacing, on-screen text and visual beats (owner 4 Dec 2026, after test Ep029 was not approved)
+if (channel === "fakta" && SCENES) script("story, pacing, text, visual beats", ["scripts/story-check.mjs", result.episode], /story-check ok/);
 if (channel === "countryballs") script("voice check (whisper)", ["--no-warnings", "scripts/check-voices.mjs", ep], /All \d+ lines match/);
 
 // ---------- verdict ----------

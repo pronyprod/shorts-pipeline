@@ -10,7 +10,7 @@ import { Easing, interpolate } from "remotion";
 import { useT } from "../components/ui";
 import { H, W } from "../theme";
 
-export type Look = "map" | "split" | "timeline" | "paper" | "face" | "numbers" | "beforeAfter" | "title";
+export type Look = "map" | "split" | "timeline" | "paper" | "face" | "numbers" | "beforeAfter" | "title" | "relief" | "route" | "calendar";
 export type Enter = "zoom" | "slide" | "rise" | "wipe" | "iris" | "fade";
 export type Move = "push" | "pull" | "panL" | "panR" | "rise" | "drift";
 

@@ -3,13 +3,18 @@
 // changes over the shot (dawn / day / dusk / night). Drawn as SVG (no 3D engine, so renders stay fast).
 //   <PaperScene kind="sea" ships={2} light={["day", "dusk"]} from to />
 //   kinds: sea (pinisi ships sailing), harbour, temple (stupa terraces) or candi (tall spires), volcano (erupt={t}),
-//          city (lit windows at night, moving cars), village (rumah panggung, palms, rice terraces)
+//          city (lit windows at night, moving cars), village (rumah panggung, palms, rice terraces),
+//          storm (owner 4 Dec 2026: dark sky, rain, lightning at `flashes`, big waves, one ship rocking hard)
+//   crew={[{ at, mood }]}: three little sailors on the (hero) ship whose faces react over time
+//          (happy, scared, shocked, cheer, neutral); with crew the first ship stays in the middle of the frame
 import React from "react";
 import { C, W } from "../theme";
 import { Grade, Layer, Shot, clamp01, lerp, ramp, useShot, type Enter, type Move } from "./shot";
 
 export type TimeOfDay = "dawn" | "day" | "dusk" | "night";
-export type PaperKind = "sea" | "harbour" | "temple" | "candi" | "volcano" | "city" | "village";
+export type PaperKind = "sea" | "harbour" | "temple" | "candi" | "volcano" | "city" | "village" | "storm";
+export type CrewMood = "happy" | "scared" | "shocked" | "cheer" | "neutral";
+type Crew = { at: number; mood: CrewMood }[];
 const SKY: Record<TimeOfDay, { top: string; bottom: string; sun: string; ambient: string; dark: number }> = {
   dawn: { top: "#5B4B9A", bottom: "#FFB38A", sun: "#FFD08A", ambient: "#FFC7AE", dark: 0.1 },
   day: { top: "#3FA9F5", bottom: "#BFE8FF", sun: "#FFF1B8", ambient: "#FFFFFF", dark: 0 },
@@ -42,20 +47,24 @@ export const PaperScene: React.FC<{
   light?: [TimeOfDay, TimeOfDay];
   erupt?: number; // volcano: time of the eruption
   ships?: number; // sea / harbour: how many ships sail by
+  crew?: Crew; // sailors on the first ship, with their mood over time
+  flashes?: number[]; // storm: lightning times
   enter?: Enter;
   move?: Move;
   first?: boolean;
   children?: React.ReactNode; // extra layers (e.g. a pin or a label in the scene)
-}> = ({ from, to, kind, light = ["day", "day"], erupt, ships = 2, enter = "zoom", move = "panR", first, children }) => (
+}> = ({ from, to, kind, light = ["day", "day"], erupt, ships = 2, crew, flashes, enter = "zoom", move = "panR", first, children }) => (
   <Shot from={from} to={to} look="paper" enter={enter} move={move} first={first} amount={1.2}>
-    <PaperInner kind={kind} light={light} erupt={erupt} ships={ships} />
+    <PaperInner kind={kind} light={kind === "storm" ? ["night", "night"] : light} erupt={erupt} ships={kind === "storm" ? 1 : ships} crew={crew} flashes={flashes} />
     {children}
     <Grade tint="rgba(255,176,0,0.12)" strength={0.8} />
   </Shot>
 );
 
-const PaperInner: React.FC<{ kind: PaperKind; light: [TimeOfDay, TimeOfDay]; erupt?: number; ships: number }> = ({ kind, light, erupt, ships }) => {
-  const { t, p } = useShot();
+const PaperInner: React.FC<{ kind: PaperKind; light: [TimeOfDay, TimeOfDay]; erupt?: number; ships: number; crew?: Crew; flashes?: number[] }> = ({ kind, light, erupt, ships, crew, flashes }) => {
+  const { t, p, from } = useShot();
+  const storm = kind === "storm";
+  const flash = storm ? Math.max(0, ...(flashes ?? [0.8, 3.1, 5.4].map((x) => x + from)).map((f) => (t >= f && t < f + 0.45 ? (1 - (t - f) / 0.45) * (0.6 + 0.4 * Math.sin((t - f) * 60)) : 0))) : 0;
   const k = ramp(p, 0.15, 0.85);
   const a = SKY[light[0]];
   const b = SKY[light[1]];
@@ -65,18 +74,20 @@ const PaperInner: React.FC<{ kind: PaperKind; light: [TimeOfDay, TimeOfDay]; eru
   const dark = lerp(a.dark, b.dark, k);
   const sunY = lerp(560, 1000, light[1] === "night" || light[1] === "dusk" ? k : 0) - (light[0] === "dawn" ? 300 * k : 0);
   const night = clamp01((dark - 0.2) / 0.4);
-  const water = kind === "sea" || kind === "harbour";
+  const water = kind === "sea" || kind === "harbour" || storm;
+  const hero = storm || !!crew;
   return (
     <>
       {/* sky */}
-      <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, ${top} 0%, ${bottom} 58%, ${bottom} 100%)` }} />
+      <div style={{ position: "absolute", inset: 0, background: storm ? "linear-gradient(180deg, #0B0F1E 0%, #27304A 58%, #27304A 100%)" : `linear-gradient(180deg, ${top} 0%, ${bottom} 58%, ${bottom} 100%)` }} />
       <Layer depth={0.15}>
         <svg width={W} height={1920} style={{ position: "absolute", inset: 0 }}>
           {Array.from({ length: 60 }, (_, i) => (
             <circle key={i} cx={rnd(i) * W} cy={rnd(i + 99) * 900} r={2 + rnd(i + 7) * 3} fill="#FFF" opacity={night * (0.5 + 0.5 * Math.sin(t * 2 + i))} />
           ))}
-          <circle cx={760} cy={sunY} r={110} fill={mix(a.sun, b.sun, k)} opacity={0.95} />
-          <circle cx={760} cy={sunY} r={190} fill={mix(a.sun, b.sun, k)} opacity={0.18} />
+          {!storm && <circle cx={760} cy={sunY} r={110} fill={mix(a.sun, b.sun, k)} opacity={0.95} />}
+          {!storm && <circle cx={760} cy={sunY} r={190} fill={mix(a.sun, b.sun, k)} opacity={0.18} />}
+          {storm && flash > 0.3 && <path d="M 700 120 L 640 380 L 700 380 L 610 700 L 760 330 L 690 330 L 760 120 Z" fill="#FFF6C8" opacity={flash} style={{ filter: "drop-shadow(0 0 30px #FFF6C8)" }} />}
         </svg>
       </Layer>
       {/* clouds */}
@@ -85,7 +96,11 @@ const PaperInner: React.FC<{ kind: PaperKind; light: [TimeOfDay, TimeOfDay]; eru
           {[0, 1, 2].map((i) => {
             const x = ((i * 430 + t * (18 + i * 6)) % 1500) - 250;
             const y = 260 + i * 150;
-            return <Card key={i} sh={0.5} d={`M ${x} ${y} a 60 50 0 0 1 100 -30 a 70 60 0 0 1 120 10 a 50 45 0 0 1 60 60 z`} fill={mix("#FFFFFF", "#5A6290", dark)} />;
+            return <Card key={i} sh={0.5} d={`M ${x} ${y} a 60 50 0 0 1 100 -30 a 70 60 0 0 1 120 10 a 50 45 0 0 1 60 60 z`} fill={storm ? "#3A4260" : mix("#FFFFFF", "#5A6290", dark)} />;
+          })}
+          {storm && [0, 1, 2, 3].map((i) => {
+            const x = ((i * 380 + t * 60) % 1700) - 400;
+            return <Card key={`s${i}`} sh={0.4} d={`M ${x} ${120 + (i % 2) * 120} a 120 90 0 0 1 200 -40 a 140 110 0 0 1 240 30 a 100 90 0 0 1 100 110 z`} fill="#2A3150" />;
           })}
         </svg>
       </Layer>
@@ -104,8 +119,8 @@ const PaperInner: React.FC<{ kind: PaperKind; light: [TimeOfDay, TimeOfDay]; eru
           {kind === "city" && <City t={t} night={night} dark={dark} />}
           {kind === "village" && <Village t={t} dark={dark} />}
           {kind === "harbour" && <Harbour dark={dark} night={night} />}
-          {water && <Water t={t} dark={dark} />}
-          {water && Array.from({ length: ships }, (_, i) => <Ship key={i} t={t} i={i} dark={dark} />)}
+          {water && <Water t={t} dark={dark} big={storm} />}
+          {water && Array.from({ length: ships }, (_, i) => <Ship key={i} t={t} i={i} dark={dark} hero={hero && i === 0} rock={storm ? 3 : 1} crew={i === 0 ? crew : undefined} />)}
           </g>
           {!water && (
             <>
@@ -135,32 +150,68 @@ const PaperInner: React.FC<{ kind: PaperKind; light: [TimeOfDay, TimeOfDay]; eru
       </Layer>
       {/* light: ambient tint over everything (multiply) + glow from the eruption */}
       <div style={{ position: "absolute", inset: 0, background: mix(a.ambient, b.ambient, k), mixBlendMode: "multiply", opacity: 0.35 }} />
+      {storm && (
+        <svg width={W} height={1920} style={{ position: "absolute", inset: 0 }}>
+          {Array.from({ length: 70 }, (_, i) => {
+            const x = (rnd(i) * 1300 + t * 260) % 1300 - 100;
+            const y = (rnd(i + 50) * 1920 + t * 1500) % 1920;
+            return <path key={i} d={`M ${x} ${y} l -26 70`} stroke="#B8C6E8" strokeWidth={4} opacity={0.45} strokeLinecap="round" />;
+          })}
+        </svg>
+      )}
+      {flash > 0 && <div style={{ position: "absolute", inset: 0, background: "#EAF0FF", opacity: flash * 0.55, mixBlendMode: "screen" }} />}
       {boom > 0 && <div style={{ position: "absolute", inset: 0, background: `radial-gradient(circle at 50% 50%, rgba(255,120,30,${0.45 * boom}) 0%, rgba(0,0,0,0) 60%)` }} />}
     </>
   );
 };
 
-const Water: React.FC<{ t: number; dark: number }> = ({ t, dark }) => (
+const Water: React.FC<{ t: number; dark: number; big?: boolean }> = ({ t, dark, big }) => (
   <>
     {[0, 1, 2].map((i) => {
-      const y = HORIZON + 40 + i * 120;
-      const off = ((t * (30 + i * 25) * (i % 2 ? -1 : 1)) % 160) - 160;
+      const y = HORIZON + 40 + i * 120 + (big ? 30 * Math.sin(t * 1.6 + i) : 0);
+      const off = ((t * (30 + i * 25) * (big ? 2.2 : 1) * (i % 2 ? -1 : 1)) % 160) - 160;
       let d = `M ${-200 + off} ${y}`;
-      for (let x = -200; x < 1400; x += 80) d += ` q 40 -26 80 0`;
+      for (let x = -200; x < 1400; x += 80) d += big ? ` q 40 -70 80 0` : ` q 40 -26 80 0`;
       d += ` L 1500 2000 L -200 2000 Z`;
       return <Card key={i} sh={0.5} d={d} fill={mix(["#3FB4D6", "#2A93BD", "#1F78A3"][i], "#0C1C36", dark)} />;
     })}
   </>
 );
 
-const Ship: React.FC<{ t: number; i: number; dark: number }> = ({ t, i, dark }) => {
-  const dir = i % 2 ? -1 : 1;
-  const x = dir > 0 ? ((t * 45 + i * 520) % 1600) - 300 : 1300 - ((t * 38 + i * 520) % 1600);
-  const y = HORIZON + 70 + (i % 2) * 150 + 8 * Math.sin(t * 2 + i);
-  const s = 0.9 + (i % 2) * 0.35;
-  const hull = "M -150 0 L 150 0 Q 130 50 90 60 L -100 60 Q -140 40 -150 0 Z";
+const SKIN = "#C68A5E";
+const Sailor: React.FC<{ x: number; shirt: string; mood: CrewMood; pop: number; t: number; i: number }> = ({ x, shirt, mood, pop, t, i }) => {
+  const up = mood === "cheer";
+  const jump = (up ? Math.abs(Math.sin(t * 7 + i)) * 18 : 0) + 14 * Math.sin(pop * Math.PI);
+  const shake = mood === "scared" ? 3 * Math.sin(t * 40 + i) : 0;
+  const mouth: Record<CrewMood, string> = {
+    happy: "M -9 6 Q 0 15 9 6",
+    cheer: "M -10 4 Q 0 20 10 4 Z",
+    scared: "M -9 10 q 4.5 -5 9 0 q 4.5 5 9 0",
+    shocked: "M -6 8 a 6 8 0 1 0 12 0 a 6 8 0 1 0 -12 0",
+    neutral: "M -8 9 L 8 9",
+  };
   return (
-    <g transform={`translate(${x},${y}) rotate(${2.5 * Math.sin(t * 1.7 + i)}) scale(${s * dir},${s})`}>
+    <g transform={`translate(${x + shake},${-jump})`}>
+      <path d={up ? "M -18 -34 L -34 -76 M 18 -34 L 34 -76" : mood === "scared" ? "M -18 -34 L -26 -60 M 18 -34 L 26 -60" : "M -18 -34 L -26 -4 M 18 -34 L 26 -4"} stroke={SKIN} strokeWidth={9} strokeLinecap="round" />
+      <path d="M -22 0 L -18 -42 Q 0 -50 18 -42 L 22 0 Z" fill={shirt} stroke={EDGE} strokeWidth={4} />
+      <circle cy={-66} r={22} fill={SKIN} stroke={EDGE} strokeWidth={4} />
+      <path d="M -22 -74 Q 0 -96 22 -74 Z" fill={C.koral} />
+      <circle cx={-8} cy={-70} r={mood === "shocked" || mood === "scared" ? 4.5 : 3.2} fill={C.tinta} />
+      <circle cx={8} cy={-70} r={mood === "shocked" || mood === "scared" ? 4.5 : 3.2} fill={C.tinta} />
+      <path d={mouth[mood]} transform="translate(0,-62)" fill={mood === "shocked" || mood === "cheer" ? C.tinta : "none"} stroke={C.tinta} strokeWidth={3.5} strokeLinecap="round" />
+    </g>
+  );
+};
+const Ship: React.FC<{ t: number; i: number; dark: number; hero?: boolean; rock?: number; crew?: Crew }> = ({ t, i, dark, hero, rock = 1, crew }) => {
+  const dir = hero ? 1 : i % 2 ? -1 : 1;
+  const x = hero ? 540 + 60 * Math.sin(t * 0.35) : dir > 0 ? ((t * 45 + i * 520) % 1600) - 300 : 1300 - ((t * 38 + i * 520) % 1600);
+  const y = hero ? HORIZON + 150 + 14 * rock * Math.sin(t * 1.6) : HORIZON + 70 + (i % 2) * 150 + 8 * Math.sin(t * 2 + i);
+  const s = hero ? 1.45 : 0.9 + (i % 2) * 0.35;
+  const hull = "M -150 0 L 150 0 Q 130 50 90 60 L -100 60 Q -140 40 -150 0 Z";
+  const cur = crew?.length ? [...crew].filter((c) => c.at <= t).pop() ?? crew[0] : undefined;
+  const pop = cur ? clamp01((t - cur.at) / 0.4) : 0;
+  return (
+    <g transform={`translate(${x},${y}) rotate(${2.5 * rock * Math.sin(t * 1.7 + i)}) scale(${s * dir},${s})`}>
       <Card d={hull} fill={mix("#8B4A2B", "#2A1A20", dark)} shade="M -100 40 L 110 40 L 90 60 L -100 60 Z" />
       <path d="M -20 0 L -20 -230 M 60 0 L 60 -190" stroke={mix("#5A3420", "#1A1018", dark)} strokeWidth={8} />
       {/* pinisi-style sails: several triangles */}
@@ -168,6 +219,7 @@ const Ship: React.FC<{ t: number; i: number; dark: number }> = ({ t, i, dark }) 
       <Card d="M -16 -220 L -16 -60 L 50 -60 Z" fill={mix(C.krim, "#7A7A9A", dark)} />
       <Card d="M 64 -180 L 64 -30 L 150 -30 Z" fill={mix(C.krim, "#7A7A9A", dark)} shade="M 64 -180 L 64 -30 L 100 -30 Z" />
       <path d={`M -20 -230 l 50 ${10 + 8 * Math.sin(t * 6 + i)} l -50 14 z`} fill={C.koral} />
+      {cur && [-95, 10, 108].map((sx, j) => <Sailor key={j} x={sx} shirt={[C.toska, C.kunyit, C.koral][j]} mood={cur.mood} pop={pop} t={t} i={j} />)}
     </g>
   );
 };

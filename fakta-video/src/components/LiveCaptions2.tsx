@@ -132,6 +132,11 @@ export const planCaptions2 = (captions: Caption[], segments: Seg[], keys: Partia
   });
 };
 
+/** drop the caption pages that START inside the given time ranges (seconds): use it where a label / headline / pin
+ * already shows the same words (owner, 4 Dec 2026: the caption OR the label, never both). story-check.mjs checks it. */
+export const hideCaptions = (plan: Page2[], ranges: [number, number][]) =>
+  plan.filter((p) => !ranges.some(([a, b]) => p.start / 1000 >= a - 0.05 && p.start / 1000 < b));
+
 export const captionMoments2 = (plan: Page2[]) => ({
   slams: plan.filter((p) => p.entrance === "slam").map((p) => p.start / 1000),
   lands: plan.filter((p) => p.keyAt !== null).map((p) => ({ at: p.keyAt as number, big: p.kind !== "normal" })),
@@ -205,7 +210,8 @@ export const LiveCaptions2: React.FC<{ plan: Page2[]; top?: number }> = ({ plan,
           const shown = wf >= -1;
           const isKey = i === page.key;
           const size = base * (isKey ? 1.12 : 1);
-          const year = /^\d{4}\b/.test(tk.text) && Number(tk.text.slice(0, 4)) >= 1000 && Number(tk.text.slice(0, 4)) <= 2100;
+          // a year anywhere in the token ("Februari 2004") never counts up: counting showed "2.004" (owner, 4 Dec 2026)
+          const year = /(^|[^\d.,])(1\d{3}|20\d{2}|2100)(?![\d.,]\d)/.test(tk.text);
           const text = isKey && /\d/.test(tk.text) && !year ? counting(tk.text, interpolate(wf, [0, 12], [0, 1], clamp)) : tk.text;
           const span = (
             <span style={{ fontFamily: FONT, fontWeight: 800, fontSize: size, lineHeight: 1.1, textTransform: "uppercase", color: isKey ? C.tinta : C.putih, WebkitTextStroke: isKey ? undefined : `${Math.round(size * 0.19)}px ${C.tinta}`, paintOrder: "stroke fill", textShadow: isKey ? undefined : "0 8px 18px rgba(0,0,0,0.5)", whiteSpace: "nowrap" }}>

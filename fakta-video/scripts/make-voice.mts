@@ -35,6 +35,9 @@ const outDir = arg("out-dir") ? path.resolve(root, arg("out-dir")!) : null;
 const dir = outDir ? path.join(outDir, id) : path.join(root, "public/voice", id);
 mkdirSync(dir, { recursive: true });
 const GAP = 0.3; // seconds of silence between lines (owner 12 Nov: clear and unhurried, not dense)
+// a line may set its own pause AFTER it (owner 4 Dec 2026: one sentence per line, 0.3-0.6 s between sentences,
+// longer before a reveal); lines without one keep GAP
+const pauseAfter = (i: number) => (i < SEGMENTS.length - 1 ? (SEGMENTS[i] as { pause?: number }).pause ?? GAP : GAP);
 const tts = process.argv.includes("--tts");
 const TARGET_WPM = 138; // about 2.3 words per second
 const MAX_TEMPO = 1.05;
@@ -69,7 +72,7 @@ if (own && tts) {
     speech += duration(tmp);
   });
   const words = SEGMENTS.reduce((a, s) => a + s.say.split(/\s+/).length, 0);
-  const gaps = GAP * (SEGMENTS.length - 1);
+  const gaps = SEGMENTS.slice(0, -1).reduce((a, _s, i) => a + pauseAfter(i), 0);
   const need = speech / ((words / TARGET_WPM) * 60 - gaps); // speed-up that would hit TARGET_WPM
   tempo = Number(Number(arg("tempo") ?? Math.min(MAX_TEMPO, Math.max(1, need))).toFixed(3));
   console.log(`TTS clips: ${speech.toFixed(1)} s of speech, ${words} words = ${Math.round((words / (speech + gaps)) * 60)} wpm; tempo x${tempo}` + (need > MAX_TEMPO ? ` (capped; ${TARGET_WPM} wpm would need x${need.toFixed(2)})` : ""));
@@ -80,8 +83,11 @@ const cleaned: Float32Array[] = [];
 let cleanedSr = 48000;
 let t = 0;
 const list: string[] = [];
-const silence = path.join(dir, "_gap.wav");
-execFileSync("ffmpeg", ["-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-t", String(GAP), silence]);
+const gapFile = (sec: number) => {
+  const f = path.join(dir, `_gap_${Math.round(sec * 1000)}.wav`);
+  if (!existsSync(f)) execFileSync("ffmpeg", ["-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=mono", "-t", String(sec), f]);
+  return f;
+};
 
 SEGMENTS.forEach((seg, i) => {
   const wav = path.join(dir, `${seg.id}.wav`);
@@ -112,8 +118,8 @@ SEGMENTS.forEach((seg, i) => {
   }
   const d = duration(wav);
   timing.push({ id: seg.id, start: +t.toFixed(3), end: +(t + d).toFixed(3), words: seg.say.split(/\s+/).length });
-  list.push(`file '${wav.replace(/\\/g, "/")}'`, `file '${silence.replace(/\\/g, "/")}'`);
-  t += d + GAP;
+  list.push(`file '${wav.replace(/\\/g, "/")}'`, `file '${gapFile(pauseAfter(i)).replace(/\\/g, "/")}'`);
+  t += d + pauseAfter(i);
 });
 
 if (own && tts) {

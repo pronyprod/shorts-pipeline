@@ -97,15 +97,16 @@ make the episode the old way (40-60 s, the Ep026 style) and pick a topic that su
 | `<NumbersScene bars grid>` | numbers | animated numbers and diagrams: bars to scale, or a dot grid ("1 dari 10") |
 | `<BeforeAfterScene at before after>` | beforeAfter | then vs now: a glowing wipe from one picture to the other (before/after = scene constants with `from={0} to={99} first`) |
 Rules (checked by `node scripts/scene-check.mjs EpNNN`, which the workflow runs; a failure stops the delivery):
-- **4-6 different looks per episode, never the same look twice in a row** (two PaperScenes of different kinds are different looks). Write the scenes in the file in time order.
+- **5-7 different looks per episode (owner 4 Dec 2026; was 4-6), never the same look twice in a row** (two PaperScenes of different kinds are different looks). Write the scenes in the file in time order. New storytelling pieces (relief, route, calendar, storm + sailors, icons): see "Story, voice, on-screen text and visuals".
 - **No hard static cuts:** consecutive scenes share their boundary (`to` of one = `from` of the next); the library adds an eased 0.5 s transition. Vary `enter` (zoom, slide, rise, wipe, iris, fade) and `move` (push, pull, panL, panR, rise, drift). The first scene has `first`.
 - **Always moving:** every scene has a moving camera plus parallax layers; objects move (ships, smoke, cars, waves, counters). Use light changes where they fit the story (dusk for an ending, an eruption turning the sky red).
 - Text (Headline, Pill, Stamp, MapLabel) stays OUTSIDE the scenes, on the fixed layout (headline y 110-560, pills/stamps 1150-1300, nothing below 1536), so it is readable while the picture moves. One scene per beat, cut on the beat's first word (`at(segment, word)`).
 - New scene types or paper kinds may be added to `src/scenes` (keep the paper look, the palette and the API style), never by copying anyone's footage or art.
 
-**Story shape:**
-- History (sejarah), myths (mitos / kisah rakyat), ghost stories (horor) and cases (kasus) are told as a mini story, 30-45 s: surprising hook (first second) -> who / when -> the mystery or conflict -> twist -> link to today -> identity question. Still one "Tebak dulu" before the big reveal when there is a number or an answer to guess.
-- Fact topics keep the punchy reveal arc (question -> measure -> twist -> reveal -> question).
+**Story shape** (owner 4 Dec 2026: see "Story, voice, on-screen text and visuals" below, which replaces the 3 Dec shape):
+hook -> context (what it is, why it matters) -> story with stakes -> twist -> today -> question, for every topic.
+History, myths, ghost stories and cases tell the conflict / mystery in the story part; fact topics put the measure
+there. Still one "Tebak dulu" before the big reveal when there is a number or an answer to guess.
 - Length 30-45 s: about 60-85 spoken words (Gemini reads ~105-115 wpm; never speed past 1.05x).
 
 **New categories (owner, 3 Dec 2026), mixed into the rotation:** horor, mitos (myths and folk tales), sejarah, kasus.
@@ -113,6 +114,60 @@ Rules (checked by `node scripts/scene-check.mjs EpNNN`, which the workflow runs;
 - Scary is fine; no gore, blood or graphic violence, in words or pictures.
 - Kasus: only old, well-documented or court-decided cases, sourced; no names of victims in recent cases, no speculation about guilt, nothing about fresh tragedies.
 - The TTS safety rule still applies (no numbers of people who died in the voice; such facts go on screen as text, or are left out).
+
+## Story, voice, on-screen text and visuals (owner, 4 Dec 2026, after test Ep029 was NOT approved)
+These apply to EVERY Fakta script (the checks run automatically on scene-library episodes: `node scripts/story-check.mjs EpNNN`,
+which the workflow runs; a failure stops the delivery).
+
+**1. Story: explain before details.** Each line in `SEGMENTS` gets a `part`, in this order (all six present):
+- `hook` (first 1.5 s): a curiosity-gap line said like a shocked friend, with a strong matching picture from frame 1.
+  E.g. "Hah?? Tau gak sih, ada kapal dari zaman Borobudur yang bisa sampai Afrika?!"
+- `context`: WHAT it is and WHY it matters (e.g. the ship carved on Borobudur's reliefs, 8th-9th century: proof our
+  ancestors sailed far). No fact appears before the viewer knows what it is about.
+- `story`: the story WITH STAKES (why people in 2003 rebuilt it, how dangerous the voyage was). For fact topics: the
+  measure / test.
+- `twist`: the payoff or surprise (the "Tebak dulu" + reveal usually sits here).
+- `today`: the link to today (where it is now, what it means for us).
+- `question`: the identity / comment question.
+Every fact must answer "so what?" for the viewer; cut facts that don't. Names and dates come AFTER the viewer knows why
+they should care (not "Lalu tahun 2003, sekelompok orang..." before saying what the ship is).
+
+**2. Voice: one sentence per line, natural pauses.**
+- ONE sentence per line in `SEGMENTS` (a short interjection like "Hah??" may share the line). The take is still one
+  request with a clear pause between lines; Whisper cuts it per line, so every sentence is timed on its own.
+- Each line sets `pause` = seconds of silence AFTER it: 0.3-0.6 s between sentences, 0.4-0.7 s between parts; mark the
+  reveal line `reveal: true` and give the line before it `pause: 0.8` (0.6-1.3 s). make-voice.mts uses these.
+- Casual and expressive (a friend telling a story, not a reader): per-line `styles` say the feeling (shocked, curious,
+  tense, relieved, proud), never a speed. No rushing or dragging.
+- The check: each sentence 1.6-3.0 words per second (lines of 4+ words), pauses as above, no silence over 0.75 s inside
+  a sentence. If it fails, fix the script (shorter or longer sentence, pause values) or re-take; never speed past 1.05x.
+
+**3. On-screen text: never the same words twice at once.**
+- The caption OR the label, never both: when a Headline / Pill / Stamp / pin / bubble shows words the narrator is saying,
+  hide that caption page with `hideCaptions(plan, [[from, to]])` (components/LiveCaptions2), or show a DIFFERENT word
+  in the label (the number while the caption says the sentence is fine only if the caption page is hidden).
+- Numbers: years without separators (2004, never 2.004; the captions never count years up), Indonesian thousands dots
+  for big numbers (5.240 km, 785.750 km²), units spelled out (19 meter, 6 bulan; km, kg, cm are fine).
+
+**4. Visuals: a new visual idea every 2-3 s, no static hold over 3 s.** Something new must appear at least every 3 s
+(a scene change, an icon or pill popping in, a pin, a wipe, a counter, a mood change, lightning, a calendar flip, the
+route tip passing a stop). Use icons and infographics, and the storytelling pieces:
+| piece | look | use it for |
+|---|---|---|
+| `<ReliefScene liftAt>` | relief | a carved stone relief close up; at `liftAt` the carving comes alive (glows, lifts out, colour fills in, waves move) |
+| `<RouteScene path draw stops vehicle>` | route | a route line drawing itself across the map (waypoints over the sea) with a ship/plane riding the tip; stops pop in as the tip passes (set `dy` so labels don't overlap) |
+| `<CalendarScene start end flip>` | calendar | a calendar flipping month by month ("6 bulan" made visible) |
+| `<PaperScene kind="storm" flashes crew>` | paper:storm | danger at sea: dark sky, rain, lightning at `flashes`, big waves |
+| `crew={[{ at, mood }]}` on a sea/storm PaperScene | (same) | three little sailors on the ship reacting: happy, scared, shocked, cheer, neutral |
+| `<Icon kind x y from to shake>` | text layer | icon badges: storm, wave, wind, compass, calendar, ship, warning, sun, museum, people, clock, star, map |
+| `<BeforeAfterScene>` | beforeAfter | then vs now |
+Example of all of them: `src/episodes/StoryShowcase.tsx`. **5-7 different looks per episode** (was 4-6), never the
+same look twice in a row.
+
+**Episode file for the check:** export `Scenes` and `Overlays` (plain components without hooks: all scenes in `Scenes`,
+all text and icons in `Overlays`) and `PLAN` (the caption plan the episode renders, after `hideCaptions`), e.g.
+`export const PLAN = hideCaptions(planCaptions2(captions, segments, KEYS, BOUNCE), [[at("build", "dua"), E.build]]);`
+and use `PLAN` in the component instead of a `useMemo`.
 
 ## Honest maps (important for "true size" topics)
 - Moving a country = **rotating it on the sphere** (`moveGeo` in `src/lib/geo.ts`), never shifting it on a flat map.

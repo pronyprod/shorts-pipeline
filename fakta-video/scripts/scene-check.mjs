@@ -1,4 +1,4 @@
-// Scene variety check (owner, 3 Dec 2026): a FaktaMantra episode uses 4-6 different scene looks from the scene library
+// Scene variety check (owner, 3 Dec 2026; 5-7 looks from 4 Dec 2026): a FaktaMantra episode uses 5-7 different scene looks from the scene library
 // (src/scenes), and never the same look twice in a row. Reads src/episodes/EpNNN.tsx and lists the scenes in the
 // order they appear in the file (write them in time order).
 //   node scripts/scene-check.mjs Ep028      exit 0 = ok, 1 = rule broken (the reason is printed)
@@ -17,8 +17,8 @@ if (!existsSync(file)) {
   process.exit(2);
 }
 const src = readFileSync(file, "utf8");
-const LOOK = { MapZoomScene: "map", SplitScene: "split", TimelineScene: "timeline", FaceScene: "face", NumbersScene: "numbers", BeforeAfterScene: "beforeAfter", PaperScene: "paper" };
-const re = /<(MapZoomScene|SplitScene|TimelineScene|FaceScene|NumbersScene|BeforeAfterScene|PaperScene|Shot)\b([\s\S]*?)\/?>/g;
+const LOOK = { MapZoomScene: "map", SplitScene: "split", TimelineScene: "timeline", FaceScene: "face", NumbersScene: "numbers", BeforeAfterScene: "beforeAfter", PaperScene: "paper", ReliefScene: "relief", RouteScene: "route", CalendarScene: "calendar" };
+const re = /<(MapZoomScene|SplitScene|TimelineScene|FaceScene|NumbersScene|BeforeAfterScene|PaperScene|ReliefScene|RouteScene|CalendarScene|Shot)\b([\s\S]*?)\/?>/g;
 // scenes nested inside a BeforeAfterScene (its before/after) are part of that scene, not scenes of their own:
 // they are written as constants with to={99} (or larger) and "first", so skip shots whose `to` is >= 99
 const scenes = [];
@@ -34,8 +34,8 @@ for (const m of src.matchAll(re)) {
 const distinct = new Set(scenes);
 const problems = [];
 if (scenes.length === 0) problems.push("no scenes from the scene library (src/scenes): use <MapZoomScene>, <SplitScene>, <PaperScene>, ...");
-if (distinct.size < 4) problems.push(`only ${distinct.size} different look(s) (${[...distinct].join(", ")}); the rule is 4-6`);
-if (distinct.size > 6) problems.push(`${distinct.size} different looks; the rule is 4-6 (fewer, longer scenes read better)`);
+if (distinct.size < 5) problems.push(`only ${distinct.size} different look(s) (${[...distinct].join(", ")}); the rule is 5-7`);
+if (distinct.size > 7) problems.push(`${distinct.size} different looks; the rule is 5-7 (fewer, longer scenes read better)`);
 scenes.forEach((s, i) => i > 0 && scenes[i - 1] === s && problems.push(`scene ${i} and ${i + 1} have the same look (${s})`));
 console.log(`scene-check ${ep}: ${scenes.length} scenes, ${distinct.size} looks: ${scenes.join(" > ")}`);
 if (problems.length) {
