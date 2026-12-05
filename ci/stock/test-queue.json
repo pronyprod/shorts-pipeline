@@ -1,11 +1,1 @@
-[
-  {
-    "id": "fakta-ep029-remake",
-    "channel": "fakta",
-    "notBefore": "2026-12-05T15:05:00+07:00",
-    "minQuota": 4,
-    "brief": "Ep029 REMAKE of sejarah S7 (Samudra Raksa, the Borobudur relief ship, Jakarta to Ghana 2003-2004) with the rules of 4 Dec 2026 (fakta-video/CLAUDE.md 'Story, voice, on-screen text and visuals'): hook like a shocked friend ('Hah?? Tau gak sih, ada kapal dari zaman Borobudur yang bisa sampai Afrika?!'); context first (the ship carved on the Borobudur reliefs, 8th-9th century, proof our ancestors sailed far) before any date; story with stakes (why people rebuilt it in 2003, the dangers of the voyage); twist; link to today; comment question. Use ReliefScene coming alive, RouteScene with the ship riding the route, CalendarScene for the months at sea, storm PaperScene with sailors reacting, icons; a new visual every 2-3 s. The first try (run 47297438226) failed the pacing check: the Tebak line and the closing question were spoken too fast (3.3 and 3.7 words/s), so keep those two lines short (at most 7 words) and give them calm, unhurried styles; avoid words that trigger Gemini SAFETY (no war, death or weapon words). scene-check and story-check must pass.",
-    "startedAt": "2026-12-05T10:21:47.093Z",
-    "starts": 1
-  }
-]
+[]
