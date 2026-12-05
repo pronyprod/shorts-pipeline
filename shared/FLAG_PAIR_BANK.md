@@ -178,7 +178,7 @@ Order Ep028-Ep045 (Twins about 1 in 3, never twice in a row):
 - Ep028: Classic Flag Family **(DONE: Ep028)**
 - Ep029: Twins **(DONE: Ep029)**
 - Ep030: Classic Flag Family (timely round) **(DONE: Ep030)**
-- Ep031: Classic Flag Family
+- Ep031: Classic Flag Family **(DONE: Ep031)**
 - Ep032: Twins
 - Ep033: Classic Flag Family
 - Ep034: Classic Flag Family
@@ -268,4 +268,27 @@ Flags checked against `public/flags/4x3/` SVGs and stills. All **(DONE: Ep030)**
 | 67 | GR Greece | UY Uruguay | Blue-white stripes, cross canton becomes a sun canton **(DONE: Ep030)** | "I swapped my cross for a sun." |
 | 68 | MW Malawi | KE Kenya | Black-red-green, rising sun becomes a Maasai shield and spears (Timely: Jamhuri Day 12 Dec, KBC 4 Dec 2026) **(DONE: Ep030)** | "I swapped my sun for a shield." |
 | 69 | TH Thailand | CR Costa Rica | Red-white-blue-white-red becomes blue-white-red-white-blue **(DONE: Ep030)** | "I swapped red and blue." |
-**Top-up needed next run:** no unused `ready` pairs remain for Ep031 (4 needed).
+
+## Ep031 classic (2026-12-06)
+Flags checked against `public/flags/4x3/` SVGs and stills. Auto-added, not yet reviewed by owner.
+| # | Parents | Child | What changed | Punchline |
+|---|---|---|---|---|
+| 70 | FR France | RU Russia | Vertical blue-white-red lies down as white-blue-red **(DONE: Ep031)** | "I lay down and shuffled." |
+| 71 | BE Belgium | TD Chad | Black-yellow-red becomes blue-yellow-red **(DONE: Ep031)** | "I swapped black for blue." |
+| 72 | HR Croatia | SI Slovenia | Red-white-blue + checkerboard becomes white-blue-red + mountain shield **(DONE: Ep031)** | "I flipped and got mountains." |
+| 73 | YE Yemen | SD Sudan | Red-white-black plus a green triangle **(DONE: Ep031)** | "I got a green triangle." |
+
+## Auto-added 2026-12-06 (top-up, Ep031 run)
+Colours checked in `public/flags/4x3/` SVG fills; check stills before use. Auto-added, not yet reviewed by owner.
+| # | Parents | Child | What changed | Punchline | Parents | Child | Tag |
+|---|---|---|---|---|---|---|---|
+| 74 | FR France | LU Luxembourg | Vertical blue-white-red lies down as red-white-light blue | "I lay down and got lighter." | confused | smug | ready |
+| 75 | IR Iran | TJ Tajikistan | Green-white-red flips to red-white-green, plus a gold crown | "I flipped and got a crown." | squint | proud | ready |
+| 76 | RU Russia | LU Luxembourg | White-blue-red becomes red-white-light blue | "I moved my red up." | disappointed | innocent | ready |
+| 77 | LV Latvia | PE Peru | Horizontal maroon-white-maroon stands up as red-white-red, plus emblem | "I stood up and got a crest." | shocked | defiant | ready |
+| 78 | EE Estonia | SL Sierra Leone | idea: blue/black/white vs green/white/blue, weak match | n/a | n/a | n/a | needs verification |
+| 79 | Grandparents variant | n/a | Idea only | n/a | n/a | n/a | needs template (idea only) |
+| 80 | "My cousin" variant | n/a | Idea only | n/a | n/a | n/a | needs template (idea only) |
+| 81 | Series: family reunion | n/a | Idea only | n/a | n/a | n/a | paused (no series) |
+| 82 | Words/size ideas | n/a | Idea only | n/a | n/a | n/a | paused formats |
+| 83 | Spare slot | n/a | Idea only | n/a | n/a | n/a | needs verification |
