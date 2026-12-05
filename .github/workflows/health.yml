@@ -67,6 +67,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: 0. Keeper running? (it starts this job every hour; owner 5 Dec 2026)
+        if: env.JOB == 'auto' && env.HEALTH_DRY != 'true' && vars.CLOUD_SCHEDULE == 'on'
+        run: |
+          n=0
+          for s in in_progress queued waiting pending requested; do
+            c=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/keeper.yml/runs?status=$s&per_page=1" --jq .total_count || echo 1)
+            n=$((n + c))
+          done
+          if [ "$n" = 0 ]; then
+            gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/keeper.yml/dispatches" -X POST -f ref=main \
+              && echo "no keeper was running: started one" || echo "::warning::could not start the keeper"
+          else echo "keeper running"; fi
       - name: 1. Catch-up (start the episode run of a channel with nothing for tomorrow)
         if: env.JOB != 'check'
         run: node ci/health.mjs catchup

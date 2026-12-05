@@ -1,0 +1,57 @@
+name: Keeper (starts the health job every hour)
+
+# (owner, 5 Dec 2026, "masalahnya keulang mulu") GitHub runs only 2-8 of the 27 scheduled health runs a day
+# (25 Nov - 5 Dec); on 5 Dec nothing ran from 11:15 to 16:56 WIB, so the 15:07 test start and Fakta's catch-up never
+# happened. This job does not wait for GitHub's schedule: it stays alive for about 5 h 50 min, starts the health job
+# once an hour (only when no health run started in the last 45 min), then starts its own next run. The repository is
+# public, so these Actions minutes are free.
+# If the chain ever breaks, every health run starts a keeper again (health.yml step 0), and the schedule below plus
+# the health schedule remain as backups. One keeper at a time (concurrency group; at most one waits behind it).
+# Off when the repository variable CLOUD_SCHEDULE is not "on" (it then also stops starting itself).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "19 */4 * * *" # backup start only; the keeper normally starts itself
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: keeper
+  cancel-in-progress: false
+
+jobs:
+  keep:
+    if: vars.CLOUD_SCHEDULE == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Start the health job every hour, then start the next keeper
+        run: |
+          api() { gh api "repos/${GITHUB_REPOSITORY}/$1" "${@:2}"; }
+          start_health() {
+            last=$(api "actions/workflows/health.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at // ""' || echo "")
+            age=999
+            [ -n "$last" ] && age=$(( ( $(date +%s) - $(date -d "$last" +%s) ) / 60 ))
+            if [ "$age" -ge 45 ]; then
+              api actions/workflows/health.yml/dispatches -X POST -f ref=main -f 'inputs[job]=auto' -f 'inputs[dry]=false' \
+                && echo "$(TZ=Asia/Jakarta date +%H:%M) WIB: health started (last one ${age} min ago)" \
+                || echo "::warning::could not start the health job"
+            else
+              echo "$(TZ=Asia/Jakarta date +%H:%M) WIB: health ran ${age} min ago, not needed"
+            fi
+          }
+          for i in 1 2 3 4 5 6; do
+            start_health
+            [ "$i" = 6 ] && break
+            sleep 3480
+          done
+          # the next keeper waits in the concurrency group and starts when this one ends
+          for t in 1 2 3; do
+            api actions/workflows/keeper.yml/dispatches -X POST -f ref=main && { echo "next keeper started"; exit 0; }
+            sleep 30
+          done
+          echo "::warning::could not start the next keeper (the next health run starts one)"
