@@ -1,0 +1,62 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 4.29,
+    "words": 10
+  },
+  {
+    "id": "context",
+    "start": 4.79,
+    "end": 10.625,
+    "words": 11
+  },
+  {
+    "id": "why",
+    "start": 11.225,
+    "end": 15.315,
+    "words": 10
+  },
+  {
+    "id": "model",
+    "start": 15.715,
+    "end": 19.048,
+    "words": 7
+  },
+  {
+    "id": "sea",
+    "start": 19.448,
+    "end": 23.262,
+    "words": 8
+  },
+  {
+    "id": "months",
+    "start": 23.662,
+    "end": 26.072,
+    "words": 6
+  },
+  {
+    "id": "tebak",
+    "start": 26.872,
+    "end": 29.056,
+    "words": 6
+  },
+  {
+    "id": "reveal",
+    "start": 29.956,
+    "end": 31.989,
+    "words": 4
+  },
+  {
+    "id": "today",
+    "start": 32.589,
+    "end": 35.933,
+    "words": 7
+  },
+  {
+    "id": "question",
+    "start": 36.533,
+    "end": 38.448,
+    "words": 5
+  }
+]
