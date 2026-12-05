@@ -1,19 +1,18 @@
 # Pipeline status
 
-Last change seen 2026-12-05 04:00 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
+Last change seen 2026-12-05 16:56 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
 
 ## Channels
 - **Country Flux**: tomorrow covered; queued up to 2026-12-06, held 0, 1 day(s) of stock, 0 emergency episode(s)
 - **PomProds**: paused (no new episodes)
-- **FaktaMantra**: paused (no new episodes)
+- **FaktaMantra**: NOTHING for 2026-12-06 yet (catch-up on it); queued none, held 0, 0 day(s) of stock, 0 emergency episode(s)
 
 ## Gemini voice (free: 10 requests per model per day, resets 15:00 WIB)
-- gemini-3.1-flash-tts-preview: 0 of 10 left
-- gemini-3.8-flash-tts: 9 of 10 left
+- nothing used yet today
 
 ## Test episodes
-- 1. fakta-ep029-remake (FaktaMantra): waits until 2026-12-05T15:05:00+07:00
-- 2. fakta-papua-vs-turki (FaktaMantra): waits until 2026-12-05T15:05:00+07:00
+- 1. fakta-ep029-remake (FaktaMantra): next when the quota and live episodes allow
+- 2. fakta-papua-vs-turki (FaktaMantra): next when the quota and live episodes allow
 - video test-fakta-Ep029-r47184240522: https://github.com/pronyprod/shorts-pipeline/releases/download/test-fakta-Ep029-r47184240522/Fakta_Ep029.mp4
 - video test-fakta-Ep024-r46324835378: https://github.com/pronyprod/shorts-pipeline/releases/download/test-fakta-Ep024-r46324835378/Fakta_Ep024.mp4
 - video test-countryballs-Ep025-r46320657950: https://github.com/pronyprod/shorts-pipeline/releases/download/test-countryballs-Ep025-r46320657950/Ep025.mp4
