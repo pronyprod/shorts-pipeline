@@ -1,6 +1,6 @@
 # Pipeline status
 
-Last change seen 2026-12-05 18:09 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
+Last change seen 2026-12-05 23:38 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
 
 ## Channels
 - **Country Flux**: tomorrow covered; queued up to 2026-12-06, held 0, 1 day(s) of stock, 0 emergency episode(s)
@@ -11,7 +11,7 @@ Last change seen 2026-12-05 18:09 WIB (written by the hourly health job; nothing
 - gemini-3.1-flash-tts-preview: 5 of 10 left
 
 ## Test episodes
-- queue empty
+- 1. fakta-kopi-luwak-style (FaktaMantra): waits until 2026-12-06T15:05:00+07:00
 - video test-fakta-Ep030-r47508984237: https://github.com/pronyprod/shorts-pipeline/releases/download/test-fakta-Ep030-r47508984237/Fakta_Ep030.mp4
 - video test-fakta-Ep029-r47184240522: https://github.com/pronyprod/shorts-pipeline/releases/download/test-fakta-Ep029-r47184240522/Fakta_Ep029.mp4
 - video test-fakta-Ep024-r46324835378: https://github.com/pronyprod/shorts-pipeline/releases/download/test-fakta-Ep024-r46324835378/Fakta_Ep024.mp4
