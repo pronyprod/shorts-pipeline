@@ -150,6 +150,27 @@ they should care (not "Lalu tahun 2003, sekelompok orang..." before saying what 
   `node scripts/story-check.mjs EpNNN --script` (story order, one sentence per line, Tebak/question at most 7 words,
   at most 18 words a line) and stops WITHOUT sending a request when it fails: fix the lines it names, then run it again.
 
+**2b. Words: everyday spoken Indonesian, the owner's own style (owner, 5 Dec 2026, rewrote the Ep029 remake script).**
+Write like the owner TALKS to a friend, not like a textbook. From the owner's rewrite:
+- Spoken words, not written ones: "kalo", "sampe", "deket", "nggak", "ngeliatin", "bikin", "orang-orang pada nyoba",
+  "cuma modal ...", "nenek moyang kita" (not "leluhur"), "ujungnya" (not "akhirnya tiba di"). Never chat abbreviations
+  ("yg", "gk"): the voice reads the line, so write the full spoken word ("yang", "nggak").
+- Particles and reactions carry the feeling: "lho", "ternyata", "Wah, gila ya!", "coba tebak", "kamu berani nggak ...??".
+  One short reaction line before the question is welcome ("Wah, gila ya!").
+- Lines link like one story told out loud: point back with "itu" / "kapalnya" and keep the thread
+  ("Kapal kayu sembilan belas meter itu ..."), instead of separate encyclopedia facts.
+- The reveal is shouted with its meaning: "GHANA, kapal itu berlayar sejauh Afrika Barat!" (caps only on the reveal word).
+- The owner's version of the Ep029 remake (the reference; each line one sentence, rules of section 2 still apply):
+  1 hook "Hah? Tau gak sih, ada kapal dari Borobudur yang bisa berlayar sampai Afrika??"
+  2 context "Kapal ini terpahat di relief Candi Borobudur, bukti nenek moyang kita ternyata bisa berlayar jauh lho!"
+  3 story "Tahun dua ribu tiga, orang-orang pada nyoba bikin ulang kapalnya, cuma modal ngeliatin ukiran batu!"
+  4 story "Tanpa gambar rancangan sama sekali!"
+  5 story "Kapal kayu sembilan belas meter itu menyeberangi Samudra Hindia dari Indonesia!"
+  6 story "Enam bulan penuh berlayar di laut lepas!"
+  7 twist "Coba tebak, ujungnya sampe mana?"  8 twist (reveal) "GHANA, kapal itu berlayar sejauh Afrika Barat!"
+  9 today "Sekarang kapalnya dipajang di museum, deket Borobudur."  10 today "Wah, gila ya!"
+  11 question "Kamu berani nggak naik kapal ini??"
+
 **3. On-screen text: never the same words twice at once.**
 - The caption OR the label, never both: when a Headline / Pill / Stamp / pin / bubble shows words the narrator is saying,
   hide that caption page with `hideCaptions(plan, [[from, to]])` (components/LiveCaptions2), or show a DIFFERENT word
