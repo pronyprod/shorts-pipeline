@@ -177,7 +177,7 @@ empties twice as fast: top it up (10 new pairs) whenever fewer than 8 ready pair
 Order Ep028-Ep045 (Twins about 1 in 3, never twice in a row):
 - Ep028: Classic Flag Family **(DONE: Ep028)**
 - Ep029: Twins **(DONE: Ep029)**
-- Ep030: Classic Flag Family (timely round)
+- Ep030: Classic Flag Family (timely round) **(DONE: Ep030)**
 - Ep031: Classic Flag Family
 - Ep032: Twins
 - Ep033: Classic Flag Family
@@ -259,3 +259,13 @@ Flags checked against `public/flags/4x3/` SVGs and stills. All **(DONE: Ep029)**
 | 63 | HU Hungary | IR Iran | Red-white-green flipped to green-white-red, plus a red emblem **(DONE: Ep029)** | "I flipped and got a logo." |
 | 64 | CI Côte d'Ivoire | NE Niger | Vertical orange-white-green lies down, orange disc added **(DONE: Ep029)** | "I lay down and grew a dot." |
 | 65 | MD Moldova | AD Andorra | Blue-yellow-red, eagle arms become a quartered shield **(DONE: Ep029)** | "My eagle became a shield." |
+
+## Ep030 classic, timely (2026-12-06)
+Flags checked against `public/flags/4x3/` SVGs and stills. All **(DONE: Ep030)**. Auto-added, not yet reviewed by owner (the bank had no unused ready pairs left; items #56-#59 stay "needs verification").
+| # | Parents | Child | What changed | Punchline |
+|---|---|---|---|---|
+| 66 | DK Denmark | CH Switzerland | Red with off-centre white cross becomes red with a centred square cross **(DONE: Ep030)** | "I centered my cross." |
+| 67 | GR Greece | UY Uruguay | Blue-white stripes, cross canton becomes a sun canton **(DONE: Ep030)** | "I swapped my cross for a sun." |
+| 68 | MW Malawi | KE Kenya | Black-red-green, rising sun becomes a Maasai shield and spears (Timely: Jamhuri Day 12 Dec, KBC 4 Dec 2026) **(DONE: Ep030)** | "I swapped my sun for a shield." |
+| 69 | TH Thailand | CR Costa Rica | Red-white-blue-white-red becomes blue-white-red-white-blue **(DONE: Ep030)** | "I swapped red and blue." |
+**Top-up needed next run:** no unused `ready` pairs remain for Ep031 (4 needed).

@@ -554,6 +554,10 @@ AUTO-REWORD: Countryballs Ep020 punch2: "Italy: zucchini's mom." -> "Italy: moth
   File: countryballs-video/renders/Ep029.mp4, 20.6 s, -14.0 LUFS (ffmpeg -13.85, true peak -1.40 dBTP); whisper 7/7 first take, no silence over 1 s, 0 decode errors, 4 final-MP4 frames checked by eye.
   Nothing uncertain.
 
+- **Countryballs Ep030 (2026-12-06, classic, timely round):** DK→CH, GR→UY, MW→KE (Kenya Jamhuri Day 12 Dec; timely source KBC 4 Dec 2026), TH→CR (new pairs, bank #66-#69), music Claudio The Worm, no series (series not enabled).
+  File: countryballs-video/renders/Ep030.mp4, 20.2 s, -14.0 LUFS (ffmpeg -13.90, true peak -1.18 dBTP); whisper 7/7 (punch2 needed 1 retry, "sun" heard as "son" is a known homophone), no silence over 1 s, 0 decode errors, ready for 2026-12-07T17:30:00+07:00.
+  Nothing uncertain.
+
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
 - Formats #2 and #3: pending the ID scan.
@@ -1011,3 +1015,4 @@ AUTO-REWORD: Fakta Ep029 turki: "Turki juga sekitar tujuh ratus delapan puluh ri
 - **Fakta script style = the owner's everyday spoken Indonesian (owner, 5 Dec 2026, rewrote the Ep029 remake script):** new section "2b. Words" in fakta-video/CLAUDE.md: spoken words (kalo, sampe, deket, nggak, ngeliatin, bikin, nenek moyang), particles and reactions (lho, ternyata, "Wah, gila ya!", "coba tebak"), lines that link like one story told out loud, the reveal shouted with its meaning; the owner's version of the script is the reference (11 lines; passes story-check --script). For every Fakta episode from the next run. Undo: `git revert cb96c67`.
 - **One more Fakta test before going live (owner, 5 Dec 2026, "Test once more first"):** test queue item "fakta-kopi-luwak-style": a new topic (kopi luwak) in the scene format written in the owner's spoken style (CLAUDE.md 2b), from 15:05 WIB on 6 Dec (after the Gemini reset, live episodes first; the keeper starts the health job hourly). FAKTA_SCENES stays off until the owner approves. Undo: remove the item from ci/stock/test-queue.json.
 - **CATCH-UP (2026-12-06 06:15 WIB):** Country Flux had nothing queued for 2026-12-07 (latest 2026-12-06, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
+- **Countryballs Ep030 cloud delivery (2026-12-06):** queued for 2026-12-07T17:30:00+07:00; Queue Countryballs row 33, Uploads row 91; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep030/Ep030.mp4
