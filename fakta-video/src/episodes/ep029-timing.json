@@ -1,0 +1,44 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 5.65,
+    "words": 12
+  },
+  {
+    "id": "papua",
+    "start": 5.95,
+    "end": 13.935,
+    "words": 14
+  },
+  {
+    "id": "turki",
+    "start": 14.235,
+    "end": 20.752,
+    "words": 10
+  },
+  {
+    "id": "twist",
+    "start": 21.052,
+    "end": 26.339,
+    "words": 10
+  },
+  {
+    "id": "tebak",
+    "start": 26.639,
+    "end": 30.322,
+    "words": 10
+  },
+  {
+    "id": "reveal",
+    "start": 30.622,
+    "end": 33.445,
+    "words": 4
+  },
+  {
+    "id": "question",
+    "start": 33.745,
+    "end": 37.097,
+    "words": 7
+  }
+]

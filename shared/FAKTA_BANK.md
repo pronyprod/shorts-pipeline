@@ -148,7 +148,7 @@ sejarah/kasus/mitos/horor stories, 3 in 10 vs dunia, the rest Kenapa-flag, geogr
 ### Indonesia vs dunia (D1-D15)
 | # | Hook | Comparison / scene | Sources |
 |---|---|---|---|
-| D1 | "Pulau Papua hampir sebesar Turki!" | New Guinea ~785.750 km² vs Turki ~783.560 km²; split overlay to scale | Wikipedia "New Guinea", "Turkey" (areas) |
+| D1 | "Pulau Papua hampir sebesar Turki!" **(DONE: Ep029)** | New Guinea ~785.750 km² vs Turki ~783.560 km²; split overlay to scale | Wikipedia "New Guinea", "Turkey" (areas) |
 | D2 | "Sumatra lebih luas dari Swedia" | Sumatra ~473.000 km² vs Swedia ~450.000 km²; split overlay | Wikipedia "Sumatra", "Sweden" |
 | D3 | "Penduduk Pulau Jawa lebih banyak dari Rusia" | Jawa ~150+ juta vs Rusia ~146 juta (check years); numbers bars | BPS; UN World Population Prospects |
 | D4 | "Jabodetabek vs seluruh Australia" | metro population ~30+ juta vs Australia ~27 juta (check definitions); dot grid | BPS; ABS |

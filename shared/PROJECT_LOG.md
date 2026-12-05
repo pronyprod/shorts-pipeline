@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-04 (Friday), Fakta Ep028
+Last updated: 2026-12-05 (Saturday), Fakta Ep029
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -998,3 +998,8 @@ AUTO-REWORD: PomProds Ep025 line 4: "Yet that dot is still over a hundred times 
 - **Countryballs Ep029 queued from held stock (2026-12-05):** queued for 2026-12-06T17:30:00+07:00; Queue Countryballs row 32, Uploads row 88; nothing was queued for tomorrow; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep029/Ep029.mp4
 - **PomProds Ep028 queued from held stock (2026-12-05):** queued for 2026-12-06T07:30:00+07:00; Queue PomProds row 33, Uploads row 89; nothing was queued for tomorrow; video https://github.com/pronyprod/shorts-pipeline/releases/download/whatif-Ep028/WhatIf_Ep028.mp4
 - **CATCH-UP (2026-12-05 16:56 WIB):** FaktaMantra had nothing queued for 2026-12-06 (latest 2026-12-05, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
+- **Fakta Ep029 (2026-12-05):** Pulau Papua (Nugini) hampir sama luas dengan Turki (sekitar 780 ribu km2), separuhnya Indonesia, nomor 2 di dunia, vs dunia (bank D1; no series story: series not enabled), 40.4 s, -14.0 LUFS, true peak -1.5 dBTP, 4 Gemini requests, ready for 2026-12-06T18:00:00+07:00.
+  File: fakta-video\renders\Fakta_Ep029.mp4, uploads\Ep029.txt.
+  Uncertain: sources disagree on the island area (785.753 vs 773.751 km2) so wording is "hampir sama", not "lebih luas"; end hold 3.2 s to reach 40 s; hook pill and caption repeat words (old-style layout).
+AUTO-REWORD: Fakta Ep029 turki: "Turki juga sekitar tujuh ratus delapan puluh ribu kilometer persegi." -> "Luas Turki sekitar tujuh ratus delapan puluh ribu kilometer persegi." (whisper heard "780 1000"; passed)
+- **Fakta Unik Ep029 cloud delivery (2026-12-05):** queued for 2026-12-06T18:00:00+07:00; Queue Fakta row 33, Uploads row 90; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep029/Fakta_Ep029.mp4
