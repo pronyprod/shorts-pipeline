@@ -1003,3 +1003,4 @@ AUTO-REWORD: PomProds Ep025 line 4: "Yet that dot is still over a hundred times 
   Uncertain: sources disagree on the island area (785.753 vs 773.751 km2) so wording is "hampir sama", not "lebih luas"; end hold 3.2 s to reach 40 s; hook pill and caption repeat words (old-style layout).
 AUTO-REWORD: Fakta Ep029 turki: "Turki juga sekitar tujuh ratus delapan puluh ribu kilometer persegi." -> "Luas Turki sekitar tujuh ratus delapan puluh ribu kilometer persegi." (whisper heard "780 1000"; passed)
 - **Fakta Unik Ep029 cloud delivery (2026-12-05):** queued for 2026-12-06T18:00:00+07:00; Queue Fakta row 33, Uploads row 90; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep029/Fakta_Ep029.mp4
+- **TEST STARTED (2026-12-05 17:21 WIB):** test "fakta-ep029-remake" (FaktaMantra) started from the test queue (ci/stock/test-queue.json), start 1 of 3; it leaves the queue when its test release exists.
