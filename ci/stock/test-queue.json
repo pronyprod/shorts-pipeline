@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "id": "fakta-kopi-luwak-style",
+    "channel": "fakta",
+    "notBefore": "2026-12-06T15:05:00+07:00",
+    "minQuota": 4,
+    "brief": "Scene-format test of the OWNER STYLE (fakta-video/CLAUDE.md section 2b, the owner rewrite of 5 Dec 2026 is the reference): 'Kopi termahal di dunia ternyata dari kotoran luwak!' (kopi luwak: the civet eats ripe coffee cherries, the beans come out whole, are cleaned and roasted; verify the prices you use from reliable sources and say them in rupiah or dollars honestly, e.g. per cup in cafes / per kg). Write EVERY line in the owner's everyday spoken Indonesian (kalo, sampe, nggak, bikin, lho, ternyata, coba tebak, one short reaction like 'Wah, gila ya!' before the question, lines that link like one story told out loud, reveal shouted with its meaning), with the rules of 4 Dec 2026 (sections 1-4): hook like a shocked friend; context first (what kopi luwak is and why it is famous) before any number; the process as the story; one 'Coba tebak' before the reveal; link to today (where it comes from now, and the honest note that wild civets are better than caged ones); comment question. One sentence per line, Tebak and question at most 7 words, calm unhurried styles, avoid words that trigger Gemini SAFETY. Icons and a new visual every 2-3 s, 5-7 looks. scene-check and story-check must pass."
+  }
+]
