@@ -40,7 +40,8 @@ exact workflow change into the result summary and use status "could-not-fix" (a 
 - push when `tools/check.sh` fails, or between 18:30 and 23:30 WIB.
 
 ## Finish
-Write `ci-out/autofix.json`:
+ALWAYS write `ci-out/autofix.json`, also when you changed nothing or were told to change nothing (it is not part of the
+repository and the workflow reads it; without it the run counts as failed):
 `{ "status": "fixed" | "no-change-needed" | "needs-owner" | "could-not-fix", "summary": "<2-3 plain sentences>",
 "commit": "<sha or empty>", "ownerAction": "<none, or the one thing the owner must do>" }`.
 "could-not-fix" only after a real attempt; say what you tried and what a session should look at.

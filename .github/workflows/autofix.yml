@@ -65,6 +65,13 @@ jobs:
             --permission-mode default
             --allowedTools Bash,Read,Edit,Write,Glob,Grep
             --max-turns 150
+      - name: What Claude did (its last messages, for the record)
+        if: always()
+        run: |
+          f="${{ steps.claude.outputs.execution_file }}"
+          [ -f "$f" ] || { echo "no execution file"; exit 0; }
+          jq -r '[.[] | select(.type == "assistant") | .message.content[]? | select(.type == "text") | .text] | .[-4:] | join("\n---\n")' "$f" | cut -c1-1500 | tee -a "$GITHUB_STEP_SUMMARY"
+          jq -r '.[] | select(.type == "result") | "turns \(.num_turns), \(.subtype)"' "$f"
       - name: Report on the issue
         if: always()
         run: |
