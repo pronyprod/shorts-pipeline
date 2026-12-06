@@ -17,6 +17,7 @@ Last update: 2026-12-06 ~22:30 WIB (Sun)
 - Needs the laptop on (or opened again) after 23:30.
 
 ## OWNER DECISIONS (newest first)
+- 2026-12-06: "Ya, hapus": the private API test video NgdXHmPeDNU on Country Flux deleted.
 - 2026-12-06: Coordination: "sy butuh semua sesi untuk berkoordinasi scr sempurna" -> this file + root CLAUDE.md rule.
 - 2026-12-06: Kopi luwak test: picture often did not match the words ("hal yg terjadi di videonya gk nyambung dgn apa
   yg lagi di omongin"). Approved the fix "ya, kerjakan": rule 4b in fakta-video/CLAUDE.md + SHOWS check in scene-check.
@@ -39,7 +40,6 @@ Last update: 2026-12-06 ~22:30 WIB (Sun)
   watch Claude usage (stop at ~70% weekly and say so); PomProds (whatif) stays paused.
 
 ## OPEN QUESTIONS for the owner
-- Delete the private API test video NgdXHmPeDNU on Country Flux? (permanent; P-1206-d)
 - After the Bogor redo: does the picture now match the words? (if yes, the scene format stays live as is)
 - After the Country Flux cast/take test (7 Dec): go live with the cast in one of the two daily videos for 2 weeks?
 - Optional, not blocking: a free healthchecks.io check (secret HEALTHCHECKS_URL) would email the owner if GitHub
@@ -52,7 +52,7 @@ Last update: 2026-12-06 ~22:30 WIB (Sun)
   accepted; switching it to unlisted worked before and after processing, so the API project does NOT seem to lock
   uploads as private (final proof: the first scheduled publish actually going public). Note for the script: a status
   update must resend every status field (containsSyntheticMedia, embeddable) or they are reset.
-  Waiting for the owner: OK to delete the test video (permanent). Not started: 2 ci/yt-upload.mjs, 4 fallback to Zapier,
+  Test video deleted 6 Dec (owner: "Ya, hapus"; API answered 204, the video is gone). Not started: 2 ci/yt-upload.mjs, 4 fallback to Zapier,
   5 UPLOAD_PATH switch (weekly Claude usage 64%, cap ~70%; proposed after the 10 Dec reset; the Zapier fields and
   description must be copied exactly, they live partly in the sheet/Zapier).
 - [P-1206-c] (2026-12-06, full text received ~21:30 WIB) Lower the "generic/repetitive" demonetization risk without

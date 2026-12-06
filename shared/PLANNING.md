@@ -1,0 +1,29 @@
+# Planning chat -> working sessions
+
+Written by the owner's planning chat (claude.ai). Working sessions read this, plus the other session's
+HANDOFF, before acting on a new prompt. Newest first. Detail and decisions of the working sessions stay in
+their own HANDOFF.md files.
+
+Other HANDOFF files:
+- Pipeline: shared/HANDOFF.md (this repo)
+- Freelance: freelance\HANDOFF.md in the owner's "claude video" folder on the laptop (outside this repo)
+
+Last update: 2026-12-06 21:35 WIB
+
+## Owner priorities (standing)
+- Views and money: Country Flux + FaktaMantra full gas. Winners first: experiments are thin layers, tested on
+  part of the videos, kept only if views do not drop. PomProds stays paused.
+- Quantity stays high (owner rejected "fewer videos"), but no "generic/repetitive" look (YouTube
+  inauthentic-content policy; AI/faceless channels demonetized 16-23 Nov 2026).
+- Reliability: no missed days; owner effort near zero. Freelance: first client on Fiverr/Upwork.
+
+## Prompts sent (ID / where / why)
+- [P-1206-d] pipeline: direct YouTube API uploads; Zapier free (100/month) will run out at 90-120 uploads/month.
+- [P-1206-c] pipeline: anti-repetitive layer (cast beat, our take, sameness guard) protecting the winners.
+- [P-1206-a] freelance + pipeline: HANDOFF coordination rule.
+
+## Planning-chat notes for the sessions
+- Kopi luwak test review (planning chat, 6 Dec): globe pin over Central Asia not Indonesia; same village scene
+  in ~8 of 13 frames; luwak and coffee beans never shown; "US$ 80" label + "80 DOLAR" caption at once.
+  (The owner's own verdict and rule 4b in the pipeline HANDOFF take priority.)
+- After the owner approves the Bogor redo: next steps are FaktaMantra 2/day and P-1206-c items 2-4 for Fakta.
