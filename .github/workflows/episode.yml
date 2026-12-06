@@ -160,7 +160,13 @@ jobs:
           fi
           # FaktaMantra scene library (owner 3 Dec 2026): test runs always; live runs once FAKTA_SCENES=on (after the owner
           # approved the test episodes). context.json "scenes": true tells Claude and ci/verify.mjs.
-          if [ "$CHANNEL" = fakta ] && { [ "$TEST" = true ] || [ "$FAKTA_SCENES" = on ]; }; then
+          # FAKTA_SCENES=mix (P-1206-g, owner 6 Dec 2026): 3 of 4 live episodes in the scene format, 1 old-format control
+          # (ci/fakta-format.mjs decides by episode number).
+          MIX_SCENES=false
+          if [ "$CHANNEL" = fakta ] && [ "$FAKTA_SCENES" = mix ]; then
+            if [ "$(node ci/fakta-format.mjs --redo "$REDO" --state "$PROJECT/.episode_state.json" || echo scenes)" = scenes ]; then MIX_SCENES=true; fi
+          fi
+          if [ "$CHANNEL" = fakta ] && { [ "$TEST" = true ] || [ "$FAKTA_SCENES" = on ] || [ "$MIX_SCENES" = true ]; }; then
             node -e 'const fs=require("fs");const f="ci-out/context.json";const c=JSON.parse(fs.readFileSync(f,"utf8"));c.scenes=true;fs.writeFileSync(f,JSON.stringify(c,null,2))'
           fi
           if [ -n "$BRIEF" ] && [ "$TEST" = true ]; then

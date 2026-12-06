@@ -80,6 +80,16 @@ YouTube demonetized "generic or repetitive" AI/faceless channels (16-23 Nov 2026
   "cast dropped: <numbers>" and note it in shared/CF_CAST_BANK.md and shared/HANDOFF.md (NOW + OWNER DECISIONS).
 - FaktaMantra: added after the owner approves its format tests.
 
+## 2e. FaktaMantra format mix (planning prompt P-1206-g, owner 6 Dec 2026)
+Live Fakta runs 75/25 since Ep031 (FAKTA_SCENES=mix; old-format control = episode number % 8 is 0 or 5, see
+ci/fakta-format.mjs; Ep030 Bogor redo = scenes). In WHAT_WORKS.md add "FaktaMantra: scene vs old": per format the
+episodes, median `views48hExact` and median average % viewed (when available). Until 3 weeks have passed (and at least 4
+old-format episodes), report only. After that: if the scene format is not worse than the old one (within 15%) or
+better, log "format mix decided: scenes, <numbers>" and add to shared/HANDOFF.md NOW: "set FAKTA_SCENES=on (100% scenes)" (the
+workflow token cannot change repository variables; the next working session does it). If
+the scene format is 15%+ worse, do NOT switch: open an owner note in shared/HANDOFF.md (OPEN QUESTIONS) with the
+numbers and a proposal, and log it.
+
 ## 3. Log
 Append to `shared/PROJECT_LOG.md` one entry: `- **Weekly review (YYYY-MM-DD, cloud):**` with 2-4 lines: best and worst
 per channel with numbers, what changed in each bank (moved/added counts), and the top instruction per channel.

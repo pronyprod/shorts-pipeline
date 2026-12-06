@@ -9,7 +9,7 @@ Last update: 2026-12-06 ~22:30 WIB (Sun)
 
 ## NOW
 - Waiting for 23:30 WIB (no pushes 18:30-23:30). Then, from the laptop, automatically:
-  1. set the repo variable FAKTA_SCENES=on (live Fakta episodes switch to the scene format) and push the local commits:
+  1. set the repo variable FAKTA_SCENES=mix (P-1206-g: 3 of 4 live Fakta episodes in the scene format) and push the local commits:
      "no round icon badges", "the picture must show what is said (rule 4b + SHOWS check)", this file, the root CLAUDE.md
      and P-1206-c part 1 (Country Flux cast/take/sameness, test only);
   2. once those are on main, start a REDO of Fakta Ep030 (Kebun Raya Bogor, queued for 7 Dec): same script, new
@@ -46,6 +46,13 @@ Last update: 2026-12-06 ~22:30 WIB (Sun)
   stops running the health job entirely. Needs the owner's signup.
 
 ## PROMPTS RECEIVED (from the planning chat)
+- [P-1206-g] (2026-12-06 ~22:10 WIB) Fakta 75/25 scene vs old-format control, views decide: DONE (goes live at the
+  23:30 push). Instead of FAKTA_SCENES=on the variable becomes FAKTA_SCENES=mix: ci/fakta-format.mjs makes every episode
+  whose number % 8 is 0 or 5 old-format (Ep032, 037, 040, 045, 048...: 25%, never two in a row, parity alternates for
+  the 2/day slots), the rest scenes; the Bogor redo Ep030 = scenes as planned. Old-format episodes keep the owner's
+  fixes (fakta-video/CLAUDE.md "Format mix"; for the old format this is a written rule, not a machine check). Weekly
+  review 2e compares 48 h views after 3 weeks (min 4 old episodes): scene within 15% or better -> HANDOFF asks a
+  session to set FAKTA_SCENES=on; scene 15%+ worse -> owner question with numbers, no switch.
 - [P-1206-e] (2026-12-06 ~23:00 WIB) Read shared/PLANNING.md before acting on any prompt; never edit it; don't read
   the freelance files: DONE (rule in the root CLAUDE.md, saved in this session's memory). Note: before this rule, this
   session changed ONE line of PLANNING.md (the freelance HANDOFF path was written as a laptop path with the Windows

@@ -115,6 +115,15 @@ there. Still one "Tebak dulu" before the big reveal when there is a number or an
 - Kasus: only old, well-documented or court-decided cases, sourced; no names of victims in recent cases, no speculation about guilt, nothing about fresh tragedies.
 - The TTS safety rule still applies (no numbers of people who died in the voice; such facts go on screen as text, or are left out).
 
+## Format mix 75/25 (planning prompt P-1206-g, owner 6 Dec 2026)
+With FAKTA_SCENES=mix, 3 of every 4 live episodes use the scene library and 1 uses the OLD format as the control
+(ci/fakta-format.mjs: episode number % 8 = 0 or 5 is old; context.json has no "scenes" then). Old-format episodes keep
+every fix the owner asked for: the owner's spoken style (2b), never the same words as caption and label at once (3:
+hide the caption page or show a different word), no round icon badges, a picture that shows what is said (4b in
+spirit: the map/infographic must be about the line). Only the visual format differs. Give both formats a similar
+topic mix: the old-format episode also gets proven-winner-type topics (geography, Indonesia vs dunia, Kenapa/flag).
+After 3 weeks the weekly review compares them (ci/WEEKLY_REVIEW.md 2e).
+
 ## Story, voice, on-screen text and visuals (owner, 4 Dec 2026, after test Ep029 was NOT approved)
 These apply to EVERY Fakta script (the checks run automatically on scene-library episodes: `node scripts/story-check.mjs EpNNN`,
 which the workflow runs; a failure stops the delivery).
