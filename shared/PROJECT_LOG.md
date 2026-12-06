@@ -1072,3 +1072,8 @@ WAITING FOR QUOTA: Fakta Unik Ep030 cloud run: Gemini quota or per-run request c
   push, AUTO-FIX log entry, result on the alert issue). Limits in ci/rules.mjs (tested): outside 17:30-23:30 WIB, max 3
   runs in 24 h, each problem at most twice 6 h apart; it never touches published episodes, owner texts, variables,
   secrets or workflow files. Undo: revert this commit (or delete autofix.yml: the doctor then only reports).
+- **Auto-fix drills (7 Dec 2026, ~02:50-03:10 WIB):** drill 1 (run 47686623372) found a real gap: Claude ended after 4
+  turns without the result file, so a real run would have reported nothing useful; fixed in 960f14f (the result file is
+  always written; the workflow now logs Claude's last messages). Drill 2 (run 47686834057) passed: in the cloud it read
+  ci/AUTOFIX_RULES.md, ran tools/check.sh (20 tests pass) and the doctor (all fine), wrote ci-out/autofix.json
+  (no-change-needed) and changed nothing. The auto-fix chain works end to end.
