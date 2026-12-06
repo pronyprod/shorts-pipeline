@@ -43,6 +43,12 @@ Last update: 2026-12-06 ~21:00 WIB (Sun)
   stops running the health job entirely. Needs the owner's signup.
 
 ## PROMPTS RECEIVED (from the planning chat)
+- [P-1206-c] (2026-12-06 ~21:10 WIB) Lower the "generic/repetitive" demonetization risk without hurting the winners
+  (1 recurring cast + running gag for Country Flux, 2 "our take" line, 3 sameness guard, 4 pinned creator comment ...):
+  NOT STARTED. (a) The pasted text was cut off in item 4 ("via the"); the full text is needed. (b) Claude weekly usage
+  was 62% (owner cap ~70%, resets 10 Dec 16:00 WIB) and this is a multi-part job. Proposed: start after the weekly
+  reset, one item at a time in test mode. Also note: "FaktaMantra going to 2/day" is not an owner decision recorded
+  here yet; nothing changed for it.
 - (no ID, 2026-12-06) Coordination rule + shared/HANDOFF.md + first summary: done (this file, root CLAUDE.md).
 
 ## NEXT
