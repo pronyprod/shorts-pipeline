@@ -1077,3 +1077,4 @@ WAITING FOR QUOTA: Fakta Unik Ep030 cloud run: Gemini quota or per-run request c
   always written; the workflow now logs Claude's last messages). Drill 2 (run 47686834057) passed: in the cloud it read
   ci/AUTOFIX_RULES.md, ran tools/check.sh (20 tests pass) and the doctor (all fine), wrote ci-out/autofix.json
   (no-change-needed) and changed nothing. The auto-fix chain works end to end.
+- **Fakta Ep030 (2026-12-06) TEST RUN (cloud):** WAITING-QUOTA: resume of the Ep030 redo needs a voice re-take of line 10, but only 1 of 10 Gemini requests is left for Pacific day 2026-12-06 (rule needs 2) and the cached first take is not on this runner. Resets 00:00 Pacific = 15:00 WIB 7 Dec. State file kept, nothing rendered.
