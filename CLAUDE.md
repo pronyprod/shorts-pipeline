@@ -1,0 +1,21 @@
+# shorts-pipeline: rules for every Claude session
+
+Each channel has its own CLAUDE.md (countryballs-video/, fakta-video/, whatif-video/). This file holds the rules that
+apply to every session working in this repository.
+
+## Coordination with the owner's planning chat (owner, 6 Dec 2026, permanent)
+The owner also plans in a separate chat that can only read the repo, not our conversation. Keep `shared/HANDOFF.md`
+current so it never works from out-of-date information:
+- After every exchange with the owner where something is decided, asked, tested, approved or rejected, update it:
+  newest on top, under ~150 lines, older items moved to the "DONE" section. Sections:
+  - **NOW**: what this session is working on right now and what it waits for.
+  - **OWNER DECISIONS**: date + short quote of what the owner decided, approved or rejected.
+  - **OPEN QUESTIONS** for the owner.
+  - **PROMPTS RECEIVED**: each prompt from the planning chat (they start with an ID like `[P-1206-a]`) with its status:
+    done / partly (what is left) / not started / dropped (why).
+  - **NEXT**: planned tests and when.
+- Commit it with the next normal push. The push rules still apply: no push 18:30-23:30 WIB or while an episode/Reels
+  run is active; if a push must wait, still write the file locally so it goes in the next push.
+- No secrets, tokens or personal information in it (no email addresses, no names beyond "the owner").
+- Unattended cloud runs (the episode, health and other workflows) do not edit it; only sessions that talk with the owner.
+- Read it at the start of a session too: it is the quickest summary of where things stand.
