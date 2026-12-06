@@ -18,4 +18,9 @@ current so it never works from out-of-date information:
   run is active; if a push must wait, still write the file locally so it goes in the next push.
 - No secrets, tokens or personal information in it (no email addresses, no names beyond "the owner").
 - Unattended cloud runs (the episode, health and other workflows) do not edit it; only sessions that talk with the owner.
-- Read it at the start of a session too: it is the quickest summary of where things stand.
+- **Before acting on any new prompt or owner decision, read `shared/PLANNING.md`** (P-1206-e, owner, 6 Dec 2026). The
+  planning chat writes it: owner priorities, the prompts it sent and why, its review notes. Never edit it; commit it
+  with the next normal push (if the safety scan ever blocks it, tell the owner and the planning chat via HANDOFF
+  instead of changing it). Don't read the freelance session's files: the planning chat passes on anything relevant
+  through PLANNING.md.
+- Read HANDOFF.md at the start of a session too: it is the quickest summary of where things stand.

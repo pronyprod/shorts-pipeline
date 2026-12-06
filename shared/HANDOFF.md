@@ -46,6 +46,12 @@ Last update: 2026-12-06 ~22:30 WIB (Sun)
   stops running the health job entirely. Needs the owner's signup.
 
 ## PROMPTS RECEIVED (from the planning chat)
+- [P-1206-e] (2026-12-06 ~23:00 WIB) Read shared/PLANNING.md before acting on any prompt; never edit it; don't read
+  the freelance files: DONE (rule in the root CLAUDE.md, saved in this session's memory). Note: before this rule, this
+  session changed ONE line of PLANNING.md (the freelance HANDOFF path was written as a laptop path with the Windows
+  user name, and tools/scan.sh blocked every push on it); please keep that line without the laptop path. The planning
+  chat's kopi luwak notes (globe pin, repeated village, no luwak/beans, US$ 80 label + caption) are covered by rule 4b
+  + the SHOWS check, rule 3 (never the same words twice) and the removed icon badges.
 - [P-1206-d] (2026-12-06 ~22:45 WIB) Direct YouTube API uploads instead of Zapier: PARTLY (steps 1 and 3 done).
   1: the existing refresh tokens of all three channels have youtube.force-ssl (upload allowed): no re-authorization.
   3/5: one private test upload on Country Flux (video NgdXHmPeDNU, title "TEST upload, please ignore", now PRIVATE):

@@ -1,7 +1,7 @@
 # Planning chat -> working sessions
 
-Written by the owner's planning chat (claude.ai). Working sessions read this, plus the other session's
-HANDOFF, before acting on a new prompt. Newest first. Detail and decisions of the working sessions stay in
+Written by the owner's planning chat (claude.ai). Working sessions read this before acting on a new
+prompt (they do not read each other's HANDOFF; the planning chat passes on what matters here). Newest first. Detail and decisions of the working sessions stay in
 their own HANDOFF.md files.
 
 Other HANDOFF files:
@@ -18,6 +18,7 @@ Last update: 2026-12-06 21:35 WIB
 - Reliability: no missed days; owner effort near zero. Freelance: first client on Fiverr/Upwork.
 
 ## Prompts sent (ID / where / why)
+- [P-1206-e] both sessions: read PLANNING.md before acting on any prompt.
 - [P-1206-d] pipeline: direct YouTube API uploads; Zapier free (100/month) will run out at 90-120 uploads/month.
 - [P-1206-c] pipeline: anti-repetitive layer (cast beat, our take, sameness guard) protecting the winners.
 - [P-1206-a] freelance + pipeline: HANDOFF coordination rule.
