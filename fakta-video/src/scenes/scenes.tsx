@@ -288,7 +288,7 @@ const FaceInner: React.FC<{ shape: string; color: string; moods: { at: number; m
 // ---------------------------------------------------------------- numbers and diagrams
 export const NumbersScene: React.FC<Common & {
   bars?: { text: string; value: number; color?: string; unit?: string }[]; // horizontal bars TO SCALE, grow one by one
-  grid?: { total: number; mark: number; color?: string; at?: number }; // dot grid, `mark` dots light up
+  grid?: { total: number; mark: number; color?: string; at?: number; y0?: number; gap?: number; step?: number; r?: number }; // dot grid (y0 / gap / step: optional layout and lighting speed), `mark` dots light up
   bg?: string;
 }> = ({ from, to, enter = "rise", move = "push", first, bars, grid, bg = "linear-gradient(180deg, #102A43 0%, #0B0A16 100%)" }) => (
   <Shot from={from} to={to} look="numbers" enter={enter} move={move} first={first} bg={bg}>
@@ -296,7 +296,7 @@ export const NumbersScene: React.FC<Common & {
     <Grade />
   </Shot>
 );
-const NumbersInner: React.FC<{ from: number; bars?: { text: string; value: number; color?: string; unit?: string }[]; grid?: { total: number; mark: number; color?: string; at?: number } }> = ({ from, bars, grid }) => {
+const NumbersInner: React.FC<{ from: number; bars?: { text: string; value: number; color?: string; unit?: string }[]; grid?: { total: number; mark: number; color?: string; at?: number; y0?: number; gap?: number; step?: number; r?: number } }> = ({ from, bars, grid }) => {
   const { t } = useShot();
   const max = Math.max(...(bars ?? []).map((b) => b.value), 1);
   return (
@@ -323,10 +323,10 @@ const NumbersInner: React.FC<{ from: number; bars?: { text: string; value: numbe
           {Array.from({ length: grid.total }, (_, i) => {
             const cols = 10;
             const x = 140 + (i % cols) * 89;
-            const y = 560 + Math.floor(i / cols) * 89;
-            const on = i < grid.mark && t >= (grid.at ?? from + 0.6) + i * 0.08;
+            const y = (grid.y0 ?? 560) + Math.floor(i / cols) * (grid.gap ?? 89);
+            const on = i < grid.mark && t >= (grid.at ?? from + 0.6) + i * (grid.step ?? 0.08);
             const k = ramp(t, from + 0.1 + i * 0.012, from + 0.4 + i * 0.012);
-            return <circle key={i} cx={x} cy={y} r={32 * k * (on ? 1.15 : 1)} fill={on ? grid.color ?? C.kunyit : "rgba(255,244,224,0.22)"} stroke={C.tinta} strokeWidth={4} />;
+            return <circle key={i} cx={x} cy={y} r={(grid.r ?? 32) * k * (on ? 1.15 : 1)} fill={on ? grid.color ?? C.kunyit : "rgba(255,244,224,0.22)"} stroke={C.tinta} strokeWidth={4} />;
           })}
         </svg>
       )}

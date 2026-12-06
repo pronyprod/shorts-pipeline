@@ -1,12 +1,15 @@
-// Episode 30 (history, D12): Kebun Raya Bogor lebih tua dari kebun raya Singapura. Locked template (from Ep024), captions v2 + SfxLayer2 + v2 mix.
-// Infographic only: green gradient, drifting leaves, a to-scale timeline 1810-1870.
+// Episode 30 (history, D12): Kebun Raya Bogor lebih tua dari kebun raya Singapura. REDO in the scene-library format
+// (owner 6 Dec 2026: same script, new picture; rule 4b: every scene shows what its line says). Captions v2 + SfxLayer2 + v2 mix.
+// Scenes: map (Bogor + Singapura) > paper garden (avenue of old trees) > paper greenhouse (botanist) > numbers (area as
+// football fields) > timeline (1817, 1859) > numbers (42 dots = 42 years) > timeline (1817, 1822) > paper garden (question).
 import type { Caption } from "@remotion/captions";
-import React, { useMemo } from "react";
+import React from "react";
 import { AbsoluteFill } from "remotion";
-import { captionMoments2, LiveCaptions2, planCaptions2, PunchIn } from "../components/LiveCaptions2";
+import { captionMoments2, hideCaptions, LiveCaptions2, planCaptions2, PunchIn } from "../components/LiveCaptions2";
 import { SfxLayer2 } from "../components/SfxLayer2";
 import { Soundtrack } from "../components/Soundtrack";
-import { Headline, Pill, Stamp, usePop, useT } from "../components/ui";
+import { Headline, Pill, Stamp } from "../components/ui";
+import { MapZoomScene, NumbersScene, PaperScene, TimelineScene } from "../scenes";
 import { pickTrack } from "../music";
 import { C, W } from "../theme";
 import captionsJson from "./ep030-captions.json";
@@ -30,109 +33,104 @@ const at = (seg: SegmentId, w: string, nth = 0) => {
   return hits[nth].startMs / 1000;
 };
 
+// scene boundaries (each scene's `to` is the next one's `from`)
+const B = [0, S.bogor - 0.04, at("bogor", "oleh") - 0.1, S.size, S.sing, S.tebak, S.twist - 0.3, S.question - 0.3, QEND];
+const BOGOR: [number, number] = [106.8, -6.6];
+const SINGAPURA: [number, number] = [103.82, 1.35];
 
-// decoration: slow drifting leaves
-const Leaf: React.FC<{ i: number }> = ({ i }) => {
-  const t = useT();
-  const x = ((t * (36 + i * 8) + i * 197) % 1400) - 160;
-  return <div style={{ position: "absolute", left: x, top: 640 + i * 70, width: 120, height: 36, borderRadius: "60px 4px 60px 4px", background: "rgba(140,230,150,0.16)" }} />;
-};
-
-// timeline 1810-1870 to scale
-const TX = (year: number) => 120 + ((year - 1810) / 60) * 840;
-const TY = 900;
-const Dot: React.FC<{ year: number; from: number; color: string }> = ({ year, from, color }) => {
-  const k = usePop(from);
-  const t = useT();
-  if (t > S.question) return null;
-  return <div style={{ position: "absolute", left: TX(year) - 24, top: TY - 24, width: 48, height: 48, borderRadius: 48, background: color, border: `6px solid ${C.tinta}`, boxSizing: "border-box", transform: `scale(${k})` }} />;
-};
-const Timeline: React.FC<{ from: number; to: number }> = ({ from, to }) => {
-  const t = useT();
-  if (t < from || t > to) return null;
-  return <div style={{ position: "absolute", left: TX(1810), top: TY - 6, width: TX(1870) - TX(1810), height: 12, borderRadius: 12, background: "rgba(255,244,224,0.5)" }} />;
-};
-
-const Overlays: React.FC = () => (
+export const Scenes: React.FC = () => (
   <>
-    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(12,52,36,1) 0%, rgba(8,36,28,1) 55%, rgba(5,14,16,1) 100%)" }} />
-    {Array.from({ length: 8 }, (_, i) => <Leaf key={i} i={i} />)}
-
-    {/* HOOK */}
-    <Headline x={W / 2} y={230} from={0} to={S.bogor} size={110} color={C.kunyit}>Kebun Raya Bogor</Headline>
-    <Pill x={W / 2} y={420} from={at("hook", "lebih")} to={S.bogor} size={TXT} bg={C.toska}>Lebih tua dari Singapura</Pill>
-    <Stamp x={W / 2} y={1150} from={at("hook", "Kok")} to={S.bogor} color={C.koral} size={72}>Kok bisa?</Stamp>
-
-    {/* BOGOR */}
-    <Pill x={W / 2} y={170} from={S.bogor} to={S.size} size={TXT}>Resmi didirikan</Pill>
-    <Headline x={W / 2} y={380} from={at("bogor", "seribu")} to={S.size} size={190} color={C.kunyit}>1817</Headline>
-    <Stamp x={W / 2} y={1150} from={at("bogor", "Reinwardt")} to={S.size} color={C.koral} size={72}>Reinwardt</Stamp>
-
-    {/* SIZE */}
-    <Pill x={W / 2} y={170} from={S.size} to={S.sing} size={TXT} bg={C.toska}>Luas sekarang</Pill>
-    <Headline x={W / 2} y={380} from={at("size", "delapan")} to={S.sing} size={140} color={C.kunyit}>87 hektare</Headline>
-    <Stamp x={W / 2} y={1150} from={at("size", "lebih")} to={S.sing} color={C.koral} size={64}>100+ lapangan bola</Stamp>
-
-    {/* TIMELINE: sing, tebak, reveal, twist */}
-    <Timeline from={S.sing} to={S.question} />
-    <Dot year={1817} from={S.sing + 0.1} color={C.toska} />
-    <Dot year={1859} from={at("sing", "seribu")} color={C.koral} />
-    <Dot year={1822} from={at("twist", "seribu")} color={C.kunyit} />
-    <Pill x={TX(1817) + 40} y={TY + 100} from={S.sing + 0.2} to={S.question} size={TXT} bg={C.toska}>1817</Pill>
-    <Pill x={TX(1859) - 20} y={TY + 100} from={at("sing", "seribu")} to={S.question} size={TXT} bg={C.koral} fg={C.putih}>1859</Pill>
-    <Pill x={TX(1822) + 90} y={TY - 110} from={at("twist", "seribu")} to={S.question} size={TXT} bg={C.kunyit}>1822</Pill>
-
-    {/* SING */}
-    <Pill x={W / 2} y={170} from={S.sing} to={S.tebak} size={TXT}>Kebun Raya Singapura</Pill>
-    <Headline x={W / 2} y={380} from={at("sing", "seribu")} to={S.tebak} size={190} color={C.kunyit}>1859</Headline>
-    <Stamp x={W / 2} y={1250} from={at("sing", "tempatnya")} to={S.tebak} color={C.koral} size={64}>Di lokasi sekarang</Stamp>
-
-    {/* TEBAK DULU */}
-    <Pill x={W / 2} y={170} from={at("tebak", "Coba")} to={S.reveal} size={TXT} bg={C.kunyit}>Tebak dulu di komentar</Pill>
-    <Headline x={W / 2} y={380} from={at("tebak", "Coba")} to={S.reveal} size={190} color={C.kunyit}>???</Headline>
-    <Pill x={W / 2} y={1250} from={at("tebak", "selisihnya")} to={S.reveal} size={TXT} bg={C.koral} fg={C.putih}>Selisih berapa tahun?</Pill>
-
-    {/* REVEAL */}
-    <Pill x={W / 2} y={170} from={S.reveal} to={S.twist} size={TXT}>1859 − 1817</Pill>
-    <Headline x={W / 2} y={380} from={at("reveal", "Empat")} to={S.twist} size={150} color={C.kunyit}>42 tahun</Headline>
-    <Stamp x={W / 2} y={1250} from={at("reveal", "tahun!")} to={S.twist} color={C.koral} size={72}>Bogor menang</Stamp>
-
-    {/* TWIST */}
-    <Headline x={W / 2} y={170} from={S.twist} to={S.question} size={96} color={C.koral}>Tapi tunggu…</Headline>
-    <Pill x={W / 2} y={330} from={at("twist", "kebun")} to={S.question} size={TXT} bg={C.toska}>Kebun percobaan pertama</Pill>
-    <Stamp x={W / 2} y={1205} from={at("twist", "lima")} to={S.question} color={C.koral} size={56}>Masih 5 tahun lebih muda</Stamp>
-
-    {/* IDENTITY QUESTION */}
-    <Headline x={W / 2} y={250} from={S.question + 0.15} to={QEND} size={88}>
-      Pernah ke <span style={{ color: C.kunyit }}>Kebun Raya Bogor?</span>
-    </Headline>
-    <Pill x={290} y={1150} from={S.question + 0.25} to={QEND} size={TXT} bg={C.kunyit}>Sudah</Pill>
-    <Pill x={790} y={1150} from={S.question + 0.33} to={QEND} size={TXT} bg={C.kunyit}>Belum</Pill>
-    <Pill x={W / 2} y={1260} from={at("question", "Tulis")} to={QEND} size={TXT} bg={C.koral} fg={C.putih}>Tulis di komentar ↓</Pill>
+    <MapZoomScene from={B[0]} to={B[1]} first target={[105.3, -2.6]} startKm={22000} endKm={2300} zoomShare={0.75}
+      pins={[{ at: BOGOR, text: "Jawa Barat", from: 1.5, dy: 95 }, { at: SINGAPURA, text: "Negara-kota", from: 3.2, dy: -95 }]} />
+    <PaperScene from={B[1]} to={B[2]} kind="garden" light={["dawn", "day"]} move="push" enter="rise" />
+    <PaperScene from={B[2]} to={B[3]} kind="greenhouse" light={["day", "day"]} move="panL" enter="slide" />
+    <NumbersScene from={B[3]} to={B[4]} grid={{ total: 120, mark: 120, at: at("size", "lebih") - 1.2, y0: 430, gap: 66, r: 26, step: 0.03 }} enter="iris" />
+    <TimelineScene from={B[4]} to={B[5]} enter="wipe" events={[{ year: 1817, text: "Bogor", at: B[4] + 0.2 }, { year: 1859, text: "Singapura", at: at("sing", "seribu") }]} />
+    <NumbersScene from={B[5]} to={B[6]} grid={{ total: 42, mark: 42, at: at("reveal", "Empat"), step: 0.05, color: C.toska }} enter="zoom" />
+    <TimelineScene from={B[6]} to={B[7]} enter="slide" move="panR" events={[{ year: 1817, text: "Bogor", at: B[6] + 0.3 }, { year: 1822, text: "Raffles", at: at("twist", "seribu") }]} color={C.toska} />
+    <PaperScene from={B[7]} to={B[8]} kind="garden" light={["day", "dusk"]} move="pull" enter="iris" />
   </>
 );
 
-const segments = timing.map((s) => ({ id: s.id, start: s.start, end: s.end }));
-const BOUNCE = timing.filter((s) => s.id === "reveal" || s.id === "twist").map((s) => [s.start, s.end] as [number, number]);
-const SFX_EXTRA = [
-  { at: at("reveal", "Empat"), name: "impact" as const },
-  { at: at("hook", "Kok"), name: "pop" as const },
+// what the viewer sees, per scene in the same order (checked against the lines by scripts/scene-check.mjs)
+export const SHOWS = [
+  { line: ["hook", "kok"], shows: "peta zoom dari angkasa ke pulau Jawa dan Singapura, dua pin: Bogor di Jawa Barat dan negara-kota Singapura" },
+  { line: "bogor", shows: "kebun raya Bogor gambar kertas: jalan setapak di antara pohon-pohon tua raksasa dan bunga, angka tahun didirikan" },
+  { line: "bogor", shows: "rumah kaca penuh tanaman dalam pot, ahli tumbuhan memegang tanaman dan kaca pembesar" },
+  { line: "size", shows: "seratus dua puluh titik, satu titik satu lapangan bola, menyala satu per satu: luas kebun dalam hektare" },
+  { line: "sing", shows: "garis waktu bergerak dari tahun 1817 Bogor ke tahun 1859 Singapura, kebun raya Singapura baru berdiri" },
+  { line: ["tebak", "reveal"], shows: "empat puluh dua titik menyala satu per satu, tebak selisih tahun: 1859 dikurangi 1817" },
+  { line: ["tapi", "twist"], shows: "garis waktu 1817 ke 1822: kebun percobaan pertama Singapura, tunggu dulu, selisih lima tahun saja" },
+  { line: ["question", "tulis"], shows: "kebun raya Bogor lagi, jalan setapak di antara pohon tua saat senja, pilihan Sudah atau Belum dan ajakan tulis komentar" },
 ];
 
+const segments = timing.map((s) => ({ id: s.id, start: s.start, end: s.end }));
+const BOUNCE = timing.filter((s) => s.id === "reveal" || s.id === "twist").map((s) => [s.start, s.end] as [number, number]);
+// the year is a label here: hide the caption page that would show the same number at the same time
+export const PLAN = hideCaptions(planCaptions2(captions, segments, KEYS, BOUNCE), [[at("bogor", "didirikan") - 0.05, at("bogor", "oleh") - 0.1]]);
+const SFX_EXTRA = [
+  { at: at("reveal", "Empat"), name: "impact" as const },
+  { at: at("kok", "Kok"), name: "pop" as const },
+];
+
+export const Overlays: React.FC = () => (
+  <>
+    {/* HOOK + KOK: map of Java and Singapore */}
+    <Headline x={W / 2} y={230} from={0.05} to={B[1]} size={96} color={C.kunyit}>Bogor vs Singapura</Headline>
+    <Pill x={W / 2} y={400} from={at("hook", "lebih")} to={B[1]} size={TXT} bg={C.toska}>Siapa lebih dulu?</Pill>
+    <Stamp x={W / 2} y={1180} from={at("kok", "Kok")} to={B[1]} color={C.koral} size={72}>?!</Stamp>
+
+    {/* BOGOR: avenue of old trees, then the greenhouse */}
+    <Pill x={W / 2} y={170} from={S.bogor} to={B[2]} size={TXT}>Tahun berdirinya</Pill>
+    <Headline x={W / 2} y={330} from={at("bogor", "tahun")} to={B[2]} size={190} color={C.kunyit}>1817</Headline>
+    <Pill x={W / 2} y={170} from={B[2]} to={B[3]} size={TXT} bg={C.toska}>Pendiri pertama</Pill>
+    <Stamp x={W / 2} y={1170} from={at("bogor", "Reinwardt")} to={B[3]} color={C.koral} size={64}>Caspar Reinwardt</Stamp>
+
+    {/* SIZE: dots = football fields */}
+    <Pill x={W / 2} y={170} from={S.size} to={B[4]} size={TXT}>Luas kebun</Pill>
+    <Pill x={W / 2} y={310} from={at("size", "lebih")} to={B[4]} size={TXT} bg={C.kunyit}>1 titik = 1 lapangan</Pill>
+    <Stamp x={W / 2} y={1230} from={at("size", "seratus")} to={B[4]} color={C.koral} size={72}>Luas banget!</Stamp>
+
+    {/* SING: timeline 1817 -> 1859 */}
+    <Pill x={W / 2} y={170} from={S.sing} to={B[5]} size={TXT} bg={C.toska}>Negeri tetangga</Pill>
+    <Stamp x={W / 2} y={1230} from={at("sing", "tempatnya")} to={B[5]} color={C.koral} size={60}>Baru belakangan</Stamp>
+
+    {/* TEBAK + REVEAL: 42 dots */}
+    <Pill x={W / 2} y={170} from={at("tebak", "Coba")} to={B[6]} size={TXT} bg={C.kunyit}>Tebak dulu di komentar</Pill>
+    <Headline x={W / 2} y={330} from={at("tebak", "Coba")} to={S.reveal} size={190} color={C.kunyit}>???</Headline>
+    <Pill x={W / 2} y={1230} from={at("tebak", "selisihnya")} to={S.reveal} size={TXT} bg={C.koral} fg={C.putih}>1859 − 1817 = ?</Pill>
+    <Pill x={W / 2} y={330} from={S.reveal} to={B[6]} size={TXT}>1859 − 1817</Pill>
+    <Stamp x={W / 2} y={1230} from={at("reveal", "tahun!")} to={B[6]} color={C.koral} size={72}>Bogor menang</Stamp>
+
+    {/* TAPI + TWIST: timeline 1817 -> 1822 */}
+    <Stamp x={W / 2} y={200} from={S.tapi} to={at("twist", "kebun")} color={C.koral} size={72}>Eits, tunggu dulu!</Stamp>
+    <Pill x={W / 2} y={170} from={at("twist", "kebun")} to={B[7]} size={TXT} bg={C.toska}>Kebun uji coba</Pill>
+    <Pill x={W / 2} y={1230} from={at("twist", "seribu")} to={B[7]} size={TXT} bg={C.kunyit}>1822 − 1817</Pill>
+
+    <Stamp x={W / 2} y={1130} from={at("twist", "masih")} to={B[7]} color={C.koral} size={60}>Bogor juara</Stamp>
+
+    {/* QUESTION */}
+    <Headline x={W / 2} y={250} from={S.question + 0.15} to={QEND} size={96}>Sudah pernah?</Headline>
+    <Pill x={290} y={1150} from={S.question + 0.25} to={QEND} size={TXT} bg={C.kunyit}>Sudah</Pill>
+    <Pill x={790} y={1150} from={S.question + 0.33} to={QEND} size={TXT} bg={C.kunyit}>Belum</Pill>
+    <Pill x={W / 2} y={1260} from={at("tulis", "Tulis")} to={QEND} size={TXT} bg={C.koral} fg={C.putih}>Jawab di bawah ↓</Pill>
+  </>
+);
+
 export const Ep030: React.FC = () => {
-  useT();
-  const plan = useMemo(() => planCaptions2(captions, segments, KEYS, BOUNCE), []);
   const icons = [at("hook", "lebih"), at("bogor", "Reinwardt"), at("size", "lebih"), at("sing", "seribu"), at("twist", "kebun"), S.question + 0.25];
   const counts: [number, number][] = [];
-  const lands = [at("reveal", "Empat"), at("hook", "Kok")];
+  const lands = [at("reveal", "Empat"), at("kok", "Kok")];
+  const zooms = B.slice(0, 8);
   return (
     <AbsoluteFill style={{ background: C.angkasa }}>
-      <PunchIn plan={plan}>
+      <PunchIn plan={PLAN}>
+        <Scenes />
         <Overlays />
       </PunchIn>
-      <LiveCaptions2 plan={plan} />
+      <LiveCaptions2 plan={PLAN} />
       <Soundtrack voice="voice/ep030.wav" voiceLufs={-16.2} words={captions} track={EP030_TRACK} seconds={EP030_SECONDS} mix="v2" />
-      <SfxLayer2 captions={captions} segments={segments} seconds={EP030_SECONDS} extra={SFX_EXTRA} actions={{ moments: captionMoments2(plan), zooms: [], icons, counts, lands }} />
+      <SfxLayer2 captions={captions} segments={segments} seconds={EP030_SECONDS} extra={SFX_EXTRA} actions={{ moments: captionMoments2(PLAN), zooms, icons, counts, lands }} />
     </AbsoluteFill>
   );
 };

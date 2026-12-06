@@ -4,6 +4,8 @@
 //   <PaperScene kind="sea" ships={2} light={["day", "dusk"]} from to />
 //   kinds: sea (pinisi ships sailing), harbour, temple (stupa terraces) or candi (tall spires), volcano (erupt={t}),
 //          city (lit windows at night, moving cars), village (rumah panggung, palms, rice terraces),
+//          garden (owner 6 Dec 2026, Bogor redo: a tree-lined garden avenue with huge old trees and flowering beds),
+//          greenhouse (a glass house full of potted plants and a botanist holding a plant)
 //          storm (owner 4 Dec 2026: dark sky, rain, lightning at `flashes`, big waves, one ship rocking hard)
 //   crew={[{ at, mood }]}: three little sailors on the (hero) ship whose faces react over time
 //          (happy, scared, shocked, cheer, neutral); with crew the first ship stays in the middle of the frame
@@ -12,7 +14,7 @@ import { C, W } from "../theme";
 import { Grade, Layer, Shot, clamp01, lerp, ramp, useShot, type Enter, type Move } from "./shot";
 
 export type TimeOfDay = "dawn" | "day" | "dusk" | "night";
-export type PaperKind = "sea" | "harbour" | "temple" | "candi" | "volcano" | "city" | "village" | "storm";
+export type PaperKind = "sea" | "harbour" | "temple" | "candi" | "volcano" | "city" | "village" | "storm" | "garden" | "greenhouse";
 export type CrewMood = "happy" | "scared" | "shocked" | "cheer" | "neutral";
 type Crew = { at: number; mood: CrewMood }[];
 const SKY: Record<TimeOfDay, { top: string; bottom: string; sun: string; ambient: string; dark: number }> = {
@@ -118,6 +120,8 @@ const PaperInner: React.FC<{ kind: PaperKind; light: [TimeOfDay, TimeOfDay]; eru
           {(kind === "temple" || kind === "candi") && <Temple candi={kind === "candi"} dark={dark} />}
           {kind === "city" && <City t={t} night={night} dark={dark} />}
           {kind === "village" && <Village t={t} dark={dark} />}
+          {kind === "garden" && <Garden t={t} dark={dark} />}
+          {kind === "greenhouse" && <Greenhouse t={t} dark={dark} />}
           {kind === "harbour" && <Harbour dark={dark} night={night} />}
           {water && <Water t={t} dark={dark} big={storm} />}
           {water && Array.from({ length: ships }, (_, i) => <Ship key={i} t={t} i={i} dark={dark} hero={hero && i === 0} rock={storm ? 3 : 1} crew={i === 0 ? crew : undefined} />)}
@@ -141,8 +145,17 @@ const PaperInner: React.FC<{ kind: PaperKind; light: [TimeOfDay, TimeOfDay]; eru
             <Card d={`M -200 1560 Q 200 1500 540 1540 T 1300 1530 L 1300 2100 L -200 2100 Z`} fill={mix("#1C6E8C", "#0B1A2E", dark)} />
           ) : (
             <>
-              <Palm x={-30} y={1600} s={1.3} t={t} dark={dark} />
-              <Palm x={1080} y={1640} s={1.1} t={t + 1} dark={dark} flip />
+              {kind === "garden" ? (
+                <>
+                  <BigTree x={-20} y={1640} s={1.5} t={t} dark={dark} />
+                  <BigTree x={1100} y={1660} s={1.35} t={t + 1} dark={dark} flip />
+                </>
+              ) : (
+                <>
+                  <Palm x={-30} y={1600} s={1.3} t={t} dark={dark} />
+                  <Palm x={1080} y={1640} s={1.1} t={t + 1} dark={dark} flip />
+                </>
+              )}
               <Card d={`M -200 1580 Q 540 1500 1300 1600 L 1300 2100 L -200 2100 Z`} fill={mix("#3E7D44", "#0E1A20", dark)} />
             </>
           )}
@@ -351,3 +364,88 @@ const Village: React.FC<{ t: number; dark: number }> = ({ t, dark }) => (
     <Palm x={470} y={HORIZON + 20} s={0.8} t={t} dark={dark} />
   </>
 );
+
+// ---------------------------------------------------------------- garden + greenhouse (Bogor redo, owner 6 Dec 2026)
+/** a huge old tree: buttress roots, a thick trunk and a canopy of stacked paper circles (sways gently) */
+const BigTree: React.FC<{ x: number; y: number; s: number; t: number; dark: number; flip?: boolean }> = ({ x, y, s, t, dark, flip }) => {
+  const trunk = mix("#7A5538", "#1E1418", dark);
+  const sway = 5 * Math.sin(t * 0.8 + x);
+  return (
+    <g transform={`translate(${x},${y}) scale(${flip ? -s : s},${s})`}>
+      <Card sh={0.6} edge={5} d="M -70 0 Q -40 -30 -34 -150 L -30 -420 L 30 -420 L 36 -150 Q 44 -30 80 0 Z" fill={trunk} shade="M 6 -420 L 30 -420 L 36 -150 Q 44 -30 80 0 L 10 0 Z" />
+      <g transform={`translate(${sway},0)`}>
+        {[[-150, -520, 150], [140, -540, 140], [-10, -660, 190], [-210, -640, 110], [220, -650, 110]].map(([cx, cy, r], i) => (
+          <g key={i}>
+            <circle cx={cx + 10} cy={cy + 14} r={r} fill="rgba(10,6,20,0.35)" />
+            <circle cx={cx} cy={cy} r={r} fill={mix(["#2F7D3E", "#3C9A4E", "#2A6E3A", "#4AAE5A", "#378A47"][i], "#0E1F18", dark)} stroke={EDGE} strokeWidth={5} />
+          </g>
+        ))}
+      </g>
+    </g>
+  );
+};
+const Bush: React.FC<{ x: number; y: number; r: number; dark: number; flower?: string }> = ({ x, y, r, dark, flower }) => (
+  <g transform={`translate(${x},${y})`}>
+    <Card sh={0.5} edge={4} d={`M ${-r} 0 a ${r} ${r * 0.8} 0 0 1 ${2 * r} 0 Z`} fill={mix("#3C9A4E", "#10221A", dark)} />
+    {flower && [-0.5, 0, 0.45].map((f, i) => <circle key={i} cx={f * r} cy={-r * (0.25 + 0.15 * i)} r={r * 0.13} fill={flower} stroke={EDGE} strokeWidth={2} />)}
+  </g>
+);
+/** a tree-lined avenue: big old trees on both sides getting smaller toward the horizon, flowering beds, a lamp */
+const Garden: React.FC<{ t: number; dark: number }> = ({ t, dark }) => (
+  <>
+    {[[330, 0.5], [750, 0.5], [190, 0.78], [890, 0.78]].map(([x, sc], i) => (
+      <BigTree key={i} x={x} y={HORIZON + 40 + (sc > 0.6 ? 40 : 0)} s={sc} t={t + i} dark={dark} flip={x > 540} />
+    ))}
+    <Bush x={420} y={HORIZON + 36} r={60} dark={dark} flower="#FF5D73" />
+    <Bush x={680} y={HORIZON + 36} r={60} dark={dark} flower="#FFB000" />
+    <Bush x={90} y={HORIZON + 120} r={90} dark={dark} flower="#FF5D73" />
+    <Bush x={990} y={HORIZON + 120} r={90} dark={dark} flower="#FFF4E0" />
+    <path d={`M 540 ${HORIZON + 60} L 540 ${HORIZON - 120}`} stroke={mix("#3A3040", "#0E0A14", dark)} strokeWidth={10} />
+    <circle cx={540} cy={HORIZON - 130} r={20} fill={mix("#FFE9A8", "#7A6A50", dark)} stroke={EDGE} strokeWidth={4} />
+  </>
+);
+const Pot: React.FC<{ x: number; y: number; k: number; dark: number; leaf: string }> = ({ x, y, k, dark, leaf }) => (
+  <g transform={`translate(${x},${y})`}>
+    {[-1, 0, 1].map((d) => (
+      <Card key={d} sh={0.4} edge={3} d={`M 0 -10 q ${d * 38} -${60 * k + 30} ${d * 18} -${90 * k + 60} q ${14 + d * 6} ${50 * k + 20} -${d * 18 - 12} ${90 * k + 60} Z`} fill={mix(leaf, "#10221A", dark)} />
+    ))}
+    <Card sh={0.4} edge={4} d="M -34 0 L 34 0 L 26 56 L -26 56 Z" fill={mix("#C8663D", "#2A1A20", dark)} />
+  </g>
+);
+/** a glass house (barrel roof, panes, shelves of potted plants) with a botanist holding up a plant */
+const Greenhouse: React.FC<{ t: number; dark: number }> = ({ t, dark }) => {
+  const glass = mix("#BFE8F2", "#1E3A4E", dark);
+  const frame = mix("#F4F1E8", "#3A3A48", dark);
+  const L = 150, R = 930, top = HORIZON - 470;
+  const grow = 0.75 + 0.25 * Math.sin(t * 0.9);
+  const arm = 12 * Math.sin(t * 2.4);
+  return (
+    <>
+      <path d={`M ${L} ${HORIZON + 40} L ${L} ${top + 150} Q ${L} ${top} 540 ${top} Q ${R} ${top} ${R} ${top + 150} L ${R} ${HORIZON + 40} Z`} fill="rgba(10,6,20,0.38)" transform="translate(12,16)" />
+      <path d={`M ${L} ${HORIZON + 40} L ${L} ${top + 150} Q ${L} ${top} 540 ${top} Q ${R} ${top} ${R} ${top + 150} L ${R} ${HORIZON + 40} Z`} fill={glass} opacity={0.85} stroke={frame} strokeWidth={10} strokeLinejoin="round" />
+      {[240, 345, 450, 540, 630, 735, 840].map((x) => <path key={x} d={`M ${x} ${HORIZON + 40} L ${x} ${top + 8 + Math.abs(x - 540) * 0.26}`} stroke={frame} strokeWidth={6} opacity={0.9} />)}
+      <path d={`M ${L} ${top + 230} H ${R} M ${L} ${HORIZON - 120} H ${R}`} stroke={frame} strokeWidth={6} opacity={0.9} />
+      <path d={`M ${L + 20} ${HORIZON - 70} H ${R - 20}`} stroke={mix("#9C6B43", "#2A1E22", dark)} strokeWidth={16} />
+      {[220, 330, 440, 650, 760, 860].map((x, i) => <Pot key={x} x={x} y={HORIZON - 126} k={grow * (0.8 + 0.1 * (i % 3))} dark={dark} leaf={["#3C9A4E", "#4AAE5A", "#2F7D3E"][i % 3]} />)}
+      {[240, 560, 820].map((x, i) => <Pot key={`l${x}`} x={x} y={HORIZON + 6} k={0.9 + 0.1 * Math.sin(t + i)} dark={dark} leaf={["#2F7D3E", "#3C9A4E", "#4AAE5A"][i]} />)}
+      {/* the botanist: round hat, white coat, holds a plant up and looks at it */}
+      <g transform={`translate(470,${HORIZON + 150}) scale(1.7)`}>
+        <path d="M -26 0 L -22 -66 Q 0 -78 22 -66 L 26 0 Z" fill={mix("#F4F1E8", "#3A3A48", dark)} stroke={EDGE} strokeWidth={4} />
+        <path d="M 20 -62 L 52 -92 L 60 -118" stroke={SKIN} strokeWidth={10} strokeLinecap="round" fill="none" transform={`rotate(${arm * 0.5} 20 -62)`} />
+        <g transform={`translate(60,-118) rotate(${arm * 0.8})`}>
+          <path d="M 0 0 L 0 -26" stroke="#4A8A3A" strokeWidth={6} />
+          <Card sh={0.3} edge={3} d="M 0 -26 q -34 -14 -40 -44 q 34 4 40 44 Z" fill="#4AAE5A" />
+          <Card sh={0.3} edge={3} d="M 0 -26 q 34 -14 40 -44 q -34 4 -40 44 Z" fill="#3C9A4E" />
+        </g>
+        <path d="M -20 -62 L -34 -22" stroke={SKIN} strokeWidth={10} strokeLinecap="round" />
+        <circle cy={-92} r={26} fill={SKIN} stroke={EDGE} strokeWidth={4} />
+        <path d="M -34 -100 Q 0 -140 34 -100 Z M -44 -100 H 44" fill="#D8B268" stroke={EDGE} strokeWidth={4} strokeLinejoin="round" />
+        <circle cx={-9} cy={-90} r={3.5} fill={C.tinta} />
+        <circle cx={9} cy={-90} r={3.5} fill={C.tinta} />
+        <path d="M -8 -78 Q 0 -72 8 -78" stroke={C.tinta} strokeWidth={3} fill="none" strokeLinecap="round" />
+        <circle cx={-34} cy={-30} r={16} fill="none" stroke={C.tinta} strokeWidth={5} />
+        <path d="M -45 -19 L -58 -4" stroke={C.tinta} strokeWidth={6} strokeLinecap="round" />
+      </g>
+    </>
+  );
+};

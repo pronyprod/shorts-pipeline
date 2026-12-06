@@ -4,27 +4,33 @@
 import { CHANNEL_VOICE } from "../voice.ts";
 
 export const SEGMENTS = [
-  { id: "hook", say: "Hah? Kebun Raya Bogor ternyata lebih tua dari kebun raya Singapura lho! Kok bisa?" },
-  { id: "bogor", say: "Kebun Raya Bogor didirikan tahun seribu delapan ratus tujuh belas, oleh ahli tumbuhan bernama Reinwardt." },
-  { id: "size", say: "Sekarang luasnya delapan puluh tujuh hektare, lebih dari seratus lapangan bola." },
-  { id: "sing", say: "Nah, kebun raya Singapura baru berdiri di tempatnya yang sekarang tahun seribu delapan ratus lima puluh sembilan." },
-  { id: "tebak", say: "Coba tebak, selisihnya berapa tahun?" },
-  { id: "reveal", say: "Empat puluh dua tahun!" },
-  { id: "twist", say: "Tapi tunggu... kebun percobaan pertama Singapura, tahun seribu delapan ratus dua puluh dua, pun masih lima tahun lebih muda!" },
-  { id: "question", say: "Kamu pernah main ke Kebun Raya Bogor? Tulis di komentar!" },
+  { id: "hook", part: "hook", pause: 0.35, say: "Hah? Kebun Raya Bogor ternyata lebih tua dari kebun raya Singapura lho!" },
+  { id: "kok", part: "hook", pause: 0.6, say: "Kok bisa?" },
+  { id: "bogor", part: "context", pause: 0.5, say: "Kebun Raya Bogor didirikan tahun seribu delapan ratus tujuh belas, oleh ahli tumbuhan bernama Reinwardt." },
+  { id: "size", part: "story", pause: 0.5, say: "Sekarang luasnya delapan puluh tujuh hektare, lebih dari seratus lapangan bola." },
+  { id: "sing", part: "story", pause: 0.8, say: "Nah, kebun raya Singapura baru berdiri di tempatnya yang sekarang tahun seribu delapan ratus lima puluh sembilan." },
+  { id: "tebak", part: "twist", pause: 0.8, say: "Coba tebak, selisihnya berapa tahun?" },
+  { id: "reveal", part: "twist", reveal: true, pause: 0.6, say: "Empat puluh dua tahun!" },
+  { id: "tapi", part: "twist", pause: 0.5, say: "Tapi tunggu..." },
+  { id: "twist", part: "today", pause: 0.7, say: "kebun percobaan pertama Singapura, tahun seribu delapan ratus dua puluh dua, pun masih lima tahun lebih muda!" },
+  { id: "question", part: "question", pause: 0.4, say: "Kamu pernah main ke Kebun Raya Bogor?" },
+  { id: "tulis", part: "question", pause: 0.3, say: "Tulis di komentar!" },
 ] as const;
 export type SegmentId = (typeof SEGMENTS)[number]["id"];
 export const VERSIONS: Record<string, readonly { id: SegmentId; say: string }[]> = { ep030: SEGMENTS };
 
 export const KEYS: Partial<Record<SegmentId, string[]>> = {
   hook: ["Kebun Raya Bogor", "lebih tua"],
+  kok: ["Kok bisa"],
   bogor: ["seribu delapan ratus tujuh belas", "Reinwardt"],
   size: ["delapan puluh tujuh hektare"],
   sing: ["seribu delapan ratus lima puluh sembilan"],
   tebak: ["berapa tahun"],
   reveal: ["Empat puluh dua tahun"],
+  tapi: ["Tapi tunggu"],
   twist: ["seribu delapan ratus dua puluh dua", "lima tahun"],
   question: ["Kebun Raya Bogor"],
+  tulis: ["Tulis di komentar"],
 };
 
 export const VOICE = {
@@ -36,7 +42,10 @@ export const VOICE = {
     sing: "clear and steady, a hint of 'but listen' at the year",
     tebak: "playful challenge to the viewer, slowing slightly at the end",
     reveal: "the key line: a clear happy reveal, punch on 'Empat puluh dua'",
-    twist: "a small pause after 'Tapi tunggu', then surprised and clear",
+    kok: "curious, short and punchy, a little slower at the end",
+    tapi: "a surprised beat, short, a slight rise",
+    twist: "surprised and clear, punch on 'lima tahun'",
+    tulis: "warm, friendly, a smile in the voice",
     question: "warm, friendly and direct, inviting the viewer to answer",
   } as Record<SegmentId, string>,
 };
