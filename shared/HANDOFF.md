@@ -39,12 +39,22 @@ Last update: 2026-12-06 ~22:30 WIB (Sun)
   watch Claude usage (stop at ~70% weekly and say so); PomProds (whatif) stays paused.
 
 ## OPEN QUESTIONS for the owner
+- Delete the private API test video NgdXHmPeDNU on Country Flux? (permanent; P-1206-d)
 - After the Bogor redo: does the picture now match the words? (if yes, the scene format stays live as is)
 - After the Country Flux cast/take test (7 Dec): go live with the cast in one of the two daily videos for 2 weeks?
 - Optional, not blocking: a free healthchecks.io check (secret HEALTHCHECKS_URL) would email the owner if GitHub
   stops running the health job entirely. Needs the owner's signup.
 
 ## PROMPTS RECEIVED (from the planning chat)
+- [P-1206-d] (2026-12-06 ~22:45 WIB) Direct YouTube API uploads instead of Zapier: PARTLY (steps 1 and 3 done).
+  1: the existing refresh tokens of all three channels have youtube.force-ssl (upload allowed): no re-authorization.
+  3/5: one private test upload on Country Flux (video NgdXHmPeDNU, title "TEST upload, please ignore", now PRIVATE):
+  accepted; switching it to unlisted worked before and after processing, so the API project does NOT seem to lock
+  uploads as private (final proof: the first scheduled publish actually going public). Note for the script: a status
+  update must resend every status field (containsSyntheticMedia, embeddable) or they are reset.
+  Waiting for the owner: OK to delete the test video (permanent). Not started: 2 ci/yt-upload.mjs, 4 fallback to Zapier,
+  5 UPLOAD_PATH switch (weekly Claude usage 64%, cap ~70%; proposed after the 10 Dec reset; the Zapier fields and
+  description must be copied exactly, they live partly in the sheet/Zapier).
 - [P-1206-c] (2026-12-06, full text received ~21:30 WIB) Lower the "generic/repetitive" demonetization risk without
   hurting the winners: PARTLY DONE (Country Flux, test only; weekly usage 63% when done).
   Done: 1 cast + gags (shared/CF_CAST_BANK.md, optional episode data `cast`, beat max 2.8 s after round 2);
