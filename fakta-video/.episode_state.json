@@ -1,3 +1,9 @@
-{ "episode": "Ep030", "redo": true, "step": 5, "status": "check-needed", "publishAt": "2026-12-07T19:30:00+07:00",
-  "reason": "line 10 (question) 3.12 words/s after the pace fix (limit 3.0); the 4-request run cap was used up. Needs ONE slower re-take of line 10 only (1 Gemini request), then make-voice, make-captions, render and all checks. Script split into 11 one-sentence lines (same words), Ep030.tsx rebuilt in scene format; scene-check ok, story-check fails only on that pacing line.",
-  "note": "Redo Ep030 resume: first take is cached in data/tts/ep030/raw (episode.wav + line03.wav). Delete nothing; re-take line 10 slower (gemini-voice.mts --ep=ep030 --max-requests=1 does the slower retry), then node scripts/make-voice.mts --ep=ep030 --own --tts --from=data/tts/ep030/lines, make-captions, story-check, render, checks. Tell the log the voice was re-taken (requests used: 4 in first run + this)." }
+{
+  "episode": "Ep030",
+  "redo": true,
+  "step": 5,
+  "status": "waiting-quota",
+  "publishAt": "2026-12-08T18:00:00+07:00",
+  "reason": "Gemini quota: 9 of 10 requests used for the Pacific day 2026-12-06 (1 left, rule needs 2). Resets 00:00 Pacific = 15:00 WIB 7 Dec. Then re-take line 10 only (1 request).",
+  "note": "Redo Ep030 resume: first take is cached in data/tts/ep030/raw (episode.wav + line03.wav). Delete nothing; re-take line 10 slower (gemini-voice.mts --ep=ep030 --max-requests=1 does the slower retry), then node scripts/make-voice.mts --ep=ep030 --own --tts --from=data/tts/ep030/lines, make-captions, story-check, render, checks. Tell the log the voice was re-taken (requests used: 4 in first run + this)."
+}
