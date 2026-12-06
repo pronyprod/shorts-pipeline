@@ -1048,3 +1048,8 @@ WAITING FOR QUOTA: Fakta Unik Ep030 cloud run: Gemini quota or per-run request c
   "taken". Now a state file with `"redo": true` uses the redo rule (keeps the queued Publish at, 7 Dec 19:30); tested
   read-only against the real sheet. State publishAt set back to 2026-12-07T19:30. Next: dispatch a plain fakta run after
   15:00 WIB 7 Dec (Gemini reset). Undo: revert this commit (ci/sheet.mjs block "A resumed redo").
+- **Health catch-up also restarts a quota-stopped redo due today (7 Dec 2026, ~01:05 WIB, local session):** ci/health.mjs
+  catchup starts the channel's run when its state file is a redo waiting for the quota whose publishAt is today and more
+  than 1 h ahead (Gemini channels only from 15:00 WIB). Dry-run with simulated times: 15:10 WIB -> would start FaktaMantra,
+  10:00 WIB -> waits for the reset. So the Bogor redo restarts after 15:00 WIB 7 Dec without the laptop. Undo: revert
+  this commit (the `redoDue` lines in ci/health.mjs).

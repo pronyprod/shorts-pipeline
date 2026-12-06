@@ -203,7 +203,14 @@ if (cmd === "check") {
   const order = Object.keys(cov).sort((a, b) => (cov[a].latest || "").localeCompare(cov[b].latest || ""));
   for (const k of order) {
     const c = cov[k];
-    if (coveredTomorrow(c)) continue;
+    // (7 Dec 2026) a redo that stopped for the quota and must replace a video queued for TODAY is restarted too (the
+    // scheduled run may come after the publish time); the same Gemini-reset and 4 h rules apply.
+    const st = c.state;
+    // Gemini channels only after the 15:00 WIB reset (before it the quota that stopped the redo is still used up)
+    const redoDue = st?.redo === true && /quota/i.test(String(st.status ?? "")) && (!GEMINI.has(k) || h >= 15.1) &&
+      Date.parse(st.publishAt ?? "") > now.getTime() + 3600000 &&
+      wibDate(new Date(Date.parse(st.publishAt))) === today;
+    if (coveredTomorrow(c) && !redoDue) continue;
     if (waitingForFix(c.state)) {
       say(`catch-up: ${NAME[k]} needs tomorrow but ${c.state.episode} waits for a fix; not restarted`);
       continue;
@@ -223,8 +230,8 @@ if (cmd === "check") {
     await gh("POST", "/actions/workflows/episode.yml/dispatches", { ref: "main", inputs: { channel: k, test: false } });
     last[k] = now.toISOString();
     writeFileSync(file, `${JSON.stringify(last, null, 2)}\n`);
-    appendFileSync(path.join(repo, "shared", "PROJECT_LOG.md"), `- **CATCH-UP (${today} ${new Date(now.getTime() + WIB).toISOString().slice(11, 16)} WIB):** ${NAME[k]} had nothing queued for ${needDay()} (latest ${c.latest || "none"}, ${c.heldN} held) and no episode run was going: its episode run was started by ci/health.mjs.\n`);
-    say(`catch-up: started ${NAME[k]} (nothing for ${needDay()})`);
+    appendFileSync(path.join(repo, "shared", "PROJECT_LOG.md"), `- **CATCH-UP (${today} ${new Date(now.getTime() + WIB).toISOString().slice(11, 16)} WIB):** ${redoDue ? `${NAME[k]} redo ${st.episode} waited for the quota and must replace the video queued for ${st.publishAt}` : `${NAME[k]} had nothing queued for ${needDay()} (latest ${c.latest || "none"}, ${c.heldN} held)`} and no episode run was going: its episode run was started by ci/health.mjs.\n`);
+    say(`catch-up: started ${NAME[k]} (${redoDue ? `redo ${st.episode} for ${st.publishAt}` : `nothing for ${needDay()}`})`);
     break;
   }
   if (!out.length) say("catch-up: every channel has tomorrow covered");
