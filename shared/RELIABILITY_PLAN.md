@@ -61,3 +61,8 @@ WIB (owner cap ~70%; the cloud episode runs use the same account), so the build 
 - Layer 4: `shared/OWNER_RULES.md` (every owner complaint, numbered), `checks.ownerRules` required by ci/verify.mjs,
   `ci/video-looks.mjs` (scene-format Fakta: 5+ looks, max 9 s the same picture; the old Bogor video had 1 look for 42 s).
 - Layer 5: root CLAUDE.md "Reliability rules".
+- Layer 6 (owner 7 Dec 2026, "jangan sampe ada eror, dan eror itu baru diperbaiki kalo saya ngeprompt"): auto-fix.
+  The doctor (and a failing tests run) starts `.github/workflows/autofix.yml`: Claude in the cloud follows
+  `ci/AUTOFIX_RULES.md` (root cause, a test first, the fix, tools/check.sh, push, AUTO-FIX log entry) and reports on the
+  alert issue. Limits (ci/rules.mjs): only outside 17:30-23:30 WIB, max 3 runs in 24 h, each problem twice at most.
+  It cannot change workflow files or repository variables (GitHub refuses the workflow token): those stay for a session.

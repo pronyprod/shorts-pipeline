@@ -113,3 +113,20 @@ test("publishAtResumed: keeps a future, free state time; replaces a passed one",
   assert.equal(r.kept, false);
   assert.equal(r.publishAt, "2026-12-09T19:30:00+07:00");
 });
+
+test("7 Dec 2026: auto-fix starts only outside 17:30-23:30 WIB, twice per problem at most, 6 h apart", async () => {
+  const { autofixWindowOpen, autofixPick, autofixable } = await import("../rules.mjs");
+  assert.equal(autofixWindowOpen(T("2026-12-07T03:00:00Z")), true); // 10:00 WIB
+  assert.equal(autofixWindowOpen(T("2026-12-07T10:29:00Z")), true); // 17:29 WIB
+  assert.equal(autofixWindowOpen(T("2026-12-07T10:31:00Z")), false); // 17:31 WIB
+  assert.equal(autofixWindowOpen(T("2026-12-07T16:29:00Z")), false); // 23:29 WIB
+  assert.equal(autofixWindowOpen(T("2026-12-07T16:31:00Z")), true); // 23:31 WIB
+  assert.equal(autofixable("run:123"), true);
+  assert.equal(autofixable("var:FAKTA_SCENES:on"), false);
+  assert.equal(autofixable("redo-late:fakta:Ep030:x"), false);
+  const now = T("2026-12-07T03:00:00Z");
+  const alerts = [{ key: "run:1" }, { key: "run:2" }, { key: "run:3" }, { key: "var:X:y" }];
+  const attempts = { "run:2": { n: 1, at: "2026-12-07T01:00:00Z" }, "run:3": { n: 2, at: "2026-12-06T01:00:00Z" } };
+  assert.deepEqual(autofixPick(alerts, attempts, now).map((a) => a.key), ["run:1"]);
+  assert.deepEqual(autofixPick(alerts, attempts, T("2026-12-07T08:00:00Z")).map((a) => a.key), ["run:1", "run:2"]);
+});

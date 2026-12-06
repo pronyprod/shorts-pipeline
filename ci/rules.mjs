@@ -70,6 +70,15 @@ export const redoDue = (state, channel, now = new Date()) => {
   const at = Date.parse(state.publishAt ?? "");
   return at > now.getTime() + 3600000 && wibDate(new Date(at)) === wibDate(now);
 };
+// ---------- auto-fix (owner 7 Dec 2026: errors are repaired without the owner's prompt) ----------
+// Started only outside 17:30-23:30 WIB (a run takes up to 55 min and must not push in the 18:30-23:30 window), at most
+// AUTOFIX_PER_DAY in 24 h, each problem at most twice with 6 h between the attempts.
+export const AUTOFIX_PER_DAY = 3;
+export const autofixWindowOpen = (now = new Date()) => { const h = wibHour(now); return h < 17.5 || h >= 23.5; };
+// Problems an auto-fix run can work on (a late redo or a wrong repository variable it cannot change: report only).
+export const autofixable = (key) => !/^(redo-late|var|exp-risk):/.test(key);
+export const autofixPick = (alerts, attempts = {}, now = new Date()) =>
+  alerts.filter((a) => autofixable(a.key) && (attempts[a.key]?.n ?? 0) < 2 && (!attempts[a.key] || now.getTime() - Date.parse(attempts[a.key].at) >= 6 * 3600000));
 // Typical length of an episode run, start to release (minutes), with margin; used by the deadline checks.
 export const RUN_MINUTES = { countryballs: 60, fakta: 75, whatif: 90 };
 // Can an unfinished episode still be delivered before its publish time? The earliest start is now, or the Gemini reset

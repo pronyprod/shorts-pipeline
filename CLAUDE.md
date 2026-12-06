@@ -28,7 +28,8 @@ current so it never works from out-of-date information:
 ## Reliability rules (owner, 7 Dec 2026, permanent: "kesalahan itu selalu baru keliatan tiap kali GW yang nge prompt")
 The owner must never be the one who finds a problem. Design: shared/RELIABILITY_PLAN.md.
 - **Start of a session and before saying "done":** `bash tools/doctor.sh` (report only). Fix or report every PROBLEM it
-  lists; open "Doctor alert" / "Health alert" / "Tests failed" issues are yours to resolve.
+  lists; open "Doctor alert" / "Health alert" / "Tests failed" issues are yours to resolve (read the
+  auto-fix comments on them first: `.github/workflows/autofix.yml` repairs most problems by itself, ci/AUTOFIX_RULES.md).
 - **Before every push:** `bash tools/check.sh` (secrets scan + regression tests + the 18:30-23:30 rule), and no
   episode/Reels run active. Never push with a failing test.
 - **Every bug fix starts with a test** in `ci/test/` that fails before the fix and passes after (named after the date

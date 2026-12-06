@@ -1,0 +1,79 @@
+name: Auto-fix
+
+# (owner 7 Dec 2026: "jangan sampe ada eror, dan eror itu baru diperbaiki kalo saya ngeprompt") Claude repairs a problem
+# the doctor (ci/doctor.mjs) or the tests (tests.yml) found, unattended, following ci/AUTOFIX_RULES.md: root cause, a
+# test first, the fix, tools/check.sh, push, log entry. Started only by the doctor / the tests workflow, outside
+# 17:30-23:30 WIB (it must finish before the 18:30 no-push window), at most 3 times a day, one at a time.
+# The result is written as a comment on the open "Doctor alert" / "Tests failed" issue.
+on:
+  workflow_dispatch:
+    inputs:
+      problem:
+        description: "What is wrong (the doctor's or the tests' text)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+  id-token: write # needed by claude-code-action
+
+concurrency:
+  group: autofix
+  cancel-in-progress: false
+
+jobs:
+  autofix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      TZ: Asia/Jakarta
+      GH_TOKEN: ${{ github.token }}
+      GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+      SHEET_ID: ${{ secrets.SHEET_ID }}
+      VARS_JSON: ${{ toJSON(vars) }}
+      PAUSED_CHANNELS: ${{ vars.PAUSED_CHANNELS || '' }}
+      PROBLEM: ${{ inputs.problem }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Tools for the checks
+        run: |
+          npm install --no-save --no-audit --no-fund --prefix ci/.yaml js-yaml@4
+          mkdir -p ci-out
+          printf '%s\n' "$PROBLEM" > ci-out/autofix-problem.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Claude repairs it
+        id: claude
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          allowed_bots: "github-actions,github-actions[bot]"
+          prompt: |
+            You are the unattended auto-fix run of this repository's video pipeline.
+            Read ci/AUTOFIX_RULES.md first and follow it exactly. The problem is in ci-out/autofix-problem.txt:
+            ${{ inputs.problem }}
+            Always leave ci-out/autofix.json when you finish or stop.
+          claude_args: |
+            --permission-mode default
+            --allowedTools Bash,Read,Edit,Write,Glob,Grep
+            --max-turns 150
+      - name: Report on the issue
+        if: always()
+        run: |
+          f=ci-out/autofix.json
+          if [ -f "$f" ]; then st=$(jq -r .status "$f"); sum=$(jq -r .summary "$f"); own=$(jq -r '.ownerAction // "none"' "$f"); c=$(jq -r '.commit // ""' "$f")
+          else st="could-not-fix"; sum="The Claude step ended without a result (outcome: ${{ steps.claude.outcome }})."; own="none: a session looks at it"; c=""; fi
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          body="Auto-fix run $url: **$st**. $sum ${c:+Commit $c.} Owner action: $own."
+          echo "$body" >> "$GITHUB_STEP_SUMMARY"
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label doctor --json number --jq '.[0].number' 2>/dev/null)
+          [ -z "$n" ] && n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label tests --json number --jq '.[0].number' 2>/dev/null)
+          if [ -n "$n" ]; then gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "$body"; fi

@@ -43,7 +43,14 @@ jobs:
           n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label tests --json number --jq '.[0].number' 2>/dev/null || true)
           url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           if [ "${{ steps.t.outcome }}" = failure ]; then
-            body="Commit ${GITHUB_SHA::7} broke the pipeline tests: $url. A session fixes it (owner action: none)."
+            body="Commit ${GITHUB_SHA::7} broke the pipeline tests: $url. The auto-fix run repairs it (owner action: none)."
+            # (owner 7 Dec 2026) start the auto-fix run: outside 17:30-23:30 WIB, at most 3 in 24 h (ci/rules.mjs)
+            ok=$(node -e 'import("./ci/rules.mjs").then((r)=>console.log(r.autofixWindowOpen()?"yes":"no"))')
+            day=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/autofix.yml/runs?per_page=10" --jq "[.workflow_runs[] | select(.created_at > \"$(date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%SZ)\")] | length" 2>/dev/null || echo 9)
+            if [ "$ok" = yes ] && [ "$day" -lt 3 ]; then
+              tail=$(grep -E -A8 "^✖|not ok" test.log | head -40)
+              gh workflow run autofix.yml --repo "$GITHUB_REPOSITORY" -f problem="[tests:${GITHUB_SHA::7}] The pipeline tests fail on commit ${GITHUB_SHA::7} ($url): ${tail:0:2500}" && body="$body Auto-fix started."
+            else body="$body Auto-fix waits (evening window or 3 runs in 24 h); the doctor's next hourly check or a session takes it."; fi
             if [ -n "$n" ]; then gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "$body"
             else gh issue create --repo "$GITHUB_REPOSITORY" --title "Tests failed" --label tests --body "$body" || gh issue create --repo "$GITHUB_REPOSITORY" --title "Tests failed" --body "$body"; fi
           elif [ -n "$n" ]; then

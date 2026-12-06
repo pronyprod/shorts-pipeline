@@ -1066,3 +1066,9 @@ WAITING FOR QUOTA: Fakta Unik Ep030 cloud run: Gemini quota or per-run request c
   cf-cast-take-sameness test (7 Dec 09:00) is the Country Flux run under the new gates. Undo: revert this commit; the
   doctor alone: delete step 5c in health.yml; the new mandatory check alone: remove "ownerRules" from RULES in
   ci/verify.mjs; repository variables EXPECTATIONS and SCHEDULED can be deleted.
+- **Auto-fix (owner, 7 Dec 2026 ~02:30 WIB, local session; "jangan sampe ada eror, dan eror itu baru diperbaiki kalo saya
+  ngeprompt"):** problems are now repaired without the owner's prompt: the hourly doctor and a failing tests run start
+  `.github/workflows/autofix.yml` (Claude, rules in ci/AUTOFIX_RULES.md: root cause, test first, fix, tools/check.sh,
+  push, AUTO-FIX log entry, result on the alert issue). Limits in ci/rules.mjs (tested): outside 17:30-23:30 WIB, max 3
+  runs in 24 h, each problem at most twice 6 h apart; it never touches published episodes, owner texts, variables,
+  secrets or workflow files. Undo: revert this commit (or delete autofix.yml: the doctor then only reports).

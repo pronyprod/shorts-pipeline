@@ -17,7 +17,7 @@
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { CHANNELS, activeChannels, sheetGet } from "./sheet.mjs";
-import { canMakeDeadline, geminiLeft, repo, resumedRedoEpisode, wibDate } from "./rules.mjs";
+import { AUTOFIX_PER_DAY, autofixPick, autofixWindowOpen, canMakeDeadline, geminiLeft, repo, resumedRedoEpisode, wibDate } from "./rules.mjs";
 import { dispatchEpisode, gh, preflightEpisode, readVarJson } from "./ops.mjs";
 
 const env = process.env;
@@ -39,7 +39,7 @@ const guard = async (name, fn) => {
   try {
     await fn();
   } catch (e) {
-    alert(`doctor-error:${name}`, `doctor check "${name}" could not run: ${String(e.message).slice(0, 200)}`, "none (the next hour tries again)");
+    alert(`doctor-error:${name}`, `doctor check "${name}" could not run: ${String(e.message).slice(0, 200)}`, "none: the next hour tries again, then the auto-fix run");
   }
 };
 
@@ -84,7 +84,7 @@ await guard("unfinished episodes", async () => {
     }
     const row = (queues[k] ?? []).find((r) => r[0] === redo);
     if (!row) {
-      alert(`redo-norow:${k}:${redo}`, `${NAME[k]} redo ${redo} is unfinished but has no queued row any more (state publishAt ${st.publishAt}).`, "none: a session checks it");
+      alert(`redo-norow:${k}:${redo}`, `${NAME[k]} redo ${redo} is unfinished but has no queued row any more (state publishAt ${st.publishAt}).`, "none: the auto-fix run looks at it");
       continue;
     }
     const target = { ...st, publishAt: row[4] };
@@ -120,7 +120,7 @@ await guard("failed runs", async () => {
       const bad = jobs.flatMap((j) => j.steps ?? []).filter((s) => s.conclusion === "failure" && !/^6\./.test(s.name));
       if (!bad.length) continue;
     }
-    alert(`run:${r.id}`, `workflow "${r.name}" run ${r.id} ended "${r.conclusion}" (${fmt(r.created_at)}): ${r.html_url}`, r.name === "Daily episode" ? "none: the next run or the catch-up retries; a stop twice is parked and reported" : "none: a session looks at it");
+    alert(`run:${r.id}`, `workflow "${r.name}" run ${r.id} ended "${r.conclusion}" (${fmt(r.created_at)}): ${r.html_url}`, r.name === "Daily episode" ? "none: the next run or the catch-up retries; a stop twice is parked and reported" : "none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md)");
   }
 });
 
@@ -149,7 +149,7 @@ await guard("expectations", async () => {
     if (met) {
       state.met[e.id] = now.toISOString();
       info(`expectation met: ${e.what}`);
-    } else if (now.getTime() > by) alert(`exp-missed:${e.id}`, `MISSED: "${e.what}" was due ${fmt(e.by)}.`, e.owner ?? "none: a session looks at it");
+    } else if (now.getTime() > by) alert(`exp-missed:${e.id}`, `MISSED: "${e.what}" was due ${fmt(e.by)}.`, e.owner ?? "none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md)");
     else if (now.getTime() > by - (e.warnMinutes ?? 120) * 60000) alert(`exp-risk:${e.id}`, `AT RISK: "${e.what}" is due ${fmt(e.by)} and not met yet.`, e.owner ?? "none yet");
     else info(`expectation pending: ${e.what} (due ${fmt(e.by)})`);
   }
@@ -165,7 +165,7 @@ await guard("scheduled", async () => {
     if (now.getTime() < at) { info(`scheduled: ${a.what} at ${fmt(a.at)}`); continue; }
     if (now.getTime() > until) {
       state.done[a.id] = { at: now.toISOString(), result: "expired" };
-      alert(`sched-expired:${a.id}`, `scheduled action "${a.what}" could not run between ${fmt(a.at)} and ${fmt(until)}.`, "none: a session looks at it");
+      alert(`sched-expired:${a.id}`, `scheduled action "${a.what}" could not run between ${fmt(a.at)} and ${fmt(until)}.`, "none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md)");
       continue;
     }
     if (a.onlyIfUnfinished) {
@@ -215,5 +215,28 @@ if (fresh.length) {
   await gh("POST", `/issues/${open[0].number}/comments`, { body: `All checks fine again at ${fmt(now)}. Closing.` });
   await gh("PATCH", `/issues/${open[0].number}`, { state: "closed" });
 }
-const stateText = `${JSON.stringify(state, null, 2)}\n`;
+// ---------- auto-fix: start Claude on the problems it can repair (owner 7 Dec 2026, ci/AUTOFIX_RULES.md) ----------
+state.autofix ??= {};
+const pick = autofixPick(alerts, state.autofix, now);
+if (pick.length) {
+  try {
+    const runs = (await gh("GET", "/actions/workflows/autofix.yml/runs?per_page=10")).workflow_runs ?? [];
+    const busy = runs.some((r) => r.status !== "completed");
+    const lastDay = runs.filter((r) => now.getTime() - Date.parse(r.created_at) < 24 * 3600000).length;
+    if (!autofixWindowOpen(now)) console.log(`auto-fix: ${pick.length} problem(s) wait for 23:30 WIB (no fixes in the evening window)`);
+    else if (busy) console.log("auto-fix: a run is already going");
+    else if (lastDay >= AUTOFIX_PER_DAY) console.log(`auto-fix: ${lastDay} runs in 24 h already (max ${AUTOFIX_PER_DAY}); waiting`);
+    else {
+      const problem = pick.map((a) => `- [${a.key}] ${a.text}`).join("\n").slice(0, 3000);
+      await gh("POST", "/actions/workflows/autofix.yml/dispatches", { ref: "main", inputs: { problem } });
+      for (const a of pick) state.autofix[a.key] = { n: (state.autofix[a.key]?.n ?? 0) + 1, at: now.toISOString() };
+      appendFileSync(path.join(repo, "shared", "PROJECT_LOG.md"), `- **DOCTOR (${today} ${fmt(now).slice(6)}):** auto-fix run started for: ${pick.map((a) => a.key).join(", ")}.\n`);
+      console.log(`auto-fix: started for ${pick.map((a) => a.key).join(", ")}`);
+    }
+  } catch (e) {
+    console.log(`auto-fix: could not start (${e.message})`);
+  }
+}
+for (const k of Object.keys(state.autofix)) if (now.getTime() - Date.parse(state.autofix[k].at) > 14 * 86400000) delete state.autofix[k];
+const stateText =`${JSON.stringify(state, null, 2)}\n`;
 if (!existsSync(STATE) || readFileSync(STATE, "utf8") !== stateText) writeFileSync(STATE, stateText);

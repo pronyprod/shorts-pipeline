@@ -5,9 +5,12 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-07 ~03:00 WIB (Mon)
+Last update: 2026-12-07 ~02:40 WIB (Mon)
 
 ## NOW
+- 2026-12-07 ~02:40 WIB: AUTO-FIX added (owner: errors must be fixed without the owner's prompt): the doctor and the
+  tests start .github/workflows/autofix.yml (Claude, ci/AUTOFIX_RULES.md); results as comments on the alert issue and
+  AUTO-FIX lines in PROJECT_LOG. Not possible for it: workflow files, repository variables (a session does those).
 - 2026-12-07 ~03:00 WIB: reliability system BUILT and pushed (shared/RELIABILITY_PLAN.md "Built"): regression tests on
   every push, hourly doctor in the health job ("Doctor alert" issue), ci/dispatch.mjs as the only door for starts /
   later starts / promises / variables, shared/OWNER_RULES.md checked on every video (checks.ownerRules mandatory),
@@ -28,6 +31,8 @@ Last update: 2026-12-07 ~03:00 WIB (Mon)
 - 7 Dec 09:00 WIB: Country Flux test cf-cast-take-sameness (P-1206-c) starts from the test queue.
 
 ## OWNER DECISIONS (newest first)
+- 2026-12-07 ~02:30 WIB: "jangan sampe ada eror, dan eror itu baru diperbaiki kalo saya ngeprompt" -> auto-fix
+  workflow (see NOW).
 - 2026-12-07 ~01:10 WIB: "selalu jadi kesalahan ... kesalahan itu selalu baru keliatan tiap kali GW yang nge prompt ...
   bikinlah sistem ini sistem yang tidak akan terjadi kesalahan." -> design written: shared/RELIABILITY_PLAN.md (5 layers:
   regression tests + CI, hourly doctor with expectations, one safe dispatch door, final video check against every
