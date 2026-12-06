@@ -8,7 +8,7 @@ Other HANDOFF files:
 - Pipeline: shared/HANDOFF.md (this repo)
 - Freelance: freelance\HANDOFF.md in the owner's "claude video" folder on the laptop (outside this repo)
 
-Last update: 2026-12-06 21:35 WIB
+Last update: 2026-12-06 23:10 WIB
 
 ## Owner priorities (standing)
 - Views and money: Country Flux + FaktaMantra full gas. Winners first: experiments are thin layers, tested on
@@ -18,6 +18,7 @@ Last update: 2026-12-06 21:35 WIB
 - Reliability: no missed days; owner effort near zero. Freelance: first client on Fiverr/Upwork.
 
 ## Prompts sent (ID / where / why)
+- [P-1206-g] pipeline: Fakta 75/25 scene vs old format for 3 weeks; old winners all used the old format, scene format has no audience data yet. Owner leans to the scene format.
 - [P-1206-e] both sessions: read PLANNING.md before acting on any prompt.
 - [P-1206-d] pipeline: direct YouTube API uploads; Zapier free (100/month) will run out at 90-120 uploads/month.
 - [P-1206-c] pipeline: anti-repetitive layer (cast beat, our take, sameness guard) protecting the winners.
