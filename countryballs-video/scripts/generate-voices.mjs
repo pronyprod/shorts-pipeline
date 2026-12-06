@@ -139,13 +139,16 @@ const writeWav = (file, samples) => {
   writeFileSync(file, Buffer.concat([header, data]));
 };
 
+// recurring cast (src/countryballs/cast.ts): each member has its own kokoro voice
+const { CAST } = await import(pathToFileURL(path.join(root, "src", "countryballs", "cast.ts")).href);
+
 const tts = await KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX", {
   dtype: "q8",
   device: "cpu",
 });
 
 const make = async (name, text, speaker) => {
-  const audio = await tts.generate(text, { voice: VOICES[speaker], speed });
+  const audio = await tts.generate(text, { voice: VOICES[speaker] ?? speaker, speed });
   let samples = audio.audio;
   if (speaker === "child") samples = pitchUp(samples);
   samples = normalise(trimSilence(samples));
@@ -169,6 +172,8 @@ if (onlyLine) {
     manifest.punchlines[i] = await make(onlyLine, episode.rounds[i].punchline, "child");
   } else if (onlyLine === "mom" || onlyLine === "dad") {
     manifest[onlyLine] = await make(onlyLine, onlyLine === "mom" ? "My mom." : "My dad.", onlyLine);
+  } else if (onlyLine === "cast" && episode.cast) {
+    manifest.cast = await make("cast", episode.cast.line, CAST[episode.cast.who].voice);
   } else if (onlyLine === "me") {
     manifest.me = await make("me", "Me.", "child");
   } else {
@@ -195,6 +200,8 @@ if (episode.rounds.some((r) => r.intro)) {
     manifest.intros.push(round.intro ? await make(`intro${i + 1}`, round.intro, "dad") : null);
   }
 }
+// Optional recurring-cast beat (P-1206-c)
+if (episode.cast) manifest.cast = await make("cast", episode.cast.line, CAST[episode.cast.who].voice);
 
 writeFileSync(manifestFile, JSON.stringify(manifest, null, 2) + "\n");
 console.log("Done.");

@@ -268,3 +268,12 @@ The differences are handled by the workflow (a "Queue Test" tab that Zapier does
 - **Brief (owner, 3 Dec 2026):** when `ci-out/context.json` has `"brief"` (test runs only), make THAT topic instead of
   the next one in the bank order (all other rules still apply: sources, length, checks, scene library). Don't mark the
   bank item DONE in a test run.
+- **Country Flux cast beat, "our take" and sameness guard (planning prompt P-1206-c, 6 Dec 2026): TEST runs only until
+  the owner approves (shared/HANDOFF.md says when).** In a Country Flux test run whose brief asks for it: add one cast
+  beat (`cast: { who, line, after: 2 }`, rules in shared/CF_CAST_BANK.md: at most 6 words about round 2, rotate the cast
+  member) and one `take` line (at most 8 words, an opinion, never at the start) to the episode data; the voice script
+  makes cast.wav and the render refuses a beat over 2.8 s or a video over 24.7 s (then shorten the line). After the
+  data and uploads/EpNNN.txt are written, run `node ci/sameness.mjs countryballs EpNNN`: for every "TOO SIMILAR" line,
+  rewrite ONLY that detail (title wording, hook line, round order, a punchline, the track, the cast line, the pinned
+  comment) and run it again; it never changes the format (4 rounds, timing, reveal style, length). Add the cast line
+  to the log in shared/CF_CAST_BANK.md. Put the guard's final output in the run log.

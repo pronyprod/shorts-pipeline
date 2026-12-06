@@ -5,12 +5,13 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-06 ~21:00 WIB (Sun)
+Last update: 2026-12-06 ~22:30 WIB (Sun)
 
 ## NOW
 - Waiting for 23:30 WIB (no pushes 18:30-23:30). Then, from the laptop, automatically:
   1. set the repo variable FAKTA_SCENES=on (live Fakta episodes switch to the scene format) and push the local commits:
-     "no round icon badges", "the picture must show what is said (rule 4b + SHOWS check)", this file and the root CLAUDE.md;
+     "no round icon badges", "the picture must show what is said (rule 4b + SHOWS check)", this file, the root CLAUDE.md
+     and P-1206-c part 1 (Country Flux cast/take/sameness, test only);
   2. once those are on main, start a REDO of Fakta Ep030 (Kebun Raya Bogor, queued for 7 Dec): same script, new
      picture in the scene format with the new rules. Expected done ~00:30-01:30 WIB 7 Dec; it will be sent to the owner.
 - Needs the laptop on (or opened again) after 23:30.
@@ -39,21 +40,26 @@ Last update: 2026-12-06 ~21:00 WIB (Sun)
 
 ## OPEN QUESTIONS for the owner
 - After the Bogor redo: does the picture now match the words? (if yes, the scene format stays live as is)
+- After the Country Flux cast/take test (7 Dec): go live with the cast in one of the two daily videos for 2 weeks?
 - Optional, not blocking: a free healthchecks.io check (secret HEALTHCHECKS_URL) would email the owner if GitHub
   stops running the health job entirely. Needs the owner's signup.
 
 ## PROMPTS RECEIVED (from the planning chat)
-- [P-1206-c] (2026-12-06 ~21:10 WIB) Lower the "generic/repetitive" demonetization risk without hurting the winners
-  (1 recurring cast + running gag for Country Flux, 2 "our take" line, 3 sameness guard, 4 pinned creator comment ...):
-  NOT STARTED. (a) The pasted text was cut off in item 4 ("via the"); the full text is needed. (b) Claude weekly usage
-  was 62% (owner cap ~70%, resets 10 Dec 16:00 WIB) and this is a multi-part job. Proposed: start after the weekly
-  reset, one item at a time in test mode. Also note: "FaktaMantra going to 2/day" is not an owner decision recorded
-  here yet; nothing changed for it.
+- [P-1206-c] (2026-12-06, full text received ~21:30 WIB) Lower the "generic/repetitive" demonetization risk without
+  hurting the winners: PARTLY DONE (Country Flux, test only; weekly usage 63% when done).
+  Done: 1 cast + gags (shared/CF_CAST_BANK.md, optional episode data `cast`, beat max 2.8 s after round 2);
+  2 "our take" for Country Flux (optional `take`, 1.6 s card before the loop fade; Fakta later, after its format
+  approval); 3 sameness guard ci/sameness.mjs (Country Flux; report + rewrite details in test runs); 5 WEEKLY_REVIEW
+  section 2d (repetition risk + cast vs no-cast auto-drop rule). Test queued: "cf-cast-take-sameness" 7 Dec 09:00 WIB.
+  Left: 4 Community posts (2/week/channel) in the My Tasks tab (pinned comments already exist on every video; the API
+  cannot pin, the owner taps pin); the live 50/50 cast schedule with alternating slots (after the owner approves the
+  test); FaktaMantra items 2-4 (after its format approval). "FaktaMantra 2/day" not changed (no owner decision here).
 - (no ID, 2026-12-06) Coordination rule + shared/HANDOFF.md + first summary: done (this file, root CLAUDE.md).
 
 ## NEXT
 - 2026-12-07 ~00:30-01:30 WIB: Bogor redo video -> owner verdict.
 - From then: every new live Fakta episode is in the scene format, owner style, no icon badges, SHOWS check.
+- 2026-12-07 from 09:00 WIB: Country Flux test cf-cast-take-sameness (cast beat + our take + sameness report) -> owner verdict.
 - If the owner wants: re-test kopi luwak with rule 4b (not planned).
 
 ## DONE (older)

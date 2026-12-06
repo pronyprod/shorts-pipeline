@@ -1,3 +1,4 @@
+import React from "react";
 import { Audio } from "@remotion/media";
 import {
   AbsoluteFill,
@@ -8,7 +9,10 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { CastBeat, TakeCard } from "./components/CastBeat";
 import { Round } from "./components/Round";
+import { castSeconds, TAKE_SECONDS } from "./cast";
+import type { Episode, VoiceManifest } from "./types";
 import { EPISODES } from "./episodes";
 import { FADE_IN, FADE_OUT, TRACKS } from "./music";
 import { END_COLOR, LATEST_TEMPLATE, TEMPLATES } from "./theme";
@@ -53,6 +57,14 @@ const dominantColor = async (flag: string) => {
   return `#${hex(best.r)}${hex(best.g)}${hex(best.b)}`;
 };
 
+// Optional cast beat and "our take" card (cast.ts): where the beat goes and how long both are, in frames.
+const extras = (episode: Episode, voices: VoiceManifest, fps: number) => {
+  const castAfter = episode.cast ? Math.min(Math.max(episode.cast.after ?? 2, 1), episode.rounds.length) : 0;
+  const castLen = episode.cast ? Math.ceil(castSeconds(voices.cast ?? 0) * fps) : 0;
+  const takeLen = episode.take ? Math.round(TAKE_SECONDS * fps) : 0;
+  return { castAfter, castLen, takeLen };
+};
+
 export const calculateFlagFamilyMetadata: CalculateMetadataFunction<FlagFamilyProps> = async ({
   props,
 }) => {
@@ -81,12 +93,23 @@ export const calculateFlagFamilyMetadata: CalculateMetadataFunction<FlagFamilyPr
       }
     }
   }
+  // P-1206-c: the cast beat is one short line (max 6 words, max 2.8 s); the take is one short line (max 8 words)
+  if (episode.cast) {
+    if (episode.cast.line.trim().split(/\s+/).length > 6) throw new Error(`${episode.id}: cast line over 6 words`);
+    if (voices.cast === undefined) throw new Error(`${episode.id}: no cast voice (run generate-voices)`);
+    if (voices.cast > 2.1) throw new Error(`${episode.id}: cast line is ${voices.cast.toFixed(2)} s, max 2.1 s (beat max 2.8 s): shorten it`);
+  }
+  if (episode.take && episode.take.trim().split(/\s+/).length > 8) throw new Error(`${episode.id}: take over 8 words`);
   const childColors = await Promise.all(
     episode.rounds.map((r) => r.childColor ?? dominantColor(r.child)),
   );
   const total =
     episode.rounds.reduce((sum, _, i) => sum + roundFrames(voices, i, fps), 0) +
-    Math.round(OUTRO * fps);
+    Math.round(OUTRO * fps) +
+    extras(episode, voices, fps).castLen +
+    extras(episode, voices, fps).takeLen;
+  // Country Flux stays 15-25 s (ci/verify.mjs): with the cast beat or the take card the total must stay under 24.7 s
+  if ((episode.cast || episode.take) && total / fps > 24.7) throw new Error(`${episode.id}: ${(total / fps).toFixed(1)} s with the cast beat/take, over 24.7 s: shorten the cast line or drop the take`);
   return { durationInFrames: total, props: { ...props, childColors } };
 };
 
@@ -101,13 +124,22 @@ export const FlagFamilyEpisode: React.FC<FlagFamilyProps> = ({
   const template = TEMPLATES[episode.template ?? LATEST_TEMPLATE];
   const track = episode.music ? TRACKS[episode.music] : null;
 
+  const { castAfter, castLen, takeLen } = extras(episode, voices, fps);
   let start = 0;
   const rounds = episode.rounds.map((round, i) => {
     const length = roundFrames(voices, i, fps);
     const from = start;
     start += length;
+    const castFrom = start;
+    if (episode.cast && i + 1 === castAfter) start += castLen;
     return (
-      <Sequence key={i} from={from} durationInFrames={length} name={`Round ${i + 1}`}>
+      <React.Fragment key={i}>
+      {episode.cast && i + 1 === castAfter ? (
+        <Sequence from={castFrom} durationInFrames={castLen} name="Cast beat">
+          <CastBeat who={episode.cast.who} line={episode.cast.line} episodeId={episodeId} />
+        </Sequence>
+      ) : null}
+      <Sequence from={from} durationInFrames={length} name={`Round ${i + 1}`}>
         <Round
           round={round}
           index={i}
@@ -118,12 +150,19 @@ export const FlagFamilyEpisode: React.FC<FlagFamilyProps> = ({
           template={template}
         />
       </Sequence>
+      </React.Fragment>
     );
   });
+  const take = episode.take ? (
+    <Sequence from={start} durationInFrames={takeLen} name="Our take">
+      <TakeCard text={episode.take} />
+    </Sequence>
+  ) : null;
 
   return (
     <AbsoluteFill style={{ backgroundColor: END_COLOR }}>
       {rounds}
+      {take}
       {/* fade to near-black at the end so the video loops */}
       <AbsoluteFill
         style={{

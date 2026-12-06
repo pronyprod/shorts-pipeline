@@ -40,6 +40,11 @@ export type Episode = {
   template?: TemplateVersion;
   // Background track (see music.ts). Never the same as the previous episode's.
   music?: TrackId;
+  // Optional recurring-cast beat (cast.ts, shared/CF_CAST_BANK.md): one line, at most 6 words, played after round
+  // `after` (1-based, default 2), never before round 1. At most 3 s.
+  cast?: { who: import("./cast").CastId; line: string; after?: number };
+  // Optional "our take": one short opinion line shown on a 1.6 s card before the loop fade (never at the start).
+  take?: string;
 };
 
 export type TemplateVersion = 1 | 2 | 3;
@@ -52,4 +57,6 @@ export type VoiceManifest = {
   dad: number;
   me: number;
   punchlines: number[];
+  // Length of the cast line (cast.wav), when the episode has `cast`
+  cast?: number;
 };

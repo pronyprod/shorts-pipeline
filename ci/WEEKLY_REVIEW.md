@@ -68,6 +68,18 @@ views at 48 h and median average % viewed. Then re-order the next 10 slots of "O
 two best categories get more slots (keep: no category twice in a row, timely slots, science/language at most 1 in 10, a
 new category gets at least 2 episodes before it is judged).
 
+## 2d. Repetition risk (planning prompt P-1206-c, 6 Dec 2026)
+YouTube demonetized "generic or repetitive" AI/faceless channels (16-23 Nov 2026). In WHAT_WORKS.md add a
+"Repetition risk" part per channel:
+- Country Flux: run `node ci/sameness.mjs countryballs EpNNN` for every episode of the last 7 days and list its
+  "TOO SIMILAR" lines (detail, like which episode). Name the detail that repeats most (e.g. the same hook line) as one
+  instruction for next week's episodes. Details only: never suggest changing the winning format.
+- Cast vs no-cast (only once episodes have a `cast` beat, shared/CF_CAST_BANK.md): median `views48hExact` and average %
+  viewed of cast vs no-cast Country Flux episodes of the same weeks and slots. After 2 full weeks of the cast test, if
+  cast episodes are clearly worse (median views at least 20% lower over at least 6 cast episodes), drop the cast: log
+  "cast dropped: <numbers>" and note it in shared/CF_CAST_BANK.md and shared/HANDOFF.md (NOW + OWNER DECISIONS).
+- FaktaMantra: added after the owner approves its format tests.
+
 ## 3. Log
 Append to `shared/PROJECT_LOG.md` one entry: `- **Weekly review (YYYY-MM-DD, cloud):**` with 2-4 lines: best and worst
 per channel with numbers, what changed in each bank (moved/added counts), and the top instruction per channel.
