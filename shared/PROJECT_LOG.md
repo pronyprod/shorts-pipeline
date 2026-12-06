@@ -558,6 +558,10 @@ AUTO-REWORD: Countryballs Ep020 punch2: "Italy: zucchini's mom." -> "Italy: moth
   File: countryballs-video/renders/Ep030.mp4, 20.2 s, -14.0 LUFS (ffmpeg -13.90, true peak -1.18 dBTP); whisper 7/7 (punch2 needed 1 retry, "sun" heard as "son" is a known homophone), no silence over 1 s, 0 decode errors, ready for 2026-12-07T17:30:00+07:00.
   Nothing uncertain.
 
+- **TEST RUN (cloud): Countryballs Ep032** (classic): IR→TJ, NZ→TV, LV→PE, JP→KR; music "Ukulele Beach" by Doug Maxwell
+- countryballs-video/renders/Ep032.mp4, 20.3 s, -14.0 LUFS (true peak -1.41 dBTP), ready for 2026-12-09T17:30+07:00; no timely/series slot. Sameness guard: hook line reworded once (too similar to Ep031), then clean
+- Uncertain: bank #77 punchline "crest" dropped (flag-icons Peru has no emblem) -> "I stood up and got brighter."; bank not marked DONE (test run)
+
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
 - Formats #2 and #3: pending the ID scan.
@@ -1077,3 +1081,4 @@ WAITING FOR QUOTA: Fakta Unik Ep030 cloud run: Gemini quota or per-run request c
   always written; the workflow now logs Claude's last messages). Drill 2 (run 47686834057) passed: in the cloud it read
   ci/AUTOFIX_RULES.md, ran tools/check.sh (20 tests pass) and the doctor (all fine), wrote ci-out/autofix.json
   (no-change-needed) and changed nothing. The auto-fix chain works end to end.
+- **Countryballs Ep032 cloud delivery (TEST, not for upload) (2026-12-07):** queued for 2026-12-09T17:30:00+07:00; Queue Test row 18, Uploads Test row 18; video https://github.com/pronyprod/shorts-pipeline/releases/download/test-countryballs-Ep032-r47713726039/Ep032.mp4
