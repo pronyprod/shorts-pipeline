@@ -61,6 +61,11 @@ Created 2026-10-29. Every pair below was checked visually against the flag-icons
 | 39 | TR Turkey | PK Pakistan | Red field with crescent and star → green field, white stripe at the hoist (added by weekly review 2026-11-29; verify visually) | "I went green." | confused | proud |
 | 40 | FR France | IT Italy | Blue-white-red vertical → green-white-red vertical (added by weekly review 2026-11-29; verify visually) | "I traded blue for green." | disappointed | innocent |
 | 41 | AT Austria | PL Poland | Red-white-red → white over red (added by weekly review 2026-11-29; verify visually) | "I lost a stripe." | shocked | defiant |
+| 84 | DK Denmark | SE Sweden | White cross on red → yellow cross on blue (added by weekly review 2026-12-06; verify visually) | "I swapped my colours." | shocked | innocent |
+| 85 | JP Japan | KR South Korea | Red disc on white stays, blue half added, four black symbols in the corners (added by weekly review 2026-12-06; verify visually) | "I added four symbols." | confused | proud |
+| 86 | RU Russia | NL Netherlands | White-blue-red → red-white-blue (flipped over) (added by weekly review 2026-12-06; verify visually) | "I flipped over." | squint | smug |
+| 87 | CU Cuba | PR Puerto Rico | Blue and white stripes + red triangle → red and white stripes + blue triangle (added by weekly review 2026-12-06; verify visually) | "I swapped red and blue." | disappointed | defiant |
+| 88 | NZ New Zealand | TV Tuvalu | Union Jack kept, red stars → nine yellow stars on light blue (added by weekly review 2026-12-06; verify visually) | "I moved north and got lighter." | proud | innocent |
 
 ## Suggested episodes (4 rounds each, varied colours and reactions)
 | Episode | Rounds |
@@ -72,7 +77,7 @@ Created 2026-10-29. Every pair below was checked visually against the flag-icons
 | Ep006 | #13 JP→GL half · #5 DE→BE stood up · #29 AR→HN stars · #16 RO→MD bird **(DONE: Ep006)** |
 | Ep007 | #21 LI→HT Olympics · #4 AT→LV diet · #15 ML→GN backwards · #26 PE→CA leaf **(DONE: Ep007)** |
 | Ep008 | #14 SN→ML star · #28 AR→GT bird · #7 RU→SK badge · #30 HU→BG shuffled **(DONE: Ep008)** |
-| Spare | #9 **(DONE: Ep021)**, #17 **(DONE: Ep023)**, #31 **(DONE: Ep021)**, #32, #33 **(DONE: Ep021)**, #34 **(DONE: Ep021)**, #35-#37 **(DONE: Ep023)** (added by weekly review 2026-11-22), #38 **(DONE: Ep026)** (added by weekly review 2026-11-29), #39 **(DONE: Ep025)**, #40 **(DONE: Ep025)**, #41 **(DONE: Ep025)** (added by weekly review 2026-11-29; Ep025 also used GR→FI, Finland Independence Day) |
+| Spare | #9 **(DONE: Ep021)**, #17 **(DONE: Ep023)**, #31 **(DONE: Ep021)**, #32, #33 **(DONE: Ep021)**, #34 **(DONE: Ep021)**, #35-#37 **(DONE: Ep023)** (added by weekly review 2026-11-22), #38 **(DONE: Ep026)** (added by weekly review 2026-11-29), #39 **(DONE: Ep025)**, #40 **(DONE: Ep025)**, #41 **(DONE: Ep025)** (added by weekly review 2026-11-29; Ep025 also used GR→FI, Finland Independence Day), #84-#88 (added by weekly review 2026-12-06) |
 
 Check before each episode: no reaction repeats in consecutive rounds (adjust if needed), and
 background colours alternate (avoid two red-reveal rounds back to back).
@@ -174,25 +179,26 @@ and 2-part series get no slot until the owner says otherwise. The timely slot (n
 classic style (a timely round inside a classic Flag Family episode). Country Flux now makes two a day, so the bank
 empties twice as fast: top it up (10 new pairs) whenever fewer than 8 ready pairs are left.
 
-Order Ep028-Ep045 (Twins about 1 in 3, never twice in a row):
+Order Ep028-Ep045 (rewritten by weekly review 2026-12-06 for Ep032-Ep045; Twins about 1 in 4, never twice in a row):
 - Ep028: Classic Flag Family **(DONE: Ep028)**
 - Ep029: Twins **(DONE: Ep029)**
 - Ep030: Classic Flag Family (timely round) **(DONE: Ep030)**
 - Ep031: Classic Flag Family **(DONE: Ep031)**
-- Ep032: Twins
-- Ep033: Classic Flag Family
+- Ep032: Classic Flag Family
+- Ep033: Twins
 - Ep034: Classic Flag Family
 - Ep035: Classic Flag Family (timely round)
-- Ep036: Twins
+- Ep036: Classic Flag Family
 - Ep037: Classic Flag Family
-- Ep038: Classic Flag Family
-- Ep039: Twins
+- Ep038: Twins
+- Ep039: Classic Flag Family
 - Ep040: Classic Flag Family (timely round)
 - Ep041: Classic Flag Family
-- Ep042: Twins
-- Ep043: Classic Flag Family
+- Ep042: Classic Flag Family
+- Ep043: Twins
 - Ep044: Classic Flag Family
 - Ep045: Classic Flag Family (timely round)
+Evidence (`shared/WHAT_WORKS.md`, 2026-12-06): classic median 16,427 views (10 episodes), Twins 3,775 (4 episodes); same average % viewed. Classic is bimodal lately (Ep021 18,079 and Ep026 exact 16,374 vs Ep023 2,353 and Ep025 exact 2,941), so it stays the base and Twins drop from 4 to 3 of 14. Reverse quiz, Size duel and Words stay paused (since 17 Nov: 1,596 / 2,881 / 1,161); Reverse quiz Ep024 reached 3,515 exact views, reported to the owner, no slot (3 Dec rule).
 (The 1 Dec order with series slots is replaced; Ep026 and Ep027 were classic.)
 Titles: "[This/Their kid] + a concrete visual verb + CAPS word + one emoji + Guess the flag/parents" is still the best
 pattern (Ep002, Ep007, Ep008); a title opening with a country can work too (Ep021 "Denmark's kid ADDED A BLUE STRIPE",
