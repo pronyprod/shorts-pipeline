@@ -562,6 +562,10 @@ AUTO-REWORD: Countryballs Ep020 punch2: "Italy: zucchini's mom." -> "Italy: moth
 - countryballs-video/renders/Ep032.mp4, 20.3 s, -14.0 LUFS (true peak -1.41 dBTP), ready for 2026-12-09T17:30+07:00; no timely/series slot. Sameness guard: hook line reworded once (too similar to Ep031), then clean
 - Uncertain: bank #77 punchline "crest" dropped (flag-icons Peru has no emblem) -> "I stood up and got brighter."; bank not marked DONE (test run)
 
+- **TEST RUN (cloud): Countryballs Ep033** (Twins): FR→LU, CU→PR, TD→AD, RU→NL; music "Sand Castle" by Quincas Moreira
+- countryballs-video/renders/Ep033.mp4, 19.7 s, -14.0 LUFS (true peak -1.32 dBTP), ready for 2026-12-09T17:30+07:00; no timely/series slot. Sameness guard: no detail too similar.
+- Uncertain: bank punchlines changed for #87 (Ep030 already used "I swapped red and blue.") and #86 (NL is not a plain flip of RU); bank not marked DONE (test run)
+
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
 - Formats #2 and #3: pending the ID scan.
@@ -1082,3 +1086,4 @@ WAITING FOR QUOTA: Fakta Unik Ep030 cloud run: Gemini quota or per-run request c
   ci/AUTOFIX_RULES.md, ran tools/check.sh (20 tests pass) and the doctor (all fine), wrote ci-out/autofix.json
   (no-change-needed) and changed nothing. The auto-fix chain works end to end.
 - **Countryballs Ep032 cloud delivery (TEST, not for upload) (2026-12-07):** queued for 2026-12-09T17:30:00+07:00; Queue Test row 18, Uploads Test row 18; video https://github.com/pronyprod/shorts-pipeline/releases/download/test-countryballs-Ep032-r47713726039/Ep032.mp4
+- **Countryballs Ep033 held as stock (TEST) (2026-12-07):** made, checked and released, not queued yet (busiest 24 h window from 12-06 06:22 WIB would hold 4 uploads (limit 4; 3 in the last 24 h, 2 nightly episode(s) that must still come)); the queue-later job queues it when the gap and the upload window allow; video https://github.com/pronyprod/shorts-pipeline/releases/download/test-countryballs-Ep033-r47713726039/Ep033.mp4

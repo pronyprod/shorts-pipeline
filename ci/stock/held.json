@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "channel": "countryballs",
+    "episode": "Ep033",
+    "url": "https://github.com/pronyprod/shorts-pipeline/releases/download/test-countryballs-Ep033-r47713726039/Ep033.mp4",
+    "topic": "Twins: FR→LU, CU→PR, TD→AD, RU→NL",
+    "made": "2026-12-07",
+    "run": "47713726039",
+    "test": true
+  }
+]
