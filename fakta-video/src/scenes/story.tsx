@@ -324,8 +324,12 @@ const GLYPH: Record<IconKind, React.ReactNode> = {
   star: <path d="M 0 -56 L 16 -18 L 56 -16 L 24 10 L 34 50 L 0 28 L -34 50 L -24 10 L -56 -16 L -16 -18 Z" fill={C.kunyit} stroke={C.tinta} strokeWidth={7} strokeLinejoin="round" />,
   map: <path d="M -54 -40 L -18 -52 L 18 -40 L 54 -52 L 54 40 L 18 52 L -18 40 L -54 52 Z M -18 -52 L -18 40 M 18 -40 L 18 52" fill="#9BD3A0" stroke={C.tinta} strokeWidth={7} strokeLinejoin="round" />,
 };
+// (owner, 6 Dec 2026: "simbol bulet ... gausah pake itu aja") the round icon badges are off: Icon draws nothing, in
+// every episode. Undo: delete the next line.
+const ICONS_OFF = true;
 export const Icon: React.FC<{ kind: IconKind; x: number; y: number; from: number; to: number; size?: number; bg?: string; shake?: boolean }> = ({ kind, x, y, from, to, size = 150, bg = C.krim, shake }) => {
   const t = useT();
+  if (ICONS_OFF) return null;
   if (t < from || t > to) return null;
   const k = ramp(t, from, from + 0.35);
   const out = ramp(t, to - 0.2, to);

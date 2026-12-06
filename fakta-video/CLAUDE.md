@@ -97,7 +97,7 @@ make the episode the old way (40-60 s, the Ep026 style) and pick a topic that su
 | `<NumbersScene bars grid>` | numbers | animated numbers and diagrams: bars to scale, or a dot grid ("1 dari 10") |
 | `<BeforeAfterScene at before after>` | beforeAfter | then vs now: a glowing wipe from one picture to the other (before/after = scene constants with `from={0} to={99} first`) |
 Rules (checked by `node scripts/scene-check.mjs EpNNN`, which the workflow runs; a failure stops the delivery):
-- **5-7 different looks per episode (owner 4 Dec 2026; was 4-6), never the same look twice in a row** (two PaperScenes of different kinds are different looks). Write the scenes in the file in time order. New storytelling pieces (relief, route, calendar, storm + sailors, icons): see "Story, voice, on-screen text and visuals".
+- **5-7 different looks per episode (owner 4 Dec 2026; was 4-6), never the same look twice in a row** (two PaperScenes of different kinds are different looks). Write the scenes in the file in time order. New storytelling pieces (relief, route, calendar, storm + sailors): see "Story, voice, on-screen text and visuals".
 - **No hard static cuts:** consecutive scenes share their boundary (`to` of one = `from` of the next); the library adds an eased 0.5 s transition. Vary `enter` (zoom, slide, rise, wipe, iris, fade) and `move` (push, pull, panL, panR, rise, drift). The first scene has `first`.
 - **Always moving:** every scene has a moving camera plus parallax layers; objects move (ships, smoke, cars, waves, counters). Use light changes where they fit the story (dusk for an ending, an eruption turning the sky red).
 - Text (Headline, Pill, Stamp, MapLabel) stays OUTSIDE the scenes, on the fixed layout (headline y 110-560, pills/stamps 1150-1300, nothing below 1536), so it is readable while the picture moves. One scene per beat, cut on the beat's first word (`at(segment, word)`).
@@ -179,8 +179,9 @@ Write like the owner TALKS to a friend, not like a textbook. From the owner's re
   for big numbers (5.240 km, 785.750 km²), units spelled out (19 meter, 6 bulan; km, kg, cm are fine).
 
 **4. Visuals: a new visual idea every 2-3 s, no static hold over 3 s.** Something new must appear at least every 3 s
-(a scene change, an icon or pill popping in, a pin, a wipe, a counter, a mood change, lightning, a calendar flip, the
-route tip passing a stop). Use icons and infographics, and the storytelling pieces:
+(a scene change, a pill popping in, a pin, a wipe, a counter, a mood change, lightning, a calendar flip, the
+route tip passing a stop). Use infographics and the storytelling pieces. NO round icon badges (owner, 6 Dec 2026:
+"simbol bulet ... gausah pake itu aja"): `<Icon>` draws nothing; use a pill, pin, counter or scene change instead.
 | piece | look | use it for |
 |---|---|---|
 | `<ReliefScene liftAt>` | relief | a carved stone relief close up; at `liftAt` the carving comes alive (glows, lifts out, colour fills in, waves move) |
@@ -188,7 +189,6 @@ route tip passing a stop). Use icons and infographics, and the storytelling piec
 | `<CalendarScene start end flip>` | calendar | a calendar flipping month by month ("6 bulan" made visible) |
 | `<PaperScene kind="storm" flashes crew>` | paper:storm | danger at sea: dark sky, rain, lightning at `flashes`, big waves |
 | `crew={[{ at, mood }]}` on a sea/storm PaperScene | (same) | three little sailors on the ship reacting: happy, scared, shocked, cheer, neutral |
-| `<Icon kind x y from to shake>` | text layer | icon badges: storm, wave, wind, compass, calendar, ship, warning, sun, museum, people, clock, star, map |
 | `<BeforeAfterScene>` | beforeAfter | then vs now |
 Example of all of them: `src/episodes/StoryShowcase.tsx`. **5-7 different looks per episode** (was 4-6), never the
 same look twice in a row.
