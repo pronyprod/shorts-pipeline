@@ -1042,3 +1042,9 @@ AUTO-REWORD: Fakta Ep029 turki: "Turki juga sekitar tujuh ratus delapan puluh ri
 - **CHECK NEEDED: Fakta Ep030 REDO (6 Dec 2026):** line 10 (question) is read at 3.12 words/s after the pace fix (limit 3.0) and the 4-request run cap is used up (4 requests, quota 9/10 for the Pacific day). Script split into 11 one-sentence lines with the same words, picture rebuilt in the scene format (new paper kinds garden + greenhouse, 8 scenes); scene-check ok, story-check fails only on that pacing line. Next run: one slower re-take of line 10, then render and checks. No render made, nothing released.
 WAITING FOR QUOTA: Fakta Unik Ep030 cloud run: Gemini quota or per-run request cap (the next run continues): Redo: line 10 (question) pace 3.12 words/s > 3.0 after pace fix; 4-request run cap used up. Needs one slower re-take of line 10, then rend (2026-12-06, https://github.com/pronyprod/shorts-pipeline/actions/runs/47674062839)
 - WAITING-QUOTA: Fakta Ep030 redo (2026-12-06 run): 9/10 Gemini requests used today (Pacific), need 1 slower re-take of line 10; resumes after 15:00 WIB 7 Dec. Voice cache and Ep030.tsx kept.
+- **Fix: a resumed redo keeps its queued slot (7 Dec 2026, 00:55 WIB, local session):** the Bogor redo Ep030 stopped for
+  the Gemini quota; the resume run 47680889332 (dispatched 00:44 WIB) stopped again by the quota rule (1 left, needs 2) and
+  moved the redo's publishAt to 8 Dec 18:00, because `sheet.mjs publish-at --state` saw the episode's own old row as
+  "taken". Now a state file with `"redo": true` uses the redo rule (keeps the queued Publish at, 7 Dec 19:30); tested
+  read-only against the real sheet. State publishAt set back to 2026-12-07T19:30. Next: dispatch a plain fakta run after
+  15:00 WIB 7 Dec (Gemini reset). Undo: revert this commit (ci/sheet.mjs block "A resumed redo").

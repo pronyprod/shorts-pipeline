@@ -8,13 +8,18 @@ tests) is in STATUS.md.
 Last update: 2026-12-06 ~22:30 WIB (Sun)
 
 ## NOW
-- Waiting for 23:30 WIB (no pushes 18:30-23:30). Then, from the laptop, automatically:
-  1. set the repo variable FAKTA_SCENES=mix (P-1206-g: 3 of 4 live Fakta episodes in the scene format) and push the local commits:
-     "no round icon badges", "the picture must show what is said (rule 4b + SHOWS check)", this file, the root CLAUDE.md
-     and P-1206-c part 1 (Country Flux cast/take/sameness, test only);
-  2. once those are on main, start a REDO of Fakta Ep030 (Kebun Raya Bogor, queued for 7 Dec): same script, new
-     picture in the scene format with the new rules. Expected done ~00:30-01:30 WIB 7 Dec; it will be sent to the owner.
-- Needs the laptop on (or opened again) after 23:30.
+- 2026-12-07 00:55 WIB: the resume run 47680889332 also stopped (quota rule: 1 request left, needs 2) and moved the
+  publishAt to 8 Dec; fixed (ci/sheet.mjs: a resumed redo keeps its queued slot 7 Dec 19:30). Next: plain fakta run
+  dispatched after 15:00 WIB 7 Dec (Gemini reset).
+- 2026-12-07 00:45 WIB: the Bogor redo run 47674062839 stopped half-way (waiting-quota: line 10 read too fast,
+  4-request run cap used; picture rebuilt in scene format, scene-check ok, no render). Resume run 47680889332
+  dispatched 00:44 WIB (plain fakta run, resumes the state file; 1 Gemini request left in the Pacific day). If it
+  stops again: dispatch again after 15:00 WIB (Gemini reset). The OLD Ep030 stays queued for 19:30 WIB until the redo
+  replaces its release files.
+- 2026-12-06 23:36 WIB: pushed everything (FAKTA_SCENES=mix set; the icon removal, rule 4b + SHOWS check, P-1206-c
+  test-only code, P-1206-g mix, coordination files). The Fakta Ep030 (Kebun Raya Bogor) REDO run 47674062839 started
+  (same script, scene format, rule 4b). Expected done ~00:30-01:30 WIB 7 Dec; it will be sent to the owner.
+- 7 Dec 09:00 WIB: Country Flux test cf-cast-take-sameness (P-1206-c) starts from the test queue.
 
 ## OWNER DECISIONS (newest first)
 - 2026-12-06: "Ya, hapus": the private API test video NgdXHmPeDNU on Country Flux deleted.

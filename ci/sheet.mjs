@@ -289,7 +289,13 @@ if (!isMain) {
   const double = doubleActive(opt("channel"), all, wibDate(runStart));
   const times = slotTimes(opt("channel"), double);
   if (double) console.error(`sheet: ${c.sheetName} has two daily slots now (${times(wibDate(runStart)).join(", ")})`);
-  const redo = opt("redo");
+  // A resumed redo (state file with "redo": true) keeps the episode's queued slot exactly like a fresh redo; the
+  // resume rule below would see that slot as taken by the episode's own old row and move it a day (7 Dec 2026).
+  let redo = opt("redo");
+  if (!redo && opt("state") && existsSync(opt("state"))) {
+    const st = JSON.parse(readFileSync(opt("state"), "utf8"));
+    if (st.redo === true && /^Ep\d{3}$/.test(st.episode ?? "")) redo = st.episode;
+  }
   if (redo) {
     const rows = await get(`'${c.queueTab}'!A:E`);
     const live = rows.filter((r, i) => i >= 2 && r[0] === redo && /^\d{4}-\d{2}-\d{2}T/.test(r[4] ?? ""));
