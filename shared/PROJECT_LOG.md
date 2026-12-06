@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-05 (Saturday), Fakta Ep029
+Last updated: 2026-12-06 (Sunday), Fakta Ep030
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -1006,6 +1006,9 @@ AUTO-REWORD: PomProds Ep025 line 4: "Yet that dot is still over a hundred times 
   File: fakta-video\renders\Fakta_Ep029.mp4, uploads\Ep029.txt.
   Uncertain: sources disagree on the island area (785.753 vs 773.751 km2) so wording is "hampir sama", not "lebih luas"; end hold 3.2 s to reach 40 s; hook pill and caption repeat words (old-style layout).
 AUTO-REWORD: Fakta Ep029 turki: "Turki juga sekitar tujuh ratus delapan puluh ribu kilometer persegi." -> "Luas Turki sekitar tujuh ratus delapan puluh ribu kilometer persegi." (whisper heard "780 1000"; passed)
+- **Fakta Ep030 (2026-12-06):** Kebun Raya Bogor (1817) lebih tua dari kebun raya Singapura (1859, selisih 42 tahun; kebun percobaan 1822 pun 5 tahun lebih muda), history (bank D12; no timely topic found; no series), 42.2 s, -13.9 LUFS, true peak -1.9 dBTP, 4 Gemini requests, ready for 2026-12-07T19:30:00+07:00.
+  File: fakta-video\renders\Fakta_Ep030.mp4, uploads\Ep030.txt.
+  Uncertain: plant counts of Bogor dropped (sources differ); "lebih tua" compares founding dates only; hook/question captions repeat headline words (old-style layout).
 - **Fakta Unik Ep029 cloud delivery (2026-12-05):** queued for 2026-12-06T18:00:00+07:00; Queue Fakta row 33, Uploads row 90; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep029/Fakta_Ep029.mp4
 - **TEST STARTED (2026-12-05 17:21 WIB):** test "fakta-ep029-remake" (FaktaMantra) started from the test queue (ci/stock/test-queue.json), start 1 of 3; it leaves the queue when its test release exists.
 - **Voice A kept (owner, 4 Dec 2026, 19:08 WIB):** of the voice A/B samples (release voice-ab-ep028-r47315043083) the owner chose A: FaktaMantra keeps gemini-3.1 with the live prompt; nothing changed.
@@ -1022,3 +1025,4 @@ AUTO-REWORD: Fakta Ep029 turki: "Turki juga sekitar tujuh ratus delapan puluh ri
 - **Countryballs Ep031 held as stock (2026-12-06):** made, checked and released, not queued yet (last queue row added 12-06 06:22 WIB; the next may go from 12-06 08:22 WIB (at least 2 h between any two rows)); the queue-later job queues it when the gap and the upload window allow; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep031/Ep031.mp4
 - **Countryballs Ep031 queued from held stock (2026-12-06):** queued for 2026-12-08T07:30:00+07:00; Queue Countryballs row 34, Uploads row 92; busiest 24 h window from 12-06 06:22 WIB would hold 4 uploads (limit 4; 2 in the last 24 h, 2 nightly episode(s) that must still come); video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep031/Ep031.mp4
 - **CATCH-UP (2026-12-06 15:56 WIB):** FaktaMantra had nothing queued for 2026-12-07 (latest 2026-12-06, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
+- **Fakta Unik Ep030 cloud delivery (2026-12-06):** queued for 2026-12-07T19:30:00+07:00; Queue Fakta row 34, Uploads row 93; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep030/Fakta_Ep030.mp4

@@ -51,6 +51,7 @@ Tracks from the **YouTube Audio Library**, downloaded on 30 Oct 2026 (320 kbps) 
 | Ep027 (`renders/Fakta_Ep027.mp4`, pipa wastafel) | Dog Park | Silent Partner | Music: "Dog Park" by Silent Partner (YouTube Audio Library) |
 | Ep028 (`renders/Fakta_Ep028.mp4`, Jawa 7% luas 56% penduduk) | Dog and Pony Show | Silent Partner | Music: "Dog and Pony Show" by Silent Partner (YouTube Audio Library) |
 | Ep029 (`renders/Fakta_Ep029.mp4`, Pulau Papua vs Turki) | Good Starts | Jingle Punks | Music: "Good Starts" by Jingle Punks (YouTube Audio Library) |
+| Ep030 (`renders/Fakta_Ep030.mp4`, Kebun Raya Bogor vs Singapura) | Mr. Sunny Face | Wayne Jones | Music: "Mr. Sunny Face" by Wayne Jones (YouTube Audio Library) |
 | Ep001 V1 / V2 (published files) | "Peta Pulse" (generated, retired) | channel | none needed |
 
 All tracks:

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 5.905,
+    "words": 14
+  },
+  {
+    "id": "bogor",
+    "start": 6.205,
+    "end": 13.069,
+    "words": 15
+  },
+  {
+    "id": "size",
+    "start": 13.369,
+    "end": 19.003,
+    "words": 11
+  },
+  {
+    "id": "sing",
+    "start": 19.303,
+    "end": 26.093,
+    "words": 17
+  },
+  {
+    "id": "tebak",
+    "start": 26.393,
+    "end": 28.338,
+    "words": 5
+  },
+  {
+    "id": "reveal",
+    "start": 28.638,
+    "end": 30.308,
+    "words": 4
+  },
+  {
+    "id": "twist",
+    "start": 30.608,
+    "end": 38.156,
+    "words": 19
+  },
+  {
+    "id": "question",
+    "start": 38.456,
+    "end": 41.926,
+    "words": 10
+  }
+]
