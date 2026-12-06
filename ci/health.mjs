@@ -24,6 +24,7 @@ import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs
 import path from "node:path";
 import { CHANNELS, activeChannels, pausedChannels, sheetGet } from "./sheet.mjs";
 import { activeLimit } from "./claude-limit.mjs";
+import { redoDue as isRedoDue } from "./rules.mjs";
 
 const repo = path.resolve(import.meta.dirname, "..");
 const cmd = process.argv[2];
@@ -206,10 +207,7 @@ if (cmd === "check") {
     // (7 Dec 2026) a redo that stopped for the quota and must replace a video queued for TODAY is restarted too (the
     // scheduled run may come after the publish time); the same Gemini-reset and 4 h rules apply.
     const st = c.state;
-    // Gemini channels only after the 15:00 WIB reset (before it the quota that stopped the redo is still used up)
-    const redoDue = st?.redo === true && /quota/i.test(String(st.status ?? "")) && (!GEMINI.has(k) || h >= 15.1) &&
-      Date.parse(st.publishAt ?? "") > now.getTime() + 3600000 &&
-      wibDate(new Date(Date.parse(st.publishAt))) === today;
+    const redoDue = isRedoDue(st, k, now); // Gemini channels only after the 15:00 WIB reset (ci/rules.mjs)
     if (coveredTomorrow(c) && !redoDue) continue;
     if (waitingForFix(c.state)) {
       say(`catch-up: ${NAME[k]} needs tomorrow but ${c.state.episode} waits for a fix; not restarted`);
@@ -384,6 +382,10 @@ if (cmd === "check") {
   }
   const issues = (await gh("GET", "/issues?state=open&labels=health&per_page=5")).filter((i) => !i.pull_request);
   lines.push("", "## Needs you", issues.length ? issues.map((i) => `- ${i.title}: ${i.html_url}`).join("\n") : "- nothing");
+  // (owner 7 Dec 2026) the hourly doctor's open problems (ci/doctor.mjs), each with what the owner must do (mostly nothing)
+  const doc = readArr(path.join(repo, "ci", "stock", "doctor-report.json"));
+  const probs = Array.isArray(doc) ? [] : doc.problems ?? [];
+  lines.push("", "## Doctor (hourly self-check)", probs.length ? probs.map((p) => `- ${p}`).join("\n") : "- all checks fine");
   const body = lines.join("\n");
   const old = existsSync(file) ? readFileSync(file, "utf8") : "";
   if (old.split("\n").slice(4).join("\n").trim() === body.trim()) say("status: unchanged");

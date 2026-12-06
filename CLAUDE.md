@@ -24,3 +24,22 @@ current so it never works from out-of-date information:
   instead of changing it). Don't read the freelance session's files: the planning chat passes on anything relevant
   through PLANNING.md.
 - Read HANDOFF.md at the start of a session too: it is the quickest summary of where things stand.
+
+## Reliability rules (owner, 7 Dec 2026, permanent: "kesalahan itu selalu baru keliatan tiap kali GW yang nge prompt")
+The owner must never be the one who finds a problem. Design: shared/RELIABILITY_PLAN.md.
+- **Start of a session and before saying "done":** `bash tools/doctor.sh` (report only). Fix or report every PROBLEM it
+  lists; open "Doctor alert" / "Health alert" / "Tests failed" issues are yours to resolve.
+- **Before every push:** `bash tools/check.sh` (secrets scan + regression tests + the 18:30-23:30 rule), and no
+  episode/Reels run active. Never push with a failing test.
+- **Every bug fix starts with a test** in `ci/test/` that fails before the fix and passes after (named after the date
+  and what happened). Decision logic goes into `ci/rules.mjs` (pure, testable), not inline in a CLI.
+- **Production actions only through the door:** start runs, schedule later starts, record promises and change
+  repository variables with `bash tools/doctor.sh dispatch episode|schedule|expect|var ...` (ci/dispatch.mjs: pre-flight
+  for active runs, Claude limit, Gemini quota, state file, deadline). Never raw curl, never a laptop background script
+  that changes production (sleep-and-act scripts die or linger; 6 Dec). Something that must happen later = `schedule`
+  (the hourly cloud doctor runs it; the laptop may be off). Watching from the laptop is read-only and watches the REAL
+  outcome (the run's result, the release asset's update time), never a proxy.
+- **Every promise to the owner gets an expectation** (`dispatch expect ...`, or automatically from `dispatch episode`),
+  so the hourly doctor alerts early if it is at risk, even when no session is open.
+- **Every new owner complaint** becomes a line in shared/OWNER_RULES.md the same day (plus a machine check where
+  possible); the cloud checks every video against that list before release.

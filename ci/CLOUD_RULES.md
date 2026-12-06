@@ -123,9 +123,18 @@ but `lineJoins`):
   "lineJoins": { "pass": true, "detail": "<voice-clean check output>" },
   "facts":     { "pass": true, "sources": 8, "detail": "<self-test summary, or: every row of EpNNN.md has its source>" },
   "file":      { "pass": true, "video": "h264 1080x1920", "audio": "aac", "decodeErrors": 0 },
-  "visual":    { "pass": true, "stills": 11, "beats": 9, "issues": [], "fixed": ["<what you fixed before release>"] }
+  "visual":    { "pass": true, "stills": 11, "beats": 9, "issues": [], "fixed": ["<what you fixed before release>"] },
+  "ownerRules": { "pass": true, "checked": 14, "failed": [], "detail": "<rule numbers checked, e.g. G1-G6, F1-F8>" }
 }
 ```
+
+**Owner rules check (every channel, owner 7 Dec 2026: problems must never again be found by the owner first).** On the
+same final-MP4 stills as the visual check, go through EVERY line of `shared/OWNER_RULES.md` that applies to this channel
+and this format (G = all channels, then the channel's own section) and confirm each one on the stills and in the
+episode files. `checked` = the number of rules you checked, `failed` = the numbers of rules the video breaks. Fix a
+broken rule before release (edit, re-render, check again); a rule you cannot meet = CHECK NEEDED, never a release. The
+workflow also measures the picture itself (`ci/video-looks.mjs`: scene-format FaktaMantra needs 5+ different looks and
+never the same picture for more than 9 s).
 
 After you finish, the workflow (`ci/verify.mjs`) measures the MP4 again itself (ffprobe, decode, length, loudness,
 true peak, silence), re-runs the PomProds line-join check and episode self-test and the Countryballs whisper check,

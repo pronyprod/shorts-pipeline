@@ -27,6 +27,7 @@ import { createSign } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { redoPublishAt, resumedRedoEpisode } from "./rules.mjs";
 
 export const CHANNELS = {
   countryballs: { project: "countryballs-video", queueTab: "Queue Countryballs", sheetName: "Countryballs", time: "07:30", time2: "18:00", file: (ep) => `${ep}.mp4` },
@@ -292,17 +293,13 @@ if (!isMain) {
   // A resumed redo (state file with "redo": true) keeps the episode's queued slot exactly like a fresh redo; the
   // resume rule below would see that slot as taken by the episode's own old row and move it a day (7 Dec 2026).
   let redo = opt("redo");
-  if (!redo && opt("state") && existsSync(opt("state"))) {
-    const st = JSON.parse(readFileSync(opt("state"), "utf8"));
-    if (st.redo === true && /^Ep\d{3}$/.test(st.episode ?? "")) redo = st.episode;
-  }
+  if (!redo && opt("state") && existsSync(opt("state"))) redo = resumedRedoEpisode(JSON.parse(readFileSync(opt("state"), "utf8")));
   if (redo) {
     const rows = await get(`'${c.queueTab}'!A:E`);
     const live = rows.filter((r, i) => i >= 2 && r[0] === redo && /^\d{4}-\d{2}-\d{2}T/.test(r[4] ?? ""));
     if (live.length !== 1) fail(`redo ${redo}: expected exactly one live row in "${c.queueTab}", found ${live.length}`);
     const at = live[0][4];
-    const ahead = Date.parse(at) > runStart.getTime() + 3600 * 1000;
-    const r = ahead ? at : nextSlot(fulls, runStart, times);
+    const { publishAt: r, kept: ahead } = redoPublishAt(at, runStart, () => nextSlot(fulls, runStart, times));
     console.error(`sheet: redo ${redo} ${ahead ? "keeps its queued" : "had a passed"} Publish at ${at}${ahead ? "" : `; recomputed ${r}`}`);
     console.log(r);
     process.exit(0);

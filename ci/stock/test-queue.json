@@ -4,5 +4,12 @@
     "channel": "countryballs",
     "notBefore": "2026-12-07T09:00:00+07:00",
     "brief": "P-1206-c test (ci/CLOUD_RULES.md section 4, shared/CF_CAST_BANK.md): a NORMAL classic Flag Family episode (4 rounds, same format, pacing, hook style and length as the winners Ep008/Ep021) PLUS (1) one cast beat after round 2: `cast: { who: \"referee\", line: \"<score about round 2>\", after: 2 }`, e.g. \"Seven out of ten.\" (3-5 words; the line must be spoken in at most 2.1 s), (2) one `take` line (at most 8 words, an opinion about this episode's flags, e.g. which child did it best), and (3) run `node ci/sameness.mjs countryballs EpNNN` after writing the data and uploads/EpNNN.txt, rewrite only the flagged details, and put the guard's final output in the run log and in the TEST log entry. The video must stay 15-25 s (the render refuses over 24.7 s: shorten the cast line). All normal checks must pass."
+  },
+  {
+    "id": "fakta-reliability-gates",
+    "channel": "fakta",
+    "notBefore": "2026-12-08T15:05:00+07:00",
+    "minQuota": 5,
+    "brief": "Reliability test (owner 7 Dec 2026, shared/RELIABILITY_PLAN.md): a NORMAL scene-format FaktaMantra episode exactly like a live one (next topic of the bank, owner style, rule 4b + SHOWS). It must pass the new gates: the owner rules check (shared/OWNER_RULES.md G + F lines, written to checks.ownerRules with checked and failed) and the picture check of ci/verify.mjs (ci/video-looks.mjs: 5+ looks, never the same picture over 9 s). In the TEST log entry list every owner rule with ok/fixed, and the picture numbers."
   }
 ]

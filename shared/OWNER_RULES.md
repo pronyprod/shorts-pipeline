@@ -1,0 +1,46 @@
+# Owner rules: everything the owner ever rejected (checked on every video before release)
+
+Owner, 7 Dec 2026: problems must never again be found by the owner first. The episode's Claude step checks EVERY line
+that applies on the stills of the FINAL MP4 and the episode files, and writes `checks.ownerRules` (ci/CLOUD_RULES.md);
+`ci/verify.mjs` refuses a release that lists a broken rule. Lines marked **[machine]** are also measured by a script.
+A new owner complaint = a new line here the same day (with the date and the owner's words), plus a machine check where
+one is possible. Never delete a line; a rule the owner lifts gets "(lifted DATE)".
+
+## G: every channel
+- G1. Nothing on screen that is factually wrong for the setting or the script (18 Nov 2026, cactuses on Mars).
+- G2. Never a number on screen that contradicts the voice; only sourced values (18 Nov 2026).
+- G3. Text: spelled right, nothing cut off, nothing important in the top 10% or bottom 20% (platform buttons).
+- G4. Motion in the very first frame; no intro, no logo.
+- G5. Loudness about -14 LUFS, true peak <= -1 dB, no silence over 1 s **[machine: verify.mjs]**.
+- G6. Never other people's footage, art, characters, jokes or catchphrases; only our own pictures.
+- G7. The video is not "generic or repetitive" (YouTube policy, P-1206-c): no detail copied from the last episodes
+  (Country Flux: `node ci/sameness.mjs countryballs EpNNN`).
+
+## F: FaktaMantra
+- F1. No round icon badges at all (owner 6 Dec 2026: "simbol bulet ... gausah pake itu aja"; `<Icon>` draws nothing).
+- F2. Never the same words as caption and on-screen label at the same time (owner 4-6 Dec 2026; kopi luwak "US$ 80"
+  label + "80 DOLAR" caption).
+- F3. The picture shows what the line talks about, in every scene (owner 6 Dec 2026, kopi luwak: "hal yg terjadi di
+  videonya gk nyambung dgn apa yg lagi di omongin"): the animal, object or place the voice names is visible; a map pin
+  sits on the right country/place **[machine: scene-check SHOWS]**.
+- F4. Scene format: no flat, static background; 5-7 different looks, a new visual every 2-3 s, never the same look twice
+  in a row (owner 6 Dec 2026, Bogor Ep030: "videonya jelek") **[machine: video-looks.mjs, 5+ looks, max 9 s same picture]**.
+  Old-format control episodes (P-1206-g) keep their look but still follow F1-F3 and F5-F8.
+- F5. The same scene is not repeated again and again (planning chat, kopi luwak: the same village in 8 of 13 frames).
+- F6. Spoken style = the owner's everyday Indonesian (fakta-video/CLAUDE.md 2b), not textbook; myths always as
+  "legenda / konon".
+- F7. Voice never rushed: no line faster than 3.0 words/s, never sped past 1.05x (owner 12 Nov and 4 Dec 2026)
+  **[machine: story-check]**.
+- F8. Years without dots (2004, never 2.004); countries keep their real shape (rotated on the sphere, never flat-shifted).
+
+## C: Country Flux
+- C1. Flags and emblems exactly right (colours, order, nothing mirrored); eyes never cover an emblem.
+- C2. Captions big, readable, max 6 words, never over the child ball.
+- C3. Reactions match the punchline; never the same reaction in two rounds in a row.
+- C4. Never the same music track in two episodes in a row; the video loops cleanly into a near-black end.
+- C5. Length 15-25 s **[machine: verify.mjs]**; cast line max 6 words, take max 8 (only while the cast test runs).
+- C6. Since 3 Dec 2026 only classic Flag Family and Twins (WEEKLY_REVIEW section 0).
+
+## P: PomProds (paused)
+- P1. Growth and scale must be visible (29 Oct 2026); things in the right size order (30 Nov 2026, water cube vs pyramid).
+- P2. No "You see" **[machine: verify.mjs]**; lines join without loops (26 Nov 2026, Ep020) **[machine: line-join check]**.

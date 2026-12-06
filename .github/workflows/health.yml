@@ -109,6 +109,12 @@ jobs:
         run: |
           if [ "$HEALTH_DRY" = true ]; then node ci/youtube.mjs snap48 --dry-run || true; node ci/slot-test.mjs decide --dry-run || true
           else node ci/youtube.mjs snap48 || echo "::warning::snap48 failed"; node ci/slot-test.mjs decide || echo "::warning::slot decide failed"; fi
+      - name: 5c. Doctor (what must be true is checked; problems open the "Doctor alert" issue; scheduled actions run)
+        # (owner 7 Dec 2026) shared/RELIABILITY_PLAN.md layer 2. Never turns this run red; its own errors become alerts.
+        if: env.JOB == 'auto'
+        env:
+          VARS_JSON: ${{ toJSON(vars) }}
+        run: node ci/doctor.mjs || echo "::warning::doctor failed"
       - name: 6. Morning check (once a day from 06:30 WIB; red + issue only for a NEW problem that needs the owner)
         id: check
         if: env.JOB == 'auto' || env.JOB == 'check'

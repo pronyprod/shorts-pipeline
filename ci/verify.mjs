@@ -14,6 +14,7 @@ import { spawnSync } from "node:child_process";
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { CHANNELS } from "./sheet.mjs";
+import { looksOf, looksProblem } from "./video-looks.mjs";
 
 const repo = path.resolve(import.meta.dirname, "..");
 const env = process.env;
@@ -26,9 +27,9 @@ const proj = path.join(repo, c.project);
 
 // per channel: required checks, length range, silence threshold, the step a failed verification resumes at
 const RULES = {
-  countryballs: { need: ["voice", "loudness", "truePeak", "length", "silence", "facts", "file", "visual"], len: [15, 25], noise: -45, resumeStep: 4 },
-  whatif: { need: ["voice", "loudness", "truePeak", "length", "silence", "lineJoins", "facts", "file", "visual"], len: [40, 60], noise: -50, resumeStep: 5 },
-  fakta: { need: ["voice", "loudness", "truePeak", "length", "silence", "lineJoins", "facts", "file", "visual"], len: [40, 60], noise: -50, resumeStep: 5 }, // 30-45 s with the scene library (below)
+  countryballs: { need: ["voice", "loudness", "truePeak", "length", "silence", "facts", "file", "visual", "ownerRules"], len: [15, 25], noise: -45, resumeStep: 4 },
+  whatif: { need: ["voice", "loudness", "truePeak", "length", "silence", "lineJoins", "facts", "file", "visual", "ownerRules"], len: [40, 60], noise: -50, resumeStep: 5 },
+  fakta: { need: ["voice", "loudness", "truePeak", "length", "silence", "lineJoins", "facts", "file", "visual", "ownerRules"], len: [40, 60], noise: -50, resumeStep: 5 }, // 30-45 s with the scene library (below)
 }[channel];
 // FaktaMantra scene library (owner 3 Dec 2026): 30-45 s instead of 40-60 s, plus the scene check below
 const SCENES = (() => {
@@ -40,7 +41,7 @@ const SCENES = (() => {
 })();
 if (channel === "fakta" && SCENES) RULES.len = [30, 46];
 // numbers each check must report
-const NUMBERS = { voice: ["lines", "matched"], loudness: ["lufs"], truePeak: ["dbtp"], length: ["seconds"], silence: ["longestSeconds"], facts: ["sources"], visual: ["stills", "beats"] };
+const NUMBERS = { voice: ["lines", "matched"], loudness: ["lufs"], truePeak: ["dbtp"], length: ["seconds"], silence: ["longestSeconds"], facts: ["sources"], visual: ["stills", "beats"], ownerRules: ["checked"] };
 
 if (!existsSync(RESULT)) process.exit(0); // deliver reports a missing result
 const result = JSON.parse(readFileSync(RESULT, "utf8"));
@@ -132,6 +133,20 @@ if (channel === "whatif") {
 // runs once FAKTA_SCENES=on) need 4-6 looks, never the same look twice in a row
 if (channel === "fakta" && SCENES) script("scene variety", ["scripts/scene-check.mjs", result.episode], /scene-check ok/);
 // story, voice pacing, on-screen text and visual beats (owner 4 Dec 2026, after test Ep029 was not approved)
+// (owner 7 Dec 2026) the picture itself, measured (ci/video-looks.mjs): scene-format FaktaMantra needs 5+ different
+// looks and never the same picture over 9 s (6 Dec: the old Bogor video was one flat look for 42 s). Other channels and
+// the old-format control episodes (P-1206-g) are only reported.
+if (existsSync(mp4)) {
+  try {
+    const lk = looksOf(mp4);
+    const why = looksProblem(lk);
+    if (channel === "fakta" && SCENES && why) bad(`picture: ${why} (ci/video-looks.mjs)`);
+    else console.log(`picture: ${lk.looks} looks, longest ${lk.longestSeconds} s${why ? ` (note: ${why})` : ""}`);
+  } catch (e) {
+    console.log(`picture: not measured (${e.message})`);
+  }
+}
+if (Array.isArray(checks.ownerRules?.failed) && checks.ownerRules.failed.length) bad(`owner rules broken: ${checks.ownerRules.failed.join(", ")}`);
 if (channel === "fakta" && SCENES) script("story, pacing, text, visual beats", ["scripts/story-check.mjs", result.episode], /story-check ok/);
 if (channel === "countryballs") script("voice check (whisper)", ["--no-warnings", "scripts/check-voices.mjs", ep], /All \d+ lines match/);
 

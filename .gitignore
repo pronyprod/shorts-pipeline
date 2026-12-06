@@ -30,3 +30,4 @@ ci-out/
 */tests/*.wav
 */tests/offline_run/
 render.log
+ci/.yaml/

@@ -49,3 +49,15 @@ Layer 1 and 2 first (they would have caught #2, #3, #4, #6, #7 automatically), t
 episode, so the frame check stays inside the existing Claude step). Usage: weekly Claude usage was 68% on 7 Dec 01:00
 WIB (owner cap ~70%; the cloud episode runs use the same account), so the build waits for the owner's go or the 10 Dec
 16:00 WIB reset.
+
+## Built (7 Dec 2026, ~01:20-03:00 WIB; owner: "Bikin aja semuanya sekarang")
+- Layer 1: `ci/rules.mjs` (pure decision rules), `ci/test/*.test.mjs` (19 tests: the 3, 4, 6 and 7 Dec bugs, publish
+  slots, quota, format mix, Claude limits, every workflow file, every script, state files, picture check),
+  `.github/workflows/tests.yml` (every push; "Tests failed" issue), `tools/check.sh` (before every session push).
+- Layer 2: `ci/doctor.mjs` in the hourly health job (step 5c; "Doctor alert" issue; STATUS.md "Doctor" section),
+  `ci/expected-vars.json`, `tools/doctor.sh` (local report).
+- Layer 3: `ci/ops.mjs` (pre-flight + start), `ci/dispatch.mjs` (episode / schedule / expect / var / list; the
+  repository variables EXPECTATIONS and SCHEDULED hold promises and later starts, writable without a push).
+- Layer 4: `shared/OWNER_RULES.md` (every owner complaint, numbered), `checks.ownerRules` required by ci/verify.mjs,
+  `ci/video-looks.mjs` (scene-format Fakta: 5+ looks, max 9 s the same picture; the old Bogor video had 1 look for 42 s).
+- Layer 5: root CLAUDE.md "Reliability rules".

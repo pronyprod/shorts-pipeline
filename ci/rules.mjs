@@ -1,0 +1,84 @@
+// Pure decision rules shared by the pipeline scripts, kept here so ci/test/ can test every one of them
+// (reliability plan, owner 7 Dec 2026: "an error that happened once never happens again"; shared/RELIABILITY_PLAN.md).
+// No network, no spreadsheet. Every bug fixed in a decision gets a test in ci/test/ first.
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+
+export const repo = path.resolve(import.meta.dirname, "..");
+export const WIB = 7 * 3600 * 1000;
+export const wibDate = (d) => new Date(d.getTime() + WIB).toISOString().slice(0, 10);
+export const wibHour = (d) => new Date(d.getTime() + WIB).getUTCHours() + new Date(d.getTime() + WIB).getUTCMinutes() / 60;
+export const GEMINI_CHANNELS = new Set(["whatif", "fakta"]);
+export const GEMINI_LIMIT = 10;
+export const QUOTA_FILES = ["fakta-video", "whatif-video", "my-video"];
+
+// ---------- Gemini quota (free tier: 10 requests per model per Pacific-time day) ----------
+export const pacificDay = (now = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(now);
+// The next Pacific midnight (15:00 WIB in winter, 14:00 WIB in summer), as a Date.
+export const geminiResetAt = (now = new Date()) => {
+  const day = pacificDay(now);
+  for (let h = 0; h <= 26; h++) {
+    const t = new Date(Math.floor(now.getTime() / 3600000) * 3600000 + h * 3600000);
+    if (pacificDay(t) !== day) return t;
+  }
+  throw new Error("no Pacific midnight found");
+};
+// Requests used today for one model, summed over every channel's counter file (like gemini-voice.mts does).
+export const geminiUsed = (model, now = new Date(), root = repo, files = QUOTA_FILES) => {
+  const pday = pacificDay(now);
+  return files.reduce((a, p) => {
+    const f = path.join(root, p, ".tts-quota.json");
+    if (!existsSync(f)) return a;
+    return a + (JSON.parse(readFileSync(f, "utf8")).days?.[pday]?.[model]?.used ?? 0);
+  }, 0);
+};
+// The busiest model of a project's own counter today (the one its episodes use); "" when nothing was used yet.
+export const projectModel = (project, now = new Date(), root = repo) => {
+  const f = path.join(root, project, ".tts-quota.json");
+  if (!existsSync(f)) return "";
+  const q = JSON.parse(readFileSync(f, "utf8"));
+  const days = Object.keys(q.days ?? {}).sort();
+  for (const d of [pacificDay(now), ...days.reverse()]) {
+    const m = Object.keys(q.days?.[d] ?? {})[0];
+    if (m) return m;
+  }
+  return "";
+};
+export const geminiLeft = (project, now = new Date(), root = repo) => {
+  const model = projectModel(project, now, root);
+  return model ? Math.max(0, GEMINI_LIMIT - geminiUsed(model, now, root)) : GEMINI_LIMIT;
+};
+
+// ---------- stops ----------
+// (owner 4 Dec 2026) a stop caused only by the Gemini quota or the per-run request cap is "waiting-quota", not a problem.
+export const isQuotaStop = (reason) =>
+  /\b(quota|429|RESOURCE_EXHAUSTED|request cap|requests? cap|cap reached|cap\b[^.;]{0,40}\bused up)\b/i.test(String(reason ?? ""));
+
+// ---------- redo ----------
+// A state file that is a redo (a stopped redo being resumed): its episode, else "".
+export const resumedRedoEpisode = (state) => (state?.redo === true && /^Ep\d{3}$/.test(state.episode ?? "") ? state.episode : "");
+// A redo keeps the episode's queued Publish at while it is at least 1 h after the run start; else the next free slot.
+export const redoPublishAt = (queuedAt, runStart, next) => {
+  const ahead = Date.parse(queuedAt) > runStart.getTime() + 3600 * 1000;
+  return { publishAt: ahead ? queuedAt : next(), kept: ahead };
+};
+// (7 Dec 2026) a redo that stopped for the quota and must replace a video queued for TODAY is restarted by the
+// health catch-up even when tomorrow is covered: Gemini channels only after the quota reset.
+export const redoDue = (state, channel, now = new Date()) => {
+  if (!resumedRedoEpisode(state) || !/quota/i.test(String(state.status ?? ""))) return false;
+  if (GEMINI_CHANNELS.has(channel) && wibHour(now) < 15.1) return false;
+  const at = Date.parse(state.publishAt ?? "");
+  return at > now.getTime() + 3600000 && wibDate(new Date(at)) === wibDate(now);
+};
+// Typical length of an episode run, start to release (minutes), with margin; used by the deadline checks.
+export const RUN_MINUTES = { countryballs: 60, fakta: 75, whatif: 90 };
+// Can an unfinished episode still be delivered before its publish time? The earliest start is now, or the Gemini reset
+// when the run waits for the quota; it then needs RUN_MINUTES plus 30 min for the upload.
+export const canMakeDeadline = (state, channel, now = new Date(), quotaLeft = GEMINI_LIMIT) => {
+  const at = Date.parse(state?.publishAt ?? "");
+  if (!at) return { ok: true, why: "no publish time" };
+  const waits = GEMINI_CHANNELS.has(channel) && (/quota/i.test(String(state.status ?? "")) || quotaLeft < 2);
+  const start = waits ? Math.max(now.getTime(), geminiResetAt(now).getTime() + 10 * 60000) : now.getTime();
+  const done = start + ((RUN_MINUTES[channel] ?? 90) + 30) * 60000;
+  return { ok: done <= at, start: new Date(start), done: new Date(done), waits };
+};

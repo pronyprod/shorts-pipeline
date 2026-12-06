@@ -13,6 +13,7 @@ import { createHash } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { CHANNELS } from "./sheet.mjs";
+import { isQuotaStop } from "./rules.mjs";
 import { LIMIT_FILE, isLimit, resetAt } from "./claude-limit.mjs";
 import { GAP_H, HARD_CAP, aheadOf, gapCheck, queueLaterActive, readyHeld, urgency, loadQueues, readHeld, wibDate, windowCheck, writeHeld } from "./stock.mjs";
 
@@ -75,7 +76,7 @@ result = JSON.parse(readFileSync(RESULT, "utf8"));
 // (owner 4 Dec 2026, "no more errors") a stop caused only by the Gemini quota or the per-run request cap is not an
 // episode problem: the next run (after the reset) continues from the state file. It becomes "waiting-quota" (green,
 // never counted as a stop by ci/stop-retry.mjs, so it can never park the episode).
-if (result.status === "check-needed" && /\b(quota|429|RESOURCE_EXHAUSTED|request cap|requests? cap|cap reached|cap\b[^.;]{0,40}\bused up)\b/i.test(String(result.reason ?? ""))) {
+if (result.status === "check-needed" && isQuotaStop(result.reason)) {
   result.status = "waiting-quota";
   result.reason = `Gemini quota or per-run request cap (the next run continues): ${result.reason}`;
   writeFileSync(RESULT, `${JSON.stringify(result, null, 2)}\n`);

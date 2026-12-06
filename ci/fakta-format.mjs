@@ -7,22 +7,26 @@
 // fakta-video/src/episodes/EpNNN.tsx + 1 (the next episode). Mix started with Ep031 (Ep030 Bogor redo = scenes).
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const arg = (f) => { const i = process.argv.indexOf(f); return i < 0 ? "" : process.argv[i + 1] ?? ""; };
 export const isControl = (n) => n % 8 === 0 || n % 8 === 5;
 
-const root = path.join(import.meta.dirname, "..");
-let n = Number((arg("--redo").match(/^Ep(\d{3})$/) ?? [])[1]);
-let why = "redo";
-if (!n && arg("--state") && existsSync(arg("--state"))) {
-  n = Number((String(JSON.parse(readFileSync(arg("--state"), "utf8")).episode ?? "").match(/^Ep(\d{3})$/) ?? [])[1]);
-  why = "unfinished episode";
+// only when this file is the program (ci/test imports isControl)
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const root = path.join(import.meta.dirname, "..");
+  let n = Number((arg("--redo").match(/^Ep(\d{3})$/) ?? [])[1]);
+  let why = "redo";
+  if (!n && arg("--state") && existsSync(arg("--state"))) {
+    n = Number((String(JSON.parse(readFileSync(arg("--state"), "utf8")).episode ?? "").match(/^Ep(\d{3})$/) ?? [])[1]);
+    why = "unfinished episode";
+  }
+  if (!n) {
+    const nums = readdirSync(path.join(root, "fakta-video", "src", "episodes")).map((f) => Number((f.match(/^Ep(\d{3})\.tsx$/) ?? [])[1])).filter(Boolean);
+    n = Math.max(0, ...nums) + 1;
+    why = "next episode";
+  }
+  const format = isControl(n) ? "old" : "scenes";
+  console.error(`fakta-format: Ep${String(n).padStart(3, "0")} (${why}) -> ${format}`);
+  console.log(format);
 }
-if (!n) {
-  const nums = readdirSync(path.join(root, "fakta-video", "src", "episodes")).map((f) => Number((f.match(/^Ep(\d{3})\.tsx$/) ?? [])[1])).filter(Boolean);
-  n = Math.max(0, ...nums) + 1;
-  why = "next episode";
-}
-const format = isControl(n) ? "old" : "scenes";
-console.error(`fakta-format: Ep${String(n).padStart(3, "0")} (${why}) -> ${format}`);
-console.log(format);

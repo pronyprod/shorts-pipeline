@@ -1,0 +1,219 @@
+// The doctor (reliability plan layer 2, owner 7 Dec 2026: "kesalahan itu selalu baru keliatan tiap kali GW yang nge
+// prompt"). Runs every hour inside the health job (no Claude) and checks what MUST be true, not what was hoped:
+//   1. every queued video of the next 36 h has a downloadable MP4 behind its Video URL
+//   2. a redo (an episode that replaces an already queued, worse video) can still be ready before its slot; if not, the
+//      owner hears it early (the old version would publish)
+//   3. repository variables equal ci/expected-vars.json (6 Dec: FAKTA_SCENES was set to "on" instead of "mix")
+//   4. no workflow run failed in the last 24 h without anyone knowing (each failed run is reported once)
+//   5. EXPECTATIONS (repository variable, written by sessions with ci/dispatch.mjs): promises with a deadline; met ->
+//      noted, at risk -> early alert, missed -> alert
+//   6. SCHEDULED (repository variable): actions a session planned for later ("start the Fakta run after 15:00 WIB") are
+//      run here when due, after the same pre-flight as ci/dispatch.mjs, so no laptop has to stay on for them
+// New problems open/update the GitHub issue "Doctor alert" (GitHub emails the owner) with what the system does about
+// it and whether the owner must do anything; the issue closes itself when everything is fine again.
+//   node ci/doctor.mjs            cloud mode (issue, log line, scheduled actions, ci/stock/doctor-state.json)
+//   node ci/doctor.mjs --local    report only (for sessions: tools/doctor.sh), changes nothing
+// Environment: GH_TOKEN, GITHUB_REPOSITORY, GOOGLE_SA_JSON, SHEET_ID, VARS_JSON (cloud), PAUSED_CHANNELS.
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { CHANNELS, activeChannels, sheetGet } from "./sheet.mjs";
+import { canMakeDeadline, geminiLeft, repo, resumedRedoEpisode, wibDate } from "./rules.mjs";
+import { dispatchEpisode, gh, preflightEpisode, readVarJson } from "./ops.mjs";
+
+const env = process.env;
+const LOCAL = process.argv.includes("--local");
+const DRY = LOCAL || env.HEALTH_DRY === "true";
+const now = new Date();
+const today = wibDate(now);
+const NAME = { countryballs: "Country Flux", whatif: "PomProds", fakta: "FaktaMantra" };
+const fmt = (d) => new Date(new Date(d).getTime() + 7 * 3600000).toISOString().slice(5, 16).replace("T", " ") + " WIB";
+const STATE = path.join(repo, "ci", "stock", "doctor-state.json");
+const state = existsSync(STATE) ? JSON.parse(readFileSync(STATE, "utf8")) : {};
+state.met ??= {};
+state.done ??= {};
+state.reported ??= {};
+const findings = []; // { key, level: "alert" | "info", text, owner: "none" | what the owner must do }
+const alert = (key, text, owner = "none") => findings.push({ key, level: "alert", text, owner });
+const info = (text) => findings.push({ key: "", level: "info", text });
+const guard = async (name, fn) => {
+  try {
+    await fn();
+  } catch (e) {
+    alert(`doctor-error:${name}`, `doctor check "${name}" could not run: ${String(e.message).slice(0, 200)}`, "none (the next hour tries again)");
+  }
+};
+
+// ---------- 1. queued videos are downloadable ----------
+const queues = {};
+await guard("queued videos", async () => {
+  for (const k of activeChannels()) {
+    const rows = (await sheetGet(`'${CHANNELS[k].queueTab}'!A3:E`)).filter((r) => /^Ep\d{3}$/.test(r[0] ?? "") && /^\d{4}-\d{2}-\d{2}T/.test(r[4] ?? ""));
+    queues[k] = rows;
+    for (const r of rows) {
+      const at = Date.parse(r[4]);
+      if (at < now.getTime() || at > now.getTime() + 36 * 3600000) continue;
+      const url = r[3] ?? "";
+      let ok = false;
+      let why = "no Video URL";
+      if (/^https:\/\//.test(url)) {
+        try {
+          const res = await fetch(url, { method: "HEAD", redirect: "follow" });
+          const size = Number(res.headers.get("content-length") ?? 0);
+          ok = res.ok && size > 1e6;
+          why = `HTTP ${res.status}, ${size} bytes`;
+        } catch (e) {
+          why = e.message;
+        }
+      }
+      if (ok) info(`${NAME[k]} ${r[0]} (${fmt(r[4])}): video downloadable`);
+      else alert(`video:${k}:${r[0]}:${r[4]}`, `${NAME[k]} ${r[0]} is queued for ${fmt(r[4])} but its video cannot be downloaded (${why}); Zapier would fail.`, "none yet: a session must re-deliver it (the upload watchdog re-queues missing uploads)");
+    }
+  }
+});
+
+// ---------- 2. redo deadlines (and unfinished episodes) ----------
+await guard("unfinished episodes", async () => {
+  for (const k of activeChannels()) {
+    const f = path.join(repo, CHANNELS[k].project, ".episode_state.json");
+    if (!existsSync(f)) continue;
+    const st = JSON.parse(readFileSync(f, "utf8"));
+    const redo = resumedRedoEpisode(st);
+    if (!redo) {
+      info(`${NAME[k]} ${st.episode}: unfinished (${st.status ?? `step ${st.step}`}); the next run continues it`);
+      continue;
+    }
+    const row = (queues[k] ?? []).find((r) => r[0] === redo);
+    if (!row) {
+      alert(`redo-norow:${k}:${redo}`, `${NAME[k]} redo ${redo} is unfinished but has no queued row any more (state publishAt ${st.publishAt}).`, "none: a session checks it");
+      continue;
+    }
+    const target = { ...st, publishAt: row[4] };
+    const d = canMakeDeadline(target, k, now, geminiLeft(CHANNELS[k].project, now));
+    if (Date.parse(row[4]) < now.getTime()) continue; // the slot passed: the redo gets a new slot when it resumes
+    if (d.ok) info(`${NAME[k]} redo ${redo}: can still be ready before ${fmt(row[4])} (earliest start ${fmt(d.start)}, ready about ${fmt(d.done)})`);
+    else
+      alert(`redo-late:${k}:${redo}:${row[4]}`, `${NAME[k]} redo ${redo} cannot be ready before its slot ${fmt(row[4])} (earliest start ${fmt(d.start)}${d.waits ? " after the Gemini reset" : ""}, ready about ${fmt(d.done)}): the OLD version of ${redo} publishes at ${fmt(row[4])}, the redo gets the next free slot.`, "none, unless you would rather skip the old version (tell a session)");
+  }
+});
+
+// ---------- 3. repository variables ----------
+await guard("variables", async () => {
+  const expected = JSON.parse(readFileSync(path.join(repo, "ci", "expected-vars.json"), "utf8")).vars;
+  let actual;
+  if (env.VARS_JSON) actual = JSON.parse(env.VARS_JSON);
+  else actual = Object.fromEntries(((await gh("GET", "/actions/variables?per_page=50")).variables ?? []).map((v) => [v.name, v.value]));
+  for (const [name, want] of Object.entries(expected)) {
+    const have = actual[name] ?? "";
+    if (have !== want) alert(`var:${name}:${have}`, `repository variable ${name} is "${have}" but ci/expected-vars.json says "${want}".`, "none: a session sets it back (or updates ci/expected-vars.json if the change was meant)");
+  }
+});
+
+// ---------- 4. failed runs in the last 24 h ----------
+await guard("failed runs", async () => {
+  const since = new Date(now.getTime() - 24 * 3600000).toISOString().slice(0, 19);
+  const runs = ((await gh("GET", `/actions/runs?per_page=100&created=>${since}`)).workflow_runs ?? []).filter((r) => r.status === "completed");
+  for (const r of runs) {
+    if (!["failure", "timed_out", "startup_failure"].includes(r.conclusion)) continue;
+    if (r.name === "Health check and catch-up") {
+      // red by design when the morning check opens a "Health alert" issue: only other failing steps count
+      const jobs = (await gh("GET", `/actions/runs/${r.id}/jobs`)).jobs ?? [];
+      const bad = jobs.flatMap((j) => j.steps ?? []).filter((s) => s.conclusion === "failure" && !/^6\./.test(s.name));
+      if (!bad.length) continue;
+    }
+    alert(`run:${r.id}`, `workflow "${r.name}" run ${r.id} ended "${r.conclusion}" (${fmt(r.created_at)}): ${r.html_url}`, r.name === "Daily episode" ? "none: the next run or the catch-up retries; a stop twice is parked and reported" : "none: a session looks at it");
+  }
+});
+
+// ---------- 5. expectations ----------
+await guard("expectations", async () => {
+  const list = await readVarJson("EXPECTATIONS");
+  for (const e of list) {
+    if (state.met[e.id]) continue;
+    let met = false;
+    const c = e.check ?? {};
+    if (c.type === "release-updated") {
+      try {
+        const rel = await gh("GET", `/releases/tags/${c.tag}`);
+        met = (rel.assets ?? []).some((a) => !/reels/i.test(a.name) && /\.mp4$/i.test(a.name) && a.updated_at > c.after);
+      } catch { met = false; }
+    } else if (c.type === "run-ok") {
+      const runs = (await gh("GET", `/actions/workflows/${c.workflow}/runs?per_page=20`)).workflow_runs ?? [];
+      met = runs.some((r) => r.created_at >= c.after && r.conclusion === "success");
+    } else if (c.type === "var") {
+      const v = env.VARS_JSON ? JSON.parse(env.VARS_JSON)[c.name] : (await gh("GET", `/actions/variables/${c.name}`)).value;
+      met = v === c.value;
+    } else if (c.type === "queued") {
+      met = (queues[c.channel] ?? []).some((r) => r[0] === c.episode && (!c.publishAt || r[4] === c.publishAt));
+    }
+    const by = Date.parse(e.by);
+    if (met) {
+      state.met[e.id] = now.toISOString();
+      info(`expectation met: ${e.what}`);
+    } else if (now.getTime() > by) alert(`exp-missed:${e.id}`, `MISSED: "${e.what}" was due ${fmt(e.by)}.`, e.owner ?? "none: a session looks at it");
+    else if (now.getTime() > by - (e.warnMinutes ?? 120) * 60000) alert(`exp-risk:${e.id}`, `AT RISK: "${e.what}" is due ${fmt(e.by)} and not met yet.`, e.owner ?? "none yet");
+    else info(`expectation pending: ${e.what} (due ${fmt(e.by)})`);
+  }
+});
+
+// ---------- 6. scheduled actions ----------
+await guard("scheduled", async () => {
+  const list = await readVarJson("SCHEDULED");
+  for (const a of list) {
+    if (state.done[a.id]) continue;
+    const at = Date.parse(a.at);
+    const until = Date.parse(a.until ?? "") || at + 6 * 3600000;
+    if (now.getTime() < at) { info(`scheduled: ${a.what} at ${fmt(a.at)}`); continue; }
+    if (now.getTime() > until) {
+      state.done[a.id] = { at: now.toISOString(), result: "expired" };
+      alert(`sched-expired:${a.id}`, `scheduled action "${a.what}" could not run between ${fmt(a.at)} and ${fmt(until)}.`, "none: a session looks at it");
+      continue;
+    }
+    if (a.onlyIfUnfinished) {
+      const sf = path.join(repo, CHANNELS[a.channel]?.project ?? "-", ".episode_state.json");
+      const st = existsSync(sf) ? JSON.parse(readFileSync(sf, "utf8")) : null;
+      if (st?.episode !== a.onlyIfUnfinished) {
+        state.done[a.id] = { at: now.toISOString(), result: `not needed (${a.onlyIfUnfinished} is no longer unfinished)` };
+        info(`scheduled "${a.what}": not needed any more`);
+        continue;
+      }
+    }
+    if (a.action !== "dispatch-episode") { alert(`sched-bad:${a.id}`, `scheduled action "${a.what}" has an unknown action ${a.action}.`); continue; }
+    const pf = await preflightEpisode({ channel: a.channel, redo: a.redo, test: a.test, deadline: a.deadline ? new Date(a.deadline) : null, now });
+    if (!pf.ok) { info(`scheduled "${a.what}": waits (${pf.problems.join("; ")})`); continue; }
+    if (DRY) { info(`scheduled (dry): would run "${a.what}" now`); continue; }
+    const run = await dispatchEpisode({ channel: a.channel, test: a.test, redo: a.redo, redoNote: a.redoNote, brief: a.brief });
+    state.done[a.id] = { at: now.toISOString(), run: run?.id ?? null };
+    appendFileSync(path.join(repo, "shared", "PROJECT_LOG.md"), `- **DOCTOR (${today} ${fmt(now).slice(6)}):** scheduled action "${a.what}" started run ${run?.id ?? "(id not found)"} (${pf.notes.join("; ")}).\n`);
+    info(`scheduled: started "${a.what}" (run ${run?.id ?? "?"})`);
+  }
+});
+
+// ---------- report ----------
+const alerts = findings.filter((f) => f.level === "alert");
+const lines = [`# Doctor ${fmt(now)}`, "", alerts.length ? `**${alerts.length} problem(s)**` : "**All checks fine.**", ""];
+for (const f of findings) lines.push(f.level === "alert" ? `- PROBLEM: ${f.text} Owner action: ${f.owner}.` : `- ok: ${f.text}`);
+console.log(lines.join("\n"));
+if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, `${lines.join("\n")}\n`);
+if (DRY) process.exit(0);
+
+// saved only when the list of problems changed (no hourly commit noise); STATUS.md shows it
+const REPORT = path.join(repo, "ci", "stock", "doctor-report.json");
+const problems = alerts.map((a) => `${a.text} Owner action: ${a.owner}.`);
+const before = existsSync(REPORT) ? JSON.parse(readFileSync(REPORT, "utf8")).problems : null;
+if (JSON.stringify(before) !== JSON.stringify(problems)) writeFileSync(REPORT, `${JSON.stringify({ at: now.toISOString(), problems }, null, 2)}\n`);
+const fresh = alerts.filter((a) => !state.reported[a.key]);
+for (const a of fresh) state.reported[a.key] = today;
+// forget reports older than 14 days (a problem that comes back after that is reported again)
+for (const [k, d] of Object.entries(state.reported)) if (d < wibDate(new Date(now.getTime() - 14 * 86400000))) delete state.reported[k];
+const open = ((await gh("GET", "/issues?state=open&labels=doctor&per_page=5")) ?? []).filter((i) => !i.pull_request);
+if (fresh.length) {
+  const body = fresh.map((a) => `- ${a.text}\n  **Owner action:** ${a.owner}.`).join("\n");
+  if (open[0]) await gh("POST", `/issues/${open[0].number}/comments`, { body: `New at ${fmt(now)}:\n${body}` });
+  else await gh("POST", "/issues", { title: "Doctor alert", labels: ["doctor"], body: `The hourly doctor (ci/doctor.mjs) found:\n${body}\n\nThis issue closes itself when every check is fine again.` });
+  for (const a of fresh) appendFileSync(path.join(repo, "shared", "PROJECT_LOG.md"), `- **DOCTOR ALERT (${today} ${fmt(now).slice(6)}):** ${a.text} Owner action: ${a.owner}.\n`);
+} else if (!alerts.length && open[0]) {
+  await gh("POST", `/issues/${open[0].number}/comments`, { body: `All checks fine again at ${fmt(now)}. Closing.` });
+  await gh("PATCH", `/issues/${open[0].number}`, { state: "closed" });
+}
+const stateText = `${JSON.stringify(state, null, 2)}\n`;
+if (!existsSync(STATE) || readFileSync(STATE, "utf8") !== stateText) writeFileSync(STATE, stateText);

@@ -5,9 +5,15 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-07 ~01:15 WIB (Mon)
+Last update: 2026-12-07 ~03:00 WIB (Mon)
 
 ## NOW
+- 2026-12-07 ~03:00 WIB: reliability system BUILT and pushed (shared/RELIABILITY_PLAN.md "Built"): regression tests on
+  every push, hourly doctor in the health job ("Doctor alert" issue), ci/dispatch.mjs as the only door for starts /
+  later starts / promises / variables, shared/OWNER_RULES.md checked on every video (checks.ownerRules mandatory),
+  picture check for scene-format Fakta. Sessions: read the new "Reliability rules" in the root CLAUDE.md.
+- Bogor redo Ep030: restarts by itself after 15:00 WIB 7 Dec (health catch-up); promise recorded for the doctor
+  (released before 19:00 WIB, else an early alert). It is the first live episode under the new gates.
 - 2026-12-07 00:55 WIB: the resume run 47680889332 also stopped (quota rule: 1 request left, needs 2) and moved the
   publishAt to 8 Dec; fixed (ci/sheet.mjs: a resumed redo keeps its queued slot 7 Dec 19:30). Next: plain fakta run
   dispatched after 15:00 WIB 7 Dec (Gemini reset).
@@ -26,6 +32,8 @@ Last update: 2026-12-07 ~01:15 WIB (Mon)
   bikinlah sistem ini sistem yang tidak akan terjadi kesalahan." -> design written: shared/RELIABILITY_PLAN.md (5 layers:
   regression tests + CI, hourly doctor with expectations, one safe dispatch door, final video check against every
   owner complaint, session rules). Build waits for the owner's go (weekly Claude usage 68%, cap ~70%).
+- 2026-12-07 ~01:20 WIB: "Bikin aja semuanya sekarang. Saya bisa full reset weekly usagenya kali ini." -> built in
+  full the same night (the ~70% usage cap lifted for this job by the owner).
 - 2026-12-06: "Ya, hapus": the private API test video NgdXHmPeDNU on Country Flux deleted.
 - 2026-12-06: Coordination: "sy butuh semua sesi untuk berkoordinasi scr sempurna" -> this file + root CLAUDE.md rule.
 - 2026-12-06: Kopi luwak test: picture often did not match the words ("hal yg terjadi di videonya gk nyambung dgn apa
@@ -49,8 +57,6 @@ Last update: 2026-12-07 ~01:15 WIB (Mon)
   watch Claude usage (stop at ~70% weekly and say so); PomProds (whatif) stays paused.
 
 ## OPEN QUESTIONS for the owner
-- Reliability build (shared/RELIABILITY_PLAN.md): now (weekly usage goes over the ~70% cap, risk that cloud episode
-  runs hit the Claude limit before the 10 Dec reset) or right after the 10 Dec 16:00 WIB reset?
 - After the Bogor redo: does the picture now match the words? (if yes, the scene format stays live as is)
 - After the Country Flux cast/take test (7 Dec): go live with the cast in one of the two daily videos for 2 weeks?
 - Optional, not blocking: a free healthchecks.io check (secret HEALTHCHECKS_URL) would email the owner if GitHub
@@ -91,6 +97,9 @@ Last update: 2026-12-07 ~01:15 WIB (Mon)
 - (no ID, 2026-12-06) Coordination rule + shared/HANDOFF.md + first summary: done (this file, root CLAUDE.md).
 
 ## NEXT
+- 2026-12-07 09:00 WIB: Country Flux test cf-cast-take-sameness = also the first run under the new gates (ownerRules).
+- 2026-12-07 15:00-16:30 WIB: Bogor redo finishes -> sent to the owner for a verdict.
+- 2026-12-08 15:05 WIB: Fakta test fakta-reliability-gates (test queue) checks the new gates on a Fakta test episode.
 - 2026-12-07 ~00:30-01:30 WIB: Bogor redo video -> owner verdict.
 - From then: every new live Fakta episode is in the scene format, owner style, no icon badges, SHOWS check.
 - 2026-12-07 from 09:00 WIB: Country Flux test cf-cast-take-sameness (cast beat + our take + sameness report) -> owner verdict.

@@ -1053,3 +1053,16 @@ WAITING FOR QUOTA: Fakta Unik Ep030 cloud run: Gemini quota or per-run request c
   than 1 h ahead (Gemini channels only from 15:00 WIB). Dry-run with simulated times: 15:10 WIB -> would start FaktaMantra,
   10:00 WIB -> waits for the reset. So the Bogor redo restarts after 15:00 WIB 7 Dec without the laptop. Undo: revert
   this commit (the `redoDue` lines in ci/health.mjs).
+- **Reliability system built (owner, 7 Dec 2026 ~01:20-03:00 WIB, local session; "Bikin aja semuanya sekarang", the owner
+  resets the weekly Claude usage):** design and file list in shared/RELIABILITY_PLAN.md. In short: regression tests on
+  every push (ci/test, tests.yml, tools/check.sh; 19 pass), an hourly doctor in the health job (queued videos
+  downloadable, redo deadlines, repository variables vs ci/expected-vars.json, failed runs, promises = EXPECTATIONS,
+  later starts = SCHEDULED; "Doctor alert" issue), one door for production actions (ci/dispatch.mjs with pre-flight; it
+  would have refused the 00:44 start: 1 Gemini request left, 2 needed), shared/OWNER_RULES.md checked on every video
+  (`checks.ownerRules` now mandatory in ci/verify.mjs) and a measured picture check for scene-format Fakta
+  (ci/video-looks.mjs). Refactor without behaviour change: the redo, quota-stop and catch-up rules moved into
+  ci/rules.mjs (sheet.mjs, health.mjs, deliver.mjs use them; fakta-format.mjs runs only as a program). First promise
+  recorded: Bogor redo released before 19:00 WIB 7 Dec. Test queue: fakta-reliability-gates (8 Dec 15:05 WIB); the
+  cf-cast-take-sameness test (7 Dec 09:00) is the Country Flux run under the new gates. Undo: revert this commit; the
+  doctor alone: delete step 5c in health.yml; the new mandatory check alone: remove "ownerRules" from RULES in
+  ci/verify.mjs; repository variables EXPECTATIONS and SCHEDULED can be deleted.
