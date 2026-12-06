@@ -5,7 +5,7 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-06 ~22:30 WIB (Sun)
+Last update: 2026-12-07 ~01:15 WIB (Mon)
 
 ## NOW
 - 2026-12-07 00:55 WIB: the resume run 47680889332 also stopped (quota rule: 1 request left, needs 2) and moved the
@@ -22,6 +22,10 @@ Last update: 2026-12-06 ~22:30 WIB (Sun)
 - 7 Dec 09:00 WIB: Country Flux test cf-cast-take-sameness (P-1206-c) starts from the test queue.
 
 ## OWNER DECISIONS (newest first)
+- 2026-12-07 ~01:10 WIB: "selalu jadi kesalahan ... kesalahan itu selalu baru keliatan tiap kali GW yang nge prompt ...
+  bikinlah sistem ini sistem yang tidak akan terjadi kesalahan." -> design written: shared/RELIABILITY_PLAN.md (5 layers:
+  regression tests + CI, hourly doctor with expectations, one safe dispatch door, final video check against every
+  owner complaint, session rules). Build waits for the owner's go (weekly Claude usage 68%, cap ~70%).
 - 2026-12-06: "Ya, hapus": the private API test video NgdXHmPeDNU on Country Flux deleted.
 - 2026-12-06: Coordination: "sy butuh semua sesi untuk berkoordinasi scr sempurna" -> this file + root CLAUDE.md rule.
 - 2026-12-06: Kopi luwak test: picture often did not match the words ("hal yg terjadi di videonya gk nyambung dgn apa
@@ -45,6 +49,8 @@ Last update: 2026-12-06 ~22:30 WIB (Sun)
   watch Claude usage (stop at ~70% weekly and say so); PomProds (whatif) stays paused.
 
 ## OPEN QUESTIONS for the owner
+- Reliability build (shared/RELIABILITY_PLAN.md): now (weekly usage goes over the ~70% cap, risk that cloud episode
+  runs hit the Claude limit before the 10 Dec reset) or right after the 10 Dec 16:00 WIB reset?
 - After the Bogor redo: does the picture now match the words? (if yes, the scene format stays live as is)
 - After the Country Flux cast/take test (7 Dec): go live with the cast in one of the two daily videos for 2 weeks?
 - Optional, not blocking: a free healthchecks.io check (secret HEALTHCHECKS_URL) would email the owner if GitHub
