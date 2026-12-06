@@ -1,0 +1,62 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 5.455,
+    "words": 12
+  },
+  {
+    "id": "context",
+    "start": 5.955,
+    "end": 9.644,
+    "words": 9
+  },
+  {
+    "id": "luwak",
+    "start": 10.044,
+    "end": 13.695,
+    "words": 10
+  },
+  {
+    "id": "utuh",
+    "start": 14.295,
+    "end": 17.403,
+    "words": 8
+  },
+  {
+    "id": "proses",
+    "start": 17.803,
+    "end": 21.893,
+    "words": 7
+  },
+  {
+    "id": "tebak",
+    "start": 22.693,
+    "end": 25.377,
+    "words": 6
+  },
+  {
+    "id": "reveal",
+    "start": 26.277,
+    "end": 30.236,
+    "words": 7
+  },
+  {
+    "id": "today",
+    "start": 30.836,
+    "end": 35.156,
+    "words": 10
+  },
+  {
+    "id": "wah",
+    "start": 35.656,
+    "end": 37.031,
+    "words": 3
+  },
+  {
+    "id": "question",
+    "start": 37.631,
+    "end": 39.079,
+    "words": 4
+  }
+]
