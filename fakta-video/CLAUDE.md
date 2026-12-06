@@ -193,6 +193,22 @@ route tip passing a stop). Use infographics and the storytelling pieces. NO roun
 Example of all of them: `src/episodes/StoryShowcase.tsx`. **5-7 different looks per episode** (was 4-6), never the
 same look twice in a row.
 
+**4b. The picture shows what is said (owner, 6 Dec 2026, kopi luwak test: "hal yg terjadi di videonya gk nyambung dgn apa
+yg lagi di omongin").** In that test the voice spoke about coffee, a civet, beans, a cup in America and cages while the
+screen showed a globe, a paper village, a city and a talking Indonesia map: the library had no coffee, animal or cage,
+so generic scenes were used. Never again:
+- While a line is spoken, the main picture shows THE THING IT TALKS ABOUT (the animal, the object, the place, the
+  action). A generic place, a map or a talking map shape is only right when the line is about that place or map.
+- If the library has no picture for it, DRAW it: add a paper kind or a prop to `src/scenes/paper.tsx` (or a new scene
+  in `src/scenes`) in the same paper cut-out style and palette (simple shapes, ink outline, soft shadow, gentle motion),
+  e.g. a coffee cup with steam, a civet on a branch picking red cherries, a cage, a tree-lined garden path. Reuse what
+  earlier episodes added. If it truly cannot be drawn well, change the topic, never show something unrelated.
+- Labels and stamps must fit the line they appear on (no "MAHAL!" over a line about cages).
+- The episode exports `SHOWS`, one entry per scene in the same order: the line id(s) the scene is on screen for and what
+  the viewer sees, in Indonesian, using at least one word of each line as spoken. Every line must be covered. Be honest:
+  describe what is really drawn. `scripts/scene-check.mjs` fails without it or when an entry shares no word with its line.
+  `export const SHOWS = [{ line: ["hook", "context"], shows: "cangkir kopi luwak mengepul, luwak mengintip" }, { line: "luwak", shows: "hewan luwak mirip musang memetik buah kopi merah" }];`
+
 **Episode file for the check:** export `Scenes` and `Overlays` (plain components without hooks: all scenes in `Scenes`,
 all text and icons in `Overlays`) and `PLAN` (the caption plan the episode renders, after `hideCaptions`), e.g.
 `export const PLAN = hideCaptions(planCaptions2(captions, segments, KEYS, BOUNCE), [[at("build", "dua"), E.build]]);`
