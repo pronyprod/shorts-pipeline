@@ -5,9 +5,12 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-07 ~09:20 WIB (Mon)
+Last update: 2026-12-07 ~13:25 WIB (Mon)
 
 ## NOW
+- 2026-12-07 13:25 WIB: read the planning chat's PLANNING.md update (owner's laptop hours: weekdays 08:00-16:00, closed
+  16:00-18:00/19:00 and 23:00-08:00). Consequence noted: the Bogor redo (~16:00-16:30) and the cast test (evening) are
+  ready while the laptop is closed; the owner watches them by the release link on the phone.
 - 2026-12-07 09:20 WIB: doctor all fine. The weekly self-test (06:00 WIB) made Country Flux test Ep032/Ep033 under the new
   gates: ownerRules 13 checked, 0 failed (G1-G7, C1-C6), picture 8 looks / longest 2.5 s, sameness clean after one hook
   rewrite. Its Fakta test waited for the quota (expected). Bogor redo still due after 15:00 WIB.

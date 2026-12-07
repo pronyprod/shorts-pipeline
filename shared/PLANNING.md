@@ -8,7 +8,16 @@ Other HANDOFF files:
 - Pipeline: shared/HANDOFF.md (this repo)
 - Freelance: freelance\HANDOFF.md in the owner's "claude video" folder on the laptop (outside this repo)
 
-Last update: 2026-12-06 23:10 WIB
+Last update: 2026-12-07 13:15 WIB
+
+## Owner's laptop hours (stated 7 Dec 2026)
+- Mon-Fri: laptop is usually OPEN 08:00-16:00 WIB; CLOSED 16:00-18:00/19:00; maybe open again in the evening;
+  always CLOSED 23:00-08:00. Weekends (Sat-Sun): usually open most of the day, from whenever the owner wakes up.
+- So nothing may depend on the laptop outside those hours. Anything only a laptop session can do (pushes, repo
+  variables, local renders) should be planned for weekdays 08:00-16:00 WIB. Note: the no-push window 18:30-23:30
+  overlaps the evening hours, so on weekdays the realistic push window is 08:00-16:00 (plan "after 23:30" pushes
+  for the next morning instead, unless the owner says the laptop stays open).
+- Everything live must keep running in the cloud with the laptop closed.
 
 ## Owner priorities (standing)
 - Views and money: Country Flux + FaktaMantra full gas. Winners first: experiments are thin layers, tested on
