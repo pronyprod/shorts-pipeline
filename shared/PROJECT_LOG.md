@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-07 (Monday), Fakta Ep030 redo
+Last updated: 2026-12-08 (Tuesday), Fakta Ep031
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -1009,6 +1009,9 @@ AUTO-REWORD: Fakta Ep029 turki: "Turki juga sekitar tujuh ratus delapan puluh ri
 - **Fakta Ep030 (2026-12-06):** Kebun Raya Bogor (1817) lebih tua dari kebun raya Singapura (1859, selisih 42 tahun; kebun percobaan 1822 pun 5 tahun lebih muda), history (bank D12; no timely topic found; no series), 42.2 s, -13.9 LUFS, true peak -1.9 dBTP, 4 Gemini requests, ready for 2026-12-07T19:30:00+07:00.
   File: fakta-video\renders\Fakta_Ep030.mp4, uploads\Ep030.txt.
   Uncertain: plant counts of Bogor dropped (sources differ); "lebih tua" compares founding dates only; hook/question captions repeat headline words (old-style layout).
+- **Fakta Ep031 (2026-12-08):** bendera Polandia = Merah Putih kita dibalik (1919 vs 1945, selisih 26 tahun, rasio 5:8 vs 2:3), Kenapa/flag (bank V21; not a timely slot; no series), 39.9 s, -14.1 LUFS, true peak -2.1 dBTP, 4 Gemini requests this run (3 more in the earlier stopped run), ready for 2026-12-08T18:00:00+07:00.
+  File: fakta-video\renders\Fakta_Ep031.mp4, uploads\Ep031.txt.
+  Uncertain: finalize.mjs left true peak at -0.4 dBTP, so an alimiter pass (limit 0.75) was applied to the final MP4 audio (video copied); first whole take failed the line-join check, second passed; whisper quirks listed in Ep031.md.
 - **Fakta Unik Ep029 cloud delivery (2026-12-05):** queued for 2026-12-06T18:00:00+07:00; Queue Fakta row 33, Uploads row 90; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep029/Fakta_Ep029.mp4
 - **TEST STARTED (2026-12-05 17:21 WIB):** test "fakta-ep029-remake" (FaktaMantra) started from the test queue (ci/stock/test-queue.json), start 1 of 3; it leaves the queue when its test release exists.
 - **Voice A kept (owner, 4 Dec 2026, 19:08 WIB):** of the voice A/B samples (release voice-ab-ep028-r47315043083) the owner chose A: FaktaMantra keeps gemini-3.1 with the live prompt; nothing changed.
@@ -1096,3 +1099,4 @@ WAITING FOR QUOTA: Fakta Unik Ep030 cloud run: Gemini quota or per-run request c
 - **DOCTOR ALERT (2026-12-07 20:09 WIB):** workflow "Daily episode" run 47825698379 ended "failure" (12-07 19:59 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/47825698379 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - **DOCTOR (2026-12-07 23:51 WIB):** auto-fix run started for: run:47825698379.
 - **CATCH-UP (2026-12-08 00:49 WIB):** FaktaMantra had nothing queued for 2026-12-08 (latest 2026-12-07, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
+- **Fakta Unik Ep031 cloud delivery (2026-12-08):** queued for 2026-12-08T18:00:00+07:00; Queue Fakta row 36, Uploads row 95; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep031/Fakta_Ep031.mp4

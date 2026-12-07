@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 4.064,
+    "words": 10
+  },
+  {
+    "id": "kok",
+    "start": 4.414,
+    "end": 5.374,
+    "words": 3
+  },
+  {
+    "id": "ina",
+    "start": 5.974,
+    "end": 8.996,
+    "words": 8
+  },
+  {
+    "id": "pol",
+    "start": 9.396,
+    "end": 13.456,
+    "words": 8
+  },
+  {
+    "id": "sing",
+    "start": 14.056,
+    "end": 18.588,
+    "words": 10
+  },
+  {
+    "id": "kita",
+    "start": 19.088,
+    "end": 23.622,
+    "words": 12
+  },
+  {
+    "id": "tebak",
+    "start": 24.422,
+    "end": 26.524,
+    "words": 5
+  },
+  {
+    "id": "reveal",
+    "start": 27.324,
+    "end": 30.8,
+    "words": 7
+  },
+  {
+    "id": "rasio",
+    "start": 31.4,
+    "end": 35.94,
+    "words": 10
+  },
+  {
+    "id": "question",
+    "start": 36.64,
+    "end": 38.451,
+    "words": 5
+  },
+  {
+    "id": "tulis",
+    "start": 38.851,
+    "end": 39.544,
+    "words": 3
+  }
+]
