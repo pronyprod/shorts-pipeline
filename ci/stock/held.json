@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "channel": "countryballs",
+    "episode": "Ep033",
+    "url": "https://github.com/pronyprod/shorts-pipeline/releases/download/test-countryballs-Ep033-r47886230958/Ep033.mp4",
+    "topic": "NZ→TV, IR→TJ, FR→LU, LV→PE (+ cast beat, take)",
+    "made": "2026-12-08",
+    "run": "47886230958",
+    "test": true
+  }
+]

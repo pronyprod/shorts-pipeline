@@ -37,4 +37,5 @@ test stays fair). The weekly review compares cast vs no-cast views; if cast vide
 the cast is dropped automatically and the reason logged.
 
 ## Log of cast beats used (newest first)
+- Ep033 (TEST, 2026-12-08): minimalist, "Too busy. Needs one circle." (after round 2, 1.69 s voice; referee version flagged by sameness guard); take "Luxembourg's lie-down looked the smoothest."
 - Ep032 (TEST, 2026-12-08): referee, "Sweden. Eight out of ten." (after round 2, 2.01 s voice); take "Sweden pulled off the cleanest swap."
