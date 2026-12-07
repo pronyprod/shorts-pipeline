@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-07T12:01:47.194Z",
+  "at": "2026-12-07T13:09:00.134Z",
   "problems": [
-    "MISSED: \"FaktaMantra Ep030 Bogor redo (scene format) replaces the queued video before its 19:30 WIB slot\" was due 12-07 19:00 WIB. Owner action: none: if it is missed, the old version publishes at 19:30 and the redo gets the next slot."
+    "workflow \"Daily episode\" run 47825698379 ended \"failure\" (12-07 19:59 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/47825698379 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported."
   ]
 }
