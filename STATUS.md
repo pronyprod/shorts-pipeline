@@ -1,17 +1,17 @@
 # Pipeline status
 
-Last change seen 2026-12-08 00:49 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
+Last change seen 2026-12-08 01:04 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
 
 ## Channels
 - **Country Flux**: tomorrow covered; queued none, held 0, 0 day(s) of stock, 0 emergency episode(s)
 - **PomProds**: paused (no new episodes)
-- **FaktaMantra**: NOTHING for 2026-12-08 yet (catch-up on it); queued none, held 0, 0 day(s) of stock, 0 emergency episode(s); unfinished Ep031
+- **FaktaMantra**: tomorrow covered; queued none, held 0, 0 day(s) of stock, 0 emergency episode(s)
 
 ## Gemini voice (free: 10 requests per model per day, resets 15:00 WIB)
-- gemini-3.1-flash-tts-preview: 5 of 10 left
+- gemini-3.1-flash-tts-preview: 1 of 10 left
 
 ## Test episodes
-- 1. cf-cast-take-sameness (Country Flux): next when the quota and live episodes allow
+- 1. cf-cast-take-sameness (Country Flux): running since 2026-12-07T18:04 UTC (start 1 of 3)
 - 2. fakta-reliability-gates (FaktaMantra): waits until 2026-12-08T15:05:00+07:00
 - video test-fakta-Ep031-r47632260780: https://github.com/pronyprod/shorts-pipeline/releases/download/test-fakta-Ep031-r47632260780/Fakta_Ep031.mp4
 - video test-countryballs-Ep033-r47713726039: https://github.com/pronyprod/shorts-pipeline/releases/download/test-countryballs-Ep033-r47713726039/Ep033.mp4
