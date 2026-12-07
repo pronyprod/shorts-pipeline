@@ -290,7 +290,7 @@ Colours checked in `public/flags/4x3/` SVG fills; check stills before use. Auto-
 |---|---|---|---|---|---|---|---|
 | 74 | FR France | LU Luxembourg | Vertical blue-white-red lies down as red-white-light blue | "I lay down and got lighter." | confused | smug | ready **(DONE: Ep032)** |
 | 75 | IR Iran | TJ Tajikistan | Green-white-red flips to red-white-green, plus a gold crown | "I flipped and got a crown." | squint | proud | ready **(DONE: Ep032)** |
-| 76 | RU Russia | LU Luxembourg | White-blue-red becomes red-white-light blue | "I moved my red up." | disappointed | innocent | ready |
+| 76 | RU Russia | LU Luxembourg | White-blue-red becomes red-white-light blue | "I flipped and my blue faded." | disappointed | innocent | ready **(DONE: Ep033)** |
 | 77 | LV Latvia | PE Peru | Horizontal maroon-white-maroon stands up as red-white-red, plus emblem | "I stood up and got a crest." | shocked | defiant | ready **(DONE: Ep032)** |
 | 78 | EE Estonia | SL Sierra Leone | idea: blue/black/white vs green/white/blue, weak match | n/a | n/a | n/a | needs verification |
 | 79 | Grandparents variant | n/a | Idea only | n/a | n/a | n/a | needs template (idea only) |
@@ -298,3 +298,17 @@ Colours checked in `public/flags/4x3/` SVG fills; check stills before use. Auto-
 | 81 | Series: family reunion | n/a | Idea only | n/a | n/a | n/a | paused (no series) |
 | 82 | Words/size ideas | n/a | Idea only | n/a | n/a | n/a | paused formats |
 | 83 | Spare slot | n/a | Idea only | n/a | n/a | n/a | needs verification |
+
+## Ep033 twins + top-up (2026-12-08)
+Colours checked in `public/flags/4x3/` SVG fills and stills. Auto-added, not yet reviewed by owner. The bank had only one unused ready pair (#76), so the used pairs of Ep033 were added and 6 more ideas.
+| # | Parents | Twin | What changed | Punchline | Tag |
+|---|---|---|---|---|---|
+| 84 | FM Micronesia | SO Somalia | Light blue with four stars becomes blue with one big star | "Four stars, now just one." | ready **(DONE: Ep033)** |
+| 85 | IS Iceland | FO Faroe Islands | Blue field, red cross edged white becomes white field, red cross edged blue | "I painted my sky white." | ready **(DONE: Ep033)** |
+| 86 | TR Turkey | AZ Azerbaijan | Red crescent flag becomes blue-red-green stripes with an eight-point star | "I grew stripes and points." | ready **(DONE: Ep033)** |
+| 87 | SG Singapore | MC Monaco | Red over white plus crescent and stars vs plain red over white (verify) | "I lost my moon and stars." | needs verification |
+| 88 | GB United Kingdom | NZ New Zealand | Union Jack canton on blue with four red stars (verify) | "I went south, got four stars." | needs verification |
+| 89 | PY Paraguay | HR Croatia | Red-white-blue, round seal becomes crowned shield (verify) | "My seal became a shield." | needs verification |
+| 90 | MG Madagascar | BG Bulgaria | Red, green and white arranged differently (verify) | n/a | needs verification |
+| 92 | Grandparents variant | n/a | Idea only | n/a | needs template (idea only) |
+| 93 | "My cousin" variant | n/a | Idea only | n/a | needs template (idea only) |

@@ -562,6 +562,10 @@ AUTO-REWORD: Countryballs Ep020 punch2: "Italy: zucchini's mom." -> "Italy: moth
   File: countryballs-video/renders/Ep032.mp4, 20.1 s, -14.1 LUFS (ffmpeg -13.94, true peak -1.29 dBTP); whisper 7/7 (punchlines 100%); no silence over 1 s; owner rules G1-G7, C1-C6 checked on final-MP4 frames.
   Uncertain: bank #77 said "plus emblem" but the flag-icons Peru SVG has none, so the punchline is "I stood up and got redder."; Tajikistan was a child once before (Ep013 reverse quiz, HU→TJ).
 
+- **Countryballs Ep033 (2026-12-08, stock, Round 2 of the daily run):** Twins FM→SO, IS→FO, RU→LU, TR→AZ; music "Sand Castle" by Quincas Moreira; bank top-up added (only #76 was unused).
+  File: countryballs-video/renders/Ep033.mp4, 20.5 s, -13.9 LUFS (ffmpeg -13.81 LUFS, -1.37 dBTP), ready for 2026-12-10T17:30:00+07:00 (may be held as stock).
+  Uncertain: nothing uncertain (childEyes "up" set for Somalia and Azerbaijan so the star and crescent show).
+
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
 - Formats #2 and #3: pending the ID scan.
@@ -1111,3 +1115,4 @@ WAITING FOR QUOTA: Fakta Unik Ep030 cloud run: Gemini quota or per-run request c
 - **CATCH-UP (2026-12-08 06:15 WIB):** Country Flux had nothing queued for 2026-12-09 (latest 2026-12-08, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
 - **DOCTOR (2026-12-08 06:15 WIB):** auto-fix run started for: run:47825698379.
 - **Countryballs Ep032 cloud delivery (2026-12-08):** queued for 2026-12-09T17:30:00+07:00; Queue Countryballs row 35, Uploads row 96; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep032/Ep032.mp4
+- **Countryballs Ep033 held as stock (2026-12-08):** made, checked and released, not queued yet (last queue row added 12-08 06:21 WIB; the next may go from 12-08 08:21 WIB (at least 2 h between any two rows)); the queue-later job queues it when the gap and the upload window allow; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep033/Ep033.mp4
