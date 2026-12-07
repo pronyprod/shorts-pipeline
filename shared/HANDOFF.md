@@ -5,9 +5,12 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-07 ~02:40 WIB (Mon)
+Last update: 2026-12-07 ~09:20 WIB (Mon)
 
 ## NOW
+- 2026-12-07 09:20 WIB: doctor all fine. The weekly self-test (06:00 WIB) made Country Flux test Ep032/Ep033 under the new
+  gates: ownerRules 13 checked, 0 failed (G1-G7, C1-C6), picture 8 looks / longest 2.5 s, sameness clean after one hook
+  rewrite. Its Fakta test waited for the quota (expected). Bogor redo still due after 15:00 WIB.
 - 2026-12-07 ~02:40 WIB: AUTO-FIX added (owner: errors must be fixed without the owner's prompt): the doctor and the
   tests start .github/workflows/autofix.yml (Claude, ci/AUTOFIX_RULES.md); results as comments on the alert issue and
   AUTO-FIX lines in PROJECT_LOG. Not possible for it: workflow files, repository variables (a session does those).
