@@ -618,15 +618,15 @@
  {
   "text": " ke",
   "startMs": 41260,
-  "endMs": 41480,
+  "endMs": 41440,
   "timestampMs": 41260,
   "confidence": 1
  },
  {
   "text": " Kebun",
-  "startMs": 41480,
+  "startMs": 41440,
   "endMs": 41890,
-  "timestampMs": 41480,
+  "timestampMs": 41440,
   "confidence": 1
  },
  {
@@ -639,29 +639,29 @@
  {
   "text": " Bogor?",
   "startMs": 42250,
-  "endMs": 42383,
+  "endMs": 42674,
   "timestampMs": 42250,
   "confidence": 1
  },
  {
   "text": " Tulis",
-  "startMs": 42783,
-  "endMs": 43010,
-  "timestampMs": 42783,
-  "confidence": 0.5
+  "startMs": 43074,
+  "endMs": 43330,
+  "timestampMs": 43074,
+  "confidence": 1
  },
  {
   "text": " di",
-  "startMs": 43010,
-  "endMs": 43123,
-  "timestampMs": 43010,
-  "confidence": 0.5
+  "startMs": 43330,
+  "endMs": 43460,
+  "timestampMs": 43330,
+  "confidence": 1
  },
  {
   "text": " komentar!",
-  "startMs": 43123,
-  "endMs": 43501,
-  "timestampMs": 43123,
-  "confidence": 0.5
+  "startMs": 43460,
+  "endMs": 43792,
+  "timestampMs": 43460,
+  "confidence": 1
  }
 ]

@@ -67,7 +67,7 @@ export const SHOWS = [
 const segments = timing.map((s) => ({ id: s.id, start: s.start, end: s.end }));
 const BOUNCE = timing.filter((s) => s.id === "reveal" || s.id === "twist").map((s) => [s.start, s.end] as [number, number]);
 // the year is a label here: hide the caption page that would show the same number at the same time
-export const PLAN = hideCaptions(planCaptions2(captions, segments, KEYS, BOUNCE), [[at("bogor", "didirikan") - 0.05, at("bogor", "oleh") - 0.1]]);
+export const PLAN = hideCaptions(planCaptions2(captions, segments, KEYS, BOUNCE), [[at("bogor", "didirikan") - 0.05, at("bogor", "oleh") - 0.1], [at("sing", "tahun") - 0.05, S.tebak - 0.05], [at("twist", "tahun") - 0.05, at("twist", "pun") - 0.05]]);
 const SFX_EXTRA = [
   { at: at("reveal", "Empat"), name: "impact" as const },
   { at: at("kok", "Kok"), name: "pop" as const },
@@ -78,7 +78,7 @@ export const Overlays: React.FC = () => (
     {/* HOOK + KOK: map of Java and Singapore */}
     <Headline x={W / 2} y={230} from={0.05} to={B[1]} size={96} color={C.kunyit}>Bogor vs Singapura</Headline>
     <Pill x={W / 2} y={400} from={at("hook", "lebih")} to={B[1]} size={TXT} bg={C.toska}>Siapa lebih dulu?</Pill>
-    <Stamp x={W / 2} y={1180} from={at("kok", "Kok")} to={B[1]} color={C.koral} size={72}>?!</Stamp>
+    <Stamp x={W / 2} y={880} from={at("kok", "Kok")} to={B[1]} color={C.koral} size={72}>?!</Stamp>
 
     {/* BOGOR: avenue of old trees, then the greenhouse */}
     <Pill x={W / 2} y={170} from={S.bogor} to={B[2]} size={TXT}>Tahun berdirinya</Pill>
@@ -129,7 +129,7 @@ export const Ep030: React.FC = () => {
         <Overlays />
       </PunchIn>
       <LiveCaptions2 plan={PLAN} />
-      <Soundtrack voice="voice/ep030.wav" voiceLufs={-16.2} words={captions} track={EP030_TRACK} seconds={EP030_SECONDS} mix="v2" />
+      <Soundtrack voice="voice/ep030.wav" voiceLufs={-16.4} words={captions} track={EP030_TRACK} seconds={EP030_SECONDS} mix="v2" />
       <SfxLayer2 captions={captions} segments={segments} seconds={EP030_SECONDS} extra={SFX_EXTRA} actions={{ moments: captionMoments2(PLAN), zooms, icons, counts, lands }} />
     </AbsoluteFill>
   );

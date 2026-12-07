@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-06 (Sunday), Fakta Ep030
+Last updated: 2026-12-07 (Monday), Fakta Ep030 redo
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -1085,3 +1085,7 @@ WAITING FOR QUOTA: Fakta Unik Ep030 cloud run: Gemini quota or per-run request c
   commit.
 - **CATCH-UP (2026-12-07 15:09 WIB):** FaktaMantra redo Ep030 waited for the quota and must replace the video queued for 2026-12-07T19:30:00+07:00 and no episode run was going: its episode run was started by ci/health.mjs.
 - **DOCTOR ALERT (2026-12-07 15:09 WIB):** FaktaMantra redo Ep030 cannot be ready before its slot 12-07 19:30 WIB (earliest start 12-08 15:10 WIB after the Gemini reset, ready about 12-08 16:55 WIB): the OLD version of Ep030 publishes at 12-07 19:30 WIB, the redo gets the next free slot. Owner action: none, unless you would rather skip the old version (tell a session).
+- **Fakta Ep030 REDO (2026-12-07):** Bogor redo in the scene format (8 scenes, 5 looks, SHOWS ok); line 10 re-taken slower (new voice take, 1 Gemini request this run, 5 in total for the redo); script and other voice lines unchanged. Fixed before release: "?!" stamp moved off the Jawa Barat label, captions hidden where a year was already on screen. 44.1 s, -14.0 LUFS, -1.7 dBTP, ready for 2026-12-07T19:30:00+07:00.
+  File: fakta-video\renders\Fakta_Ep030.mp4, uploads\Ep030.txt.
+  Uncertain: nothing (whisper quirks "kobi" for "kok bisa", digits for number words, listed in Ep030.md).
+- **Fakta Unik Ep030 cloud delivery (REDO, replaces the earlier version: its queue and Uploads rows are marked REMOVED) (2026-12-07):** queued for 2026-12-07T19:30:00+07:00; Queue Fakta row 35, Uploads row 94; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep030-v2/Fakta_Ep030.mp4
