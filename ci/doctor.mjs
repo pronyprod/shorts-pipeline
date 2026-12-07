@@ -17,7 +17,7 @@
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { CHANNELS, activeChannels, sheetGet } from "./sheet.mjs";
-import { AUTOFIX_PER_DAY, autofixPick, autofixWindowOpen, canMakeDeadline, geminiLeft, repo, resumedRedoEpisode, wibDate } from "./rules.mjs";
+import { AUTOFIX_PER_DAY, autofixPick, autofixWindowOpen, canMakeDeadline, geminiLeft, repo, resumedRedoEpisode, watchItems, wibDate } from "./rules.mjs";
 import { dispatchEpisode, gh, preflightEpisode, readVarJson } from "./ops.mjs";
 
 const env = process.env;
@@ -28,6 +28,7 @@ const today = wibDate(now);
 const NAME = { countryballs: "Country Flux", whatif: "PomProds", fakta: "FaktaMantra" };
 const fmt = (d) => new Date(new Date(d).getTime() + 7 * 3600000).toISOString().slice(5, 16).replace("T", " ") + " WIB";
 const STATE = path.join(repo, "ci", "stock", "doctor-state.json");
+const readArr = (f) => (existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : []);
 const state = existsSync(STATE) ? JSON.parse(readFileSync(STATE, "utf8")) : {};
 state.met ??= {};
 state.done ??= {};
@@ -188,6 +189,31 @@ await guard("scheduled", async () => {
   }
 });
 
+// ---------- 7. videos for the owner to watch (owner 7 Dec 2026, "Yes, email me") ----------
+// A redo's new MP4 or a requested test video -> an issue "Watch: ..." with the link (GitHub emails the owner); the
+// weekly self-test's and the normal daily videos are not mailed. Watch issues close themselves after 3 days.
+const watchMails = [];
+await guard("videos to watch", async () => {
+  const rels = await gh("GET", "/releases?per_page=30");
+  const runs = readArr(path.join(repo, "ci", "stock", "watch-runs.json"));
+  const first = !state.watchSeen;
+  const { mail, seen } = watchItems(rels, state.watchSeen ?? {}, runs.map((w) => w.runId));
+  state.watchSeen = Object.fromEntries(Object.entries(seen).filter(([tag]) => rels.some((r) => r.tag_name === tag)));
+  if (first) return info(`videos to watch: started tracking ${Object.keys(seen).length} releases (nothing mailed the first time)`);
+  for (const m of mail) {
+    const ch = Object.entries(CHANNELS).find(([k]) => m.tag.includes(`${k}-`));
+    const name = ch ? NAME[ch[0]] : "";
+    const ep = (m.tag.match(/Ep\d{3}/) ?? [""])[0];
+    const test = runs.find((w) => m.tag.endsWith(`-r${w.runId}`));
+    const title = m.kind === "redo" ? `Watch: ${name} ${ep}, new version (publishes ${fmt(m.publishAt)})` : `Watch: ${name} test video ${ep} (${test?.id ?? "test"})`;
+    const body = m.kind === "redo"
+      ? `The redone video is ready:\n\n**${m.url}**\n\nIt replaces the old version and publishes at ${fmt(m.publishAt)}. If you do not like it, tell a session before then (after that it still counts for the next episodes).`
+      : `The test video you asked for is ready (test "${test?.id ?? m.tag}", never uploaded):\n\n**${m.url}**\n\nTell a session what you think; nothing goes live from a test without your OK.`;
+    watchMails.push({ title, body });
+    info(`video to watch: ${title}`);
+  }
+});
+
 // ---------- report ----------
 const alerts = findings.filter((f) => f.level === "alert");
 const lines = [`# Doctor ${fmt(now)}`, "", alerts.length ? `**${alerts.length} problem(s)**` : "**All checks fine.**", ""];
@@ -215,6 +241,19 @@ if (fresh.length) {
   await gh("POST", `/issues/${open[0].number}/comments`, { body: `All checks fine again at ${fmt(now)}. Closing.` });
   await gh("PATCH", `/issues/${open[0].number}`, { state: "closed" });
 }
+for (const w of watchMails) {
+  try {
+    await gh("POST", "/issues", { title: w.title, labels: ["watch"], body: w.body });
+    appendFileSync(path.join(repo, "shared", "PROJECT_LOG.md"), `- **DOCTOR (${today} ${fmt(now).slice(6)}):** mailed the owner "${w.title}".\n`);
+  } catch (e) {
+    console.log(`watch mail failed: ${e.message}`);
+  }
+}
+try {
+  for (const i of (await gh("GET", "/issues?state=open&labels=watch&per_page=20")) ?? [])
+    if (!i.pull_request && now.getTime() - Date.parse(i.created_at) > 3 * 86400000) await gh("PATCH", `/issues/${i.number}`, { state: "closed" });
+} catch { /* next hour */ }
+
 // ---------- auto-fix: start Claude on the problems it can repair (owner 7 Dec 2026, ci/AUTOFIX_RULES.md) ----------
 state.autofix ??= {};
 const pick = autofixPick(alerts, state.autofix, now);

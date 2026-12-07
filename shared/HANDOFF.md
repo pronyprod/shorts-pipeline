@@ -5,9 +5,11 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-07 ~13:25 WIB (Mon)
+Last update: 2026-12-07 ~13:35 WIB (Mon)
 
 ## NOW
+- 2026-12-07 13:35 WIB: watch emails built (owner "Yes, email me"): "Watch: ..." issues with the MP4 link for a redo or a
+  requested test video. First ones expected today: Bogor redo (~16:30), Country Flux cast test (evening).
 - 2026-12-07 13:25 WIB: read the planning chat's PLANNING.md update (owner's laptop hours: weekdays 08:00-16:00, closed
   16:00-18:00/19:00 and 23:00-08:00). Consequence noted: the Bogor redo (~16:00-16:30) and the cast test (evening) are
   ready while the laptop is closed; the owner watches them by the release link on the phone.
@@ -38,6 +40,7 @@ Last update: 2026-12-07 ~13:25 WIB (Mon)
 - 7 Dec 09:00 WIB: Country Flux test cf-cast-take-sameness (P-1206-c) starts from the test queue.
 
 ## OWNER DECISIONS (newest first)
+- 2026-12-07 ~13:30 WIB: "Yes, email me": GitHub emails the owner a watch link whenever a video for them is ready.
 - 2026-12-07 ~02:30 WIB: "jangan sampe ada eror, dan eror itu baru diperbaiki kalo saya ngeprompt" -> auto-fix
   workflow (see NOW).
 - 2026-12-07 ~01:10 WIB: "selalu jadi kesalahan ... kesalahan itu selalu baru keliatan tiap kali GW yang nge prompt ...

@@ -1077,3 +1077,9 @@ WAITING FOR QUOTA: Fakta Unik Ep030 cloud run: Gemini quota or per-run request c
   always written; the workflow now logs Claude's last messages). Drill 2 (run 47686834057) passed: in the cloud it read
   ci/AUTOFIX_RULES.md, ran tools/check.sh (20 tests pass) and the doctor (all fine), wrote ci-out/autofix.json
   (no-change-needed) and changed nothing. The auto-fix chain works end to end.
+- **Watch emails (owner, 7 Dec 2026 ~13:30 WIB: "Yes, email me"):** the hourly doctor opens a GitHub issue "Watch: ..."
+  (label watch; GitHub emails the owner) with the MP4 link when a redo's new video is released (with its publish time)
+  or a test the owner asked for (test queue) is ready; normal daily videos and the weekly self-test are not mailed. The
+  health job records the run id of each test-queue start (ci/stock/watch-runs.json). Rule ci/rules.mjs watchItems,
+  tested. The first doctor run only starts tracking (no mails); watch issues close after 3 days. Undo: revert this
+  commit.

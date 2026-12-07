@@ -130,3 +130,19 @@ test("7 Dec 2026: auto-fix starts only outside 17:30-23:30 WIB, twice per proble
   assert.deepEqual(autofixPick(alerts, attempts, now).map((a) => a.key), ["run:1"]);
   assert.deepEqual(autofixPick(alerts, attempts, T("2026-12-07T08:00:00Z")).map((a) => a.key), ["run:1", "run:2"]);
 });
+
+test("7 Dec 2026: watch mails - a redo's new MP4 and a requested test, never daily episodes or the weekly self-test", async () => {
+  const { watchItems } = await import("../rules.mjs");
+  const rel = (tag, at, pre = false, body = "") => ({ tag_name: tag, prerelease: pre, body, assets: [{ name: "x.mp4", updated_at: at, browser_download_url: `u/${tag}` }, { name: "x-reels.mp4", updated_at: at }] });
+  const seen = { "fakta-Ep030": "2026-12-06T09:15:48Z" };
+  const r = watchItems([
+    rel("fakta-Ep030", "2026-12-07T09:20:00Z", false, "Queued for 2026-12-07T19:30:00+07:00. Redo: x"),
+    rel("countryballs-Ep034", "2026-12-07T13:00:00Z"),
+    rel("test-countryballs-Ep035-r111", "2026-12-07T12:00:00Z", true),
+    rel("test-countryballs-Ep032-r999", "2026-12-07T12:00:00Z", true),
+  ], seen, [111]);
+  assert.deepEqual(r.mail.map((m) => [m.tag, m.kind]), [["fakta-Ep030", "redo"], ["test-countryballs-Ep035-r111", "test"]]);
+  assert.equal(r.mail[0].publishAt, "2026-12-07T19:30:00+07:00");
+  assert.equal(r.seen["countryballs-Ep034"], "2026-12-07T13:00:00Z");
+  assert.deepEqual(watchItems([rel("fakta-Ep030", "2026-12-07T09:20:00Z")], r.seen, [111]).mail, []); // mailed once only
+});

@@ -347,6 +347,19 @@ if (cmd === "check") {
   await gh("POST", "/actions/workflows/episode.yml/dispatches", { ref: "main", inputs: { channel: t.channel, test: true, brief: t.brief } });
   queue[0] = { ...t, startedAt: now.toISOString(), starts: (t.starts ?? 0) + 1 };
   save();
+  // (owner 7 Dec 2026, "Yes, email me") remember the run, so the doctor mails the owner the test video's link
+  try {
+    await new Promise((r) => setTimeout(r, 8000));
+    const run = ((await gh("GET", "/actions/workflows/episode.yml/runs?event=workflow_dispatch&per_page=5")).workflow_runs ?? []).find((r) => Date.parse(r.created_at) >= now.getTime() - 60000);
+    if (run) {
+      const wf = path.join(repo, "ci", "stock", "watch-runs.json");
+      const list = readArr(wf).filter((w) => now.getTime() - Date.parse(w.at) < 14 * 86400000);
+      list.push({ runId: run.id, id: t.id, channel: t.channel, at: now.toISOString() });
+      writeFileSync(wf, `${JSON.stringify(list, null, 2)}\n`);
+    }
+  } catch (e) {
+    say(`test queue: run id not recorded (${e.message})`);
+  }
   log(`TEST STARTED (${today} ${new Date(now.getTime() + WIB).toISOString().slice(11, 16)} WIB)`, `test "${t.id}" (${NAME[t.channel] ?? t.channel}) started from the test queue (ci/stock/test-queue.json), start ${queue[0].starts} of 3; it leaves the queue when its test release exists.`);
   say(`test queue: started "${t.id}" (${NAME[t.channel] ?? t.channel}), start ${queue[0].starts}; ${queue.length} in the queue`);
   summary();

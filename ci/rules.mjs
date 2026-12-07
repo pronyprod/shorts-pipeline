@@ -79,6 +79,28 @@ export const autofixWindowOpen = (now = new Date()) => { const h = wibHour(now);
 export const autofixable = (key) => !/^(redo-late|var|exp-risk):/.test(key);
 export const autofixPick = (alerts, attempts = {}, now = new Date()) =>
   alerts.filter((a) => autofixable(a.key) && (attempts[a.key]?.n ?? 0) < 2 && (!attempts[a.key] || now.getTime() - Date.parse(attempts[a.key].at) >= 6 * 3600000));
+// ---------- videos for the owner to watch (owner 7 Dec 2026: "Yes, email me") ----------
+// releases: GitHub releases ({ tag_name, prerelease, body, assets: [{ name, updated_at, browser_download_url }] });
+// seen: { tag: updated_at of its main MP4 } from earlier checks; watchRuns: run ids of test-queue tests (tests the
+// owner asked for; the weekly self-test's videos are not mailed). Returns { mail: [...], seen } where a mail item is
+// { tag, kind: "redo" | "test", url, publishAt }. A live release seen for the first time is a normal daily episode (no
+// mail); the same tag with a NEW MP4 is a redo.
+export const watchItems = (releases, seen = {}, watchRuns = []) => {
+  const next = { ...seen };
+  const mail = [];
+  for (const r of releases) {
+    const mp4 = (r.assets ?? []).find((a) => /\.mp4$/i.test(a.name) && !/reels/i.test(a.name));
+    if (!mp4) continue;
+    const before = seen[r.tag_name];
+    next[r.tag_name] = mp4.updated_at;
+    const publishAt = (String(r.body ?? "").match(/Queued for (\S+?)\.?(\s|$)/) ?? [])[1] ?? "";
+    if (r.prerelease) {
+      const run = (r.tag_name.match(/-r(\d+)$/) ?? [])[1];
+      if (!before && run && watchRuns.map(String).includes(run)) mail.push({ tag: r.tag_name, kind: "test", url: mp4.browser_download_url, publishAt: "" });
+    } else if (before && before !== mp4.updated_at) mail.push({ tag: r.tag_name, kind: "redo", url: mp4.browser_download_url, publishAt });
+  }
+  return { mail, seen: next };
+};
 // Typical length of an episode run, start to release (minutes), with margin; used by the deadline checks.
 export const RUN_MINUTES = { countryballs: 60, fakta: 75, whatif: 90 };
 // Can an unfinished episode still be delivered before its publish time? The earliest start is now, or the Gemini reset
