@@ -1101,3 +1101,6 @@ WAITING FOR QUOTA: Fakta Unik Ep030 cloud run: Gemini quota or per-run request c
 - **CATCH-UP (2026-12-08 00:49 WIB):** FaktaMantra had nothing queued for 2026-12-08 (latest 2026-12-07, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
 - **Fakta Unik Ep031 cloud delivery (2026-12-08):** queued for 2026-12-08T18:00:00+07:00; Queue Fakta row 36, Uploads row 95; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep031/Fakta_Ep031.mp4
 - **TEST STARTED (2026-12-08 01:04 WIB):** test "cf-cast-take-sameness" (Country Flux) started from the test queue (ci/stock/test-queue.json), start 1 of 3; it leaves the queue when its test release exists.
+- **TEST DONE (2026-12-08):** test "cf-cast-take-sameness" made test-countryballs-Ep033-r47886230958: https://github.com/pronyprod/shorts-pipeline/releases/tag/test-countryballs-Ep033-r47886230958
+- **DOCTOR (2026-12-08 02:46 WIB):** mailed the owner "Watch: Country Flux test video Ep033 (cf-cast-take-sameness)".
+- **DOCTOR (2026-12-08 02:46 WIB):** mailed the owner "Watch: Country Flux test video Ep032 (cf-cast-take-sameness)".
