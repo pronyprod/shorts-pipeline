@@ -1,4 +1,6 @@
 {
-  "at": "2026-12-06T19:34:32.887Z",
-  "problems": []
+  "at": "2026-12-07T08:09:25.382Z",
+  "problems": [
+    "FaktaMantra redo Ep030 cannot be ready before its slot 12-07 19:30 WIB (earliest start 12-08 15:10 WIB after the Gemini reset, ready about 12-08 16:55 WIB): the OLD version of Ep030 publishes at 12-07 19:30 WIB, the redo gets the next free slot. Owner action: none, unless you would rather skip the old version (tell a session)."
+  ]
 }

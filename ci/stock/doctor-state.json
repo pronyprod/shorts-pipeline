@@ -1,7 +1,9 @@
 {
   "met": {},
   "done": {},
-  "reported": {},
+  "reported": {
+    "redo-late:fakta:Ep030:2026-12-07T19:30:00+07:00": "2026-12-07"
+  },
   "autofix": {},
   "watchSeen": {
     "fakta-Ep030": "2026-12-06T09:15:48Z",

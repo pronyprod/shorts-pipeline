@@ -1083,3 +1083,5 @@ WAITING FOR QUOTA: Fakta Unik Ep030 cloud run: Gemini quota or per-run request c
   health job records the run id of each test-queue start (ci/stock/watch-runs.json). Rule ci/rules.mjs watchItems,
   tested. The first doctor run only starts tracking (no mails); watch issues close after 3 days. Undo: revert this
   commit.
+- **CATCH-UP (2026-12-07 15:09 WIB):** FaktaMantra redo Ep030 waited for the quota and must replace the video queued for 2026-12-07T19:30:00+07:00 and no episode run was going: its episode run was started by ci/health.mjs.
+- **DOCTOR ALERT (2026-12-07 15:09 WIB):** FaktaMantra redo Ep030 cannot be ready before its slot 12-07 19:30 WIB (earliest start 12-08 15:10 WIB after the Gemini reset, ready about 12-08 16:55 WIB): the OLD version of Ep030 publishes at 12-07 19:30 WIB, the redo gets the next free slot. Owner action: none, unless you would rather skip the old version (tell a session).
