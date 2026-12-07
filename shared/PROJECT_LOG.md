@@ -558,6 +558,10 @@ AUTO-REWORD: Countryballs Ep020 punch2: "Italy: zucchini's mom." -> "Italy: moth
   File: countryballs-video/renders/Ep030.mp4, 20.2 s, -14.0 LUFS (ffmpeg -13.90, true peak -1.18 dBTP); whisper 7/7 (punch2 needed 1 retry, "sun" heard as "son" is a known homophone), no silence over 1 s, 0 decode errors, ready for 2026-12-07T17:30:00+07:00.
   Nothing uncertain.
 
+- **TEST RUN (cloud): Countryballs Ep032** (P-1206-c brief): RU→NL, DK→SE, JP→KR, CU→PR (bank #86, #84, #85, #87), music Ukulele Beach; cast beat: referee "Sweden. Eight out of ten." after round 2; take "Sweden pulled off the cleanest swap."
+- countryballs-video/renders/Ep032.mp4, 24.17 s, -13.9 LUFS (-1.12 dBTP); voices 7/7 match; ready for 2026-12-09T17:30+07:00. Sameness guard final output: "sameness Ep032: compared with 10 episodes (Ep031 ... Ep022) / sameness ok: no detail too similar" (first run, nothing rewritten). Bank not marked (test).
+- Nothing uncertain; the cast caption pill ends near the 80% line (template layout), judged fine on the final stills.
+
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
 - Formats #2 and #3: pending the ID scan.
@@ -1100,3 +1104,4 @@ WAITING FOR QUOTA: Fakta Unik Ep030 cloud run: Gemini quota or per-run request c
 - **DOCTOR (2026-12-07 23:51 WIB):** auto-fix run started for: run:47825698379.
 - **CATCH-UP (2026-12-08 00:49 WIB):** FaktaMantra had nothing queued for 2026-12-08 (latest 2026-12-07, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
 - **Fakta Unik Ep031 cloud delivery (2026-12-08):** queued for 2026-12-08T18:00:00+07:00; Queue Fakta row 36, Uploads row 95; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep031/Fakta_Ep031.mp4
+- **Countryballs Ep032 cloud delivery (TEST, not for upload) (2026-12-08):** queued for 2026-12-09T17:30:00+07:00; Queue Test row 18, Uploads Test row 18; video https://github.com/pronyprod/shorts-pipeline/releases/download/test-countryballs-Ep032-r47886230958/Ep032.mp4
