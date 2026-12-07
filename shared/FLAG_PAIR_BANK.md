@@ -50,7 +50,7 @@ Created 2026-10-29. Every pair below was checked visually against the flag-icons
 | 28 | AR Argentina | GT Guatemala | Horizontal → vertical, sun → wreath and bird emblem | "I traded the sun for a bird." | confused | smug |
 | 29 | AR Argentina | HN Honduras | Sun → five stars, brighter blue | "I traded the sun for stars." | disappointed | defiant |
 | 30 | HU Hungary | BG Bulgaria | Red-white-green → white-green-red (shuffled) | "I shuffled my stripes." | confused | innocent |
-| 31 | CM Cameroon | SN Senegal | Stripes reordered, yellow star → green star | "My star turned green." | squint | proud |
+| 31 | CM Cameroon | SN Senegal | Stripes reordered, yellow star → green star | "My star turned green." | squint | proud **(DONE: Ep032)** |
 | 32 | TD Chad | AD Andorra | Same tricolour + shield | "I got a shield too." (use only if #17 isn't used) | proud | smug |
 | 33 | GB United Kingdom | AU Australia | Union Jack kept in the corner, rest of the flag now blue with stars (added by weekly review 2026-11-22; verify visually) | "I moved south and got stars." | proud | smug |
 | 34 | DK Denmark | NO Norway | White cross on red + a blue cross inside it (added by weekly review 2026-11-22; verify visually) | "I added a blue stripe." | squint | proud |
@@ -184,7 +184,7 @@ Order Ep028-Ep045 (rewritten by weekly review 2026-12-06 for Ep032-Ep045; Twins 
 - Ep029: Twins **(DONE: Ep029)**
 - Ep030: Classic Flag Family (timely round) **(DONE: Ep030)**
 - Ep031: Classic Flag Family **(DONE: Ep031)**
-- Ep032: Classic Flag Family
+- Ep032: Classic Flag Family **(DONE: Ep032)**
 - Ep033: Twins
 - Ep034: Classic Flag Family
 - Ep035: Classic Flag Family (timely round)
@@ -288,10 +288,10 @@ Flags checked against `public/flags/4x3/` SVGs and stills. Auto-added, not yet r
 Colours checked in `public/flags/4x3/` SVG fills; check stills before use. Auto-added, not yet reviewed by owner.
 | # | Parents | Child | What changed | Punchline | Parents | Child | Tag |
 |---|---|---|---|---|---|---|---|
-| 74 | FR France | LU Luxembourg | Vertical blue-white-red lies down as red-white-light blue | "I lay down and got lighter." | confused | smug | ready |
-| 75 | IR Iran | TJ Tajikistan | Green-white-red flips to red-white-green, plus a gold crown | "I flipped and got a crown." | squint | proud | ready |
+| 74 | FR France | LU Luxembourg | Vertical blue-white-red lies down as red-white-light blue | "I lay down and got lighter." | confused | smug | ready **(DONE: Ep032)** |
+| 75 | IR Iran | TJ Tajikistan | Green-white-red flips to red-white-green, plus a gold crown | "I flipped and got a crown." | squint | proud | ready **(DONE: Ep032)** |
 | 76 | RU Russia | LU Luxembourg | White-blue-red becomes red-white-light blue | "I moved my red up." | disappointed | innocent | ready |
-| 77 | LV Latvia | PE Peru | Horizontal maroon-white-maroon stands up as red-white-red, plus emblem | "I stood up and got a crest." | shocked | defiant | ready |
+| 77 | LV Latvia | PE Peru | Horizontal maroon-white-maroon stands up as red-white-red, plus emblem | "I stood up and got a crest." | shocked | defiant | ready **(DONE: Ep032)** |
 | 78 | EE Estonia | SL Sierra Leone | idea: blue/black/white vs green/white/blue, weak match | n/a | n/a | n/a | needs verification |
 | 79 | Grandparents variant | n/a | Idea only | n/a | n/a | n/a | needs template (idea only) |
 | 80 | "My cousin" variant | n/a | Idea only | n/a | n/a | n/a | needs template (idea only) |

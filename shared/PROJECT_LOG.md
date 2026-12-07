@@ -558,6 +558,10 @@ AUTO-REWORD: Countryballs Ep020 punch2: "Italy: zucchini's mom." -> "Italy: moth
   File: countryballs-video/renders/Ep030.mp4, 20.2 s, -14.0 LUFS (ffmpeg -13.90, true peak -1.18 dBTP); whisper 7/7 (punch2 needed 1 retry, "sun" heard as "son" is a known homophone), no silence over 1 s, 0 decode errors, ready for 2026-12-07T17:30:00+07:00.
   Nothing uncertain.
 
+- **Countryballs Ep032 (cloud, 2026-12-08, classic):** IR→TJ, FR→LU, CM→SN, LV→PE (bank #75, #74, #31, #77; #76 RU→LU skipped, second Luxembourg child), music Ukulele Beach; no timely slot, no series (not enabled). Ready for 2026-12-09T17:30:00+07:00.
+  File: countryballs-video/renders/Ep032.mp4, 20.1 s, -14.1 LUFS (ffmpeg -13.94, true peak -1.29 dBTP); whisper 7/7 (punchlines 100%); no silence over 1 s; owner rules G1-G7, C1-C6 checked on final-MP4 frames.
+  Uncertain: bank #77 said "plus emblem" but the flag-icons Peru SVG has none, so the punchline is "I stood up and got redder."; Tajikistan was a child once before (Ep013 reverse quiz, HU→TJ).
+
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
 - Formats #2 and #3: pending the ID scan.
@@ -1106,3 +1110,4 @@ WAITING FOR QUOTA: Fakta Unik Ep030 cloud run: Gemini quota or per-run request c
 - **DOCTOR (2026-12-08 02:46 WIB):** mailed the owner "Watch: Country Flux test video Ep032 (cf-cast-take-sameness)".
 - **CATCH-UP (2026-12-08 06:15 WIB):** Country Flux had nothing queued for 2026-12-09 (latest 2026-12-08, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
 - **DOCTOR (2026-12-08 06:15 WIB):** auto-fix run started for: run:47825698379.
+- **Countryballs Ep032 cloud delivery (2026-12-08):** queued for 2026-12-09T17:30:00+07:00; Queue Countryballs row 35, Uploads row 96; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep032/Ep032.mp4
