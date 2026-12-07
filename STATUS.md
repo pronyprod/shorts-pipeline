@@ -1,6 +1,6 @@
 # Pipeline status
 
-Last change seen 2026-12-07 17:05 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
+Last change seen 2026-12-07 19:01 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
 
 ## Channels
 - **Country Flux**: tomorrow covered; queued up to 2026-12-08, held 0, 1 day(s) of stock, 0 emergency episode(s)
@@ -23,4 +23,4 @@ Last change seen 2026-12-07 17:05 WIB (written by the hourly health job; nothing
 - nothing
 
 ## Doctor (hourly self-check)
-- AT RISK: "FaktaMantra Ep030 Bogor redo (scene format) replaces the queued video before its 19:30 WIB slot" is due 12-07 19:00 WIB and not met yet. Owner action: none: if it is missed, the old version publishes at 19:30 and the redo gets the next slot.
+- MISSED: "FaktaMantra Ep030 Bogor redo (scene format) replaces the queued video before its 19:30 WIB slot" was due 12-07 19:00 WIB. Owner action: none: if it is missed, the old version publishes at 19:30 and the redo gets the next slot.

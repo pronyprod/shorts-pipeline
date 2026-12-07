@@ -1,6 +1,6 @@
 {
-  "at": "2026-12-07T10:05:17.727Z",
+  "at": "2026-12-07T12:01:47.194Z",
   "problems": [
-    "AT RISK: \"FaktaMantra Ep030 Bogor redo (scene format) replaces the queued video before its 19:30 WIB slot\" is due 12-07 19:00 WIB and not met yet. Owner action: none: if it is missed, the old version publishes at 19:30 and the redo gets the next slot."
+    "MISSED: \"FaktaMantra Ep030 Bogor redo (scene format) replaces the queued video before its 19:30 WIB slot\" was due 12-07 19:00 WIB. Owner action: none: if it is missed, the old version publishes at 19:30 and the redo gets the next slot."
   ]
 }
