@@ -312,3 +312,13 @@ Colours checked in `public/flags/4x3/` SVG fills and stills. Auto-added, not yet
 | 90 | MG Madagascar | BG Bulgaria | Red, green and white arranged differently (verify) | n/a | needs verification |
 | 92 | Grandparents variant | n/a | Idea only | n/a | needs template (idea only) |
 | 93 | "My cousin" variant | n/a | Idea only | n/a | needs template (idea only) |
+
+## Ep035 classic, timely (2026-12-09)
+Flags checked against `public/flags/4x3/` SVGs and stills. Auto-added, not yet reviewed by owner. All **(DONE: Ep035)**.
+| # | Parents | Child | What changed | Punchline | Tag |
+|---|---|---|---|---|---|
+| 94 | CZ Czechia | PH Philippines | Blue triangle on red-white becomes white triangle with a sun on blue-red **(DONE: Ep035)** | "I flipped and got a sun." | ready |
+| 95 | PL Poland | MT Malta (timely: Republic Day 13 Dec) | White over red stands up as white-red halves plus George Cross **(DONE: Ep035)** | "I stood up and got a medal." | ready |
+| 96 | PK Pakistan | DZ Algeria | Green with white crescent becomes green-white halves with a red crescent **(DONE: Ep035)** | "My moon turned red." | ready |
+| 97 | England | GE Georgia | One red cross becomes a big cross plus four small ones **(DONE: Ep035)** | "I added four tiny crosses." | ready |
+

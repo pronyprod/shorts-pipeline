@@ -570,6 +570,10 @@ AUTO-REWORD: Countryballs Ep020 punch2: "Italy: zucchini's mom." -> "Italy: moth
   Uncertain: nothing uncertain (childEyes "up" for South Korea and Tuvalu so the emblem and stars show). Bank now has few unused ready pairs left (#86 RU→NL only): top up next run.
   AUTO-REWORD: Countryballs Ep034 punch2: "I swapped my colours." -> "I swapped my colors." (whisper heard "I swapped my colors."; passed)
 
+- **Countryballs Ep035 (cloud, 2026-12-09, classic, timely slot):** CZ→PH, PL→MT, PK→DZ, England→GE (new pairs, auto-added to the bank as #94-#97), music "Rainy Day Games" by The Green Orbs; timely round PL→MT (Malta Republic Day, 13 Dec 2026); cast beat (Referee) + take; no series (not enabled); ready for 2026-12-12T17:30:00+07:00
+  File: countryballs-video/renders/Ep035.mp4, 24.4 s, -14.0 LUFS (ffmpeg -14.01, true peak -1.22 dBTP); whisper 7/7; no silence over 1 s; owner rules G1-G7, C1-C6 checked on final-MP4; sameness guard ok
+  Uncertain: nothing uncertain. Bank has no unused ready pairs left: top up next run.
+
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
 - Formats #2 and #3: pending the ID scan.
@@ -2536,3 +2540,4 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 10.
 - **DOCTOR (2026-12-09 00:03 WIB):** auto-fix run started for: run:48072697041, run:48020225240, run:48020177970, run:47965908678, run:47953999832.
 - **Countryballs Ep033 queued from held stock (2026-12-09):** queued for 2026-12-10T17:30:00+07:00; Queue Countryballs row 36, Uploads row 98; nothing was queued for tomorrow; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep033/Ep033.mp4
 - **Countryballs Ep034 queued from held stock (2026-12-09):** queued for 2026-12-11T07:30:00+07:00; Queue Countryballs row 37, Uploads row 99; busiest 24 h window from 12-08 06:21 WIB would hold 4 uploads (limit 4; 3 in the last 24 h, 2 nightly episode(s) that must still come); video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep034/Ep034.mp4
+- **Countryballs Ep035 held as stock (2026-12-09):** made, checked and released, not queued yet (busiest 24 h window from 12-09 00:03 WIB would hold 5 uploads (limit 4; 3 in the last 24 h, 2 nightly episode(s) that must still come)); the queue-later job queues it when the gap and the upload window allow; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep035/Ep035.mp4
