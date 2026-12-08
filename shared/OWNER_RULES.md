@@ -15,6 +15,13 @@ one is possible. Never delete a line; a rule the owner lifts gets "(lifted DATE)
 - G6. Never other people's footage, art, characters, jokes or catchphrases; only our own pictures.
 - G7. The video is not "generic or repetitive" (YouTube policy, P-1206-c): no detail copied from the last episodes
   (Country Flux: `node ci/sameness.mjs countryballs EpNNN`).
+- G8. Voice policy (owner 8 Dec 2026, P-1208-c: "bodo amat, pake suara yang ada, asal masih bagus"): everything that
+  needs a voice (daily, stock, compilations, tests) uses the best-fitting voice first (FaktaMantra: voice A, 3.1), and
+  when its quota is short the next GOOD voice with quota (voice B, 3.8, idle while PomProds is paused) without asking.
+  One voice per video. "Good" = passes the existing checks (whisper words, pace, ring-out, loudness). Never stop, wait
+  or go silent while another good voice has quota; wait only when all are out. Every video's voice is logged
+  (fakta-video/voice-models.json); the weekly review shows views per voice, information only
+  **[machine: rules.mjs faktaVoiceModel / faktaFallbackAllowed / compilationVoice]**.
 
 ## F: FaktaMantra
 - F1. No round icon badges at all (owner 6 Dec 2026: "simbol bulet ... gausah pake itu aja"; `<Icon>` draws nothing).
@@ -82,7 +89,7 @@ one is possible. Never delete a line; a rule the owner lifts gets "(lifted DATE)
 - C5. Length 15-25 s **[machine: verify.mjs]**; cast line max 6 words, take max 8 (only while the cast test runs).
 - C6. Since 3 Dec 2026 only classic Flag Family and Twins (WEEKLY_REVIEW section 0).
 
-## K: weekly compilations (owner, 8 Dec 2026 ~20:30, feedback on the first private tests; ci/compilation.mjs)
+## K: weekly compilations (owner, 8 Dec 2026 ~20:30 and ~22:00, feedback on the private tests; ci/compilation.mjs)
 - K1. Don't sell it as "ranked by views": a hype intro of max ~5 s ("Country Flux: this week's best!"), then straight
   into the first clip. A countdown to #1 is fine; no talk about views anywhere **[machine: compilationScriptProblems]**.
 - K2. Retention over length: ~5-6 min, never padded to 8-10 min **[machine: compilationPlan, over 6.5 min = problem]**.
@@ -97,7 +104,15 @@ one is possible. Never delete a line; a rule the owner lifts gets "(lifted DATE)
   first). "Jawa pulau terpadat" and "Tugu Khatulistiwa di Pontianak" are not wow **[machine: wow.guessable, contrast
   before the wow and on screen, wow.keys checked against every episode of the channel]**.
 - K7. FaktaMantra: never silent text segments. No spare Gemini quota = no Fakta compilation that week (or only clips
-  with a short voiced intro/outro when quota allows) **[machine: compilationVoice "skip"]**.
+  with a short voiced intro/outro when quota allows) **[machine: compilationVoice "skip"]**. With G8: any good voice with
+  quota counts (voice B when voice A is short); skip only when every good voice is out.
+- K8. (owner verdict on v2, 8 Dec 2026 ~22:00) Title: never "this week"; a numbered series plus a hook from that week's
+  best story: "Flag Family #N: <hook>" (e.g. "Flag Family #1: Countries That Secretly Look Related"), FaktaMantra
+  "Kompilasi FaktaMantra #N: <hook>". N counts up with every published compilation (ci/compilation-series.json; private
+  tests do not count) **[machine: compilationTitleProblems, compilationRecord]**.
+- K9. (same verdict) Countdown transition: before each clip (#7, #6 ... #1) the screen blurs and a big number pops in
+  (~1 s, whoosh/pop SFX, music continues, no voice), then the clip. Order: number card, clip, short extra, next card
+  **[machine: the build fails without a 0.8-1.3 s card before every clip]**.
 
 ## P: PomProds (paused)
 - P1. Growth and scale must be visible (29 Oct 2026); things in the right size order (30 Nov 2026, water cube vs pyramid).

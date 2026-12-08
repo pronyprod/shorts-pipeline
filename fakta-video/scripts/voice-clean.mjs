@@ -229,6 +229,31 @@ export const trimLeftoverEdges = (s, sr, maxCut = 0.6) => {
   return { s: out, cut: (s.length - out.length) / sr };
 };
 
+// 8 Dec 2026 (first voiced FaktaMantra compilation, voice B = gemini-3.8): single-line re-takes came back as the line,
+// 0.2-0.3 s of silence, then a loud noise burst still loud where the audio stops (whisper: "*BANG*"); the join check
+// failed the voice. Such an end (a burst of at most maxBurst seconds, still loud in its last frame, after at least
+// minGap seconds of quiet) is cut inside the quiet, keeping up to TAIL_MAX of the word's decay. A real last word after a
+// pause rings out (its last frame is quiet), so it is never cut. Returns { s, cut }.
+export const cutTrailingBurst = (s, sr, maxBurst = 0.6, minGap = 0.15) => {
+  const f = frames(s, sr);
+  if (f.length < 30) return { s, cut: 0 };
+  const peak = Math.max(...f.map((x) => x.l));
+  const quiet = peak - 40;
+  if (f[f.length - 1].l < peak - 25) return { s, cut: 0 }; // rings out / silent end: nothing to do
+  let i = f.length - 1;
+  // back over the burst; digital silence (a dropout inside it, seen in every voice B re-take) belongs to the burst
+  while (i >= 0 && (f[i].l > quiet || f[i].l < -100)) i--;
+  if (i < 0 || (f.length - 1 - i) * FRAME > maxBurst) return { s, cut: 0 };
+  let j = i;
+  while (j >= 0 && f[j].l <= quiet) j--; // back over the quiet before it
+  const gap = (i - j) * FRAME;
+  if (j < 0 || gap < minGap) return { s, cut: 0 };
+  const keep = Math.min(TAIL_MAX, gap - FRAME);
+  const end = Math.round((j + 1 + Math.round(keep / FRAME)) * FRAME * sr);
+  const out = fades(s.slice(0, end), sr);
+  return { s: out, cut: (s.length - out.length) / sr };
+};
+
 // ---------- the automatic join check ----------
 export const RING_MIN = 0.12; // P-1208-a B1: a line must ring out at least this long after its last loud sound
 // Each clip: no click at either edge, no burst or breath left at the edges, a quiet floor like the

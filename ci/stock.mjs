@@ -231,7 +231,7 @@ if (cmd === "plan") {
     // covered = tomorrow already has a video (a parked episode may then get its repair attempt, ci/stop-retry.mjs)
     // P-1208-a A1/A3: may this Fakta episode's voice fall back to gemini-3.8 when 3.1 is short? (gemini-voice.mts decides)
     const fb = channel === "fakta" && make && faktaFallbackAllowed({ test: env.TEST === "true", whatifPaused: pausedChannels().includes("whatif"), ahead: aheadOf(queues, channel, D), round, level: level(channel) });
-    if (fb) lines.push("FaktaMantra voice: gemini-3.8 fallback allowed for this episode if 3.1 is short (P-1208-a)");
+    if (fb) lines.push("FaktaMantra voice: gemini-3.8 (voice B) takes over if 3.1 is short (P-1208-c voice policy)");
     if (env.GITHUB_OUTPUT) appendFileSync(env.GITHUB_OUTPUT, `make=${make}\nkind=${kind}\ncovered=${aheadOf(queues, channel, D) >= 1}\nvoice_fallback=${fb}\n`);
     summary(`**Round ${round} plan (${c.sheetName}): ${make ? "MAKE" : "SKIP"}, ${kind}.** ${reason}\n${lines.map((l) => `- ${l}`).join("\n")}`);
     process.exit(0);

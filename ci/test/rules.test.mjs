@@ -264,8 +264,8 @@ test("2026-12-08 P-1208-a A1: Fakta voice falls back to gemini-3.8 only when 3.1
   assert.equal(fb.fallback, true);
   // 3.1 short but fallback not allowed (not needed / test / PomProds active): main, the normal quota stop
   assert.equal(faktaVoiceModel({ left31: 2, left38: 10, fallback: false }).model, M);
-  // both short: main (normal quota stop)
-  assert.equal(faktaVoiceModel({ left31: 1, left38: 3, fallback: true }).model, M);
+  // both short: P-1208-c picks the one with the most left (was: main, a quota stop)
+  assert.equal(faktaVoiceModel({ left31: 1, left38: 3, fallback: true }).model, F);
   // never two models in one episode: a choice already made, or takes already made with 3.1, is kept
   assert.equal(faktaVoiceModel({ chosen: F, left31: 10, left38: 0, fallback: false }).model, F);
   assert.equal(faktaVoiceModel({ hasTake: true, left31: 0, left38: 10, fallback: true }).model, M);
@@ -273,15 +273,18 @@ test("2026-12-08 P-1208-a A1: Fakta voice falls back to gemini-3.8 only when 3.1
   assert.equal(faktaVoiceModel({ chosen: "gemini-2.5-pro-tts", left31: 10, left38: 10, fallback: true }).model, M);
 });
 
-test("2026-12-08 P-1208-a A1/A3: when the 3.8 fallback is allowed", async () => {
-  const { faktaFallbackAllowed } = await import("../rules.mjs");
+test("2026-12-08 P-1208-c (was P-1208-a A1/A3): the 3.8 fallback is allowed for every Fakta video while PomProds is paused", async () => {
+  const { faktaFallbackAllowed, faktaVoiceModel } = await import("../rules.mjs");
   const base = { test: false, whatifPaused: true, ahead: 0, round: 1, level: 0 };
   assert.equal(faktaFallbackAllowed(base), true); // live episode needed for tomorrow
-  assert.equal(faktaFallbackAllowed({ ...base, test: true }), false); // tests never
+  assert.equal(faktaFallbackAllowed({ ...base, test: true }), true); // tests too (owner: everything that needs a voice)
+  assert.equal(faktaFallbackAllowed({ ...base, ahead: 3, round: 1 }), true); // tomorrow covered: still never wait
+  assert.equal(faktaFallbackAllowed({ ...base, ahead: 3, round: 2, level: 3 }), true);
   assert.equal(faktaFallbackAllowed({ ...base, whatifPaused: false }), false); // 3.8 is PomProds' own when it runs
-  assert.equal(faktaFallbackAllowed({ ...base, ahead: 1 }), false); // tomorrow covered, round 1: main only
-  assert.equal(faktaFallbackAllowed({ ...base, ahead: 1, round: 2, level: 1 }), true); // A3 stock episode under 2 days
-  assert.equal(faktaFallbackAllowed({ ...base, ahead: 3, round: 2, level: 3 }), false); // 3 days reached (P-1208-b: was 2)
+  // both short: the voice with the most left, so a run waits only when every good voice is out
+  assert.equal(faktaVoiceModel({ left31: 1, left38: 3, fallback: true }).model, "gemini-3.8-flash-tts");
+  assert.equal(faktaVoiceModel({ left31: 3, left38: 3, fallback: true }).model, "gemini-3.1-flash-tts-preview");
+  assert.equal(faktaVoiceModel({ left31: 1, left38: 3, fallback: false }).model, "gemini-3.1-flash-tts-preview");
 });
 
 test("2026-12-08 P-1208-a A3: a second Fakta episode as stock until Fakta has 2 days", async () => {
@@ -465,7 +468,7 @@ test("2026-12-08 P-1208-b: until the gate, spare quota builds Fakta stock up to 
   assert.equal(faktaStockRound({ level: 2, used: { "gemini-3.1-flash-tts-preview": 4 }, whatifPaused: true }).make, true);
   assert.equal(faktaStockRound({ level: 3, used: {}, whatifPaused: true }).make, false);
   assert.equal(faktaFallbackAllowed({ test: false, whatifPaused: true, ahead: 2, round: 2, level: 2 }), true);
-  assert.equal(faktaFallbackAllowed({ test: false, whatifPaused: true, ahead: 2, round: 2, level: 3 }), false);
+  assert.equal(faktaFallbackAllowed({ test: false, whatifPaused: false, ahead: 2, round: 2, level: 3 }), false);
 });
 
 test("2026-12-08 P-1208-b: a long-form compilation is never matched to a Short's Uploads row (same publish day)", async () => {
@@ -481,4 +484,13 @@ test("2026-12-08 P-1208-b: a long-form compilation is never matched to a Short's
   assert.equal(findVideo([{ ...comp, title: row.title }], row).video, null);
   // videos without a known length still match as before
   assert.equal(findVideo([{ ...short, durationSec: undefined }], row).video?.id, "short1");
+});
+
+test("2026-12-08 expectation for a workflow not pushed yet: a 404 on its runs means 'not met yet', not a failed check", async () => {
+  const { runOkMet } = await import("../rules.mjs");
+  const after = "2026-12-12T03:00:00.000Z";
+  assert.equal(runOkMet({ runs: null, error: new Error("GitHub GET /actions/workflows/compilation.yml/runs?per_page=20: HTTP 404 Not Found"), after }), false);
+  assert.throws(() => runOkMet({ runs: null, error: new Error("GitHub GET /x: HTTP 500"), after }), /HTTP 500/);
+  assert.equal(runOkMet({ runs: [{ created_at: "2026-12-12T03:10:00Z", conclusion: "success" }], after }), true);
+  assert.equal(runOkMet({ runs: [{ created_at: "2026-12-11T03:10:00Z", conclusion: "success" }, { created_at: "2026-12-12T03:10:00Z", conclusion: "failure" }], after }), false);
 });

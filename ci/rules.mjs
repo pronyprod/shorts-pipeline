@@ -234,17 +234,20 @@ export const faktaVoiceModel = ({ chosen, hasTake = false, left31, left38, fallb
   if (left31 >= need) return { model: FAKTA_MAIN_MODEL, fallback: false, why: `3.1 has ${left31} requests left` };
   if (fallback && left38 >= need)
     return { model: FAKTA_FALLBACK_MODEL, fallback: true, why: `3.1 has only ${left31} left (needs ${need}); 3.8 has ${left38}` };
+  // P-1208-c: both short: the voice with the most left (wait only when every good voice is out)
+  if (fallback && left38 > left31) return { model: FAKTA_FALLBACK_MODEL, fallback: true, why: `both short (3.1: ${left31}, 3.8: ${left38}); 3.8 has more` };
   return { model: FAKTA_MAIN_MODEL, fallback: false, why: `3.1 has only ${left31} left; ${fallback ? `3.8 has only ${left38}` : "fallback not allowed for this episode"}` };
 };
-// the fallback is allowed for a live (never test) Fakta episode that is needed for tomorrow (ahead < 1), or for the
-// A3 stock episode (round 2 while Fakta is under FAKTA_SPARE_STOCK days), and only while PomProds (3.8's owner) is paused
+// P-1208-c voice policy (owner 8 Dec 2026, "bodo amat, pake suara yang ada, asal masih bagus"): EVERY Fakta video
+// (daily, stock, compilation, test) uses voice A first and switches to voice B (3.8) when A is short, without waiting
+// for the owner; only while PomProds (3.8's owner) is paused. One voice per video. (P-1208-a allowed it only for a live
+// episode needed tomorrow or the stock episode, never in tests.)
 export const FAKTA_STOCK_MIN = 2;
 // P-1208-b item 3 (owner 8 Dec 2026): until the 2/day gate (3 days of stock for 3 days in a row) all spare quota builds
 // Fakta stock, so the spare-quota stock round runs up to 3 days now (P-1208-a A3 stopped at 2). FAKTA_STOCK_MIN (2)
 // stays the bar for tests and for the compilation's Gemini voice.
 export const FAKTA_SPARE_STOCK = 3;
-export const faktaFallbackAllowed = ({ test, whatifPaused, ahead, round, level }) =>
-  !test && whatifPaused && (ahead < 1 || (round === 2 && level < FAKTA_SPARE_STOCK));
+export const faktaFallbackAllowed = ({ whatifPaused }) => whatifPaused === true;
 // P-1208-a A3: until Fakta has FAKTA_SPARE_STOCK days (queued + held), round 2 makes a second Fakta episode as STOCK
 // (never a second daily video) from spare quota: 3.1 left after the live episode (need + 2 spare), else idle 3.8.
 export const faktaStockRound = ({ level, used, whatifPaused, need = FAKTA_NEED, spare = 2, limit = 10 }) => {
@@ -430,6 +433,40 @@ export const faktaYearProblems = (say) => {
 const SHEET_NAMES = { countryballs: "Countryballs", fakta: "Fakta Unik", whatif: "PomProds" };
 export const COMPILATION_INTRO_SEC = 5;
 export const COMPILATION_EXTRA_SEC = [10, 15];
+// K9 (owner 8 Dec 2026, verdict on v2): before each clip a countdown card: the screen blurs, a big number pops in with a
+// whoosh/pop, the music runs on, no voice. About 1 s.
+export const COMPILATION_CARD_SEC = 1;
+// K8 (owner 8 Dec 2026): a numbered series with a hook, never "this week": "Flag Family #N: <hook>". N counts up per
+// published compilation (ci/compilation-series.json); private tests do not count.
+export const COMPILATION_SERIES = { countryballs: "Flag Family", fakta: "Kompilasi FaktaMantra" };
+const WEEK_TALK = /\b(this week|weekly|week's|minggu ini|mingguan|pekan ini)\b/i;
+export const compilationTitle = ({ channel, n, hook }) => `${COMPILATION_SERIES[channel]} #${n}: ${String(hook ?? "").trim()}`;
+export const compilationTitleProblems = ({ channel, n, hook }) => {
+  const out = [];
+  const h = String(hook ?? "").trim();
+  if (!COMPILATION_SERIES[channel]) out.push(`no compilation series for ${channel}`);
+  if (!Number.isInteger(n) || n < 1) out.push(`series number ${n} is not a whole number from 1`);
+  if (h.split(/\s+/).filter(Boolean).length < 3) out.push("the title needs a hook from the week's best story (3+ words)");
+  if (WEEK_TALK.test(h)) out.push(`the title hook says "${h.match(WEEK_TALK)[0]}": no "this week" in the title (owner K8)`);
+  if (VIEWS_TALK.test(h)) out.push("the title hook talks about views");
+  const t = compilationTitle({ channel, n, hook: h });
+  if (t.length > 100) out.push(`title is ${t.length} characters (YouTube allows 100)`);
+  return out;
+};
+// After a LIVE upload: the series counts up (the next one is #N+1) and every extra's wow fact is recorded as told, so a
+// later compilation never repeats it (shared/COMPILATION_FACTS.md, read by the script checks). Private tests are not
+// recorded. The same video recorded twice changes nothing.
+export const compilationRecord = ({ series = {}, channel, upload, plan, script }) => {
+  const list = series[channel]?.published ?? [];
+  if (list.some((p) => p.id === upload.id)) return { series, facts: [] };
+  const entry = { n: list.length + 1, id: upload.id, url: upload.url, title: upload.title, publishAt: upload.publishAt ?? null, from: plan.from, to: plan.to, voice: plan.voice };
+  const facts = Object.entries(script.extras ?? {}).map(([ep, e]) => {
+    const w = e.wow ?? {};
+    const said = e.sentences?.[w.line]?.say ?? "";
+    return `- ${channel} ${COMPILATION_SERIES[channel]} #${entry.n} (${upload.id}), after ${ep}: ${said} [keys: ${(w.keys ?? []).join("; ")}]`;
+  });
+  return { series: { ...series, [channel]: { published: [...list, entry] } }, facts };
+};
 export const COMPILATION_MAX_SEC = 390;
 export const compilationPlan = ({ rows = [], channel, from, to, clipSec = {}, introSec = COMPILATION_INTRO_SEC, outroSec = 8, extraSec = 13 }) => {
   const views = (r) => r.views48hExact ?? r.views48h;
@@ -438,19 +475,30 @@ export const compilationPlan = ({ rows = [], channel, from, to, clipSec = {}, in
     .sort((a, b) => views(a) - views(b));
   const clipTotal = week.reduce((a, r) => a + clipSec[r.episode], 0);
   const clips = week.map((r, i) => ({ rank: week.length - i, episode: r.episode, title: r.title, sec: clipSec[r.episode], extraSec }));
-  const newSec = introSec + outroSec + extraSec * clips.length;
+  // extras are optional (K3): the base (intro, a countdown card before each clip, the clips, outro) must fit, and the
+  // extras fill what is left up to COMPILATION_MAX_SEC (at most one per clip)
+  const baseSec = introSec + outroSec + COMPILATION_CARD_SEC * clips.length + clipTotal;
+  const extras = Math.max(0, Math.min(clips.length, Math.floor((COMPILATION_MAX_SEC - baseSec) / extraSec)));
+  const newSec = introSec + outroSec + COMPILATION_CARD_SEC * clips.length + extraSec * extras;
   const totalSec = newSec + clipTotal;
   const problems = [];
   if (clips.length < 3) problems.push(`only ${clips.length} Shorts with 48 h views in ${from}..${to} (need 3+)`);
-  if (totalSec > COMPILATION_MAX_SEC) problems.push(`${Math.round(totalSec)} s is over 6.5 min (owner: ~5-6 min, retention over length): drop extras or the weakest clips`);
-  return { channel, from, to, introSec, outroSec, clips, clipTotal, newSec, totalSec, problems };
+  if (baseSec > COMPILATION_MAX_SEC) problems.push(`${Math.round(baseSec)} s without extras is over 6.5 min (owner: ~5-6 min, retention over length): drop the weakest clips`);
+  return { channel, from, to, introSec, outroSec, clips, clipTotal, extras, newSec, totalSec, problems };
 };
 // Who voices the new parts. Country Flux: Kokoro (local, free). FaktaMantra (owner 8 Dec 2026): Gemini (1-2 requests)
 // only when Fakta has 2+ days of stock AND the daily episode's requests (FAKTA_NEED) stay free; otherwise NO
 // compilation that week ("skip": never silent text segments, owner v2). Daily episodes always come first.
-export const compilationVoice = ({ channel, stockDays = 0, geminiLeft = 0, requests = 2 }) => {
+// P-1208-c (owner 8 Dec 2026): any GOOD voice with quota, best fit first; one voice per video. FaktaMantra: voice A
+// (3.1) when Fakta has 2+ days of stock and the daily episode's FAKTA_NEED stays free; else voice B (3.8, idle while
+// PomProds is paused), keeping FAKTA_NEED free on 3.8 too when 3.1 cannot cover the daily episode. Skip only when every
+// good voice is out. Returns "kokoro", a Gemini model id, or "skip".
+export const COMPILATION_GEMINI_REQUESTS = 4; // one take + re-takes of wrong lines
+export const compilationVoice = ({ channel, stockDays = 0, left31 = 0, left38 = 0, whatifPaused = false, requests = COMPILATION_GEMINI_REQUESTS }) => {
   if (channel === "countryballs") return "kokoro";
-  if (channel === "fakta" && stockDays >= FAKTA_STOCK_MIN && geminiLeft - FAKTA_NEED >= requests) return "gemini";
+  if (channel !== "fakta") return "skip";
+  if (stockDays >= FAKTA_STOCK_MIN && left31 - FAKTA_NEED >= requests) return FAKTA_MAIN_MODEL;
+  if (whatifPaused && left38 - (left31 >= FAKTA_NEED ? 0 : FAKTA_NEED) >= requests) return FAKTA_FALLBACK_MODEL;
   return "skip";
 };
 // Music never stops (owner v2): `silences` from ffmpeg silencedetect over the finished video.
@@ -546,9 +594,10 @@ export const compilationExtraProblems = ({ extra, past = "" }) => {
 const VIEWS_TALK = /\b(views?|viewed|viewers?|ditonton|penonton|tayangan)\b/i;
 export const compilationScriptProblems = ({ channel, voice, script, past = "" }) => {
   const out = [];
-  if (channel === "fakta" && voice !== "gemini") out.push("FaktaMantra compilation without a voice: never silent text segments (skip this week)");
+  if (channel === "fakta" && !/^gemini-/.test(String(voice))) out.push("FaktaMantra compilation without a voice: never silent text segments (skip this week)");
+  out.push(...compilationTitleProblems({ channel, n: 1, hook: script.hook }).filter((p) => !/series number/.test(p)));
   if (sayWords(script.intro?.say) > 12) out.push(`intro is ${sayWords(script.intro?.say)} words; a hype intro of max ~5 s (12 words)`);
-  const texts = [script.title, script.description, script.thumbnail, script.intro?.say, script.outro?.say, ...Object.values(script.chapters ?? {}), ...Object.values(script.extras ?? {}).flatMap((e) => [e.title, ...(e.sentences ?? []).flatMap((s) => [s.say, ...(s.beats ?? []).map((b) => b.screen)])])];
+  const texts = [script.hook, script.description, script.thumbnail, script.intro?.say, script.outro?.say, ...Object.values(script.chapters ?? {}), ...Object.values(script.extras ?? {}).flatMap((e) => [e.title, ...(e.sentences ?? []).flatMap((s) => [s.say, ...(s.beats ?? []).map((b) => b.screen)])])];
   for (const t of texts) if (t && VIEWS_TALK.test(t)) out.push(`talks about views ("${String(t).slice(0, 60)}"): new viewers don't care`);
   for (const e of Object.values(script.extras ?? {})) out.push(...compilationExtraProblems({ extra: e, past }));
   return out;
@@ -564,4 +613,15 @@ export const faktaDoubleGate = ({ prev = {}, today, stockDays }) => {
   const row = prev.date === yesterday ? prev.streak ?? 0 : 0;
   const streak = stockDays >= FAKTA_SPARE_STOCK ? row + 1 : 0;
   return { streak, date: today, open: streak >= FAKTA_DOUBLE_DAYS, opened: streak === FAKTA_DOUBLE_DAYS };
+};
+
+// Expectation "run-ok": did the workflow have a successful run after `after`? A 404 on the workflow's runs means the
+// workflow file is not pushed yet (8 Dec 2026: an expectation recorded for compilation.yml before its push made the
+// doctor's whole expectations check fail): that is "not met yet", and the deadline check still alerts if it stays so.
+export const runOkMet = ({ runs, error, after }) => {
+  if (error) {
+    if (/HTTP 404\b/.test(String(error?.message ?? error))) return false;
+    throw error;
+  }
+  return (runs ?? []).some((r) => r.created_at >= after && r.conclusion === "success");
 };

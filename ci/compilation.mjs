@@ -6,14 +6,15 @@
 // Plain code does everything except writing the new words (script.json, see ci/COMPILATION.md).
 //   node ci/compilation.mjs plan  --channel countryballs|fakta --from YYYY-MM-DD --to YYYY-MM-DD [--stock-days N --gemini-left N]
 //        needs ci-out/review/episodes.json (node ci/review-data.mjs) and GH_TOKEN (downloads the clips from the releases)
+//   node ci/compilation.mjs check --channel C      only the script checks (title, words, flags, wow); nothing voiced
 //   node ci/compilation.mjs build --channel C      needs plan.json + script.json in ci-out/compilation/<channel>/
 // Output: ci-out/compilation/<channel>/{compilation.mp4, thumbnail.jpg, description.txt, title.txt, chapters.json}
 import { execFileSync, spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { COMPILATION_EXTRA_SEC, COMPILATION_MAX_SEC, compilationPlan, compilationScriptProblems, compilationVoice, musicGapProblems } from "./rules.mjs";
+import { COMPILATION_CARD_SEC, COMPILATION_EXTRA_SEC, COMPILATION_MAX_SEC, FAKTA_FALLBACK_MODEL, FAKTA_MAIN_MODEL, compilationPlan, compilationScriptProblems, compilationTitle, compilationTitleProblems, compilationVoice, musicGapProblems } from "./rules.mjs";
 
 const repo = path.resolve(import.meta.dirname, "..");
 const args = process.argv.slice(2);
@@ -24,8 +25,8 @@ const opt = (k, d) => {
 };
 const channel = opt("channel");
 const CH = {
-  countryballs: { project: "countryballs-video", lang: "en", font: 1, music: "countryballs-video", accent: "0xFFD23F", category: "24" },
-  fakta: { project: "fakta-video", lang: "id", font: 1, music: "fakta-video", accent: "0xFFB000", category: "27" },
+  countryballs: { project: "countryballs-video", lang: "en", name: "COUNTRY\nFLUX", turn: "Your turn", font: 1, music: "countryballs-video", accent: "0xFFD23F", category: "24" },
+  fakta: { project: "fakta-video", lang: "id", name: "FAKTA\nMANTRA", turn: "Giliranmu", font: 1, music: "fakta-video", accent: "0xFFB000", category: "27" },
 };
 if (!CH[channel]) throw new Error("--channel countryballs|fakta");
 const work = path.join(repo, "ci-out", "compilation", channel);
@@ -50,6 +51,29 @@ const fontFile = () => {
 };
 
 // ---------------------------------------------------------------- plan
+// ---------------------------------------------------------------- record (after a LIVE upload; the workflow runs it)
+// K8: the series counts up (ci/compilation-series.json) and the extras' wow facts are recorded as told
+// (shared/COMPILATION_FACTS.md, read by the script checks), so later compilations never repeat them
+if (cmd === "record") {
+  const { compilationRecord } = await import("./rules.mjs");
+  const SER = path.join(repo, "ci", "compilation-series.json");
+  const FACTS = path.join(repo, "shared", "COMPILATION_FACTS.md");
+  const r = compilationRecord({
+    series: existsSync(SER) ? JSON.parse(readFileSync(SER, "utf8")) : {},
+    channel,
+    upload: JSON.parse(readFileSync(path.join(work, "upload.json"), "utf8")),
+    plan: JSON.parse(readFileSync(path.join(work, "plan.json"), "utf8")),
+    script: JSON.parse(readFileSync(path.join(work, "script.json"), "utf8")),
+  });
+  writeFileSync(SER, `${JSON.stringify(r.series, null, 2)}\n`);
+  if (r.facts.length) {
+    const head = existsSync(FACTS) ? readFileSync(FACTS, "utf8") : "# Facts told in published compilations (ci/compilation.mjs record; never repeat them)\n\n";
+    writeFileSync(FACTS, `${head.trimEnd()}\n${r.facts.join("\n")}\n`);
+  }
+  console.log(`recorded ${channel}: ${r.series[channel].published.length} published, ${r.facts.length} facts`);
+  process.exit(0);
+}
+
 if (cmd === "plan") {
   const rows = JSON.parse(readFileSync(path.join(repo, "ci-out", "review", "episodes.json"), "utf8"));
   const from = opt("from");
@@ -76,9 +100,14 @@ if (cmd === "plan") {
     clipSec[r.episode] = Math.round(dur(file) * 100) / 100;
   }
   const plan = compilationPlan({ rows, channel, from, to, clipSec });
-  plan.voice = compilationVoice({ channel, stockDays: Number(opt("stock-days", 0)), geminiLeft: Number(opt("gemini-left", 0)) });
+  // P-1208-c: the best-fitting good voice with quota (counters in the .tts-quota.json files; PAUSED_CHANNELS from the
+  // repository variable in the cloud, or --whatif-paused true|false)
+  const { leftFor } = await import("./fakta-voice.mjs");
+  const v = { channel, stockDays: Number(opt("stock-days", 0)), left31: Number(opt("left31", leftFor(FAKTA_MAIN_MODEL))), left38: Number(opt("left38", leftFor(FAKTA_FALLBACK_MODEL))), whatifPaused: opt("whatif-paused", String(/\bwhatif\b/.test(process.env.PAUSED_CHANNELS ?? ""))) === "true" };
+  plan.voice = compilationVoice(v);
+  plan.voiceWhy = `stock ${v.stockDays} day(s), 3.1 left ${v.left31}, 3.8 left ${v.left38}, PomProds ${v.whatifPaused ? "paused" : "active"}`;
   writeFileSync(path.join(work, "plan.json"), JSON.stringify(plan, null, 2) + "\n");
-  console.log(`plan ${channel} ${from}..${to}: ${plan.clips.length} clips (${Math.round(plan.clipTotal)} s), extras ${plan.clips[0]?.extraSec ?? 0} s each, total ${Math.round(plan.totalSec)} s, voice ${plan.voice}`);
+  console.log(`plan ${channel} ${from}..${to}: ${plan.clips.length} clips (${Math.round(plan.clipTotal)} s), room for ${plan.extras} extras of ${plan.clips[0]?.extraSec ?? 0} s, total ${Math.round(plan.totalSec)} s, voice ${plan.voice}`);
   for (const c of plan.clips) console.log(`  #${c.rank} ${c.episode} ${c.sec} s: ${c.title}`);
   for (const p of plan.problems) console.log(`PROBLEM: ${p}`);
   process.exit(plan.problems.length ? 1 : 0);
@@ -89,7 +118,7 @@ if (cmd === "plan") {
 // after a clip an optional 10-15 s VOICED extra rendered with the scene library (fakta-video CompilationExtra: map
 // zooms, flag reveals, timelines, numbers; a new visual every 2-3 s; every named flag big on screen); music that never
 // stops (one track running on across intro, extras and outro, ducked under the voice); no talk about views.
-if (cmd !== "build") throw new Error("plan | build");
+if (cmd !== "build" && cmd !== "check") throw new Error("plan | check | build | record");
 const plan = JSON.parse(readFileSync(path.join(work, "plan.json"), "utf8"));
 const script = JSON.parse(readFileSync(path.join(work, "script.json"), "utf8"));
 const font = fontFile();
@@ -102,7 +131,20 @@ if (plan.voice === "skip") {
   console.log(`${channel}: no voiced compilation this week (no spare Gemini quota, owner rule K7): nothing built`);
   process.exit(0);
 }
-if (plan.voice !== "kokoro") throw new Error(`voice "${plan.voice}" for compilations is not built yet (only Kokoro, Country Flux)`);
+// P-1208-c: Kokoro (Country Flux) or a Gemini model (FaktaMantra: voice A, else voice B), one voice per video
+const gemini = /^gemini-/.test(String(plan.voice));
+if (!gemini && plan.voice !== "kokoro") throw new Error(`voice "${plan.voice}" for compilations is not built (Kokoro or a Gemini model)`);
+
+// --- K8: a numbered series with a hook ("Flag Family #N: <hook>"), never "this week"; N = published ones + 1
+const SERIES = path.join(repo, "ci", "compilation-series.json");
+const series = existsSync(SERIES) ? JSON.parse(readFileSync(SERIES, "utf8")) : {};
+const seriesN = (series[channel]?.published?.length ?? 0) + 1;
+const titleProblems = compilationTitleProblems({ channel, n: seriesN, hook: script.hook });
+if (titleProblems.length) {
+  for (const p of titleProblems) console.log(`PROBLEM: ${p}`);
+  process.exit(1);
+}
+const title = compilationTitle({ channel, n: seriesN, hook: script.hook });
 
 // --- the script checks first (K1, K3, K4, K6): against every earlier episode of the channel
 const PAST = {
@@ -111,7 +153,9 @@ const PAST = {
 }[channel];
 const past = [
   ...PAST.flatMap((d) => (existsSync(path.join(repo, d)) ? readdirSync(path.join(repo, d)).filter((f) => /\.(ts|tsx|md|txt)$/.test(f)).map((f) => readFileSync(path.join(repo, d, f), "utf8")) : [])),
-  ...["shared/COMPILATION_FACTS.md", channel === "fakta" ? "shared/FAKTA_BANK.md" : ""].filter((f) => f && existsSync(path.join(repo, f))).map((f) => readFileSync(path.join(repo, f), "utf8")),
+  ...["shared/COMPILATION_FACTS.md", channel === "fakta" ? "shared/FAKTA_BANK.md" : ""].filter((f) => f && existsSync(path.join(repo, f))).map((f) => readFileSync(path.join(repo, f), "utf8")
+    // FAKTA_BANK holds ideas too: only rows already made into an episode ("DONE") count as told
+    .split("\n").filter((l) => !f.endsWith("FAKTA_BANK.md") || /DONE/.test(l)).join("\n")),
 ].join("\n");
 const scriptProblems = compilationScriptProblems({ channel, voice: plan.voice, script, past });
 if (scriptProblems.length) {
@@ -119,13 +163,61 @@ if (scriptProblems.length) {
   process.exit(1);
 }
 const extras = script.extras ?? {};
+// `check`: only the script checks above (title, words, flags, wow), nothing voiced or rendered (the cloud writer runs it)
+if (cmd === "check") {
+  console.log(`script checks pass: ${title} (voice ${plan.voice})`);
+  process.exit(0);
+}
 
-// --- voice: Kokoro, one call per sentence (it drops text past ~500 phonemes), each line its own file
+// --- Gemini (FaktaMantra): ONE take of every new line with the channel narrator (fakta-video gemini-voice: whisper
+// checks every word and number, re-takes only wrong lines), then make-voice (pace, ring-out, join check, loudness).
+// The compilation's own id (compYYMMDD, the week's last day) keeps its takes; a changed script starts fresh.
+let gTiming;
+let gJoined;
+if (gemini) {
+  const compId = `comp${plan.to.replace(/-/g, "").slice(2)}`;
+  const fdir = path.join(repo, "fakta-video");
+  const vwork = path.join(fdir, "data", "tts", compId);
+  mkdirSync(vwork, { recursive: true });
+  const parts = [["intro", [script.intro]], ...plan.clips.filter((c) => extras[c.episode]).map((c) => [c.episode, extras[c.episode].sentences]), ["outro", [script.outro]]];
+  const segments = [];
+  const styles = {};
+  for (const [p, lines] of parts)
+    for (const [i, l] of lines.entries()) {
+      const id = `${p}_${i}`;
+      segments.push({ id, say: l.say, pause: i === lines.length - 1 ? 0.8 : 0.45 });
+      styles[id] = l.style ?? (p === "intro" ? "excited, warm, like opening a fun show" : p === "outro" ? "friendly and curious, inviting an answer" : i === lines.length - 1 ? "amazed, punch on the surprising part" : "curious storyteller, warm");
+    }
+  const sj = `${JSON.stringify({ segments, styles }, null, 2)}\n`;
+  const sf = path.join(vwork, "script.json");
+  if (existsSync(sf) && readFileSync(sf, "utf8") !== sj) for (const d of ["raw", "lines", "model.json", "report.json"]) rmSync(path.join(vwork, d), { recursive: true, force: true });
+  writeFileSync(sf, sj);
+  if (!existsSync(path.join(vwork, "model.json"))) {
+    const why = `compilation voice (P-1208-c): ${plan.voiceWhy ?? plan.voice}`;
+    writeFileSync(path.join(vwork, "model.json"), `${JSON.stringify({ model: plan.voice, why }, null, 2)}\n`);
+    const { recordFaktaVoice } = await import("./fakta-voice.mjs");
+    recordFaktaVoice(compId, { model: plan.voice, fallback: plan.voice === FAKTA_FALLBACK_MODEL, why });
+  }
+  const g = spawnSync(process.execPath, ["scripts/gemini-voice.mts", `--ep=${compId}`, `--max-requests=${opt("max-requests", "4")}`], { cwd: fdir, stdio: "inherit" });
+  if (g.status !== 0) throw new Error(`gemini-voice failed (exit ${g.status}): no compilation without a good voice (K7)`);
+  const outDir = path.join(work, "gvoice");
+  const mv = spawnSync(process.execPath, ["scripts/make-voice.mts", `--ep=${compId}`, "--own", "--tts", `--from=data/tts/${compId}/lines`, `--out-dir=${outDir}`, "--max-voice=150"], { cwd: fdir, stdio: "inherit" });
+  if (mv.status !== 0) throw new Error(`make-voice failed (exit ${mv.status}): the voice did not pass the pace / join checks`);
+  gTiming = JSON.parse(readFileSync(path.join(outDir, `${compId}-timing.json`), "utf8"));
+  gJoined = path.join(outDir, `${compId}.wav`);
+}
+
+// --- voice: Kokoro, one call per sentence (it drops text past ~500 phonemes), each line its own file; with Gemini the
+// line is cut from the checked take
 const req = createRequire(path.join(repo, cfg.project, "package.json"));
 let tts;
 const say = async (id, text) => {
   const f = path.join(work, "voice", `${id}.wav`);
-  if (!existsSync(f)) {
+  if (gemini) {
+    const tl = gTiming.find((x) => x.id === id);
+    if (!tl) throw new Error(`no Gemini line ${id}`);
+    run("ffmpeg", ["-y", "-v", "error", "-ss", tl.start.toFixed(3), "-to", tl.end.toFixed(3), "-i", gJoined, "-ar", "48000", "-ac", "1", f]);
+  } else if (!existsSync(f)) {
     tts ??= await (await import(pathToFileURL(req.resolve("kokoro-js")).href)).KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX", { dtype: "q8", device: "cpu" });
     await (await tts.generate(text, { voice: script.voice ?? "af_bella", speed: 1 })).save(f);
   }
@@ -151,7 +243,7 @@ const voiceTrack = async (id, lines) => {
 };
 
 // --- music: ONE track running on across every new part (never restarts, never stops: K5), ducked under the voice
-const musicDirs = [path.join(repo, cfg.project, "public", "music", "norm"), path.join(repo, "..", "remotion-studio", cfg.project, "public", "music", "norm")];
+const musicDirs = [path.join(repo, cfg.project, "public", "music", "norm"), path.join(repo, "..", "remotion-studio", cfg.project, "public", "music", "norm"), path.join(repo, cfg.project, "public", "music")];
 const musicDir = musicDirs.find((d) => existsSync(d));
 const track = musicDir && (script.music ? path.join(musicDir, script.music) : path.join(musicDir, readdirSync(musicDir).filter((f) => /\.(mp3|wav|m4a)$/.test(f))[0]));
 if (!track || !existsSync(track)) throw new Error("no music track for the new parts");
@@ -199,12 +291,12 @@ mkdirSync(path.join(rpub, "maps"), { recursive: true });
 const flagDir = path.join(repo, "countryballs-video", "public", "flags", "4x3");
 for (const f of readdirSync(flagDir)) if (!existsSync(path.join(rpub, "flags", f))) copyFileSync(path.join(flagDir, f), path.join(rpub, "flags", f));
 if (!existsSync(path.join(rpub, "maps", "bluemarble.jpg"))) copyFileSync(path.join(repo, "fakta-video", "public", "maps", "bluemarble.jpg"), path.join(rpub, "maps", "bluemarble.jpg"));
-const regionName = new Intl.DisplayNames(["en"], { type: "region" });
+const regionName = new Intl.DisplayNames([cfg.lang], { type: "region" });
 const remotion = (id, props) => {
   const out = path.join(work, "parts", `${id}_v.mp4`);
   const pf = path.join(work, "parts", `${id}_props.json`);
   writeFileSync(pf, JSON.stringify(props));
-  run(process.execPath, [path.join(repo, "fakta-video", "node_modules", "@remotion", "cli", "remotion-cli.js"), "render", "src/index.ts", "CompilationExtra", out, `--props=${pf}`, `--public-dir=${rpub}`, "--muted", "--log=error"], path.join(repo, "fakta-video"));
+  run(process.execPath, [path.join(repo, "fakta-video", "node_modules", "@remotion", "cli", "remotion-cli.js"), "render", "src/index.ts", "CompilationExtra", out, `--props=${pf}`, `--public-dir=${rpub}`, "--muted", "--log=error", ...(process.platform === "linux" ? ["--gl=swangle"] : [])], path.join(repo, "fakta-video"));
   return out;
 };
 // lines + their beats -> timed beats (each line's beats share its voice time; the last beat runs to the end)
@@ -239,7 +331,7 @@ const introPart = async () => {
   const ins = plan.clips.flatMap((c) => ["-ss", (c.sec * 0.45).toFixed(2), "-t", (each + 0.1).toFixed(3), "-i", `clips/${c.episode}.mp4`]);
   const cat = plan.clips.map((_, i) => `[${i}:v]scale=1080:1920,setsar=1,fps=${FPS},trim=0:${each.toFixed(3)},setpts=PTS-STARTPTS[c${i}]`).join(";");
   const out = "parts/intro.mp4";
-  run("ffmpeg", ["-y", "-v", "error", ...ins, ...musicFor(sec), "-i", path.relative(work, voice.file), "-filter_complex", `${cat};${plan.clips.map((_, i) => `[c${i}]`).join("")}concat=n=${n}:v=1:a=0,${frame16x9("intro", "COUNTRY\nFLUX", 110, script.intro.screen, 100)}[v];${duck(n, n + 1, sec)}`, "-map", "[v]", "-map", "[a]", "-t", sec.toFixed(3), ...enc, out]);
+  run("ffmpeg", ["-y", "-v", "error", ...ins, ...musicFor(sec), "-i", path.relative(work, voice.file), "-filter_complex", `${cat};${plan.clips.map((_, i) => `[c${i}]`).join("")}concat=n=${n}:v=1:a=0,${frame16x9("intro", cfg.name, 110, script.intro.screen, 100)}[v];${duck(n, n + 1, sec)}`, "-map", "[v]", "-map", "[a]", "-t", sec.toFixed(3), ...enc, out]);
   return { file: out, sec: dur(path.join(work, out)) };
 };
 
@@ -253,7 +345,7 @@ const outroPart = async () => {
     { look: "flags", flags: flags.slice(half), from: voice.sec / 2, to: voice.sec + 0.6, screen: script.outro.screen },
   ];
   const sec = voice.sec + 0.6;
-  const v = remotion("outro", { seconds: sec, beats, title: script.outro.screen, left: "Your turn" });
+  const v = remotion("outro", { seconds: sec, beats, title: script.outro.screen, left: cfg.turn });
   const out = "parts/outro.mp4";
   run("ffmpeg", ["-y", "-v", "error", "-i", path.relative(work, v), ...musicFor(sec), "-i", path.relative(work, voice.file), "-filter_complex", `[0:v]fps=${FPS},format=yuv420p[v];${duck(1, 2, sec)}`, "-map", "[v]", "-map", "[a]", "-t", sec.toFixed(3), ...enc, out]);
   return { file: out, sec: dur(path.join(work, out)) };
@@ -263,6 +355,34 @@ const outroPart = async () => {
 const clipPart = (c, title) => {
   const out = `parts/clip_${c.episode}.mp4`;
   run("ffmpeg", ["-y", "-v", "error", "-i", `clips/${c.episode}.mp4`, "-filter_complex", `[0:v]${frame16x9(`clip_${c.episode}`, `#${c.rank}`, 190, title)}[v]`, "-map", "[v]", "-map", "0:a", ...enc, out]);
+  return { file: out, sec: dur(path.join(work, out)) };
+};
+
+// --- K9 countdown card (~1 s, no voice): the clip's first frame blurred, a big "#N" pops in (overshoot, then settles)
+// with a whoosh and a pop (the channel's own generated SFX), the music runs on under it
+const SFX = path.join(repo, "fakta-video", "public", "sfx");
+const POP = "if(lt(t\\,0.16)\\,0.35+0.85*t/0.16\\,if(lt(t\\,0.3)\\,1.2-0.2*(t-0.16)/0.14\\,1))";
+const cardPart = (c) => {
+  const sec = COMPILATION_CARD_SEC;
+  const id = `card_${c.episode}`;
+  const out = `parts/${id}.mp4`;
+  run("ffmpeg", ["-y", "-v", "error", "-ss", "0.05", "-i", `clips/${c.episode}.mp4`, "-frames:v", "1", `parts/${id}_bg.png`]);
+  writeFileSync(path.join(work, `parts/${id}.txt`), `#${c.rank}`);
+  run("ffmpeg", [
+    "-y", "-v", "error",
+    "-loop", "1", "-framerate", String(FPS), "-t", String(sec), "-i", `parts/${id}_bg.png`,
+    "-f", "lavfi", "-t", String(sec), "-i", `color=c=black@0.0:s=1100x620:r=${FPS},format=rgba`,
+    ...musicFor(sec),
+    "-i", path.relative(work, path.join(SFX, "whoosh.wav")),
+    "-i", path.relative(work, path.join(SFX, "pop.wav")),
+    "-filter_complex",
+    `[0:v]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},boxblur=40:3,eq=brightness=-0.28:saturation=1.15,setsar=1[bg];` +
+      `[1:v]drawtext=fontfile=${font}:textfile=parts/${id}.txt:expansion=none:fontsize=430:fontcolor=${cfg.accent}:borderw=18:bordercolor=black:x=(w-text_w)/2:y=(h-text_h)/2,scale=w='trunc(iw*${POP}/2)*2':h='trunc(ih*${POP}/2)*2':eval=frame[num];` +
+      `[bg][num]overlay=x=(W-w)/2:y=(H-h)/2:eval=frame,fps=${FPS},format=yuv420p[v];` +
+      `[2:a]aresample=48000,aformat=channel_layouts=stereo,volume=-10dB[mu];[3:a]aresample=48000,aformat=channel_layouts=stereo,volume=-4dB[wh];[4:a]aresample=48000,aformat=channel_layouts=stereo,adelay=150|150,volume=-2dB[po];` +
+      `[mu][wh][po]amix=inputs=3:duration=first:normalize=0,atrim=0:${sec}[a]`,
+    "-map", "[v]", "-map", "[a]", "-t", String(sec), ...enc, out,
+  ]);
   return { file: out, sec: dur(path.join(work, out)) };
 };
 
@@ -276,10 +396,15 @@ const add = (p, title) => {
 };
 add(await introPart(), script.chapters?.intro ?? "This week's best");
 const extraLen = {};
+const cardLen = [];
 for (const c of plan.clips) {
   const ex = extras[c.episode];
   const name = ex?.title ?? c.title;
-  add(clipPart(c, name), `#${c.rank} ${name}`.slice(0, 90));
+  // K9 order: number card, clip, (short extra), next number card ...; the chapter starts at the card
+  const card = cardPart(c);
+  cardLen.push(card.sec);
+  add(card, `#${c.rank} ${name}`.slice(0, 90));
+  add(clipPart(c, name), null);
   if (ex) {
     const p = await extraPart(c.episode, ex, ex.title);
     extraLen[c.episode] = p.sec;
@@ -311,7 +436,7 @@ run("ffmpeg", ["-y", "-v", "error", "-i", "parts/thumb_bg.png", "-filter_complex
 // --- description with chapters (YouTube: first at 0:00, 3+ chapters, each 10 s+), title
 const ts = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 writeFileSync(path.join(work, "chapters.json"), JSON.stringify(chapters, null, 1));
-writeFileSync(path.join(work, "title.txt"), script.title);
+writeFileSync(path.join(work, "title.txt"), title);
 writeFileSync(path.join(work, "description.txt"), [script.description, "", chapters.map((c) => `${ts(c.at)} ${c.title}`).join("\n"), "", ...(script.footer ?? [])].join("\n").trim() + "\n");
 
 // --- checks on the finished video: music never stops (K5), extras 10-15 s (K3), length (K2)
@@ -322,6 +447,7 @@ const total = dur(path.join(work, "compilation.mp4"));
 const problems = musicGapProblems(starts.map((s, i) => ({ start: s, end: ends[i] ?? total })));
 for (const [ep, s] of Object.entries(extraLen)) if (s < COMPILATION_EXTRA_SEC[0] - 0.5 || s > COMPILATION_EXTRA_SEC[1] + 0.5) problems.push(`extra after ${ep} is ${s.toFixed(1)} s (10-15 s)`);
 if (total > COMPILATION_MAX_SEC) problems.push(`${total.toFixed(0)} s is over 6.5 min`);
+if (cardLen.length !== plan.clips.length || cardLen.some((s) => s < 0.8 || s > 1.3)) problems.push(`countdown cards ${cardLen.map((s) => s.toFixed(2)).join("/")} s: one ~1 s card before every clip (K9)`);
 console.log(`compilation ${channel}: ${ts(total)} (${total.toFixed(1)} s), ${chapters.length} chapters, extras ${Object.values(extraLen).map((s) => s.toFixed(1)).join("/")} s; ${path.join(work, "compilation.mp4")}`);
 for (const p of problems) console.log(`PROBLEM: ${p}`);
 process.exit(problems.length ? 1 : 0);

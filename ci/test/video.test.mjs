@@ -160,3 +160,41 @@ test("2026-12-08 Ep032 fix: a clip cut mid-pause, ending about 30 dB under its l
   const res = vc.checkLines([a, a], sr);
   assert.ok(res.every((r) => !r.problems.some((p) => /cut off/.test(p))), JSON.stringify(res.map((r) => r.problems)));
 });
+
+// 8 Dec 2026, the first voiced FaktaMantra compilation test (voice B, gemini-3.8): every single-line re-take came back
+// as the line, ~0.2-0.3 s of silence, then a loud noise burst (whisper heard "*BANG*") still loud where the audio
+// stops. The join check then failed the whole voice ("last word cut off ... click"). Such a burst is cut at the silence
+// before it, keeping the word's decay; a real last word after a pause, which rings out, is left alone.
+test("2026-12-08 compilation voice B: a loud burst after the last word of a re-take is cut, a real last word is kept", async () => {
+  const vc = await import("../../fakta-video/scripts/voice-clean.mjs");
+  const sr = 24000;
+  const make = (parts) => {
+    const len = parts.reduce((a, p) => a + p.sec, 0);
+    const s = new Float32Array(Math.round(len * sr));
+    let t0 = 0;
+    for (const p of parts) {
+      for (let i = Math.round(t0 * sr); i < Math.round((t0 + p.sec) * sr); i++) {
+        const t = i / sr - t0;
+        const env = p.kind === "word" ? (t < p.sec - 0.3 ? 1 : Math.exp(-(t - (p.sec - 0.3)) / 0.05)) : p.kind === "burst" ? 1 : 0;
+        // a pause is a low noise floor (about -70 dB, like the real takes); "silence" is digital silence
+        s[i] = p.kind === "burst" ? 0.5 * (Math.random() * 2 - 1) : p.kind === "gap" ? 0.0005 * (Math.random() * 2 - 1) : 0.14 * env * Math.sin(2 * Math.PI * 180 * t);
+      }
+      t0 += p.sec;
+    }
+    return s;
+  };
+  // the line (with its decay), 0.25 s of silence, a 0.25 s burst that is still loud at the very end
+  const bad = make([{ kind: "word", sec: 1.2 }, { kind: "gap", sec: 0.25 }, { kind: "burst", sec: 0.25 }]);
+  const r = vc.cutTrailingBurst(bad, sr);
+  assert.ok(r.cut >= 0.25 && r.cut <= 0.45, `cut ${r.cut.toFixed(2)} s`);
+  assert.ok(r.s.length / sr >= 1.2 && r.s.length / sr <= 1.45, "the word and its decay stay");
+  // the real files: the burst has a 30 ms digital-silence dropout inside it (-6 -6 -6 -7 -120 -120 -120 -6 ... -3)
+  const drop = make([{ kind: "word", sec: 1.2 }, { kind: "gap", sec: 0.25 }, { kind: "burst", sec: 0.04 }, { kind: "silence", sec: 0.03 }, { kind: "burst", sec: 0.09 }]);
+  const rd = vc.cutTrailingBurst(drop, sr);
+  assert.ok(rd.cut >= 0.16 && rd.cut <= 0.4, `dropout burst cut ${rd.cut.toFixed(2)} s`);
+  // a real last word after a pause rings out: nothing is cut
+  const good = make([{ kind: "word", sec: 1.2 }, { kind: "gap", sec: 0.25 }, { kind: "word", sec: 0.6 }]);
+  assert.equal(vc.cutTrailingBurst(good, sr).cut, 0);
+  // no pause before the loud end (one word cut off in the middle): not this case, left for the join check
+  assert.equal(vc.cutTrailingBurst(make([{ kind: "word", sec: 1.2 }, { kind: "burst", sec: 0.3 }]), sr).cut, 0);
+});

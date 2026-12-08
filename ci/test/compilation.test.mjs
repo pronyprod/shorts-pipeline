@@ -5,7 +5,7 @@
 // FaktaMantra compilation without a voice.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { compilationExtraProblems, compilationPlan, compilationScriptProblems, compilationVoice, flagNamesIn, musicGapProblems } from "../rules.mjs";
+import { COMPILATION_CARD_SEC, compilationExtraProblems, compilationPlan, compilationScriptProblems, compilationTitle, compilationTitleProblems, compilationVoice, flagNamesIn, musicGapProblems } from "../rules.mjs";
 
 const rows = [
   { channel: "Countryballs", episode: "Ep023", posted: "2026-11-30", views48h: 2353, views48hExact: 2326, title: "a" },
@@ -27,16 +27,16 @@ test("2026-12-08 owner compilation v2: retention over length: intro max 5 s, ext
   assert.ok(p.introSec <= 5);
   assert.ok(p.clips.every((c) => c.extraSec >= 10 && c.extraSec <= 15));
   assert.ok(!p.problems.some((x) => /under/.test(x)), "no minimum length any more (owner: drop the 8-10 min target)");
-  const long = compilationPlan({ rows, channel: "countryballs", from: "2026-11-30", to: "2026-12-06", clipSec: { Ep023: 140, Ep024: 140, Ep026: 140 } });
+  const long = compilationPlan({ rows, channel: "countryballs", from: "2026-11-30", to: "2026-12-06", clipSec: { Ep023: 130, Ep024: 130, Ep026: 130 } });
   assert.match(long.problems.join(" "), /over 6\.5 min/);
 });
 
 test("2026-12-08 owner compilation v2: FaktaMantra never gets silent text segments; no spare Gemini quota = no compilation that week", () => {
   assert.equal(compilationVoice({ channel: "countryballs" }), "kokoro");
-  assert.equal(compilationVoice({ channel: "fakta", stockDays: 1, geminiLeft: 10 }), "skip");
-  assert.equal(compilationVoice({ channel: "fakta", stockDays: 2, geminiLeft: 5 }), "skip"); // 4 kept for the daily episode
-  assert.equal(compilationVoice({ channel: "fakta", stockDays: 2, geminiLeft: 6 }), "gemini");
-  assert.equal(compilationVoice({ channel: "whatif", stockDays: 9, geminiLeft: 10 }), "skip");
+  // every good voice out (3.8 is PomProds' own while it runs): skip, never silent
+  assert.equal(compilationVoice({ channel: "fakta", stockDays: 1, left31: 10, left38: 10, whatifPaused: false }), "skip");
+  assert.equal(compilationVoice({ channel: "fakta", stockDays: 2, left31: 7, left38: 3, whatifPaused: true }), "skip"); // 4 kept for the daily episode
+  assert.equal(compilationVoice({ channel: "whatif", stockDays: 9, left31: 10, left38: 10 }), "skip");
   assert.match(compilationScriptProblems({ channel: "fakta", voice: "text", script: { intro: { say: "" }, outro: {}, extras: {} } }).join(" "), /silent/);
 });
 
@@ -87,7 +87,7 @@ test("2026-12-08 owner compilation v2: extras that are long, still, flagless, gu
 
 test("2026-12-08 owner compilation v2: no talk about views, and a hype intro of max ~5 s", () => {
   const script = {
-    title: "Country Flux: this week's best",
+    hook: "Countries That Secretly Look Related",
     description: "Ranked by your views!",
     intro: { say: "Country Flux, this week's best!" },
     outro: { say: "Which one got you? Tell us below." },
@@ -114,4 +114,52 @@ test("2026-12-08 compilation v2 build: years are read as 3 words, so a year-heav
     ],
   };
   assert.match(compilationExtraProblems({ extra: ep027 }).join(" "), /about 1[6-9]\.\d s of voice/);
+});
+
+test("2026-12-08 P-1208-c voice policy: a FaktaMantra compilation uses voice A, else any good voice with quota (3.8), never waits", () => {
+  const A = "gemini-3.1-flash-tts-preview", B = "gemini-3.8-flash-tts";
+  assert.equal(compilationVoice({ channel: "fakta", stockDays: 2, left31: 10, left38: 10, whatifPaused: true }), A); // best fit first
+  // 8 Dec evening: 3.1 has 2 left, 3.8 is idle: voice B, and 4 stay free on 3.8 for tomorrow's episode
+  assert.equal(compilationVoice({ channel: "fakta", stockDays: 1, left31: 2, left38: 10, whatifPaused: true }), B);
+  assert.equal(compilationVoice({ channel: "fakta", stockDays: 1, left31: 2, left38: 7, whatifPaused: true }), "skip");
+  // under 2 days of stock, 3.1 stays for the daily episodes even when it has room: 3.8 takes the compilation
+  assert.equal(compilationVoice({ channel: "fakta", stockDays: 1, left31: 10, left38: 4, whatifPaused: true }), B);
+  assert.match(compilationScriptProblems({ channel: "fakta", voice: B, script: { hook: "Fakta yang bikin kaget", intro: { say: "" }, outro: {}, extras: {} } }).join(" ") || "ok", /^ok$/);
+});
+
+test("2026-12-08 owner K8: the title is a numbered series with a hook, never 'this week'", () => {
+  assert.equal(compilationTitle({ channel: "countryballs", n: 1, hook: "Countries That Secretly Look Related" }), "Flag Family #1: Countries That Secretly Look Related");
+  assert.equal(compilationTitle({ channel: "fakta", n: 3, hook: "Danau di bawah laut" }), "Kompilasi FaktaMantra #3: Danau di bawah laut");
+  assert.deepEqual(compilationTitleProblems({ channel: "countryballs", n: 2, hook: "Countries That Secretly Look Related" }), []);
+  assert.match(compilationTitleProblems({ channel: "countryballs", n: 2, hook: "This Week's Best Flag Families" }).join(" "), /this week/i);
+  assert.match(compilationTitleProblems({ channel: "fakta", n: 2, hook: "Fakta minggu ini" }).join(" "), /minggu ini/);
+  assert.match(compilationTitleProblems({ channel: "countryballs", n: 0, hook: "Countries That Secretly Look Related" }).join(" "), /series number/);
+  assert.match(compilationTitleProblems({ channel: "countryballs", n: 1, hook: "" }).join(" "), /hook/);
+  assert.match(compilationScriptProblems({ channel: "countryballs", voice: "kokoro", script: { hook: "This week's best", intro: { say: "Go!" }, outro: {}, extras: {} } }).join(" "), /this week/i);
+});
+
+test("2026-12-08 owner K9 + K3: a ~1 s countdown card before every clip; extras optional, only as many as fit ~6 min", () => {
+  assert.ok(COMPILATION_CARD_SEC >= 0.8 && COMPILATION_CARD_SEC <= 1.3);
+  const fk = ["Ep023", "Ep024", "Ep025", "Ep026", "Ep027", "Ep028", "Ep029"];
+  const r = fk.map((e, i) => ({ channel: "Fakta Unik", episode: e, posted: `2026-12-0${i + 1}`, views48h: 100 + i, title: e }));
+  const p = compilationPlan({ rows: r, channel: "fakta", from: "2026-12-01", to: "2026-12-07", clipSec: Object.fromEntries(fk.map((e) => [e, 42])) });
+  assert.deepEqual(p.problems, []); // 7 clips of 42 s fit, without extras
+  assert.equal(p.extras, 5); // 5 + 7 + 294 + 8 = 314 s; (390 - 314) / 13 = 5 extras
+  assert.ok(p.totalSec <= 390);
+});
+
+test("2026-12-08 owner K8: a live upload counts the series up once and records its wow facts; tests are not recorded", async () => {
+  const { compilationRecord } = await import("../rules.mjs");
+  const plan = { from: "2026-12-03", to: "2026-12-09", voice: "kokoro" };
+  const script = { extras: { Ep026: { sentences: [{ say: "a" }, { say: "Mexico City sits on a lake." }], wow: { line: 1, keys: ["Tenochtitlan"] } } } };
+  const upload = { id: "abc", url: "u", title: "Flag Family #1: x", publishAt: "2026-12-12T18:00:00+07:00" };
+  const r1 = compilationRecord({ series: {}, channel: "countryballs", upload, plan, script });
+  assert.equal(r1.series.countryballs.published.length, 1);
+  assert.equal(r1.series.countryballs.published[0].n, 1);
+  assert.match(r1.facts[0], /Flag Family #1 \(abc\), after Ep026: Mexico City sits on a lake\. \[keys: Tenochtitlan\]/);
+  const again = compilationRecord({ series: r1.series, channel: "countryballs", upload, plan, script });
+  assert.equal(again.series.countryballs.published.length, 1); // the same video twice: no change
+  assert.deepEqual(again.facts, []);
+  const r2 = compilationRecord({ series: r1.series, channel: "countryballs", upload: { ...upload, id: "def" }, plan, script });
+  assert.equal(r2.series.countryballs.published[1].n, 2); // next week: #2
 });

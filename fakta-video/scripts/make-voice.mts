@@ -23,7 +23,7 @@ import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { loadEpisode } from "./episode.mts";
 import { VOICE_LUFS } from "../src/music.ts";
-import { checkLines, cleanLine, fades, frames, readMonoWav, trimLeftoverEdges, TTS_TRIM as VC_TTS_TRIM, writeMonoWav } from "./voice-clean.mjs";
+import { checkLines, cleanLine, cutTrailingBurst, fades, frames, readMonoWav, trimLeftoverEdges, TTS_TRIM as VC_TTS_TRIM, writeMonoWav } from "./voice-clean.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const arg = (name: string) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split("=")[1];
@@ -46,7 +46,7 @@ const MAX_TEMPO = 1.05;
 // (2.75, not 3.0: the cleaning below can trim a line's edges a little, which makes it faster again)
 const PACE_MAX = 2.75, MIN_LINE_TEMPO = 0.85;
 const lineTempo: number[] = [];
-const MAX_VOICE = 58; // seconds of voice, so the video stays within 40-60 s
+const MAX_VOICE = Number(arg("max-voice") ?? 58); // seconds of voice, so the video stays within 40-60 s (a compilation passes its own)
 
 const duration = (file: string) =>
   Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file]).toString().trim());
@@ -108,7 +108,11 @@ SEGMENTS.forEach((seg, i) => {
   if (own && tts) {
     execFileSync("ffmpeg", ["-y", "-v", "error", "-i", path.join(dir, `_trim_${seg.id}.wav`), "-af", `atempo=${lineTempo[i] ?? tempo}`, "-ar", "48000", "-ac", "1", wav]);
     // same cleaning for every line, then the same speech level (80th percentile frame level -> -20 dB), then fades
-    const { s, sr } = readMonoWav(wav);
+    const { s: raw, sr } = readMonoWav(wav);
+    // a noise burst after the last word (voice B single-line re-takes, 8 Dec 2026) is cut before anything else
+    const bu = cutTrailingBurst(raw, sr);
+    if (bu.cut > 0) console.log(`BURST-CUT line ${i + 1} (${seg.id}): ${bu.cut.toFixed(2)} s of noise after the last word cut (no re-take)`);
+    const s = bu.s;
     const c = cleanLine(s, sr);
     const lv = frames(c, sr).map((x) => x.l).sort((a, b) => a - b);
     const g = 10 ** ((-20 - (lv[Math.floor(lv.length * 0.8)] ?? -20)) / 20);

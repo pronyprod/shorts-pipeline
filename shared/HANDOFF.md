@@ -5,9 +5,32 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-08 ~21:00 WIB (Tue)
+Last update: 2026-12-08 ~22:30 WIB (Tue)
 
 ## NOW
+- 2026-12-08 22:30 WIB: **compilation v3 + P-1208-c voice policy** (owner verdict on v2: "very good, two changes").
+  K8 title = numbered series + hook ("Flag Family #1: Countries That Secretly Look Related"; counter in
+  ci/compilation-series.json, only published ones count), K9 countdown card before every clip (~1 s, the clip's first
+  frame blurred, a big "#N" pops in, whoosh/pop, music runs on, no voice). Country Flux rebuilt: 4:19, all checks pass
+  (cards 1.0 s each, no music gap over 1 s, -14.2 LUFS, extras 13-15 s); PRIVATE test 0bZlzdEOfk0, link sent.
+  **Weekly Country Flux compilation is LIVE from Sat 12 Dec** (owner: live if it passes the checks and only these two
+  things changed): .github/workflows/compilation.yml, Saturday 10:30 WIB build (Shorts Thu..Wed), Claude writes only
+  script.json (ci/COMPILATION.md, `compilation.mjs check`), upload private with publish 18:00 WIB, then `record`
+  (series +1, facts told -> shared/COMPILATION_FACTS.md). Variable COMPILATIONS=countryballs set via the door;
+  expectation: the 12 Dec run succeeds by 13:30 WIB (hourly doctor; dropped at 22:10 and re-added after the push,
+  because the doctor stopped on the 404 of the not-yet-pushed workflow; fixed: a 404 now means "not met yet",
+  rules.mjs runOkMet, test first; new `dispatch drop --id`). The workflow is pushed after 23:30 tonight; its
+  first real run is Saturday (no cloud dry run before; a manual private test run can be started any time).
+  **P-1208-c:** every Fakta video (daily, stock, compilation, test) falls back to voice B (3.8) when voice A is short
+  while PomProds is paused; when both are short the one with more left; every video's voice logged in
+  voice-models.json (OWNER_RULES G8, 4 tests). **FaktaMantra compilation test** (voice B, 3.1 had 2 requests left):
+  "Kompilasi FaktaMantra #1: Pulau Kecil yang Penduduknya Lebih Banyak dari Rusia", 7 clips + 3 voiced extras (Papua
+  has 1,000+ languages vs Turkey; Toba's ash reached India; Java has more people than Russia). 5 voice B requests used
+  (5 left today for tomorrow's daily episode). Built 5:48 (7 clips with countdown cards, extras 14.4/13.4/10.8 s,
+  -14.0 LUFS, peak -1.8 dB, all checks pass); PRIVATE test D-FIGbXvtvg uploaded 22:20, link sent, waiting for the
+  verdict (a weekly FaktaMantra compilation needs the owner's yes, like Country Flux). Found and fixed on the way: voice B single-line re-takes end with a
+  noise burst (with a dropout) after the last word, which failed the join check; make-voice now cuts it
+  (voice-clean cutTrailingBurst, test first; 178 older voice A lines untouched).
 - 2026-12-08 21:00 WIB: **compilation v2** after the owner's verdict on the first private tests ("not good enough to go
   weekly yet"; weekly workflow stays OFF until approved). Rules K1-K7 in OWNER_RULES (hype intro max ~5 s, no talk about
   views, ~5-6 min, optional VOICED 10-15 s extras with scene-library visuals and every named flag on screen, music
@@ -26,17 +49,15 @@ Last update: 2026-12-08 ~21:00 WIB (Tue)
   Guard added: a video over 3 min is never matched to a Short's Uploads row (comments, 48 h numbers).
   Comment job: the two morning failures were the old private Bogor Ep030 upload matched (runs before the 09:45 fix and
   before the redo went public); the 18:11 run commented on the redo; tonight's runs are green (no fix needed).
-- 2026-12-08 18:15 WIB: P-1208-b. Item 1 measuring is live (pushed 80222e0): baseline last 7 days, API-equivalent US$
-  (nothing billed): total 33.78; per finished episode Fakta 2.15, Country Flux 0.88, PomProds 1.22. Fakta needed 23
-  Claude rounds for 9 episodes (stops and resumes are over half its cost). The "where Claude spent it" table appears in
-  every episode run from now on; the moves out of Claude come from that data (after a few runs). Item 2 (compilation)
-  being built now. Last week's Shorts with 48 h views: Country Flux 7 (~2.5 min of clips), Fakta 7 (~5 min).
-- 2026-12-08 17:45 WIB: **Ep032 result:** run 48020225240 round 1 delivered FaktaMantra Ep032 (release downloadable,
-  queued for 9 Dec 19:30 WIB). Round 2 built the first stock episode Ep033 (first under WOW/PAYOFF/F17/F18: its
-  script checks passed) but verify stopped it: "the same picture for 10.5 s (max 9 s)"; state check-needed, the next
-  Fakta run continues it (no new Gemini request for the voice). The run shows "failure" only because of round 2.
 
 ## OWNER DECISIONS (newest first)
+- 2026-12-08 ~22:00 WIB (planning chat [P-1208-c], owner: "bodo amat, pake suara yang ada, asal masih bagus"): voice
+  policy for everything with a voice, all channels: best-fitting voice first, then the next GOOD voice with quota
+  without asking, one voice per video, never stop/wait/go silent while a good voice has quota; log the voice per video.
+- 2026-12-08 ~22:00 WIB (compilation v2 verdict): "very good, two changes": title "Flag Family #N: <hook>" (never "this
+  week"; FaktaMantra "Kompilasi FaktaMantra #N: <hook>") and a ~1 s blurred countdown number card before each clip.
+  "If it passes the checks and only these two things changed, the weekly Country Flux compilation can go live from
+  this weekend." Then: a voiced FaktaMantra compilation test with whatever good voice has quota, private.
 - 2026-12-08 ~20:30 WIB (compilations, with the planning chat): "Not good enough to go weekly yet." Don't sell it as
   ranked by views; hype intro max ~5 s; ~5-6 min (retention over length); extras optional, 10-15 s, voiced, moving
   scene-library visuals every 2-3 s, never a still card; CF: a named flag is on screen; music never stops (check: no gap
@@ -72,24 +93,6 @@ Last update: 2026-12-08 ~21:00 WIB (Tue)
   owner complaint, session rules). Build waits for the owner's go (weekly Claude usage 68%, cap ~70%).
 - 2026-12-07 ~01:20 WIB: "Bikin aja semuanya sekarang. Saya bisa full reset weekly usagenya kali ini." -> built in
   full the same night (the ~70% usage cap lifted for this job by the owner).
-- 2026-12-06: "Ya, hapus": the private API test video NgdXHmPeDNU on Country Flux deleted.
-- 2026-12-06: Coordination: "sy butuh semua sesi untuk berkoordinasi scr sempurna" -> this file + root CLAUDE.md rule.
-- 2026-12-06: Kopi luwak test: picture often did not match the words ("hal yg terjadi di videonya gk nyambung dgn apa
-  yg lagi di omongin"). Approved the fix "ya, kerjakan": rule 4b in fakta-video/CLAUDE.md + SHOWS check in scene-check.
-- 2026-12-06: Fakta Ep030 Kebun Raya Bogor (old format, live for 7 Dec): "skripnya udh oke, tpi videonya jelek"
-  (flat green background, same words as caption and label at once) -> redo in the scene format (see NOW).
-- 2026-12-06: No round icon badges ("simbol bulet ... gausah pake itu aja"): `<Icon>` draws nothing.
-- 2026-12-06: Kopi luwak test video seen -> "Ya, pakai live": FAKTA_SCENES=on (applied at 23:30 WIB, see NOW).
-- 2026-12-05: "Test once more first": one more scene-format test in the owner's style before live (= kopi luwak test).
-- 2026-12-05: Fakta scripts in the owner's everyday spoken Indonesian: the owner rewrote the Borobudur script;
-  it is the reference in fakta-video/CLAUDE.md section 2b.
-- 2026-12-05: Scene format (Ep029 remake, Borobudur ship to Africa): "sudah sangat bagus", but more everyday language.
-- 2026-12-05: "Drop it": the Papua vs Turki test removed (the live Ep029 for 6 Dec already covers it, old format).
-- 2026-12-05: "Yes, build it": keeper job (.github/workflows/keeper.yml) starts the health job every hour, because
-  GitHub drops most scheduled runs ("masalahnya keulang mulu").
-- 2026-12-04: Voice A kept (gemini-3.1 with the current prompt) after the A/B samples.
-- 2026-12-04: "Kerjakan semuanya": all reliability items done (script pre-check before Gemini, quota sync, waiting-quota
-  is green, STATUS.md page, heartbeat step, test queue).
 - Standing rules (owner): no push 18:30-23:30 WIB or while an episode/Reels run is active; every change reversible and
   logged with its undo; don't break what works; owner effort zero (only logins/payments/legal); free tools only;
   watch Claude usage (stop at ~70% weekly and say so); PomProds (whatif) stays paused.
@@ -100,10 +103,12 @@ Last update: 2026-12-08 ~21:00 WIB (Tue)
   stops running the health job entirely. Needs the owner's signup.
 
 ## PROMPTS RECEIVED
+- [P-1208-c] (8 Dec ~22:00) voice policy: DONE (rules.mjs faktaVoiceModel/faktaFallbackAllowed/compilationVoice,
+  fakta-voice.mjs logs every video, OWNER_RULES G8; FaktaMantra compilation test used voice B).
 - [P-1208-b] (8 Dec ~17:35, via the owner) productivity: 1 Claude usage per run + move code-able steps out of Claude;
   2 weekly long-form compilation per channel (private test first); 3 Fakta 2/day gate (3 days of stock for 3 days in a
-  row, report only). Status: partly. 1 measuring live (moves out of Claude wait for per-activity data); 2 v1 private
-  tests rejected by the owner 20:30, v2 (rules K1-K7) being tested, weekly workflow off until approved; 3 built (gate
+  row, report only). Status: partly. 1 measuring live (moves out of Claude wait for per-activity data); 2 Country Flux
+  weekly LIVE from 12 Dec (v3, K1-K9), FaktaMantra private test waiting for the owner's verdict; 3 built (gate
   counting + report, never switches on).
 - [P-1208-a] done (8 Dec 15:05 WIB): A1 3.8 fallback, A2 tests wait for 2 days of stock, A3 stock episode from spare
   quota, B1-B6 rules + machine checks (F11-F16), Ep031 script-only dry run in NOW. Waiting: first real run, owner verdict. (from the planning chat)
@@ -111,24 +116,10 @@ Last update: 2026-12-08 ~21:00 WIB (Tue)
   compares 48 h views after 3 weeks, min 4 old episodes).
 - [P-1206-e] Read shared/PLANNING.md first, never edit it, no freelance files: DONE (root CLAUDE.md). One earlier
   PLANNING.md line was changed to drop a laptop path that blocked the secrets scan; please keep it without that path.
-- [P-1206-d] (2026-12-06 ~22:45 WIB) Direct YouTube API uploads instead of Zapier: PARTLY (steps 1 and 3 done).
-  1: the existing refresh tokens of all three channels have youtube.force-ssl (upload allowed): no re-authorization.
-  3/5: one private test upload on Country Flux (video NgdXHmPeDNU, title "TEST upload, please ignore", now PRIVATE):
-  accepted; switching it to unlisted worked before and after processing, so the API project does NOT seem to lock
-  uploads as private (final proof: the first scheduled publish actually going public). Note for the script: a status
-  update must resend every status field (containsSyntheticMedia, embeddable) or they are reset.
-  Test video deleted 6 Dec (owner: "Ya, hapus"; API answered 204, the video is gone). Not started: 2 ci/yt-upload.mjs, 4 fallback to Zapier,
-  5 UPLOAD_PATH switch (weekly Claude usage 64%, cap ~70%; proposed after the 10 Dec reset; the Zapier fields and
-  description must be copied exactly, they live partly in the sheet/Zapier).
-- [P-1206-c] (2026-12-06, full text received ~21:30 WIB) Lower the "generic/repetitive" demonetization risk without
-  hurting the winners: PARTLY DONE (Country Flux, test only; weekly usage 63% when done).
-  Done: 1 cast + gags (shared/CF_CAST_BANK.md, optional episode data `cast`, beat max 2.8 s after round 2);
-  2 "our take" for Country Flux (optional `take`, 1.6 s card before the loop fade; Fakta later, after its format
-  approval); 3 sameness guard ci/sameness.mjs (Country Flux; report + rewrite details in test runs); 5 WEEKLY_REVIEW
-  section 2d (repetition risk + cast vs no-cast auto-drop rule). Test queued: "cf-cast-take-sameness" 7 Dec 09:00 WIB.
-  Left: 4 Community posts (2/week/channel) in the My Tasks tab (pinned comments already exist on every video; the API
-  cannot pin, the owner taps pin); the live 50/50 cast schedule with alternating slots (after the owner approves the
-  test); FaktaMantra items 2-4 (after its format approval). "FaktaMantra 2/day" not changed (no owner decision here).
+- [P-1206-d] Direct YouTube API uploads: PARTLY. Tokens allow uploads; ci/yt-upload.mjs built (8 Dec, used by the
+  compilations); left: Zapier fallback and the UPLOAD_PATH switch for Shorts (details in git history / PROJECT_LOG).
+- [P-1206-c] Anti-repetitive layer: PARTLY. Country Flux cast + "our take" + sameness guard done, cast LIVE 8 Dec;
+  left: Community posts, FaktaMantra items 2-4 (after its format approval).
 - (no ID, 2026-12-06) Coordination rule + shared/HANDOFF.md + first summary: done (this file, root CLAUDE.md).
 
 ## NEXT
@@ -136,9 +127,11 @@ Last update: 2026-12-08 ~21:00 WIB (Tue)
   render, checks; due 9 Dec 19:30 WIB. Watch the run; the hourly doctor also checks it against its deadline.
 - The first stock episode (Ep033, first under WOW/PAYOFF/F17/F18; 3.1 or the 3.8 fallback) when quota allows.
 - Fakta test fakta-reliability-gates now waits until Fakta has 2 days of stock (A2).
-- Tonight after 23:30 WIB: push P-1208-b items 2 and 3 (check.sh first, no active run).
-- Compilations: after the owner's verdict on the private tests, a weekly workflow (built Fri, scheduled for Sat) and
-  the Gemini voice for Fakta when it has 2+ days of stock (owner condition).
+- Tonight after 23:30 WIB: push everything since 64b689f (P-1208-b items 2/3, compilation v2/v3, weekly workflow,
+  P-1208-c, the voice B burst fix), check.sh first, no active run.
+- Sat 12 Dec 10:30 WIB: first weekly Country Flux compilation (Flag Family #1, Shorts 3-9 Dec), public 18:00 WIB; check
+  the run and the video; the hourly doctor alerts if it has not succeeded by 13:30.
+- FaktaMantra compilation: owner verdict on the private test; weekly only after approval (add fakta to COMPILATIONS).
 - P-1208-b item 1: after a few episode runs with the "where Claude spent it" table, move the code-able steps out of
   Claude and report the cost per episode before/after.
 - First cast episode Ep035 (next Country Flux run): check its log (cast line, take, sameness guard).
@@ -147,6 +140,12 @@ Last update: 2026-12-08 ~21:00 WIB (Tue)
 - If the owner wants: re-test kopi luwak with rule 4b (not planned).
 
 ## DONE (older)
+- Owner decisions 4-6 Dec 2026 (full text in git history of this file and PROJECT_LOG): API test video deleted; this
+  coordination file; kopi luwak lesson -> rule 4b + SHOWS check; Bogor Ep030 redo in the scene format; no round icon
+  badges; FAKTA_SCENES live; owner's spoken style (2b, Borobudur reference); Papua vs Turki test dropped; keeper job;
+  voice A kept; all 4 Dec reliability items.
+- 8 Dec 2026 17:45-18:15: Ep032 delivered (run 48020225240; round 2 stock Ep033 stopped by verify, continues next
+  run); P-1208-b item 1 measuring live (80222e0; per episode Fakta 2.15, Country Flux 0.88 API-equivalent US$).
 - 8 Dec 2026 15:35-17:45: Fakta Ep032 voice-check fix (94695cd, resumed, delivered); Tests run 48020177970 fixed
   (ffmpeg installed in the Tests workflow, skip without ffmpeg).
 - 8 Dec 2026 morning-15:40 (details in PROJECT_LOG): P-1208-a built and pushed 15:05 (3.8 fallback voice, tests wait

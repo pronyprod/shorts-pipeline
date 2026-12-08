@@ -17,7 +17,7 @@
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { CHANNELS, activeChannels, sheetGet } from "./sheet.mjs";
-import { AUTOFIX_PER_DAY, autofixPick, autofixWindowOpen, canMakeDeadline, geminiLeft, repo, releaseMatches, resumedRedoEpisode, watchItems, wibDate } from "./rules.mjs";
+import { AUTOFIX_PER_DAY, autofixPick, autofixWindowOpen, canMakeDeadline, geminiLeft, repo, releaseMatches, resumedRedoEpisode, runOkMet, watchItems, wibDate } from "./rules.mjs";
 import { dispatchEpisode, gh, preflightEpisode, readVarJson } from "./ops.mjs";
 
 const env = process.env;
@@ -154,8 +154,9 @@ await guard("expectations", async () => {
         met = rels.some((rel) => (rel.assets ?? []).some((a) => !/reels/i.test(a.name) && /\.mp4$/i.test(a.name) && a.updated_at > c.after));
       } catch { met = false; }
     } else if (c.type === "run-ok") {
-      const runs = (await gh("GET", `/actions/workflows/${c.workflow}/runs?per_page=20`)).workflow_runs ?? [];
-      met = runs.some((r) => r.created_at >= c.after && r.conclusion === "success");
+      let runs = null, error = null;
+      try { runs = (await gh("GET", `/actions/workflows/${c.workflow}/runs?per_page=20`)).workflow_runs ?? []; } catch (e) { error = e; }
+      met = runOkMet({ runs, error, after: c.after });
     } else if (c.type === "var") {
       const v = env.VARS_JSON ? JSON.parse(env.VARS_JSON)[c.name] : (await gh("GET", `/actions/variables/${c.name}`)).value;
       met = v === c.value;

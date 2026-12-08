@@ -5,6 +5,14 @@ import { pathToFileURL } from "node:url";
 
 export type Segment = { id: string; say: string; pause?: number; part?: string; reveal?: boolean };
 export const loadEpisode = async (id: string) => {
+  // a weekly compilation's new lines (ci/compilation.mjs writes data/tts/compYYMMDD/script.json: segments + styles),
+  // spoken by the channel narrator like an episode (owner K7: FaktaMantra is never silent)
+  if (/^comp\d{3,8}$/.test(id)) {
+    const { readFileSync } = await import("node:fs");
+    const { CHANNEL_VOICE } = await import("../src/voice.ts");
+    const j = JSON.parse(readFileSync(path.resolve(import.meta.dirname, "..", "data", "tts", id, "script.json"), "utf8"));
+    return { segments: j.segments as readonly Segment[], voice: { ...CHANNEL_VOICE, styles: j.styles ?? {} }, edge: undefined };
+  }
   const base = id.match(/^ep\d{3}/)?.[0];
   if (!base) throw new Error(`bad episode id "${id}" (expected ep002, ep001v3, ...)`);
   const mod = await import(pathToFileURL(path.resolve(import.meta.dirname, "..", "src", "episodes", `${base}-script.ts`)).href);

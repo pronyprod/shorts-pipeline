@@ -22,14 +22,16 @@ export const leftFor = (model, now = new Date()) =>
   Math.max(0, LIMIT - FILES.reduce((a, f) => a + (readJson(f).days?.[pacificDay(now)]?.[model]?.used ?? 0), 0));
 export const LEDGER = path.join(repo, "fakta-video", "voice-models.json");
 
-// the run allows the fallback: FAKTA_VOICE_FALLBACK=true, or "voiceFallback": true in ci-out/context.json (both written by
-// the episode workflow from ci/stock.mjs plan; never in a test run)
+// the run allows the fallback (P-1208-c, owner 8 Dec 2026: every Fakta video, tests included, while PomProds is
+// paused): FAKTA_VOICE_FALLBACK=true (the episode workflow from ci/stock.mjs plan, or ci/compilation.mjs), or
+// "voiceFallback": true in ci-out/context.json (written by the episode workflow)
 export const fallbackAllowed = (env = process.env) => {
   if (env.FAKTA_VOICE_FALLBACK === "true") return true;
+  if (env.FAKTA_VOICE_FALLBACK === "false") return false;
   const ctx = path.join(repo, "ci-out", "context.json");
   try {
     const c = JSON.parse(readFileSync(ctx, "utf8"));
-    return c.voiceFallback === true && c.test !== true && c.channel === "fakta";
+    return c.voiceFallback === true && c.channel === "fakta";
   } catch {
     return false;
   }
@@ -42,20 +44,24 @@ export const pickFaktaVoice = (work, env = process.env) => {
   const hasTake = !chosen && existsSync(raw) && readdirSync(raw).some((f) => f.endsWith(".wav"));
   return faktaVoiceModel({ chosen, hasTake, left31: leftFor(FAKTA_MAIN_MODEL), left38: leftFor(FAKTA_FALLBACK_MODEL), fallback: fallbackAllowed(env) });
 };
-// called by gemini-voice.mts with its first request: fixes the episode's model, and records every fallback episode in
-// fakta-video/voice-models.json (the weekly review compares their views with voice A's)
+// called by gemini-voice.mts with its first request: fixes the episode's model, and records which voice every video
+// used in fakta-video/voice-models.json (P-1208-c: the weekly review shows views per voice, information only; before
+// 9 Dec 2026 only voice B videos were listed, so an older episode missing from it used voice A)
 export const rememberFaktaVoice = (work, episode, pick) => {
   const mf = path.join(work, "model.json");
   if (existsSync(mf)) return;
   writeFileSync(mf, `${JSON.stringify({ model: pick.model, why: pick.why }, null, 2)}\n`);
-  if (!pick.fallback) return;
+  recordFaktaVoice(episode, pick);
+};
+// one ledger line per video (an episode, or a compilation, which fixes its model itself: ci/compilation.mjs)
+export const recordFaktaVoice = (episode, pick) => {
   const list = existsSync(LEDGER) ? JSON.parse(readFileSync(LEDGER, "utf8")) : [];
-  const ep = String(episode).replace(/^ep/i, "Ep").replace(/v\d+$/i, "");
+  const ep = String(episode).replace(/^ep/i, "Ep").replace(/^comp/i, "Comp").replace(/v\d+$/i, "");
   if (!list.some((e) => e.episode === ep)) {
-    list.push({ episode: ep, model: pick.model, voice: "B (3.8 fallback)", at: new Date().toISOString(), why: pick.why });
+    list.push({ episode: ep, model: pick.model, voice: pick.fallback ? "B (3.8)" : "A (3.1)", at: new Date().toISOString(), why: pick.why });
     writeFileSync(LEDGER, `${JSON.stringify(list, null, 2)}\n`);
   }
-  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `**Voice fallback:** ${ep} uses ${pick.model} (${pick.why}).\n\n`);
+  if (pick.fallback && process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `**Voice fallback:** ${ep} uses ${pick.model} (${pick.why}).\n\n`);
 };
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

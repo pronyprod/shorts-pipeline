@@ -8,7 +8,7 @@ Other HANDOFF files:
 - Pipeline: shared/HANDOFF.md (this repo)
 - Freelance: freelance\HANDOFF.md in the owner's "claude video" folder on the laptop (outside this repo)
 
-Last update: 2026-12-08 15:35 WIB
+Last update: 2026-12-08 21:30 WIB
 
 ## Owner's laptop hours (corrected by the owner 8 Dec 2026; replaces the 7 Dec note)
 - Mon-Fri: OPEN about 08:00-16:00 WIB (at the internship). CLOSED about 16:00-18:00 (commute home).
@@ -27,6 +27,7 @@ Last update: 2026-12-08 15:35 WIB
 - Reliability: no missed days; owner effort near zero. Freelance: first client on Fiverr/Upwork.
 
 ## Prompts sent (ID / where / why)
+- [P-1208-c] pipeline: voice policy = best-fitting voice first, then ANY good voice that has quota; never stall or go silent for lack of voice quota (owner 8 Dec: "bodo amat, pake suara yang ada asal masih bagus").
 - [P-1206-g] pipeline: Fakta 75/25 scene vs old format for 3 weeks; old winners all used the old format, scene format has no audience data yet. Owner leans to the scene format.
 - [P-1206-e] both sessions: read PLANNING.md before acting on any prompt.
 - [P-1206-d] pipeline: direct YouTube API uploads; Zapier free (100/month) will run out at 90-120 uploads/month.

@@ -12,6 +12,7 @@
 //            [--name N --value V] [--channel C --episode EpNNN --publish-at ISO] [--owner "..."]
 //   var NAME VALUE   set a repository variable AND ci/expected-vars.json (commit that file with the next push)
 //   list             the open expectations and scheduled actions
+//   drop --id ID     remove one open expectation or scheduled action (ids: list)
 // --dry: print what would happen, change nothing.
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -102,12 +103,29 @@ if (cmd === "episode") {
   const back = (await gh("GET", `/actions/variables/${name}`)).value;
   if (back !== value) die(`${name} reads back "${back}", not "${value}"`);
   console.log(`${name}="${value}" set and read back; ci/expected-vars.json updated (commit it with the next push)`);
+} else if (cmd === "drop") {
+  // drop --id ID: remove one open expectation or scheduled action (8 Dec 2026: an expectation recorded for a workflow
+  // that was not pushed yet made the doctor's whole expectations check fail with a 404)
+  const want = opt("id") ?? die("drop --id <id from list>");
+  let found = false;
+  for (const n of ["EXPECTATIONS", "SCHEDULED"]) {
+    const list = await readVarJson(n);
+    const keep = list.filter((e) => e.id !== want);
+    if (keep.length === list.length) continue;
+    found = true;
+    if (DRY) console.log(`(dry) would drop ${want} from ${n}`);
+    else {
+      await writeVarJson(n, keep);
+      console.log(`dropped ${want} from ${n}`);
+    }
+  }
+  if (!found) die(`no expectation or scheduled action with id ${want} (see: dispatch list)`);
 } else if (cmd === "list") {
   for (const [n, k] of [["EXPECTATIONS", "by"], ["SCHEDULED", "at"]]) {
     const list = await readVarJson(n);
     console.log(`${n}: ${list.length ? "" : "none"}`);
-    for (const e of list) console.log(`- ${e[k]}  ${e.what}  ${JSON.stringify(e.check ?? { channel: e.channel, redo: e.redo })}`);
+    for (const e of list) console.log(`- ${e.id}  ${e[k]}  ${e.what}  ${JSON.stringify(e.check ?? { channel: e.channel, redo: e.redo })}`);
   }
 } else {
-  die("usage: episode | schedule | expect | var | list  (see the top of ci/dispatch.mjs)");
+  die("usage: episode | schedule | expect | var | list | drop  (see the top of ci/dispatch.mjs)");
 }
