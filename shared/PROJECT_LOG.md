@@ -1177,3 +1177,4 @@ WAITING FOR QUOTA: Fakta Unik Ep030 cloud run: Gemini quota or per-run request c
   (story-check --script); B6: SHAPE + the matching scene (full story-check). OWNER_RULES F11-F16. Ep031 rewrite dry run:
   fakta-video/episodes/Ep031-rewrite-dryrun.md (no Gemini, no render). 40 tests pass. Undo: revert this commit (or:
   A1 = drop voice_fallback in ci/stock.mjs; A3 = FAKTA_STOCK_MIN 0; B3-B6 = WOW_FROM 999 in story-check.mjs).
+- **CATCH-UP (2026-12-08 15:09 WIB):** FaktaMantra had nothing queued for 2026-12-09 (latest 2026-12-08, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
