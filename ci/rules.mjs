@@ -210,3 +210,9 @@ export const findVideo = (videos, row) => {
 // held stock shifts episodes between slots). A "- cast dropped: ..." line in CF_CAST_BANK.md (the weekly review's
 // auto-drop, ci/WEEKLY_REVIEW.md 2d) turns it off without a session.
 export const cfCast = (n, bankText = "") => !/^- cast dropped:/m.test(bankText) && (n % 4 === 0 || n % 4 === 3);
+
+// P-1208-a A2 (owner via planning chat, 8 Dec 2026): a FaktaMantra test only starts when FaktaMantra has at least
+// 2 days of stock (consecutive queued days from tomorrow + held episodes), so tests never take the Gemini 3.1 quota
+// that live episodes need. Other channels: no extra condition.
+export const TEST_MIN_STOCK = { fakta: 2 };
+export const testStockOk = (channel, stockDays) => stockDays >= (TEST_MIN_STOCK[channel] ?? 0);

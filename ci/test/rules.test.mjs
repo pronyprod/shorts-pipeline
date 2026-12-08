@@ -244,3 +244,11 @@ test("8 Dec 2026: Country Flux cast goes live (owner 'Yes, go live'): half the e
   assert.equal(cfCast(35, "## Log\n- cast dropped: median views 31% lower over 7 cast episodes"), false); // the weekly review's drop
   assert.equal(cfCast(37, ""), false);
 });
+
+test("2026-12-08 P-1208-a A2: a Fakta test waits until Fakta has 2 days of stock", async () => {
+  const { testStockOk } = await import("../rules.mjs");
+  assert.equal(testStockOk("fakta", 0), false);
+  assert.equal(testStockOk("fakta", 1), false);
+  assert.equal(testStockOk("fakta", 2), true);
+  assert.equal(testStockOk("countryballs", 0), true);
+});

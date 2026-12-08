@@ -5,9 +5,12 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-08 ~10:15 WIB (Tue)
+Last update: 2026-12-08 ~14:55 WIB (Tue)
 
 ## NOW
+- 2026-12-08 14:55 WIB: P-1208-a received. A2 done first (Fakta tests wait until Fakta has 2 days of stock; the
+  fakta-reliability-gates test at 15:05 now waits). Working on A1 (gemini-3.8 fallback voice), A3 (stock episode from
+  spare quota), B1-B6 (owner rules + checks) and the Ep031 script-only dry run (shown in HANDOFF when ready).
 - 2026-12-08 10:15 WIB: Country Flux cast LIVE (CF_CAST=on): 2 of every 4 live episodes (from Ep035) get the cast beat
   + "our take" + sameness guard; review after 2 weeks (~22 Dec weekly review, auto-drop rule in WEEKLY_REVIEW 2d).
 - 2026-12-08 09:45 WIB: pushed the 7 Dec fixes (redo cleanup, monitoring fixes, F9 "lho" check, F10 interest test) and

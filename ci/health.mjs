@@ -24,7 +24,7 @@ import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs
 import path from "node:path";
 import { CHANNELS, activeChannels, pausedChannels, sheetGet } from "./sheet.mjs";
 import { activeLimit } from "./claude-limit.mjs";
-import { redoDue as isRedoDue } from "./rules.mjs";
+import { redoDue as isRedoDue, testStockOk, TEST_MIN_STOCK } from "./rules.mjs";
 
 const repo = path.resolve(import.meta.dirname, "..");
 const cmd = process.argv[2];
@@ -330,6 +330,9 @@ if (cmd === "check") {
   const cov = await coverage();
   const open = Object.entries(cov).filter(([, c]) => !coveredTomorrow(c)).map(([k]) => NAME[k]);
   if (open.length) waitFor(`live episodes first (${open.join(", ")} has nothing for ${needDay()} yet)`);
+  // P-1208-a A2: a Fakta test only with at least 2 days of Fakta stock (live episodes need the Gemini 3.1 quota)
+  if (cov[t.channel] && !testStockOk(t.channel, stockDays(cov[t.channel])))
+    waitFor(`${NAME[t.channel] ?? t.channel} has ${stockDays(cov[t.channel])} day(s) of stock; its tests wait for ${TEST_MIN_STOCK[t.channel]}`);
   const lim = activeLimit(now.getTime());
   if (lim) waitFor("the last run hit a Claude usage limit");
   if (GEMINI.has(t.channel)) {

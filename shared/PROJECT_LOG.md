@@ -1160,3 +1160,8 @@ WAITING FOR QUOTA: Fakta Unik Ep030 cloud run: Gemini quota or per-run request c
   "- cast dropped:" line in shared/CF_CAST_BANK.md stops it without a session. Undo: CF_CAST=off
   (`bash tools/doctor.sh dispatch var CF_CAST off`) or revert the commit.
 - WAITING-QUOTA: Fakta Ep032 (2026-12-08 run): Fakta already used 9/10 Gemini requests for the Pacific day 7 Dec (under 2 left); no topic picked yet, nothing marked in the bank. Resumes after 15:00 WIB 8 Dec.
+- **P-1208-a A2: Fakta tests wait for 2 days of stock (2026-12-08 14:55 WIB):** the test queue (ci/health.mjs tests)
+  starts a FaktaMantra test only when FaktaMantra has at least 2 days of stock (queued days from tomorrow + held), so
+  tests never take the Gemini 3.1 requests a live episode needs. Rule: ci/rules.mjs testStockOk / TEST_MIN_STOCK, test
+  in ci/test/rules.test.mjs. The queued test fakta-reliability-gates now waits. Undo: set TEST_MIN_STOCK.fakta to 0, or
+  revert the commit.
