@@ -299,6 +299,39 @@ export const faktaWowProblems = ({ segments = [], wow, payoff }) => {
   });
   return p;
 };
+// Owner 8 Dec 2026 (Ep032 Danau Matano: "the fact is rare, but the video didn't make it feel rare; isn't every lake
+// like that?"), OWNER_RULES F19: every WOW fact is framed with a contrast the viewer already knows, said in a line
+// BEFORE the wow line and shown on screen: WOW[].contrast = { line, known, screen } (e.g. Toba: bottom still ~400 m
+// ABOVE sea level, then Matano: in the mountains yet ~200 m BELOW).
+export const faktaContrastProblems = ({ segments = [], wow }) => {
+  const p = [];
+  const idx = new Map(segments.map((s, i) => [s.id, i]));
+  for (const [n, w] of (Array.isArray(wow) ? wow : []).entries()) {
+    const tag = `WOW ${n + 1}`;
+    const c = w?.contrast;
+    if (!c || typeof c !== "object") {
+      p.push(`${tag}: no contrast. Frame the wow fact with something the viewer already knows, said and shown before it (contrast: { line, known, screen }; e.g. Toba's bottom is still ~400 m ABOVE sea level, Matano's ~200 m BELOW)`);
+      continue;
+    }
+    const at = idx.get(c.line);
+    const seg = segments[at];
+    if (!seg) p.push(`${tag}: contrast line "${c.line}" is not a SEGMENTS id`);
+    else if (!(at < (idx.get(w.line) ?? -1))) p.push(`${tag}: the contrast ("${c.line}") must come before the wow line ("${w.line}")`);
+    if (wordsIn(c.known) < 5) p.push(`${tag}: contrast.known must say what the viewer already knows (5+ words)`);
+    else if (seg && ![...content(c.known)].some((x) => content(seg.say).has(x))) p.push(`${tag}: the contrast line "${c.line}" ("${seg.say}") does not say "${c.known}" (no shared word)`);
+    if (typeof c.screen !== "string" || c.screen.trim().length < 2) p.push(`${tag}: contrast.screen must give the on-screen text that shows the contrast (a pill, label or bar)`);
+  }
+  return p;
+};
+// (full story-check) the contrast's on-screen text must be in the episode's source
+export const faktaContrastOnScreen = (wow, source = "") => {
+  const norm = (s) => String(s).toLowerCase().replace(/\s+/g, " ").trim();
+  const src = norm(source);
+  return (Array.isArray(wow) ? wow : [])
+    .map((w, n) => [n, w?.contrast?.screen])
+    .filter(([, s]) => typeof s === "string" && s.trim() && !src.includes(norm(s)))
+    .map(([n, s]) => `WOW ${n + 1}: contrast text "${s}" is not on screen (not found in the episode file)`);
+};
 // P-1208-a B6: the format follows the topic. SHAPE in the script file names the topic's shape; the episode must use
 // the scene that tells that shape (scene-library episodes, checked by story-check.mjs after the render).
 export const FAKTA_SHAPES = {

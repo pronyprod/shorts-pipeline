@@ -40,6 +40,10 @@ Version 2 keeps everything the owner approved and replaces the Monaco part (line
    down = Poland). Few remember it, and almost nobody links it to Poland. Never on the channel.
 - Repeated on purpose, as background only (not WOW): Majapahit as the origin (Ep018 said it in one line). The topic
   (flag twins) is a winner's topic, which the owner allows; every WOW fact is new.
+- Contrast (F19, owner's Ep032 note of 8 Dec; required from Ep034): the reveal (line 8) is framed by line 1, "Polandia =
+  Merah Putih kebalik", shown as the two flags side by side, so "printed upside down" instantly reads as "became
+  Poland". For gula kelapa (line 4) a real episode would add the school version first ("Di sekolah kita belajar merah
+  itu berani, putih itu suci", pill "BERANI + SUCI?"), so the palm-sugar name feels new.
 
 ## Hook payoff
 "Kok bisa mirip banget?" (line 2) is answered by lines 3-6: Indonesia's colours come from Majapahit's banner, Poland's

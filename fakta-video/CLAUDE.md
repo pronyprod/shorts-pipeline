@@ -152,9 +152,16 @@ answered it, and its "tebak" was 1945 - 1919. Never again. These come FIRST, bef
    (scripts/voice-clean.mjs does it, and pads an ending that has already faded with silence; the join check fails a line
    that is still audible where it stops, and gemini-voice re-takes a line
    whose last word whisper does not hear). Don't end a line on a word the voice tends to swallow.
+9. **Make the wow FEEL rare: contrast first** (owner 8 Dec 2026, F19, after Ep032 Danau Matano: a rare fact told
+   flat makes the viewer think "isn't every lake like that?"). Before each wow fact, say AND show (pill, label, bars,
+   split) what the viewer already knows as normal; then the reveal breaks it. Example: "Danau Toba aja dasarnya masih
+   empat ratus meter di ATAS laut" (pill "TOBA: +400 m") -> "Danau Matano juga di gunung, tapi dasarnya dua ratus meter
+   di BAWAH laut!" Each WOW entry gets `contrast: { line, known, screen }`: `line` = the SEGMENTS id that says the
+   familiar thing (before the wow line), `known` = what the viewer already knows, `screen` = the exact on-screen text
+   that shows it (it must appear in EpNNN.tsx). From Ep034.
 Checked from Ep033 on by `scripts/story-check.mjs EpNNN --script` (before any Gemini request: WOW, PAYOFF, tebak, new to
-the channel, years in full) and
-the full story-check (SHAPE). Example: the Ep031 rewrite in `episodes/Ep031-rewrite-dryrun.md`.
+the channel, years in full; the contrast from Ep034) and
+the full story-check (SHAPE; the contrast text on screen). Example: the Ep031 rewrite in `episodes/Ep031-rewrite-dryrun.md`.
 
 ## Story, voice, on-screen text and visuals (owner, 4 Dec 2026, after test Ep029 was NOT approved)
 These apply to EVERY Fakta script (the checks run automatically on scene-library episodes: `node scripts/story-check.mjs EpNNN`,

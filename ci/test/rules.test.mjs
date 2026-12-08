@@ -410,3 +410,36 @@ test("2026-12-08 owner F17: a reveal word that an unrelated episode named (Malay
   const wow = [REWRITE_WOW[0], REWRITE_WOW[1], { line: "malaysia", fact: "Tahun 2017 Malaysia salah cetak bendera Indonesia kebalik di buku SEA Games, jadi bendera Polandia", guessable: false, why: "x x x x x" }];
   assert.deepEqual(faktaWowRepeats({ segments: segs, wow, earlier: [EP011, EP018] }), []);
 });
+
+// Owner 8 Dec 2026, after Ep032 (Danau Matano): "the fact is rare, but the video didn't make it feel rare; isn't every
+// lake like that?". A wow fact is framed with a contrast the viewer already knows, said and shown before the reveal.
+const MATANO = [
+  { id: "hook", part: "hook", say: "Hah? Ada danau di gunung yang dasarnya di bawah laut?" },
+  { id: "toba", part: "context", say: "Danau Toba aja permukaannya sembilan ratus meter di atas laut." },
+  { id: "tobabottom", part: "context", say: "Dasarnya pun masih empat ratus meter di atas laut." },
+  { id: "matano", part: "twist", say: "Danau Matano juga di pegunungan, tapi dasarnya dua ratus meter di bawah laut!", reveal: true },
+  { id: "today", part: "today", say: "Sekarang airnya masih jernih banget." },
+  { id: "q", part: "question", say: "Kamu pernah ke Sulawesi?" },
+];
+const MATANO_WOW = { line: "matano", fact: "dasar Danau Matano dua ratus meter di bawah laut", guessable: false, why: "danau di gunung biasanya dasarnya tetap di atas laut" };
+test("2026-12-08 owner Ep032 lesson: a wow fact framed with a known contrast before it, shown on screen, passes", async () => {
+  const { faktaContrastProblems, faktaContrastOnScreen } = await import("../rules.mjs");
+  const wow = [{ ...MATANO_WOW, contrast: { line: "tobabottom", known: "dasar Danau Toba masih empat ratus meter di atas laut", screen: "TOBA: +400 m" } }];
+  assert.deepEqual(faktaContrastProblems({ segments: MATANO, wow }), []);
+  assert.deepEqual(faktaContrastOnScreen(wow, `<Pill text="TOBA: +400 m" />`), []);
+});
+test("2026-12-08 owner Ep032 lesson: a wow fact without a contrast, or with the contrast after it, is refused", async () => {
+  const { faktaContrastProblems } = await import("../rules.mjs");
+  assert.match(faktaContrastProblems({ segments: MATANO, wow: [MATANO_WOW] }).join(" "), /contrast/);
+  const late = [{ ...MATANO_WOW, contrast: { line: "today", known: "air danau biasanya keruh dan coklat", screen: "TOBA" } }];
+  assert.match(faktaContrastProblems({ segments: MATANO, wow: late }).join(" "), /before/);
+  const unsaid = [{ ...MATANO_WOW, contrast: { line: "toba", known: "Gunung Everest tinggi sekali di Nepal sana", screen: "EVEREST" } }];
+  assert.match(faktaContrastProblems({ segments: MATANO, wow: unsaid }).join(" "), /does not say/);
+  const noScreen = [{ ...MATANO_WOW, contrast: { line: "tobabottom", known: "dasar Danau Toba masih empat ratus meter di atas laut" } }];
+  assert.match(faktaContrastProblems({ segments: MATANO, wow: noScreen }).join(" "), /screen/);
+});
+test("2026-12-08 owner Ep032 lesson: the contrast's on-screen text must really be in the episode", async () => {
+  const { faktaContrastOnScreen } = await import("../rules.mjs");
+  const wow = [{ ...MATANO_WOW, contrast: { line: "tobabottom", known: "x", screen: "TOBA: +400 m" } }];
+  assert.match(faktaContrastOnScreen(wow, `<Pill text="MATANO -200 m" />`).join(" "), /not on screen/);
+});

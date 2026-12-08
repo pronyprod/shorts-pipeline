@@ -1211,3 +1211,10 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 10.
   call voice-clean.cleanLine, which runs ffmpeg; the Tests runner had none (auto-fix held back by its 3-in-24-h limit).
   Fix: .github/workflows/tests.yml installs ffmpeg; ci/test/video.test.mjs skips the ffmpeg tests on a machine
   without it. Undo: revert this commit.
+- **Owner F19, contrast before the wow (2026-12-08 ~18:00 WIB, laptop):** owner on Ep032 (Danau Matano): "the fact is
+  rare, but the video didn't make it feel rare". Every WOW entry now needs contrast { line, known, screen }: a line
+  before the wow line that says what the viewer already knows, and its on-screen text in EpNNN.tsx (ci/rules.mjs
+  faktaContrastProblems in story-check --script, faktaContrastOnScreen in the full story-check; from Ep034, Ep033 was
+  already built). OWNER_RULES F19, fakta CLAUDE.md WOW rule 9, Ep031 dry run note. 3 tests; 51 pass. Undo: revert this
+  commit (or set CONTRAST_FROM in fakta-video/scripts/story-check.mjs to 9999).
+

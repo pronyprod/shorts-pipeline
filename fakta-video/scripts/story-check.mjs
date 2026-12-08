@@ -20,7 +20,7 @@ import { build } from "esbuild";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { faktaShapeProblems, faktaVoiceProblems, faktaWowProblems, faktaWowRepeats, faktaYearProblems } from "../../ci/rules.mjs";
+import { faktaContrastOnScreen, faktaContrastProblems, faktaShapeProblems, faktaVoiceProblems, faktaWowProblems, faktaWowRepeats, faktaYearProblems } from "../../ci/rules.mjs";
 
 const ep = process.argv[2];
 if (!/^Ep\d{3}$/.test(ep ?? "")) {
@@ -65,6 +65,9 @@ const checkScript = (segs, words = false) => {
 // and never answered its own "kok bisa?"): from Ep033 on the script file names its WOW facts and the hook's payoff,
 // and this check (also before any Gemini request) refuses a script without them. The rules are in ci/rules.mjs.
 const WOW_FROM = 33;
+// owner F19 (8 Dec 2026, after Ep032 Danau Matano): every WOW fact framed with a known contrast, said and shown before
+// it. From Ep034 (Ep033 was already built when the rule came)
+const CONTRAST_FROM = 34;
 // owner F17 (8 Dec 2026): every earlier FaktaMantra episode (episode notes, upload title/hook, script, bank row), so the
 // WOW facts can be checked for being new to the channel
 const earlierEpisodes = () => {
@@ -90,6 +93,7 @@ const checkWow = (mod, segs) => {
   for (const p of faktaWowProblems({ segments: segs, wow: mod.WOW, payoff: mod.PAYOFF, shape: mod.SHAPE })) bad("wow", p);
   for (const p of faktaWowRepeats({ segments: segs, wow: mod.WOW, earlier: earlierEpisodes() })) bad("wow", p);
   segs.forEach((s, i) => { for (const p of faktaYearProblems(s.say)) bad("voice", `line ${i + 1} (${s.id}) ${p}`); });
+  if (Number(ep.slice(2)) >= CONTRAST_FROM) for (const p of faktaContrastProblems({ segments: segs, wow: mod.WOW })) bad("wow", p);
 };
 if (process.argv.includes("--script")) {
   if (!existsSync(scriptFile)) { console.error(`story-check: ${scriptFile} not found`); process.exit(2); }
@@ -150,6 +154,7 @@ checkScript(segs);
 checkWow(script, segs);
 // P-1208-a B6: the format follows the topic (SHAPE in the script file -> the scene kind that tells it must be used)
 if (Number(ep.slice(2)) >= WOW_FROM) for (const p of faktaShapeProblems(script.SHAPE, scenes.map((s) => s.name))) bad("shape", p);
+if (Number(ep.slice(2)) >= CONTRAST_FROM) for (const p of faktaContrastOnScreen(script.WOW, readFileSync(file, "utf8"))) bad("wow", p);
 
 // ---------------------------------------------------------------- 2. pacing
 const byId = Object.fromEntries(segs.map((s) => [s.id, s]));

@@ -67,6 +67,12 @@ one is possible. Never delete a line; a rule the owner lifts gets "(lifted DATE)
   repetitive") **[machine: story-check --script, ci/rules.mjs faktaWowRepeats, from Ep033]**.
 - F18. Years are spoken in full ("tahun seribu sembilan ratus lima puluh dua", never "tahun lima puluh dua") unless the
   decade is obvious from the line (owner 8 Dec 2026) **[machine: faktaYearProblems in story-check --script, from Ep033]**.
+- F19. A wow fact must FEEL rare: frame it with a contrast the viewer already knows, said and shown on screen BEFORE
+  the reveal (owner 8 Dec 2026, Ep032 Danau Matano: "the fact is rare, but the video didn't make it feel rare; isn't
+  every lake like that?"). E.g. Toba: surface ~900 m up, its bottom still ~400 m ABOVE sea level; Matano sits in the
+  mountains too, yet its bottom is ~200 m BELOW sea level. **[machine: every WOW entry has contrast { line, known,
+  screen }: the line comes before the wow line and says it (story-check --script, before any Gemini request), and the
+  screen text is in the episode file (full story-check, scene-library episodes); from Ep034]**.
 
 ## C: Country Flux
 - C1. Flags and emblems exactly right (colours, order, nothing mirrored); eyes never cover an emblem.
