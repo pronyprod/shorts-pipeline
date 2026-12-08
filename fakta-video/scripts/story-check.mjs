@@ -20,7 +20,7 @@ import { build } from "esbuild";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { faktaVoiceProblems } from "../../ci/rules.mjs";
+import { faktaShapeProblems, faktaVoiceProblems, faktaWowProblems } from "../../ci/rules.mjs";
 
 const ep = process.argv[2];
 if (!/^Ep\d{3}$/.test(ep ?? "")) {
@@ -61,10 +61,20 @@ const checkScript = (segs, words = false) => {
   for (const p of PARTS) if (!segs.some((s) => s.part === p)) bad("story", `no "${p}" line`);
   if (segs[0] && segs[0].part !== "hook") bad("story", "the first line must be the hook");
 };
+// P-1208-a B3-B5 (owner via the planning chat, 8 Dec 2026, after Ep031 Poland vs Indonesia only restated the obvious
+// and never answered its own "kok bisa?"): from Ep033 on the script file names its WOW facts and the hook's payoff,
+// and this check (also before any Gemini request) refuses a script without them. The rules are in ci/rules.mjs.
+const WOW_FROM = 33;
+const checkWow = (mod, segs) => {
+  if (Number(ep.slice(2)) < WOW_FROM) return;
+  for (const p of faktaWowProblems({ segments: segs, wow: mod.WOW, payoff: mod.PAYOFF, shape: mod.SHAPE })) bad("wow", p);
+};
 if (process.argv.includes("--script")) {
   if (!existsSync(scriptFile)) { console.error(`story-check: ${scriptFile} not found`); process.exit(2); }
-  const segs = (await import(pathToFileURL(scriptFile).href)).SEGMENTS ?? [];
+  const smod = await import(pathToFileURL(scriptFile).href);
+  const segs = smod.SEGMENTS ?? [];
   checkScript(segs, true);
+  checkWow(smod, segs);
   console.log(`story-check ${ep} --script: ${segs.length} lines (${segs.map((s) => `${s.part}:${s.say.trim().split(/\s+/).length}w`).join(" > ")})`);
   if (problems.length) { console.log(`story-check FAILED (${problems.length}):\n  ${problems.join("\n  ")}`); process.exit(1); }
   console.log("story-check ok (script)");
@@ -115,6 +125,9 @@ try {
 // ---------------------------------------------------------------- 1. story structure + one sentence per line
 const segs = script.SEGMENTS ?? [];
 checkScript(segs);
+checkWow(script, segs);
+// P-1208-a B6: the format follows the topic (SHAPE in the script file -> the scene kind that tells it must be used)
+if (Number(ep.slice(2)) >= WOW_FROM) for (const p of faktaShapeProblems(script.SHAPE, scenes.map((s) => s.name))) bad("shape", p);
 
 // ---------------------------------------------------------------- 2. pacing
 const byId = Object.fromEntries(segs.map((s) => [s.id, s]));

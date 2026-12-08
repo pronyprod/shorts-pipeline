@@ -30,9 +30,10 @@ const proj = path.join(repo, c.project);
 const RULES = {
   countryballs: { need: ["voice", "loudness", "truePeak", "length", "silence", "facts", "file", "visual", "ownerRules"], len: [15, 25], noise: -45, resumeStep: 4 },
   whatif: { need: ["voice", "loudness", "truePeak", "length", "silence", "lineJoins", "facts", "file", "visual", "ownerRules"], len: [40, 60], noise: -50, resumeStep: 5 },
-  fakta: { need: ["voice", "loudness", "truePeak", "length", "silence", "lineJoins", "facts", "file", "visual", "ownerRules"], len: [40, 60], noise: -50, resumeStep: 5 }, // 30-45 s with the scene library (below)
+  fakta: { need: ["voice", "loudness", "truePeak", "length", "silence", "lineJoins", "facts", "file", "visual", "ownerRules"], len: [40, 61], noise: -50, resumeStep: 5 }, // 30-60 s with the scene library (below)
 }[channel];
-// FaktaMantra scene library (owner 3 Dec 2026): 30-45 s instead of 40-60 s, plus the scene check below
+// FaktaMantra scene library (owner 3 Dec 2026): 30-45 s instead of 40-60 s, plus the scene check below; up to ~60 s
+// when the story needs it (P-1208-a B2, 8 Dec 2026: length serves the payoff, never cut the explanation)
 const SCENES = (() => {
   try {
     return JSON.parse(readFileSync(path.join(repo, "ci-out", "context.json"), "utf8")).scenes === true;
@@ -40,7 +41,7 @@ const SCENES = (() => {
     return false;
   }
 })();
-if (channel === "fakta" && SCENES) RULES.len = [30, 46];
+if (channel === "fakta" && SCENES) RULES.len = [30, 61];
 // numbers each check must report
 const NUMBERS = { voice: ["lines", "matched"], loudness: ["lufs"], truePeak: ["dbtp"], length: ["seconds"], silence: ["longestSeconds"], facts: ["sources"], visual: ["stills", "beats"], ownerRules: ["checked"] };
 

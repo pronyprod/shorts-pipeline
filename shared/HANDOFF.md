@@ -5,12 +5,27 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-08 ~14:55 WIB (Tue)
+Last update: 2026-12-08 ~15:05 WIB (Tue)
 
 ## NOW
-- 2026-12-08 14:55 WIB: P-1208-a received. A2 done first (Fakta tests wait until Fakta has 2 days of stock; the
-  fakta-reliability-gates test at 15:05 now waits). Working on A1 (gemini-3.8 fallback voice), A3 (stock episode from
-  spare quota), B1-B6 (owner rules + checks) and the Ep031 script-only dry run (shown in HANDOFF when ready).
+- 2026-12-08 15:05 WIB: P-1208-a built and pushed (A1 3.8 fallback voice, A2 tests wait for 2 days of Fakta stock, A3
+  Fakta stock episode from spare quota, B1-B6 owner rules + checks; OWNER_RULES F11-F16). Found the real cause of the
+  cut-off "lho": make-voice cut every line's tail at -45 dB (all Ep013 lines end 0.01-0.06 s after the last loud
+  sound); fixed and checked. Ep032 (today's Fakta run) gets the voice fix; WOW/PAYOFF checks start at Ep033 (today's
+  stock episode if the quota allows). Not yet seen in a real run: the first Fakta run after 15:07 is the test.
+- **Ep031 rewrite, SCRIPT-ONLY DRY RUN (P-1208-a test; no Gemini, no render) for the owner to judge:** full version with
+  WOW facts, scene plan and sources in fakta-video/episodes/Ep031-rewrite-dryrun.md. The lines (13, 109 words, ~55 s):
+  1 hook "Bendera Polandia itu persis Merah Putih kita, cuma kebalik!" 2 hook "Kok bisa mirip banget?"
+  3 context "Merah putih kita asalnya dari panji Majapahit, lebih dari tujuh ratus tahun lalu."
+  4 context "Namanya gula kelapa, merah kayak gula aren, putih kayak kelapa!" (WOW)
+  5 story "Polandia beda cerita, warnanya dari lambang elang putih di atas perisai merah." (WOW)
+  6 story "Jadi miripnya cuma kebetulan, asal-usulnya beda jauh banget." (answers "kok bisa")
+  7 twist "Tapi coba tebak, siapa yang pernah protes?" 8 twist/reveal "MONAKO, tahun lima puluh dua mereka minta kita
+  ganti bendera!" (WOW) 9 twist "Soalnya bendera Monako sama persis, merah di atas putih." 10 twist "Indonesia nolak,
+  merah putih kita udah ada dari zaman Majapahit!" 11 today "Sampai sekarang bedanya cuma ukuran, bendera Monako lebih
+  kotak." 12 question "Kamu baru tahu yang mana?" (pills) 13 "Tulis di komentar!"
+  Format (SHAPE history): split flip -> timeline to Majapahit -> paper palm sugar + coconut -> eagle shield -> map zoom
+  to Monaco + 1952 letter -> to-scale 2:3 vs 4:5. Checks: rewrite passes; the original Ep031 is refused 4 times.
 - 2026-12-08 10:15 WIB: Country Flux cast LIVE (CF_CAST=on): 2 of every 4 live episodes (from Ep035) get the cast beat
   + "our take" + sameness guard; review after 2 weeks (~22 Dec weekly review, auto-drop rule in WEEKLY_REVIEW 2d).
 - 2026-12-08 09:45 WIB: pushed the 7 Dec fixes (redo cleanup, monitoring fixes, F9 "lho" check, F10 interest test) and
@@ -109,11 +124,15 @@ Last update: 2026-12-08 ~14:55 WIB (Tue)
   watch Claude usage (stop at ~70% weekly and say so); PomProds (whatif) stays paused.
 
 ## OPEN QUESTIONS for the owner
+- 2026-12-08: Ep031 rewrite dry run (NOW, above): is this the level of content you want? Approve or say what to change
+  before it becomes the model for new Fakta scripts.
 - After the Bogor redo: does the picture now match the words? (if yes, the scene format stays live as is)
 - Optional, not blocking: a free healthchecks.io check (secret HEALTHCHECKS_URL) would email the owner if GitHub
   stops running the health job entirely. Needs the owner's signup.
 
-## PROMPTS RECEIVED (from the planning chat)
+## PROMPTS RECEIVED
+- [P-1208-a] done (8 Dec 15:05 WIB): A1 3.8 fallback, A2 tests wait for 2 days of stock, A3 stock episode from spare
+  quota, B1-B6 rules + machine checks (F11-F16), Ep031 script-only dry run in NOW. Waiting: first real run, owner verdict. (from the planning chat)
 - [P-1206-g] (2026-12-06 ~22:10 WIB) Fakta 75/25 scene vs old-format control, views decide: DONE (goes live at the
   23:30 push). Instead of FAKTA_SCENES=on the variable becomes FAKTA_SCENES=mix: ci/fakta-format.mjs makes every episode
   whose number % 8 is 0 or 5 old-format (Ep032, 037, 040, 045, 048...: 25%, never two in a row, parity alternates for

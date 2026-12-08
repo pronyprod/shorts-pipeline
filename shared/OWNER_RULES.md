@@ -40,6 +40,25 @@ one is possible. Never delete a line; a rule the owner lifts gets "(lifted DATE)
   is not a topic (owner 7 Dec 2026, Bogor Ep030: "siapa yg peduli kalo kebun raya singapura lebih tua dari kebun raya
   bogor? ... videonya harus menarik!"). Test before scripting: would a friend say "serius?!" and send it on?
 
+- F11. Let words ring out: the last word of a line (e.g. "lho") must never sound cut off; keep ~0.15-0.25 s of natural
+  decay after every line's last word (owner via planning chat P-1208-a, 8 Dec 2026, Ep031) **[machine: voice-clean.mjs
+  keeps the decay; the join check fails a line under 0.12 s; gemini-voice re-takes a line whose last word whisper
+  misses]**.
+- F12. Length serves the payoff: up to ~55-60 s when the story needs it; never cut the explanation to hit 30-45 s
+  (P-1208-a, 8 Dec 2026) **[machine: verify allows 30-61 s]**.
+- F13. WOW rule (most important): every video gives at least one fact the viewer could NOT guess alone or find in a
+  5-second search; restating the obvious ("Indonesia merah di atas, Polandia putih di atas") is not content
+  (P-1208-a, 8 Dec 2026, Ep031) **[machine: story-check --script needs WOW with guessable: false, from Ep033]**.
+- F14. Pay off the hook: a hook that asks "kok bisa?" must be answered with the real story (why, when, by whom)
+  (P-1208-a, 8 Dec 2026: Ep031 never said why the flags look alike) **[machine: PAYOFF lists the asking line and the
+  answering lines, from Ep033]**.
+- F15. Questions and numbers must surprise: a "tebak" only with a surprising answer, a calculation only with a
+  surprising result; no filler questions or obvious maths (P-1208-a, 8 Dec 2026: Ep031 "bedanya berapa tahun?")
+  **[machine: the reveal after a tebak must be a WOW line, from Ep033]**.
+- F16. Format follows the topic (history = timeline/characters, comparison = split, place = map/paper), dynamic, never
+  one template for everything, and still good (P-1208-a, 8 Dec 2026) **[machine: SHAPE + the matching scene, from
+  Ep033]**.
+
 ## C: Country Flux
 - C1. Flags and emblems exactly right (colours, order, nothing mirrored); eyes never cover an emblem.
 - C2. Captions big, readable, max 6 words, never over the child ball.

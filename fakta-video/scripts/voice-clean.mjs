@@ -1,5 +1,6 @@
 // Voice line cleaning + join checks, shared by What If (whatif-video) and Fakta (fakta-video; a copy lives
-// in fakta-video/scripts/voice-clean.mjs, keep the two identical).
+// in fakta-video/scripts/voice-clean.mjs; since 8 Dec 2026 the Fakta copy also keeps 0.15-0.25 s of natural decay
+// after each line's last word and checks it (P-1208-a B1); the What If copy, paused, is unchanged).
 //
 // Why (owner feedback on What If Ep010, 12 Nov 2026): Gemini line takes can end with a short loud burst
 // (a pop in the last ~10 ms), single-line re-takes have a different noise floor, and lines were cut with
@@ -159,9 +160,37 @@ export const cleanEdges = (s, sr) => {
   // never cut more than 0.5 s of sound from either edge (a safety net for real words)
   const first = Math.min(runs[0][0], all[0][0] + 50);
   const last = Math.max(runs[runs.length - 1][1], all[all.length - 1][1] - 50);
-  const out = s.slice(Math.max(0, first * w - pad), Math.min(s.length, last * w + pad));
+  // P-1208-a B1 (owner, 8 Dec 2026: the last word of a line, e.g. "lho", sounded cut off): never trim into a word's
+  // tail. From the last loud frame (speech - 20 dB, the same point the join check measures) keep the natural decay: at
+  // least TAIL_MIN, longer while it is still audible (above speech - 50 dB), at most TAIL_MAX, never into a
+  // breath/burst that was dropped; then a gentle fade over the end of that tail.
+  const dropped = all.find((r) => r[0] >= last);
+  const limit = Math.min(s.length, dropped ? dropped[0] * w - Math.round(0.01 * sr) : s.length);
+  let lf = last - 1;
+  while (lf > runs[runs.length - 1][0] && f[lf].l <= speech - 20) lf--;
+  lf += 1; // first frame after the last loud one
+  let k = lf;
+  while (k < f.length && (k - lf) * FRAME < TAIL_MAX && ((k - lf) * FRAME < TAIL_MIN || f[k].l > speech - 50)) k++;
+  const end = Math.max(Math.min(s.length, last * w + pad), Math.min(limit, k * w));
+  const out = s.slice(Math.max(0, first * w - pad), end);
+  const tail = end - lf * w;
+  const n = Math.min(out.length, Math.round(Math.min(TAIL_FADE, Math.max(0, tail) / sr / 2) * sr));
+  for (let i = 0; i < n; i++) out[out.length - 1 - i] *= 0.5 - 0.5 * Math.cos((Math.PI * i) / n);
+  // a dropped breath/burst right after the word leaves less than TAIL_MIN: the decay that is there fades out (above)
+  // and silence makes up the rest, so the line never stops dead (and no re-take is spent on a breath)
+  if (dropped && tail < TAIL_MIN * sr && tail > 0) {
+    const padded = new Float32Array(out.length + Math.round(TAIL_MIN * sr) - tail);
+    padded.set(fades(out, sr));
+    return padded;
+  }
   return fades(out, sr);
 };
+// ffmpeg trim for Gemini line clips (make-voice.mts): the head is trimmed at -45 dB as before; the tail keeps everything
+// above -60 dB plus up to 0.3 s more, so cleanEdges below can keep the word's natural decay (P-1208-a B1)
+export const TTS_TRIM = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-60dB:start_silence=0.3,areverse";
+export const TAIL_MIN = 0.15; // seconds of natural decay kept after a line's last word (P-1208-a B1)
+export const TAIL_MAX = 0.25;
+const TAIL_FADE = 0.1;
 export const FADE_IN = 0.012;
 export const FADE_OUT = 0.035;
 export const fades = (s, sr) => {
@@ -194,6 +223,7 @@ export const trimLeftoverEdges = (s, sr, maxCut = 0.6) => {
 };
 
 // ---------- the automatic join check ----------
+export const RING_MIN = 0.12; // P-1208-a B1: a line must ring out at least this long after its last loud sound
 // Each clip: no click at either edge, no burst or breath left at the edges, a quiet floor like the
 // other lines, and the same speech level as the other lines.
 export const checkLines = (clips, sr) => {
@@ -213,7 +243,13 @@ export const checkLines = (clips, sr) => {
     let jump = 0;
     const n20 = Math.round(0.02 * sr);
     for (const [a, b] of [[1, n20], [s.length - n20, s.length]]) for (let i = Math.max(1, a); i < b; i++) jump = Math.max(jump, Math.abs(s[i] - s[i - 1]));
-    return { floor, speech, head: lvl(0, n5), tail: lvl(s.length - n5, s.length), jump, cleaned: cleanEdges(s, sr).length };
+    // P-1208-a B1: how long the clip rings out after its last loud sound (speech - 20 dB); under RING_MIN = cut off
+    // (reference = the loudest frame, as in cleanEdges, so the two agree)
+    const top = Math.max(...f.map((x) => x.l));
+    let lastLoud = -1;
+    f.forEach((x, k) => { if (x.l > top - 20) lastLoud = k; });
+    const ring = lastLoud < 0 ? 0 : s.length / sr - (lastLoud + 1) * FRAME;
+    return { floor, speech, head: lvl(0, n5), tail: lvl(s.length - n5, s.length), jump, cleaned: cleanEdges(s, sr).length, ring };
   });
   const med = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
   const floors = stats.map((x) => x.floor).filter((x) => x !== null);
@@ -223,6 +259,7 @@ export const checkLines = (clips, sr) => {
     const p = [];
     if (x.head > -45) p.push(`starts loud (${x.head.toFixed(0)} dB in the first 5 ms): click`);
     if (x.tail > -45) p.push(`ends loud (${x.tail.toFixed(0)} dB in the last 5 ms): click`);
+    if (x.ring < RING_MIN) p.push(`last word cut off: only ${x.ring.toFixed(2)} s after its last loud sound (keep ${TAIL_MIN}-${TAIL_MAX} s of natural decay)`);
     if (x.jump > 0.08) p.push(`sample jump ${x.jump.toFixed(2)} at an edge: click`);
     if (clips[i].length - x.cleaned > 0.09 * sr) p.push(`${((clips[i].length - x.cleaned) / sr).toFixed(2)} s of burst/breath/silence still at the edges`);
     if (x.floor !== null && x.floor > -50) p.push(`noise floor ${x.floor.toFixed(0)} dB in the pauses (hiss)`);

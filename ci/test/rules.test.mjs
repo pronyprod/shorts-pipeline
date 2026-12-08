@@ -252,3 +252,103 @@ test("2026-12-08 P-1208-a A2: a Fakta test waits until Fakta has 2 days of stock
   assert.equal(testStockOk("fakta", 2), true);
   assert.equal(testStockOk("countryballs", 0), true);
 });
+
+test("2026-12-08 P-1208-a A1: Fakta voice falls back to gemini-3.8 only when 3.1 is short and fallback is allowed", async () => {
+  const { faktaVoiceModel, FAKTA_MAIN_MODEL: M, FAKTA_FALLBACK_MODEL: F } = await import("../rules.mjs");
+  // 3.1 has room: always the main voice (voice A)
+  assert.equal(faktaVoiceModel({ left31: 10, left38: 10, fallback: true }).model, M);
+  assert.equal(faktaVoiceModel({ left31: 4, left38: 10, fallback: true }).model, M);
+  // 3.1 short, episode needed (fallback allowed), 3.8 has room: fallback
+  const fb = faktaVoiceModel({ left31: 2, left38: 10, fallback: true });
+  assert.equal(fb.model, F);
+  assert.equal(fb.fallback, true);
+  // 3.1 short but fallback not allowed (not needed / test / PomProds active): main, the normal quota stop
+  assert.equal(faktaVoiceModel({ left31: 2, left38: 10, fallback: false }).model, M);
+  // both short: main (normal quota stop)
+  assert.equal(faktaVoiceModel({ left31: 1, left38: 3, fallback: true }).model, M);
+  // never two models in one episode: a choice already made, or takes already made with 3.1, is kept
+  assert.equal(faktaVoiceModel({ chosen: F, left31: 10, left38: 0, fallback: false }).model, F);
+  assert.equal(faktaVoiceModel({ hasTake: true, left31: 0, left38: 10, fallback: true }).model, M);
+  // nothing else is ever chosen
+  assert.equal(faktaVoiceModel({ chosen: "gemini-2.5-pro-tts", left31: 10, left38: 10, fallback: true }).model, M);
+});
+
+test("2026-12-08 P-1208-a A1/A3: when the 3.8 fallback is allowed", async () => {
+  const { faktaFallbackAllowed } = await import("../rules.mjs");
+  const base = { test: false, whatifPaused: true, ahead: 0, round: 1, level: 0 };
+  assert.equal(faktaFallbackAllowed(base), true); // live episode needed for tomorrow
+  assert.equal(faktaFallbackAllowed({ ...base, test: true }), false); // tests never
+  assert.equal(faktaFallbackAllowed({ ...base, whatifPaused: false }), false); // 3.8 is PomProds' own when it runs
+  assert.equal(faktaFallbackAllowed({ ...base, ahead: 1 }), false); // tomorrow covered, round 1: main only
+  assert.equal(faktaFallbackAllowed({ ...base, ahead: 1, round: 2, level: 1 }), true); // A3 stock episode under 2 days
+  assert.equal(faktaFallbackAllowed({ ...base, ahead: 2, round: 2, level: 2 }), false); // 2 days reached
+});
+
+test("2026-12-08 P-1208-a A3: a second Fakta episode as stock until Fakta has 2 days", async () => {
+  const { faktaStockRound } = await import("../rules.mjs");
+  const q = { "gemini-3.1-flash-tts-preview": 5, "gemini-3.8-flash-tts": 0 };
+  // 3.1 left after the live episode is not enough (5 used + 4 + 2 spare > 10), 3.8 idle: make it, with 3.8
+  assert.deepEqual(faktaStockRound({ level: 1, used: q, whatifPaused: true }), { make: true, viaFallback: true });
+  // 3.1 still has room: make it with 3.1
+  assert.deepEqual(faktaStockRound({ level: 1, used: { ...q, "gemini-3.1-flash-tts-preview": 2 }, whatifPaused: true }), { make: true, viaFallback: false });
+  // at 2 days: not this path (the normal stock rules decide)
+  assert.equal(faktaStockRound({ level: 2, used: q, whatifPaused: true }).make, false);
+  // PomProds running: 3.8 is not spare
+  assert.equal(faktaStockRound({ level: 1, used: q, whatifPaused: false }).make, false);
+  // both models short: no
+  assert.equal(faktaStockRound({ level: 0, used: { "gemini-3.1-flash-tts-preview": 9, "gemini-3.8-flash-tts": 7 }, whatifPaused: true }).make, false);
+});
+
+// P-1208-a B3-B6 (owner via the planning chat, 8 Dec 2026): Fakta Ep031 (Poland vs Indonesia flags) restated the
+// obvious ("merah di atas, putih di bawah"), asked "Kok bisa mirip?" and never answered it, and its "tebak" was plain
+// subtraction (1945 - 1919). The script must name its wow facts and the hook's payoff before any Gemini request.
+const EP031 = [
+  { id: "hook", part: "hook", say: "Hah? Bendera Polandia itu Merah Putih kita yang dibalik!" },
+  { id: "kok", part: "hook", say: "Kok bisa mirip?" },
+  { id: "ina", part: "context", say: "Bendera kita merah di atas, putih di bawah." },
+  { id: "pol", part: "context", say: "Polandia kebalikannya, putih di atas, merah di bawah." },
+  { id: "sing", part: "story", say: "Polandia menetapkan bendera itu tahun seribu sembilan ratus sembilan belas." },
+  { id: "tebak", part: "twist", say: "Coba tebak, bedanya berapa tahun?" },
+  { id: "reveal", part: "twist", reveal: true, say: "Dua puluh enam tahun, Polandia lebih dulu!" },
+  { id: "question", part: "question", say: "Kamu hafal bendera negara mana?" },
+];
+test("2026-12-08 P-1208-a B3/B4/B5: the old Ep031 script (no wow fact, unanswered hook, obvious tebak) is refused", async () => {
+  const { faktaWowProblems } = await import("../rules.mjs");
+  const p = faktaWowProblems({ segments: EP031 });
+  assert.ok(p.some((x) => /WOW/.test(x)), p.join("\n"));
+  assert.ok(p.some((x) => /PAYOFF/.test(x)), p.join("\n"));
+  // a wow fact the viewer could guess, or one pointing at no line, is refused too
+  const guessable = faktaWowProblems({ segments: EP031, wow: [{ line: "ina", fact: "Bendera kita merah di atas putih di bawah", guessable: true, why: "semua orang Indonesia sudah tahu ini" }], payoff: { question: "Kok bisa mirip?", asks: "kok", answers: ["sing"] } });
+  assert.ok(guessable.some((x) => /guessable/.test(x)), guessable.join("\n"));
+  // the tebak's reveal must itself be a wow fact (no obvious maths)
+  assert.ok(guessable.some((x) => /reveal/.test(x)), guessable.join("\n"));
+});
+test("2026-12-08 P-1208-a B3/B4/B5: a script with real wow facts and an answered hook passes", async () => {
+  const { faktaWowProblems } = await import("../rules.mjs");
+  const segs = [
+    { id: "hook", part: "hook", say: "Bendera Polandia itu Merah Putih kita yang dibalik!" },
+    { id: "kok", part: "hook", say: "Kok bisa mirip?" },
+    { id: "majapahit", part: "context", say: "Merah putih kita asalnya dari panji Majapahit, tujuh ratus tahun lalu." },
+    { id: "elang", part: "story", say: "Polandia ambil warnanya dari lambang elang putih di atas perisai merah." },
+    { id: "tebak", part: "twist", say: "Coba tebak, negara mana yang protes?" },
+    { id: "monaco", part: "twist", reveal: true, say: "MONACO, benderanya sama persis dengan punya kita!" },
+    { id: "question", part: "question", say: "Kamu tim merah putih?" },
+  ];
+  const ok = faktaWowProblems({
+    segments: segs,
+    wow: [
+      { line: "elang", fact: "Warna Polandia berasal dari elang putih di perisai merah", guessable: false, why: "orang tidak bisa menebak asal warnanya tanpa membaca sejarah lambang Polandia" },
+      { line: "monaco", fact: "Monaco protes karena benderanya sama persis dengan Indonesia", guessable: false, why: "hampir tidak ada yang tahu Monaco pernah protes ke Indonesia soal bendera" },
+    ],
+    payoff: { question: "Kok bisa mirip?", asks: "kok", answers: ["majapahit", "elang"] },
+  });
+  assert.deepEqual(ok, []);
+});
+test("2026-12-08 P-1208-a B6: the format follows the topic shape", async () => {
+  const { faktaShapeProblems } = await import("../rules.mjs");
+  assert.deepEqual(faktaShapeProblems("history", ["MapZoomScene", "TimelineScene", "PaperScene"]), []);
+  assert.equal(faktaShapeProblems("history", ["MapZoomScene", "PaperScene", "FaceScene"]).length, 1);
+  assert.deepEqual(faktaShapeProblems("comparison", ["SplitScene", "MapZoomScene"]), []);
+  assert.equal(faktaShapeProblems(undefined, ["SplitScene"]).length, 1); // SHAPE must be named
+  assert.equal(faktaShapeProblems("weird", ["SplitScene"]).length, 1);
+});

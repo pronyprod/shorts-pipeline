@@ -17,6 +17,8 @@ import path from "node:path";
 import { loadEpisode } from "./episode.mts";
 // @ts-ignore plain JS module shared by the cloud runs
 import { guardGeminiRequest, refundGeminiRequest } from "../../ci/gemini-guard.mjs";
+// @ts-ignore plain JS module shared by the cloud runs (P-1208-a A1: 3.8 fallback voice)
+import { pickFaktaVoice, rememberFaktaVoice } from "../../ci/fakta-voice.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const arg = (n: string) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split("=")[1];
@@ -25,7 +27,7 @@ const id = arg("ep") ?? "ep001v3";
 const EPI = await loadEpisode(id);
 const SEGMENTS = EPI.segments.slice(0, Number(arg("lines") ?? 99));
 const MAX_REQUESTS = Number(arg("max-requests") ?? 5);
-const { voice, model, persona, styles } = EPI.voice;
+const { voice, persona, styles } = EPI.voice;
 // owner rule 12 Nov 2026: clear, unhurried delivery, punch only on the key line; directions that ask for speed are refused
 const HURRY = /\b(fast|faster|quick|quicker|quickly|brisk|briskly|rapid|rapidly|hurried|rushed|racing|speedy|cepat|buru-buru)\b/i;
 for (const text of [persona, ...Object.values(styles as Record<string, string>)]) {
@@ -40,8 +42,13 @@ if (/^ep\d{3}$/i.test(id) && (EPI.segments as { part?: string }[]).some((s) => s
   console.log((pre.stdout ?? "").trim());
   if (pre.status !== 0) throw new Error(`script pre-check failed, no Gemini request was sent: fix the script lines above, then run gemini-voice again`);
 }
-if (!model.startsWith("gemini-3.1")) throw new Error(`this project uses only gemini-3.1 TTS (got ${model})`);
+// episode files always declare voice A (3.1); the model actually used is picked here (P-1208-a A1): 3.1, or 3.8 as the
+// fallback when 3.1 is short and the run allows it (FAKTA_VOICE_FALLBACK=true). One model per episode (model.json).
+if (!EPI.voice.model.startsWith("gemini-3.1")) throw new Error(`episode files declare only gemini-3.1 TTS (got ${EPI.voice.model}); the fallback is picked by gemini-voice itself`);
 const work = path.resolve(root, arg("work") ?? `data/tts/${id}`);
+const PICK = pickFaktaVoice(work);
+const model: string = PICK.model;
+console.log(`voice model: ${model}${PICK.fallback ? " (FALLBACK, voice B)" : " (voice A)"}: ${PICK.why}`);
 const rawDir = path.join(work, "raw"), linesDir = path.join(work, "lines");
 mkdirSync(rawDir, { recursive: true });
 mkdirSync(linesDir, { recursive: true });
@@ -79,6 +86,7 @@ const tts = async (name: string, text: string): Promise<string> => {
   last = Date.now();
   sent++;
   record(); // counted when sent: a request that fails on the network may still count at Google
+  if (sent === 1) rememberFaktaVoice(work, id, PICK); // fixes the episode's model; logs a fallback episode
   console.log(`  request ${sent}: ${name} (${model}, ${voice}; ${left()} left today after this one)`);
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: "POST",
@@ -187,11 +195,14 @@ const align = (A: string[], B: string[]) => {
 };
 type Check = { ok: boolean; errors: number; notes: string[] };
 const checkHeard = (say: string, heard: Word[]): Check => {
-  const { missing, extra } = align(tokens(say), tokens(heard.map((h) => h.w).join(" ")));
+  const A = tokens(say);
+  const { pairs, missing, extra } = align(A, tokens(heard.map((h) => h.w).join(" ")));
   const numBad = [...missing, ...extra].some((t) => t.startsWith("#"));
   const errors = missing.length + extra.length;
+  // P-1208-a B1 (owner 8 Dec 2026: the last word sounded cut off): the LAST word must be heard, never the tolerated stray
+  const lastBad = A.length > 0 && !pairs.some((p) => p[0] === A.length - 1);
   // one stray word is tolerated (whisper mishearing a foreign name, or a harmless "kilometer"); a wrong number never is
-  return { ok: !numBad && errors <= 1, errors: errors + (numBad ? 10 : 0), notes: [...missing.map((t) => `missing "${t}"`), ...extra.map((t) => `extra "${t}"`)] };
+  return { ok: !numBad && !lastBad && errors <= 1, errors: errors + (numBad ? 10 : 0) + (lastBad ? 5 : 0), notes: [...(lastBad ? [`last word "${A[A.length - 1]}" not heard (cut off?)`] : []), ...missing.map((t) => `missing "${t}"`), ...extra.map((t) => `extra "${t}"`)] };
 };
 // First a plain listen; only if that differs, a second listen with the script as whisper's prompt
 // (the prompt helps with names, but on its own it sometimes skips the first sentence).

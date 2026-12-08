@@ -132,6 +132,8 @@ jobs:
           if grep -q '^make=true' "$GITHUB_OUTPUT"; then echo "GO=true" >> "$GITHUB_ENV"; else echo "GO=false" >> "$GITHUB_ENV"; fi
           echo "KIND=$(sed -n 's/^kind=//p' "$GITHUB_OUTPUT" | tail -1)" >> "$GITHUB_ENV"
           echo "COVERED=$(sed -n 's/^covered=//p' "$GITHUB_OUTPUT" | tail -1)" >> "$GITHUB_ENV"
+          # P-1208-a A1: Fakta voice may fall back to gemini-3.8 when 3.1 is short (fakta-video/scripts/gemini-voice.mts)
+          echo "FAKTA_VOICE_FALLBACK=$(sed -n 's/^voice_fallback=//p' "$GITHUB_OUTPUT" | tail -1)" >> "$GITHUB_ENV"
 
       - name: Spreadsheet access and publish time (decided at the START of the run)
         id: ctx
@@ -176,6 +178,10 @@ jobs:
             if [ "$(node ci/cf-cast.mjs --state "$PROJECT/.episode_state.json" || echo plain)" = cast ]; then
               node -e 'const fs=require("fs");const f="ci-out/context.json";const c=JSON.parse(fs.readFileSync(f,"utf8"));c.cast=true;fs.writeFileSync(f,JSON.stringify(c,null,2))'
             fi
+          fi
+          # P-1208-a A1: the Fakta voice may fall back to gemini-3.8 when 3.1 is short (decided by ci/stock.mjs plan)
+          if [ "$CHANNEL" = fakta ] && [ "$FAKTA_VOICE_FALLBACK" = true ]; then
+            node -e 'const fs=require("fs");const f="ci-out/context.json";const c=JSON.parse(fs.readFileSync(f,"utf8"));c.voiceFallback=true;fs.writeFileSync(f,JSON.stringify(c,null,2))'
           fi
           if [ -n "$BRIEF" ] && [ "$TEST" = true ]; then
             node -e 'const fs=require("fs");const f="ci-out/context.json";const c=JSON.parse(fs.readFileSync(f,"utf8"));c.brief=process.argv[1];fs.writeFileSync(f,JSON.stringify(c,null,2))' "$BRIEF"

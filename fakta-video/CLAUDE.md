@@ -3,7 +3,7 @@
 > (`src/scenes`, section "Scene library and story rules" below). The voice (Puck, 3.1), captions v2, SFX v2, music
 > system, palette, font, layout rules and finalize settings stay as they are. Published episodes are never changed.
 >
-> **Quota rule:** this project uses ONLY `gemini-3.1-flash-tts` (API id `gemini-3.1-flash-tts-preview`). The what-if project uses 3.8: never call 3.8 from here and never touch the what-if project. At most **10 requests per day** (Pacific day; resets 15:00 WIB, 14:00 WIB in US summer time), at least **20 s between calls**. Each request is counted in `.tts-quota.json`.
+> **Quota rule:** voice A = `gemini-3.1-flash-tts` (API id `gemini-3.1-flash-tts-preview`), the main voice; episode files always declare it. Never call 3.8 yourself and never touch the what-if project. **3.8 fallback (P-1208-a, 8 Dec 2026):** `scripts/gemini-voice.mts` itself switches a whole episode to `gemini-3.8-flash-tts` (voice B) when 3.1 has under 4 requests left AND the run allows it (live episode needed for tomorrow, or the stock episode while Fakta has under 2 days; only while PomProds is paused; never in tests). Check at the start with `node ../ci/fakta-voice.mjs epNNN`: stop as `waiting-quota` only when it says so. Fallback episodes are listed in `voice-models.json` automatically; name the voice in the log entry ("voice B, 3.8 fallback"). At most **10 requests per day** (Pacific day; resets 15:00 WIB, 14:00 WIB in US summer time), at least **20 s between calls**. Each request is counted in `.tts-quota.json`.
 
 # Fakta video channel: style guide and working rules
 
@@ -25,7 +25,7 @@ This project is separate from `my-video` (countryballs) and `whatif-video`. Neve
 |---|---|
 | language | Indonesian, casual register ("nggak", "nyemplung", "ayo"), telegraphic: one fact per clause |
 | frame | vertical 1080x1920, 30 fps |
-| length | 30-45 s with the scene library ("scenes": true; owner, 3 Dec 2026), else 40-60 s |
+| length | 30-45 s usually, **up to ~55-60 s when the story needs it** (P-1208-a B2, 8 Dec 2026: length serves the payoff; never cut the explanation or rush to hit 30-45 s), with the scene library ("scenes": true); else 40-60 s |
 | visuals | ONLY our own: animated maps, infographics, icons, counters, flags. NEVER other people's footage, clips, photos of real people or re-uploaded animation |
 | map base | NASA Blue Marble (public domain) and/or Natural Earth (public domain). Every source goes in `CREDITS.md` |
 | hook | a number or a question on screen in the FIRST SECOND, no intro, no logo |
@@ -36,7 +36,7 @@ This project is separate from `my-video` (countryballs) and `whatif-video`. Neve
 | identity question (Ep004+) | the ending question is about the viewer ("Kamu dari pulau mana?", "Bahasa daerahmu apa?") with example answers as pills |
 | local comparison | always tie the scale to Indonesia (Sabang–Merauke, Jakarta–Surabaya, Jawa, WIB/WITA/WIT…) |
 | ending | a question that is easy to answer in one word, + "Tulis di komentar". The question is on screen **2-3 s** in total (spoken line ~2.5 s + 0.3 s end hold); show the answer options as pills instead of reading them out |
-| voice | Indonesian VO by **Gemini TTS** (no human recordings: owner's decision, 29 Oct). Model `gemini-3.1-flash-tts-preview` (3.8 is saved for the other channel). Clear and unhurried, punch on the key line (owner, 12 Nov 2026): about 2.3 words per second written, the voice never sped up past 1.05x, 0.3 s between lines. Put "Voiceover: AI" in the description; never remove the SynthID watermark |
+| voice | Indonesian VO by **Gemini TTS** (no human recordings: owner's decision, 29 Oct). Model `gemini-3.1-flash-tts-preview` (voice A; 3.8 only as the automatic fallback, see the quota rule at the top). Clear and unhurried, punch on the key line (owner, 12 Nov 2026): about 2.3 words per second written, the voice never sped up past 1.05x, 0.3 s between lines. Put "Voiceover: AI" in the description; never remove the SynthID watermark |
 | captions | Indonesian, synced with Whisper.cpp word timestamps, max 3 words / 22 characters per line, 70 px, top at y = 1390 (bottom ≈ 1467) |
 | music | YouTube Audio Library tracks in `public/music`, **one per episode, rotated** (`pickTrack` in `src/music.ts`: least recently used first; record each episode in `USED` and in CREDITS.md). Never `peta-pulse.wav` (retired). "Sad Eyed Waltz" only once the owner approves it (`APPROVED`). "Good Starts" only for episodes under 58 s. Use the normalised copies (`npm run music`, −16 LUFS). Mix with `<Soundtrack>`: music **19 dB under the voice** while talking (rule 18-20 dB), 9 dB under in gaps over 0.6 s, 0.6 s fade-in, 1.2 s fade-out; never silent |
 | loudness | final mix ~ -14 LUFS integrated, true peak <= -1.5 dBTP (`scripts/finalize.mjs`) |
@@ -107,7 +107,7 @@ Rules (checked by `node scripts/scene-check.mjs EpNNN`, which the workflow runs;
 hook -> context (what it is, why it matters) -> story with stakes -> twist -> today -> question, for every topic.
 History, myths, ghost stories and cases tell the conflict / mystery in the story part; fact topics put the measure
 there. Still one "Tebak dulu" before the big reveal when there is a number or an answer to guess.
-- Length 30-45 s: about 60-85 spoken words (Gemini reads ~105-115 wpm; never speed past 1.05x).
+- Length 30-45 s (about 60-85 spoken words), up to ~55-60 s (about 120 words) when the story needs it to pay off (P-1208-a B2); Gemini reads ~105-115 wpm; never speed past 1.05x.
 
 **New categories (owner, 3 Dec 2026), mixed into the rotation:** horor, mitos (myths and folk tales), sejarah, kasus.
 - Myths, legends and ghost stories are ALWAYS framed as "legenda / konon / menurut cerita rakyat", never as fact (in the voice and on screen).
@@ -123,6 +123,30 @@ hide the caption page or show a different word), no round icon badges, a picture
 spirit: the map/infographic must be about the line). Only the visual format differs. Give both formats a similar
 topic mix: the old-format episode also gets proven-winner-type topics (geography, Indonesia vs dunia, Kenapa/flag).
 After 3 weeks the weekly review compares them (ci/WEEKLY_REVIEW.md 2e).
+
+## WOW, payoff and format (owner via the planning chat P-1208-a, 8 Dec 2026, after Ep031 Poland vs Indonesia)
+Ep031 told the viewer what they already knew ("merah di atas, putih di bawah"), asked "Kok bisa mirip?" and never
+answered it, and its "tebak" was 1945 - 1919. Never again. These come FIRST, before the story rules below:
+1. **WOW rule (most important).** Every video gives at least one fact that makes the viewer say "wow, I didn't know
+   that": something they could NOT work out by thinking or a 5-second search. Restating the obvious is not content.
+   Before writing lines, name the wow fact(s) and ask: "Could a viewer guess this alone?" If yes, dig deeper or pick
+   another angle. The script file exports `WOW = [{ line, fact, guessable: false, why }]` (`line` = the SEGMENTS id
+   that says it; `why` = why a viewer could not guess it or find it in 5 seconds).
+2. **Pay off the hook.** If the hook asks ("Kok bisa?", "Kenapa?", any "?"), the video actually answers WHY with the
+   real story (who chose what, when, why; what happened next). Export `PAYOFF = { question, asks, answers: [ids] }`:
+   the hook line that asks and the line(s) that answer it (context/story/twist).
+3. **Questions and numbers must surprise.** A "tebak" only when the answer surprises (its reveal line is a WOW line);
+   a calculation only when the result surprises. No filler questions, no obvious maths.
+4. **Length serves the payoff:** up to ~55-60 s when the story needs it (see Format).
+5. **Format follows the topic.** Pick scenes and pacing that fit the story; never one template for everything. Export
+   `SHAPE`: `history` (timeline / calendar / before-after, characters), `comparison` (split), `place` (map zoom /
+   paper / route), `journey` (route), `legend` (paper / relief / face), `numbers` (numbers / split). The episode
+   must use a scene of its shape, plus the 5-7 looks rule.
+6. **Let words ring out** (voice): the last word of every line keeps 0.15-0.25 s of natural decay before the pause
+   (scripts/voice-clean.mjs does it; the join check fails a line that ends cut off, and gemini-voice re-takes a line
+   whose last word whisper does not hear). Don't end a line on a word the voice tends to swallow.
+Checked from Ep033 on by `scripts/story-check.mjs EpNNN --script` (before any Gemini request: WOW, PAYOFF, tebak) and
+the full story-check (SHAPE). Example: the Ep031 rewrite in `episodes/Ep031-rewrite-dryrun.md`.
 
 ## Story, voice, on-screen text and visuals (owner, 4 Dec 2026, after test Ep029 was NOT approved)
 These apply to EVERY Fakta script (the checks run automatically on scene-library episodes: `node scripts/story-check.mjs EpNNN`,

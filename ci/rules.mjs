@@ -216,3 +216,100 @@ export const cfCast = (n, bankText = "") => !/^- cast dropped:/m.test(bankText) 
 // that live episodes need. Other channels: no extra condition.
 export const TEST_MIN_STOCK = { fakta: 2 };
 export const testStockOk = (channel, stockDays) => stockDays >= (TEST_MIN_STOCK[channel] ?? 0);
+
+// P-1208-a A1 (8 Dec 2026): FaktaMantra's voice model. Voice A = gemini-3.1 (Puck) stays the main voice. When 3.1 has
+// fewer requests left than an episode needs and the fallback is allowed (see faktaFallbackAllowed), gemini-3.8 (the
+// idle quota of paused PomProds) voices the episode instead of a quota stop. One model per episode: a choice already
+// made (data/tts/<ep>/model.json) or takes already made with 3.1 are kept.
+export const FAKTA_MAIN_MODEL = "gemini-3.1-flash-tts-preview";
+export const FAKTA_FALLBACK_MODEL = "gemini-3.8-flash-tts";
+export const FAKTA_NEED = 4; // requests an episode needs (1 take + re-takes), the same as ci/stock.mjs NEED.fakta
+export const faktaVoiceModel = ({ chosen, hasTake = false, left31, left38, fallback = false, need = FAKTA_NEED }) => {
+  if (chosen === FAKTA_MAIN_MODEL || chosen === FAKTA_FALLBACK_MODEL)
+    return { model: chosen, fallback: chosen === FAKTA_FALLBACK_MODEL, why: "kept: this episode already uses it" };
+  if (hasTake) return { model: FAKTA_MAIN_MODEL, fallback: false, why: "kept: this episode's takes were made with 3.1" };
+  if (left31 >= need) return { model: FAKTA_MAIN_MODEL, fallback: false, why: `3.1 has ${left31} requests left` };
+  if (fallback && left38 >= need)
+    return { model: FAKTA_FALLBACK_MODEL, fallback: true, why: `3.1 has only ${left31} left (needs ${need}); 3.8 has ${left38}` };
+  return { model: FAKTA_MAIN_MODEL, fallback: false, why: `3.1 has only ${left31} left; ${fallback ? `3.8 has only ${left38}` : "fallback not allowed for this episode"}` };
+};
+// the fallback is allowed for a live (never test) Fakta episode that is needed for tomorrow (ahead < 1), or for the
+// A3 stock episode (round 2 while Fakta has under 2 days), and only while PomProds (3.8's owner) is paused
+export const FAKTA_STOCK_MIN = 2;
+export const faktaFallbackAllowed = ({ test, whatifPaused, ahead, round, level }) =>
+  !test && whatifPaused && (ahead < 1 || (round === 2 && level < FAKTA_STOCK_MIN));
+// P-1208-a A3: until Fakta has 2 days (queued + held), round 2 makes a second Fakta episode as STOCK (never a second
+// daily video) from spare quota: 3.1 left after the live episode (need + 2 spare), else idle 3.8 (need + 2 spare).
+export const faktaStockRound = ({ level, used, whatifPaused, need = FAKTA_NEED, spare = 2, limit = 10 }) => {
+  if (level >= FAKTA_STOCK_MIN) return { make: false, viaFallback: false };
+  if ((used[FAKTA_MAIN_MODEL] ?? 0) + need + spare <= limit) return { make: true, viaFallback: false };
+  if (whatifPaused && (used[FAKTA_FALLBACK_MODEL] ?? 0) + need + spare <= limit) return { make: true, viaFallback: true };
+  return { make: false, viaFallback: false };
+};
+
+// P-1208-a B3-B5 (owner via the planning chat, 8 Dec 2026): Fakta Ep031 (Poland vs Indonesia) restated the obvious,
+// asked "Kok bisa mirip?" without answering it, and its "tebak" was plain subtraction. From Ep033 the script file
+// exports, checked by fakta-video/scripts/story-check.mjs --script BEFORE any Gemini request:
+//   WOW = [{ line, fact, guessable: false, why }]   >= 1 fact a viewer could NOT guess alone or find in a 5-second
+//         search ("why" says why not); `line` = the SEGMENTS id that says it (context/story/twist/today)
+//   PAYOFF = { question, asks, answers: [ids] }      when the hook asks something ("?", "kok bisa", "kenapa"): the
+//         hook line that asks, and the line(s) after it that actually answer WHY (context/story/twist)
+//   a "tebak" line: the reveal after it must be a WOW line (a surprising answer, never obvious maths)
+const BODY = ["context", "story", "twist", "today"];
+const wordsIn = (s) => String(s ?? "").trim().split(/\s+/).filter(Boolean).length;
+const content = (s) => new Set(String(s ?? "").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => w.length >= 4));
+export const faktaWowProblems = ({ segments = [], wow, payoff }) => {
+  const p = [];
+  const byId = new Map(segments.map((s, i) => [s.id, { ...s, i }]));
+  if (!Array.isArray(wow) || !wow.length)
+    p.push("no WOW export: name at least one fact the viewer could NOT guess alone or find in a 5-second search (export const WOW = [{ line, fact, guessable: false, why }]); restating the obvious is not content");
+  for (const [n, w] of (Array.isArray(wow) ? wow : []).entries()) {
+    const seg = byId.get(w?.line);
+    const tag = `WOW ${n + 1}`;
+    if (!seg) p.push(`${tag}: line "${w?.line}" is not a SEGMENTS id`);
+    else if (!BODY.includes(seg.part)) p.push(`${tag}: line "${w.line}" is a ${seg.part} line; a wow fact is told in context/story/twist/today`);
+    if (w?.guessable !== false) p.push(`${tag}: guessable must be false. Could a viewer guess "${w?.fact ?? ""}" alone? If yes, dig deeper or pick another angle`);
+    if (wordsIn(w?.fact) < 5) p.push(`${tag}: "fact" must say the fact (5+ words)`);
+    if (wordsIn(w?.why) < 5) p.push(`${tag}: "why" must say why a viewer could not guess it or find it in 5 seconds (5+ words)`);
+    if (seg && w?.fact && ![...content(w.fact)].some((x) => content(seg.say).has(x))) p.push(`${tag}: its line "${w.line}" ("${seg.say}") does not say it (no shared word)`);
+  }
+  const asking = segments.filter((s) => s.part === "hook" && /\?|\bkok bisa\b|\bkenapa\b|\bgimana\b|\bbagaimana\b/i.test(s.say));
+  if (asking.length) {
+    if (!payoff || typeof payoff !== "object") p.push(`no PAYOFF export: the hook asks ("${asking.map((s) => s.say).join(" ")}"); name the line that asks and the line(s) that answer WHY (export const PAYOFF = { question, asks, answers: [ids] })`);
+    else {
+      const a = byId.get(payoff.asks);
+      if (!a || a.part !== "hook") p.push(`PAYOFF.asks "${payoff.asks}" must be the hook line that asks the question`);
+      if (wordsIn(payoff.question) < 2) p.push("PAYOFF.question must repeat the hook's question");
+      const ans = Array.isArray(payoff.answers) ? payoff.answers : [];
+      if (!ans.length) p.push("PAYOFF.answers: list the line(s) that answer the hook's question");
+      for (const id of ans) {
+        const s = byId.get(id);
+        if (!s) p.push(`PAYOFF.answers: "${id}" is not a SEGMENTS id`);
+        else if (!["context", "story", "twist"].includes(s.part)) p.push(`PAYOFF.answers: "${id}" is a ${s.part} line; the answer comes in context/story/twist`);
+        else if (a && s.i <= a.i) p.push(`PAYOFF.answers: "${id}" comes before the question`);
+      }
+    }
+  }
+  const wowLines = new Set((Array.isArray(wow) ? wow : []).map((w) => w?.line));
+  segments.forEach((s, i) => {
+    if (!/\btebak\b/i.test(s.say)) return;
+    const rev = segments.slice(i + 1).find((x) => x.reveal);
+    if (!rev) p.push(`line "${s.id}" asks to guess ("tebak") but no reveal line follows`);
+    else if (!wowLines.has(rev.id)) p.push(`the reveal "${rev.id}" after the tebak is not a WOW fact: ask a guess only when the answer surprises (no obvious maths)`);
+  });
+  return p;
+};
+// P-1208-a B6: the format follows the topic. SHAPE in the script file names the topic's shape; the episode must use
+// the scene that tells that shape (scene-library episodes, checked by story-check.mjs after the render).
+export const FAKTA_SHAPES = {
+  history: ["TimelineScene", "CalendarScene", "BeforeAfterScene"],
+  comparison: ["SplitScene"],
+  place: ["MapZoomScene", "PaperScene", "RouteScene"],
+  journey: ["RouteScene"],
+  legend: ["PaperScene", "ReliefScene", "FaceScene"],
+  numbers: ["NumbersScene", "SplitScene"],
+};
+export const faktaShapeProblems = (shape, sceneNames = []) => {
+  if (!FAKTA_SHAPES[shape]) return [`SHAPE must be one of ${Object.keys(FAKTA_SHAPES).join(", ")} (export const SHAPE = "...")`];
+  return FAKTA_SHAPES[shape].some((n) => sceneNames.includes(n)) ? [] : [`SHAPE "${shape}" needs one of ${FAKTA_SHAPES[shape].join(" / ")} (the format follows the topic); scenes used: ${[...new Set(sceneNames)].join(", ")}`];
+};

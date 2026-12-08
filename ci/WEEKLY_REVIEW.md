@@ -90,6 +90,13 @@ workflow token cannot change repository variables; the next working session does
 the scene format is 15%+ worse, do NOT switch: open an owner note in shared/HANDOFF.md (OPEN QUESTIONS) with the
 numbers and a proposal, and log it.
 
+## 2f. FaktaMantra voice A vs voice B (planning prompt P-1208-a, 8 Dec 2026)
+Voice A = gemini-3.1 (Puck), the main voice. Voice B = gemini-3.8, used automatically when 3.1 was short; every voice B
+episode is listed in `fakta-video/voice-models.json`. In WHAT_WORKS.md add "FaktaMantra: voice A vs B": per voice the
+episodes, median `views48hExact` and median average % viewed (when available). Report only, until at least 4 voice B
+episodes exist; then, if voice B is 15%+ worse, add an owner note to shared/HANDOFF.md (OPEN QUESTIONS) with the
+numbers (e.g. "keep voice B only as a last resort / build stock earlier instead").
+
 ## 3. Log
 Append to `shared/PROJECT_LOG.md` one entry: `- **Weekly review (YYYY-MM-DD, cloud):**` with 2-4 lines: best and worst
 per channel with numbers, what changed in each bank (moved/added counts), and the top instruction per channel.

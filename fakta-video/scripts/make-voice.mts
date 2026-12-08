@@ -23,7 +23,7 @@ import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { loadEpisode } from "./episode.mts";
 import { VOICE_LUFS } from "../src/music.ts";
-import { checkLines, cleanLine, fades, frames, readMonoWav, trimLeftoverEdges, writeMonoWav } from "./voice-clean.mjs";
+import { checkLines, cleanLine, fades, frames, readMonoWav, trimLeftoverEdges, TTS_TRIM as VC_TTS_TRIM, writeMonoWav } from "./voice-clean.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const arg = (name: string) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split("=")[1];
@@ -67,7 +67,9 @@ const findRecording = (n: number) => {
 };
 
 // TTS clips: trim first, then pick one speed-up factor for the whole episode
-const TTS_TRIM = TRIM.replace(/-50dB/g, "-45dB");
+// P-1208-a B1: the tail pass keeps the word's natural decay (voice-clean.mjs TTS_TRIM; the old -45 dB tail cut left
+// every line ending 0.01-0.06 s after its last loud sound, the "cut-off lho")
+const TTS_TRIM = VC_TTS_TRIM;
 let tempo = 1;
 if (own && tts) {
   let speech = 0;

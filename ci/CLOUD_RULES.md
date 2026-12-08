@@ -33,6 +33,10 @@ If it is missing, stop (section 3, reason `GEMINI_API_KEY missing`).
 **Quota counter.** `.tts-quota.json` in this repo only counts cloud requests. While the laptop is still running
 its own daily episodes, it uses the same Google quota without this file knowing. Keep to the per-run request limit
 in the instructions; if Google answers that the daily limit is reached, that is the normal "quota is out" stop.
+**Fakta voice fallback (P-1208-a, 8 Dec 2026).** Before deciding that a Fakta run is out of quota, run
+`node ci/fakta-voice.mjs epNNN`. It prints the model the voice will use (voice A = 3.1, or voice B = 3.8 when 3.1 is
+short and context.json has `"voiceFallback": true`) or `waiting-quota`; stop only on `waiting-quota`. Never set the
+model in an episode file: gemini-voice.mts picks it. A voice B episode: write "voice B (3.8 fallback)" in its log entry.
 
 **WebGL (PomProds kit stills).** There is no GPU. Wherever the instructions say `--gl=angle`, use
 `--gl=swangle` (software rendering). It is slow. Keep stills to the ones the instructions ask for.

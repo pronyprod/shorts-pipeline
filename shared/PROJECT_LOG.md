@@ -1165,3 +1165,15 @@ WAITING FOR QUOTA: Fakta Unik Ep030 cloud run: Gemini quota or per-run request c
   tests never take the Gemini 3.1 requests a live episode needs. Rule: ci/rules.mjs testStockOk / TEST_MIN_STOCK, test
   in ci/test/rules.test.mjs. The queued test fakta-reliability-gates now waits. Undo: set TEST_MIN_STOCK.fakta to 0, or
   revert the commit.
+- **P-1208-a A1/A3/B1-B6 (2026-12-08 15:02 WIB, laptop):** A1: Fakta voice falls back to gemini-3.8 (voice B) when
+  3.1 has under 4 requests left, only for a live episode needed for tomorrow or the A3 stock episode, only while PomProds
+  is paused, never in tests (ci/rules.mjs faktaVoiceModel/faktaFallbackAllowed, ci/fakta-voice.mjs, gemini-voice.mts;
+  one model per episode; fallback episodes listed in fakta-video/voice-models.json; weekly review 2f compares views).
+  A3: until Fakta has 2 days (queued + held), round 2 makes a Fakta STOCK episode from spare quota (3.1, else idle 3.8)
+  (ci/stock.mjs, rules faktaStockRound). B1: the last word rings out: make-voice's tail trim no longer cuts at -45 dB
+  (real Ep013 clips all ended 0.01-0.06 s after the last loud sound), voice-clean keeps 0.15-0.25 s of decay, the join
+  check fails a line under 0.12 s, gemini-voice re-takes a line whose last word whisper misses. B2: Fakta length up to
+  60 s (verify 30-61 s). B3-B5: from Ep033 the script exports WOW / PAYOFF, checked before any Gemini request
+  (story-check --script); B6: SHAPE + the matching scene (full story-check). OWNER_RULES F11-F16. Ep031 rewrite dry run:
+  fakta-video/episodes/Ep031-rewrite-dryrun.md (no Gemini, no render). 40 tests pass. Undo: revert this commit (or:
+  A1 = drop voice_fallback in ci/stock.mjs; A3 = FAKTA_STOCK_MIN 0; B3-B6 = WOW_FROM 999 in story-check.mjs).
