@@ -1,6 +1,6 @@
 **TEMPLATE LOCKED 2026-10-31: no template changes until test results, only new episode content**
 Optional formats (reverse quiz, size duel, words) live in src/countryballs/formats/, separate from the normal round. They never change existing episodes.
-Optional cast beat + "our take" card (P-1206-c, 6 Dec 2026; TEST runs only until the owner approves): episode data `cast` / `take`, rules in shared/CF_CAST_BANK.md and ci/CLOUD_RULES.md section 4. Episodes without them render exactly as before. Sameness guard: `node ci/sameness.mjs countryballs EpNNN` (details only, never the format).
+Optional cast beat + "our take" card (P-1206-c, 6 Dec 2026; live since 8 Dec 2026 in 2 of every 4 episodes when ci-out/context.json has "cast": true): episode data `cast` / `take`, rules in shared/CF_CAST_BANK.md and ci/CLOUD_RULES.md section 4. Episodes without them render exactly as before. Sameness guard: `node ci/sameness.mjs countryballs EpNNN` (details only, never the format).
 
 # Channel: Countryballs (English)
 ## Format

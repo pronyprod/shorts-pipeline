@@ -68,6 +68,7 @@ jobs:
       REDO_NOTE: ${{ github.event_name == 'workflow_dispatch' && inputs.redo_note || '' }}
       BRIEF: ${{ (github.event_name == 'workflow_dispatch' && inputs.test) && inputs.brief || '' }}
       FAKTA_SCENES: ${{ vars.FAKTA_SCENES || 'off' }}
+      CF_CAST: ${{ vars.CF_CAST || 'off' }}
       ROUND: ${{ matrix.round }}
       STOCK: ${{ vars.STOCK || 'off' }}
       STOCK_FORCE: ${{ (github.event_name == 'workflow_dispatch' && inputs.test && inputs.stock_test) && 'true' || 'false' }}
@@ -168,6 +169,13 @@ jobs:
           fi
           if [ "$CHANNEL" = fakta ] && { [ "$TEST" = true ] || [ "$FAKTA_SCENES" = on ] || [ "$MIX_SCENES" = true ]; }; then
             node -e 'const fs=require("fs");const f="ci-out/context.json";const c=JSON.parse(fs.readFileSync(f,"utf8"));c.scenes=true;fs.writeFileSync(f,JSON.stringify(c,null,2))'
+          fi
+          # Country Flux cast beat + "our take" (P-1206-c, owner 8 Dec 2026 "Yes, go live"): with CF_CAST=on, 2 of every 4
+          # live episodes (ci/cf-cast.mjs; never a redo). context.json "cast": true tells Claude and ci/verify.mjs.
+          if [ "$CHANNEL" = countryballs ] && [ "$TEST" != true ] && [ -z "$REDO" ] && [ "$CF_CAST" = on ]; then
+            if [ "$(node ci/cf-cast.mjs --state "$PROJECT/.episode_state.json" || echo plain)" = cast ]; then
+              node -e 'const fs=require("fs");const f="ci-out/context.json";const c=JSON.parse(fs.readFileSync(f,"utf8"));c.cast=true;fs.writeFileSync(f,JSON.stringify(c,null,2))'
+            fi
           fi
           if [ -n "$BRIEF" ] && [ "$TEST" = true ]; then
             node -e 'const fs=require("fs");const f="ci-out/context.json";const c=JSON.parse(fs.readFileSync(f,"utf8"));c.brief=process.argv[1];fs.writeFileSync(f,JSON.stringify(c,null,2))' "$BRIEF"

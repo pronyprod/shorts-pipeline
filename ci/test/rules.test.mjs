@@ -232,3 +232,15 @@ test("8 Dec 2026: the comment job picks the PUBLIC redo, not the old Bogor uploa
   assert.equal(findVideo([oldPriv], row).video.id, "y3Pr-MnkLe4"); // only one: still found (the job then waits for it)
   assert.equal(findVideo([oldPriv, newPub], { ...row, link: "https://youtube.com/shorts/y3Pr-MnkLe4" }).how, "link"); // a typed link wins
 });
+
+test("8 Dec 2026: Country Flux cast goes live (owner 'Yes, go live'): half the episodes, both slot parities, stops on 'cast dropped:'", async () => {
+  const { cfCast } = await import("../rules.mjs");
+  for (let a = 30; a < 60; a++) {
+    const four = [a, a + 1, a + 2, a + 3].filter((n) => cfCast(n, ""));
+    assert.equal(four.length, 2, `episodes ${a}-${a + 3}`); // 1 of 2 a day on average
+    assert.equal(new Set(four.map((n) => n % 2)).size, 2, `episodes ${a}-${a + 3}`); // one odd, one even: morning and evening both get it
+  }
+  assert.equal(cfCast(35, "## Log\n- (none yet)"), true);
+  assert.equal(cfCast(35, "## Log\n- cast dropped: median views 31% lower over 7 cast episodes"), false); // the weekly review's drop
+  assert.equal(cfCast(37, ""), false);
+});

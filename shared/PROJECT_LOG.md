@@ -1152,3 +1152,10 @@ WAITING FOR QUOTA: Fakta Unik Ep030 cloud run: Gemini quota or per-run request c
   video y3Pr-MnkLe4 is still private"): with two videos of one title it picked the old Bogor upload made private last
   night instead of the public redo. findVideo moved to ci/rules.mjs (tested): public first, then scheduled, then the
   row's day. Dry run now targets et7yOVDA6i4. Found by the doctor; auto-fix had used its 3 runs/24 h. Undo: revert.
+- **Country Flux cast LIVE (owner, 8 Dec 2026 ~10:00 WIB: "Yes, go live", after the test Ep032/Ep033):** repository
+  variable CF_CAST=on; episode.yml sets context.json "cast": true for 2 of every 4 live episodes (ci/cf-cast.mjs, rule
+  ci/rules.mjs cfCast: number % 4 is 0 or 3, from Ep035; tested), and those get the cast beat + "our take" + the
+  sameness guard (ci/CLOUD_RULES.md); the others stay exactly as before (comparison group). verify only reports a
+  mismatch (never holds a video back). 2-week review with the weekly review of ~22 Dec (ci/WEEKLY_REVIEW.md 2d); a
+  "- cast dropped:" line in shared/CF_CAST_BANK.md stops it without a session. Undo: CF_CAST=off
+  (`bash tools/doctor.sh dispatch var CF_CAST off`) or revert the commit.

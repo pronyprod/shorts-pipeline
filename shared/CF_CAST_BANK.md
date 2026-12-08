@@ -35,6 +35,11 @@ data). It never replaces the hook and never sits at the start. E.g. "Slovenia wi
 The cast beat goes in ONE of the two daily videos for 2 weeks, alternating the slot each day (so the posting-time
 test stays fair). The weekly review compares cast vs no-cast views; if cast videos are clearly worse after 2 weeks,
 the cast is dropped automatically and the reason logged.
+**LIVE since 8 Dec 2026 (owner: "Yes, go live").** Repository variable CF_CAST=on; ci/cf-cast.mjs marks the episodes
+whose number % 4 is 0 or 3 (from Ep035): 2 of every 4, one odd and one even, so both time slots get cast and no-cast
+videos even when held stock shifts episodes between slots. The 2-week review falls on the weekly review of about
+22 Dec 2026. To DROP the cast (ci/WEEKLY_REVIEW.md 2d): add a line starting "- cast dropped: <numbers>" under the log
+below; ci/cf-cast.mjs then marks no more episodes (no session needed). Undo/stop by hand: CF_CAST=off.
 
 ## Log of cast beats used (newest first)
 - (none yet)

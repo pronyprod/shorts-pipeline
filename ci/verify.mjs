@@ -154,6 +154,20 @@ if (channel === "fakta") {
   if (lho.length) bad(`voice words: ${lho.join("; ")}`);
   else ok(existsSync(sf) ? 'no "lho" in the voice lines (F9)' : `voice words: ${ep}-script.ts not found, not checked`);
 }
+// owner, 8 Dec 2026 ("Yes, go live"): does a Country Flux episode match its "cast" mark? Only REPORTED, never a
+// failure: a missed day costs more than one episode in the wrong group, and the weekly comparison (ci/WEEKLY_REVIEW.md
+// 2d) groups episodes by whether their data has a cast beat, so a slip only moves one episode to the other group.
+if (channel === "countryballs") {
+  let castCtx = false;
+  try { castCtx = JSON.parse(readFileSync(path.join(repo, "ci-out", "context.json"), "utf8")).cast === true; } catch {}
+  const df = path.join(proj, "src", "countryballs", "episodes", `${ep}.ts`);
+  const data = existsSync(df) ? readFileSync(df, "utf8") : "";
+  const hasCast = /\bcast\s*:\s*\{/.test(data);
+  const hasTake = /\btake\s*:\s*["'`]/.test(data);
+  if (castCtx && !(hasCast && hasTake)) console.log(`::warning::cast: context.json says "cast": true but ${ep}.ts has ${hasCast ? "no take" : "no cast beat"}: counted as ${hasCast ? "cast" : "no-cast"} in the weekly comparison`);
+  else if (castCtx) ok("cast beat and take present (cast episode)");
+  else console.log(`cast: ${hasCast ? "cast beat present" : "no cast beat"} (${hasCast ? "test or" : ""} no-cast episode)`);
+}
 if (Array.isArray(checks.ownerRules?.failed) && checks.ownerRules.failed.length) bad(`owner rules broken: ${checks.ownerRules.failed.join(", ")}`);
 if (channel === "fakta" && SCENES) script("story, pacing, text, visual beats", ["scripts/story-check.mjs", result.episode], /story-check ok/);
 if (channel === "countryballs") script("voice check (whisper)", ["--no-warnings", "scripts/check-voices.mjs", ep], /All \d+ lines match/);

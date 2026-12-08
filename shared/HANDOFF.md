@@ -5,9 +5,11 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-08 ~09:45 WIB (Tue)
+Last update: 2026-12-08 ~10:15 WIB (Tue)
 
 ## NOW
+- 2026-12-08 10:15 WIB: Country Flux cast LIVE (CF_CAST=on): 2 of every 4 live episodes (from Ep035) get the cast beat
+  + "our take" + sameness guard; review after 2 weeks (~22 Dec weekly review, auto-drop rule in WEEKLY_REVIEW 2d).
 - 2026-12-08 09:45 WIB: pushed the 7 Dec fixes (redo cleanup, monitoring fixes, F9 "lho" check, F10 interest test) and
   the comment-job fix (it picked the private old Bogor video). Ep031 queued for today 18:00 (hook still has "lho", owner
   "Let it run"). Cast test Ep032/Ep033 done and mailed 02:46 WIB: waiting for the owner's verdict. Fakta for 9 Dec:
@@ -63,6 +65,8 @@ Last update: 2026-12-08 ~09:45 WIB (Tue)
 - 7 Dec 09:00 WIB: Country Flux test cf-cast-take-sameness (P-1206-c) starts from the test queue.
 
 ## OWNER DECISIONS (newest first)
+- 2026-12-08 ~10:00 WIB: "Yes, go live": the Country Flux cast (test Ep032/Ep033) goes live in 1 of the 2 daily videos
+  for 2 weeks (P-1206-c item 5).
 - 2026-12-07 ~20:50 WIB: "Let it run": Fakta Ep031 (8 Dec 18:00) is re-taken tonight as it is ("lho" in the hook);
   F9 applies from Ep032 on (after the 8 Dec push).
 - 2026-12-07 ~20:25 WIB: Bogor video left as is ("gausah di apa-apain"); lessons: no "lho", only "kok bisa" ("voicenya
@@ -103,7 +107,6 @@ Last update: 2026-12-08 ~09:45 WIB (Tue)
 
 ## OPEN QUESTIONS for the owner
 - After the Bogor redo: does the picture now match the words? (if yes, the scene format stays live as is)
-- After the Country Flux cast/take test (7 Dec): go live with the cast in one of the two daily videos for 2 weeks?
 - Optional, not blocking: a free healthchecks.io check (secret HEALTHCHECKS_URL) would email the owner if GitHub
   stops running the health job entirely. Needs the owner's signup.
 
@@ -142,12 +145,11 @@ Last update: 2026-12-08 ~09:45 WIB (Tue)
 - (no ID, 2026-12-06) Coordination rule + shared/HANDOFF.md + first summary: done (this file, root CLAUDE.md).
 
 ## NEXT
-- 2026-12-07 09:00 WIB: Country Flux test cf-cast-take-sameness = also the first run under the new gates (ownerRules).
-- 2026-12-07 15:00-16:30 WIB: Bogor redo finishes -> sent to the owner for a verdict.
+- 2026-12-08 15:00-16:30 WIB: Fakta for 9 Dec (after the Gemini reset), first live run under F9/F10.
 - 2026-12-08 15:05 WIB: Fakta test fakta-reliability-gates (test queue) checks the new gates on a Fakta test episode.
-- 2026-12-07 ~00:30-01:30 WIB: Bogor redo video -> owner verdict.
-- From then: every new live Fakta episode is in the scene format, owner style, no icon badges, SHOWS check.
-- 2026-12-07 from 09:00 WIB: Country Flux test cf-cast-take-sameness (cast beat + our take + sameness report) -> owner verdict.
+- First cast episode Ep035 (next Country Flux run): check its log (cast line, take, sameness guard).
+- ~22 Dec 2026: 2-week cast review (weekly review, WEEKLY_REVIEW 2d).
+- Add a doctor check: an unfinished NON-redo episode vs its publish slot (deadline), like the redo check.
 - If the owner wants: re-test kopi luwak with rule 4b (not planned).
 
 ## DONE (older)

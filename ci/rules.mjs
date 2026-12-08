@@ -203,3 +203,10 @@ export const findVideo = (videos, row) => {
   if (byDay.length === 1) return { video: byDay[0], how: "publish day (the title on YouTube differs)" };
   return { video: null, how: "" };
 };
+
+// ---------- Country Flux cast beat live (owner 8 Dec 2026: "Yes, go live"; shared/CF_CAST_BANK.md "Measuring") ----------
+// With CF_CAST=on, live episodes whose number % 4 is 0 or 3 get the cast beat + "our take": 2 of every 4 episodes, one
+// odd and one even, so with 2 videos a day both time slots get cast and no-cast videos (a fair comparison even when
+// held stock shifts episodes between slots). A "- cast dropped: ..." line in CF_CAST_BANK.md (the weekly review's
+// auto-drop, ci/WEEKLY_REVIEW.md 2d) turns it off without a session.
+export const cfCast = (n, bankText = "") => !/^- cast dropped:/m.test(bankText) && (n % 4 === 0 || n % 4 === 3);
