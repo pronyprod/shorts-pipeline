@@ -5,84 +5,41 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-08 ~15:05 WIB (Tue)
+Last update: 2026-12-08 ~15:35 WIB (Tue)
 
 ## NOW
+- 2026-12-08 15:35 WIB: **Fakta Ep032 (for 9 Dec 19:30) stopped because of my own new check, now fixed.** Run
+  48016981322 stopped at the voice join check ("last word cut off: only 0.12 s") and used its 4 Gemini requests. Cause:
+  the B1 ring-out check counted natural endings as cuts (each line clip ends in the middle of a short pause, then is
+  sped up slightly). Fix: a short ending that has already faded is padded with silence; only a line that is still
+  audible where it stops counts as cut. 4 new tests, 48 pass; real cut clips are still caught. The Ep032 takes are
+  cached, so the resume needs NO new Gemini request. Pushed and resumed at once (see NEXT).
 - 2026-12-08 15:05 WIB: P-1208-a built and pushed (A1 3.8 fallback voice, A2 tests wait for 2 days of Fakta stock, A3
   Fakta stock episode from spare quota, B1-B6 owner rules + checks; OWNER_RULES F11-F16). Found the real cause of the
   cut-off "lho": make-voice cut every line's tail at -45 dB (all Ep013 lines end 0.01-0.06 s after the last loud
   sound); fixed and checked. Ep032 (today's Fakta run) gets the voice fix; WOW/PAYOFF checks start at Ep033 (today's
   stock episode if the quota allows). Not yet seen in a real run: the first Fakta run after 15:07 is the test.
-- **Ep031 rewrite, SCRIPT-ONLY DRY RUN (P-1208-a test; no Gemini, no render) for the owner to judge:** full version with
-  WOW facts, scene plan and sources in fakta-video/episodes/Ep031-rewrite-dryrun.md. The lines (13, 109 words, ~55 s):
-  1 hook "Bendera Polandia itu persis Merah Putih kita, cuma kebalik!" 2 hook "Kok bisa mirip banget?"
-  3 context "Merah putih kita asalnya dari panji Majapahit, lebih dari tujuh ratus tahun lalu."
-  4 context "Namanya gula kelapa, merah kayak gula aren, putih kayak kelapa!" (WOW)
-  5 story "Polandia beda cerita, warnanya dari lambang elang putih di atas perisai merah." (WOW)
-  6 story "Jadi miripnya cuma kebetulan, asal-usulnya beda jauh banget." (answers "kok bisa")
-  7 twist "Tapi coba tebak, siapa yang pernah protes?" 8 twist/reveal "MONAKO, tahun lima puluh dua mereka minta kita
-  ganti bendera!" (WOW) 9 twist "Soalnya bendera Monako sama persis, merah di atas putih." 10 twist "Indonesia nolak,
-  merah putih kita udah ada dari zaman Majapahit!" 11 today "Sampai sekarang bedanya cuma ukuran, bendera Monako lebih
-  kotak." 12 question "Kamu baru tahu yang mana?" (pills) 13 "Tulis di komentar!"
-  Format (SHAPE history): split flip -> timeline to Majapahit -> paper palm sugar + coconut -> eagle shield -> map zoom
-  to Monaco + 1952 letter -> to-scale 2:3 vs 4:5. Checks: rewrite passes; the original Ep031 is refused 4 times.
+- **Ep031 rewrite dry run, version 2** (owner approved the level of v1 "Yes, use it"; v2 follows the owner's notes
+  F17/F18): fakta-video/episodes/Ep031-rewrite-dryrun.md. Lines 1-6 as approved (gula kelapa, elang putih, kebetulan);
+  the Monaco part (Ep018 already told it) is replaced: 7 "Coba tebak, siapa yang pernah salah cetak?" 8 reveal
+  "MALAYSIA, di buku SEA Games bendera kita dicetak kebalik!" 9 "Tahun dua ribu tujuh belas, jadinya malah bendera
+  Polandia!" 10 "Indonesia protes keras, dan Malaysia akhirnya minta maaf." 11 "Jadi hati-hati, dibalik dikit aja udah
+  jadi negara lain!" 12-13 question. Checks: v2 ok; v1 refused (MONAKO = Ep018, "tahun lima puluh dua").
+- 2026-12-08 ~15:20 WIB: owner notes F17 (WOW facts new to the channel, checked against all
+  earlier episodes) and F18 (years in full) built with machine checks in story-check --script; pushed 15:35.
 - 2026-12-08 10:15 WIB: Country Flux cast LIVE (CF_CAST=on): 2 of every 4 live episodes (from Ep035) get the cast beat
   + "our take" + sameness guard; review after 2 weeks (~22 Dec weekly review, auto-drop rule in WEEKLY_REVIEW 2d).
 - 2026-12-08 09:45 WIB: pushed the 7 Dec fixes (redo cleanup, monitoring fixes, F9 "lho" check, F10 interest test) and
   the comment-job fix (it picked the private old Bogor video). Ep031 queued for today 18:00 (hook still has "lho", owner
   "Let it run"). Cast test Ep032/Ep033 done and mailed 02:46 WIB: waiting for the owner's verdict. Fakta for 9 Dec:
   after the 15:00 Gemini reset (1 request left now), then the fakta-reliability-gates test at 15:05.
-- 2026-12-07 20:45 WIB (local, push 8 Dec 08:00-16:00): redo cleanup built + tested (the watchdog unschedules a redone
-  episode's old upload; doctor alert on two public videos with one title); owner feedback F9/F10 written into the rules
-  with a machine check for "lho". 28 tests pass.
-- Fakta Ep031 (Poland vs Indonesia flags, slot 8 Dec 18:00) stopped "check-needed" at 20:08 (voice take too long,
-  4-request cap); script shortened, the next catch-up (~21:00) re-takes it (5 Gemini requests left). Its hook still has
-  "lho" (made before F9). Gap noted: the doctor only reports an unfinished NON-redo episode as info, without checking
-  its deadline; add that check next.
-- 2026-12-07 20:20 WIB: old Bogor video y3Pr-MnkLe4 set to PRIVATE (owner approved); only the redo et7yOVDA6i4 is
-  public on Fakta now.
-- 2026-12-07 20:10 WIB: Bogor redo DONE (released 15:34 WIB as fakta-Ep030-v2, sent to the owner). PROBLEM found by
-  this session, not by the owner: BOTH Bogor videos went public on Fakta at 19:30 (old y3Pr-MnkLe4 and new
-  et7yOVDA6i4), because the redo flow never unschedules the old YouTube upload. Asked the owner whether to set the old
-  one private (reversible). Next: redo cleanup (unschedule the old upload when a redo is delivered) + a doctor check
-  for two public videos with the same title; tests first.
-- 2026-12-07 20:00 WIB: three monitoring bugs fixed locally with tests (23 pass), NOT pushed (no-push window): false
-  "cannot be ready" alert at 15:09 (canMakeDeadline read the old quota text), false AT RISK / MISSED alerts and no
-  watch email because the redo came out as a "-v2" release (releaseMatches). Push 8 Dec 08:00-16:00 WIB.
-- Country Flux cast test cf-cast-take-sameness: still waiting in the test queue behind the Fakta catch-up run
-  47825698379 (queued 19:59 WIB); a watch email comes when its video is ready.
-- 2026-12-07 13:35 WIB: watch emails built (owner "Yes, email me"): "Watch: ..." issues with the MP4 link for a redo or a
-  requested test video. First ones expected today: Bogor redo (~16:30), Country Flux cast test (evening).
-- 2026-12-07 13:25 WIB: read the planning chat's PLANNING.md update (owner's laptop hours: weekdays 08:00-16:00, closed
-  16:00-18:00/19:00 and 23:00-08:00). Consequence noted: the Bogor redo (~16:00-16:30) and the cast test (evening) are
-  ready while the laptop is closed; the owner watches them by the release link on the phone.
-- 2026-12-07 09:20 WIB: doctor all fine. The weekly self-test (06:00 WIB) made Country Flux test Ep032/Ep033 under the new
-  gates: ownerRules 13 checked, 0 failed (G1-G7, C1-C6), picture 8 looks / longest 2.5 s, sameness clean after one hook
-  rewrite. Its Fakta test waited for the quota (expected). Bogor redo still due after 15:00 WIB.
-- 2026-12-07 ~02:40 WIB: AUTO-FIX added (owner: errors must be fixed without the owner's prompt): the doctor and the
-  tests start .github/workflows/autofix.yml (Claude, ci/AUTOFIX_RULES.md); results as comments on the alert issue and
-  AUTO-FIX lines in PROJECT_LOG. Not possible for it: workflow files, repository variables (a session does those).
-  Drill 2 (run 47686834057) passed end to end in the cloud.
-- 2026-12-07 ~03:00 WIB: reliability system BUILT and pushed (shared/RELIABILITY_PLAN.md "Built"): regression tests on
-  every push, hourly doctor in the health job ("Doctor alert" issue), ci/dispatch.mjs as the only door for starts /
-  later starts / promises / variables, shared/OWNER_RULES.md checked on every video (checks.ownerRules mandatory),
-  picture check for scene-format Fakta. Sessions: read the new "Reliability rules" in the root CLAUDE.md.
-- Bogor redo Ep030: restarts by itself after 15:00 WIB 7 Dec (health catch-up); promise recorded for the doctor
-  (released before 19:00 WIB, else an early alert). It is the first live episode under the new gates.
-- 2026-12-07 00:55 WIB: the resume run 47680889332 also stopped (quota rule: 1 request left, needs 2) and moved the
-  publishAt to 8 Dec; fixed (ci/sheet.mjs: a resumed redo keeps its queued slot 7 Dec 19:30). Next: plain fakta run
-  dispatched after 15:00 WIB 7 Dec (Gemini reset).
-- 2026-12-07 00:45 WIB: the Bogor redo run 47674062839 stopped half-way (waiting-quota: line 10 read too fast,
-  4-request run cap used; picture rebuilt in scene format, scene-check ok, no render). Resume run 47680889332
-  dispatched 00:44 WIB (plain fakta run, resumes the state file; 1 Gemini request left in the Pacific day). If it
-  stops again: dispatch again after 15:00 WIB (Gemini reset). The OLD Ep030 stays queued for 19:30 WIB until the redo
-  replaces its release files.
-- 2026-12-06 23:36 WIB: pushed everything (FAKTA_SCENES=mix set; the icon removal, rule 4b + SHOWS check, P-1206-c
-  test-only code, P-1206-g mix, coordination files). The Fakta Ep030 (Kebun Raya Bogor) REDO run 47674062839 started
-  (same script, scene format, rule 4b). Expected done ~00:30-01:30 WIB 7 Dec; it will be sent to the owner.
-- 7 Dec 09:00 WIB: Country Flux test cf-cast-take-sameness (P-1206-c) starts from the test queue.
 
 ## OWNER DECISIONS (newest first)
+- 2026-12-08 ~15:20 WIB: "Yes, use it": the Ep031 rewrite is the content level the owner wants. Two rule notes: (1) WOW
+  facts must be new to the channel: check them against all earlier FaktaMantra episodes (titles, scripts, banks);
+  reusing a winner TOPIC is fine, reusing its WOW fact is not unless a clearly new fact is added (the Monaco twin was
+  Ep018, a winner); (2) years spoken in full ("tahun 1952", not "tahun lima puluh dua") unless the decade is obvious
+  from the line. -> OWNER_RULES F17, F18 with machine checks.
 - 2026-12-08 ~10:00 WIB: "Yes, go live": the Country Flux cast (test Ep032/Ep033) goes live in 1 of the 2 daily videos
   for 2 weeks (P-1206-c item 5).
 - 2026-12-07 ~20:50 WIB: "Let it run": Fakta Ep031 (8 Dec 18:00) is re-taken tonight as it is ("lho" in the hook);
@@ -124,8 +81,6 @@ Last update: 2026-12-08 ~15:05 WIB (Tue)
   watch Claude usage (stop at ~70% weekly and say so); PomProds (whatif) stays paused.
 
 ## OPEN QUESTIONS for the owner
-- 2026-12-08: Ep031 rewrite dry run (NOW, above): is this the level of content you want? Approve or say what to change
-  before it becomes the model for new Fakta scripts.
 - After the Bogor redo: does the picture now match the words? (if yes, the scene format stays live as is)
 - Optional, not blocking: a free healthchecks.io check (secret HEALTHCHECKS_URL) would email the owner if GitHub
   stops running the health job entirely. Needs the owner's signup.
@@ -167,14 +122,21 @@ Last update: 2026-12-08 ~15:05 WIB (Tue)
 - (no ID, 2026-12-06) Coordination rule + shared/HANDOFF.md + first summary: done (this file, root CLAUDE.md).
 
 ## NEXT
-- 2026-12-08 15:00-16:30 WIB: Fakta for 9 Dec (after the Gemini reset), first live run under F9/F10.
-- 2026-12-08 15:05 WIB: Fakta test fakta-reliability-gates (test queue) checks the new gates on a Fakta test episode.
+- 8 Dec after the push: Fakta Ep032 resume (make-voice on the cached takes, no Gemini request), then captions,
+  render, checks; due 9 Dec 19:30 WIB. Watch the run; the hourly doctor also checks it against its deadline.
+- The first stock episode (Ep033, first under WOW/PAYOFF/F17/F18; 3.1 or the 3.8 fallback) when quota allows.
+- Fakta test fakta-reliability-gates now waits until Fakta has 2 days of stock (A2).
 - First cast episode Ep035 (next Country Flux run): check its log (cast line, take, sameness guard).
 - ~22 Dec 2026: 2-week cast review (weekly review, WEEKLY_REVIEW 2d).
 - Add a doctor check: an unfinished NON-redo episode vs its publish slot (deadline), like the redo check.
 - If the owner wants: re-test kopi luwak with rule 4b (not planned).
 
 ## DONE (older)
+- 6-7 Dec 2026 (details with undo steps in shared/PROJECT_LOG.md): Bogor Ep030 redo delivered 7 Dec (old upload set
+  private, redo cleanup + duplicate alert built); reliability system built (doctor, check.sh, dispatch door, auto-fix,
+  OWNER_RULES checked on every video, watch emails); three monitoring bugs fixed; Fakta Ep031 re-taken and queued for
+  8 Dec 18:00; Country Flux cast test Ep032/Ep033 made (owner: "Yes, go live").
+
 - Tests made: test-fakta-Ep030-r47508984237 (Borobudur remake, scene format), test-fakta-Ep031-r47632260780 (kopi
   luwak, owner style; picture mismatch found), test-fakta-Ep029-r47184240522 (first Ep029 remake, not approved 4 Dec).
 - Keeper running since 5 Dec; health job now runs about hourly.

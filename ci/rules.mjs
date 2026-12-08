@@ -313,3 +313,67 @@ export const faktaShapeProblems = (shape, sceneNames = []) => {
   if (!FAKTA_SHAPES[shape]) return [`SHAPE must be one of ${Object.keys(FAKTA_SHAPES).join(", ")} (export const SHAPE = "...")`];
   return FAKTA_SHAPES[shape].some((n) => sceneNames.includes(n)) ? [] : [`SHAPE "${shape}" needs one of ${FAKTA_SHAPES[shape].join(" / ")} (the format follows the topic); scenes used: ${[...new Set(sceneNames)].join(", ")}`];
 };
+
+// Owner F17 (8 Dec 2026, "Yes, use it" + notes): WOW facts must be new to the channel. `earlier` = every earlier
+// FaktaMantra episode: { ep, headline (title + hook), text (script, episode notes, sources, bank row) }.
+//   - a WOW fact whose key words are mostly (>= 60%) in one earlier episode repeats it and does not count;
+//     at least one WOW fact must be new ("unless the new video adds a clearly new fact on top")
+//   - the reveal's answer (its CAPS word) must not be what an earlier episode was about (its title or hook): the Ep031
+//     rewrite revealed "MONAKO", and the Monaco flag twin was Ep018, a winner; returning viewers are not surprised
+const GENERIC = new Set(("bendera tahun negara indonesia kita yang dari dengan punya sama cuma jadi juga sejak karena mereka kayak " +
+  "persis banget dulu atau untuk pada sudah udah akan bisa nggak tidak lebih merah putih atas bawah warna resmi pernah ternyata " +
+  "orang semua sampai itu ini nya").split(" "));
+const keyWords = (s) => new Set(String(s ?? "").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => (w.length >= 4 || /^\d{3,4}$/.test(w)) && !GENERIC.has(w)));
+const FUNCTION_WORDS = new Set("yang dari dengan kita mereka karena sama cuma jadi juga sejak atau untuk pada sudah udah akan bisa nggak tidak lebih pernah itu ini nya kayak banget dulu".split(" "));
+const contextWords = (s) => new Set(String(s ?? "").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((w) => (w.length >= 4 || /^\d{3,4}$/.test(w)) && !FUNCTION_WORDS.has(w)));
+export const faktaWowRepeats = ({ segments = [], wow = [], earlier = [] }) => {
+  if (!earlier.length || !Array.isArray(wow)) return [];
+  const eps = earlier.map((e) => ({ ...e, words: keyWords(`${e.headline ?? ""} ${e.text ?? ""}`), head: keyWords(e.headline), all: contextWords(`${e.headline ?? ""} ${e.text ?? ""}`) }));
+  const p = [];
+  const repeats = wow.map((w) => {
+    const k = [...keyWords(w?.fact)];
+    if (k.length < 2) return null;
+    let best = null;
+    for (const e of eps) {
+      const share = k.filter((x) => e.words.has(x)).length / k.length;
+      if (share >= 0.6 && (!best || share > best.share)) best = { ep: e.ep, share };
+    }
+    return best;
+  });
+  if (wow.length && repeats.every(Boolean))
+    p.push(`no WOW fact is new to the channel: ${repeats.map((r, i) => `WOW ${i + 1} repeats ${r.ep}`).join(", ")}. A winner's topic may come back, its WOW fact only with a clearly new fact on top (owner F17)`);
+  segments.filter((s) => s.reveal).forEach((s) => {
+    // the reveal's context (its line + its WOW facts, only function words left out: "bendera", "tahun" count here)
+    const ctxText = [s.say, ...wow.filter((w) => w?.line === s.id).map((w) => w.fact)].join(" ");
+    for (const ans of String(s.say).match(/\b\p{Lu}{3,}\b/gu) ?? []) {
+      const a = ans.toLowerCase();
+      const ctx = [...contextWords(ctxText)].filter((x) => x !== a);
+      // a repeat = the answer was what an earlier episode was about (its title/hook) AND the reveal is told in that
+      // episode's context (>= 40% of its words), e.g. MONAKO + flag + same as ours (Ep018); not MALAYSIA in a flag
+      // video just because Ep011 (Kalimantan) named Malaysia
+      const hit = eps.find((e) => e.head.has(a) && ctx.length && ctx.filter((x) => e.all.has(x)).length / ctx.length >= 0.4);
+      if (hit) p.push(`the reveal "${ans}" (line ${s.id}) was already what ${hit.ep} was about ("${String(hit.headline).slice(0, 80)}"): returning viewers know it; reveal a fact that is new to the channel (owner F17)`);
+    }
+    const own = wow.map((w, i) => ({ w, r: repeats[i] })).filter((x) => x.w?.line === s.id);
+    if (own.length && own.every((x) => x.r)) p.push(`the reveal "${s.id}" tells a WOW fact ${own[0].r.ep} already told: reveal something new to the channel (owner F17)`);
+  });
+  return p;
+};
+// Owner F18 (8 Dec 2026): years are spoken in full ("tahun seribu sembilan ratus lima puluh dua", never "tahun lima
+// puluh dua") unless the decade is obvious from the line (a full year earlier in the same line).
+const NUMW = new Set("nol satu dua tiga empat lima enam tujuh delapan sembilan sepuluh sebelas belas puluh puluhan ratus seratus ribu seribu".split(" "));
+export const faktaYearProblems = (say) => {
+  const w = String(say ?? "").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const out = [];
+  let fullSeen = false;
+  for (let i = 0; i < w.length; i++) {
+    if (w[i] !== "tahun") continue;
+    const ph = [];
+    for (let j = i + 1; j < w.length && (NUMW.has(w[j]) || /^\d+$/.test(w[j])); j++) ph.push(w[j]);
+    if (!ph.length) continue;
+    const full = ph.some((x) => x === "ribu" || x === "seribu" || (/^\d+$/.test(x) && Number(x) >= 1000));
+    if (full) fullSeen = true;
+    else if (!fullSeen) out.push(`"tahun ${ph.join(" ")}": say the full year (e.g. "tahun seribu sembilan ratus lima puluh dua"), unless the decade is clear from a full year earlier in the line (owner F18)`);
+  }
+  return out;
+};

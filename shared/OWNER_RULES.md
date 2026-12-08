@@ -42,8 +42,9 @@ one is possible. Never delete a line; a rule the owner lifts gets "(lifted DATE)
 
 - F11. Let words ring out: the last word of a line (e.g. "lho") must never sound cut off; keep ~0.15-0.25 s of natural
   decay after every line's last word (owner via planning chat P-1208-a, 8 Dec 2026, Ep031) **[machine: voice-clean.mjs
-  keeps the decay; the join check fails a line under 0.12 s; gemini-voice re-takes a line whose last word whisper
-  misses]**.
+  keeps the decay and pads a short ending that has already faded with silence; the join check fails a line that rings
+  out under 0.12 s AND is still audible at its very end (a real cut); gemini-voice re-takes a line whose last word
+  whisper misses]**.
 - F12. Length serves the payoff: up to ~55-60 s when the story needs it; never cut the explanation to hit 30-45 s
   (P-1208-a, 8 Dec 2026) **[machine: verify allows 30-61 s]**.
 - F13. WOW rule (most important): every video gives at least one fact the viewer could NOT guess alone or find in a
@@ -58,6 +59,14 @@ one is possible. Never delete a line; a rule the owner lifts gets "(lifted DATE)
 - F16. Format follows the topic (history = timeline/characters, comparison = split, place = map/paper), dynamic, never
   one template for everything, and still good (P-1208-a, 8 Dec 2026) **[machine: SHAPE + the matching scene, from
   Ep033]**.
+
+- F17. WOW facts must be new to the channel: check them against every earlier FaktaMantra episode (titles, scripts,
+  episode notes, bank rows). A winner's TOPIC may come back; its WOW fact may not, unless the new video adds a clearly
+  new fact on top; the reveal's answer is never what an earlier episode was about (owner 8 Dec 2026: the Ep031 rewrite
+  revealed Monaco, but the Monaco flag twin was Ep018, a winner: "returning viewers won't be surprised and it reads as
+  repetitive") **[machine: story-check --script, ci/rules.mjs faktaWowRepeats, from Ep033]**.
+- F18. Years are spoken in full ("tahun seribu sembilan ratus lima puluh dua", never "tahun lima puluh dua") unless the
+  decade is obvious from the line (owner 8 Dec 2026) **[machine: faktaYearProblems in story-check --script, from Ep033]**.
 
 ## C: Country Flux
 - C1. Flags and emblems exactly right (colours, order, nothing mirrored); eyes never cover an emblem.

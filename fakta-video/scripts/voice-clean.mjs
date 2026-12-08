@@ -176,9 +176,16 @@ export const cleanEdges = (s, sr) => {
   const tail = end - lf * w;
   const n = Math.min(out.length, Math.round(Math.min(TAIL_FADE, Math.max(0, tail) / sr / 2) * sr));
   for (let i = 0; i < n; i++) out[out.length - 1 - i] *= 0.5 - 0.5 * Math.cos((Math.PI * i) / n);
-  // a dropped breath/burst right after the word leaves less than TAIL_MIN: the decay that is there fades out (above)
-  // and silence makes up the rest, so the line never stops dead (and no re-take is spent on a breath)
-  if (dropped && tail < TAIL_MIN * sr && tail > 0) {
+  // less than TAIL_MIN after the word (a dropped breath/burst, or the clip itself ends there because gemini-voice cut
+  // it in a short pause, Fakta Ep032 8 Dec 2026): the decay that is there fades out (above) and silence makes up the
+  // rest, so the line never stops dead and no re-take is spent on it
+  // (only when the sound had already faded where the clip ends, or a breath was dropped: a word that is cut while still
+  // loud is left as it is, so the join check reports it)
+  // quiet = 25 dB under the loudest sound (the join check uses the same bar) or under -38 dBFS, the silence level
+  // gemini-voice cuts the take at (that clip ends in a pause even when the voice itself was quiet)
+  const endLv = f[Math.min(k, f.length) - 1]?.l ?? -120;
+  const endQuiet = endLv <= speech - 25 || endLv <= -38;
+  if (tail < TAIL_MIN * sr && tail > 0 && (dropped || endQuiet)) {
     const padded = new Float32Array(out.length + Math.round(TAIL_MIN * sr) - tail);
     padded.set(fades(out, sr));
     return padded;
@@ -232,7 +239,8 @@ export const checkLines = (clips, sr) => {
     const ls = f.map((x) => x.l).sort((x, y) => x - y);
     const speech = ls[Math.floor(ls.length * 0.8)] ?? -120;
     // noise floor = the pauses only (frames 30+ dB under the speech); lines with almost no pause have no floor
-    const pauses = f.filter((x) => x.l < speech - 30).map((x) => x.l).sort((a, b) => a - b);
+    // (digital silence, e.g. the padding after a short natural ending, is not a noise floor: left out, Ep032 8 Dec 2026)
+    const pauses = f.filter((x) => x.l < speech - 30 && x.l > -100).map((x) => x.l).sort((a, b) => a - b);
     const floor = pauses.length >= 8 ? pauses[Math.floor(pauses.length / 2)] : null;
     const n5 = Math.max(1, Math.round(0.005 * sr));
     const lvl = (a, b) => {
@@ -249,7 +257,11 @@ export const checkLines = (clips, sr) => {
     let lastLoud = -1;
     f.forEach((x, k) => { if (x.l > top - 20) lastLoud = k; });
     const ring = lastLoud < 0 ? 0 : s.length / sr - (lastLoud + 1) * FRAME;
-    return { floor, speech, head: lvl(0, n5), tail: lvl(s.length - n5, s.length), jump, cleaned: cleanEdges(s, sr).length, ring };
+    // still audible just before the final fade (the 40 ms before the last 35 ms)? A short ring that has already faded
+    // to quiet is a natural ending (Fakta Ep032, 8 Dec 2026), not a cut
+    const endLevel = lvl(Math.max(0, s.length - Math.round(0.075 * sr)), Math.max(1, s.length - Math.round(0.035 * sr)));
+    const cutOff = ring < RING_MIN && endLevel > top - 25; // Gemini line clips end mid-pause, ~26-30 dB under the top: not a cut
+    return { cutOff, floor, speech, head: lvl(0, n5), tail: lvl(s.length - n5, s.length), jump, cleaned: cleanEdges(s, sr).length, ring };
   });
   const med = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
   const floors = stats.map((x) => x.floor).filter((x) => x !== null);
@@ -259,7 +271,7 @@ export const checkLines = (clips, sr) => {
     const p = [];
     if (x.head > -45) p.push(`starts loud (${x.head.toFixed(0)} dB in the first 5 ms): click`);
     if (x.tail > -45) p.push(`ends loud (${x.tail.toFixed(0)} dB in the last 5 ms): click`);
-    if (x.ring < RING_MIN) p.push(`last word cut off: only ${x.ring.toFixed(2)} s after its last loud sound (keep ${TAIL_MIN}-${TAIL_MAX} s of natural decay)`);
+    if (x.cutOff) p.push(`last word cut off: only ${x.ring.toFixed(2)} s after its last loud sound (keep ${TAIL_MIN}-${TAIL_MAX} s of natural decay)`);
     if (x.jump > 0.08) p.push(`sample jump ${x.jump.toFixed(2)} at an edge: click`);
     if (clips[i].length - x.cleaned > 0.09 * sr) p.push(`${((clips[i].length - x.cleaned) / sr).toFixed(2)} s of burst/breath/silence still at the edges`);
     if (x.floor !== null && x.floor > -50) p.push(`noise floor ${x.floor.toFixed(0)} dB in the pauses (hiss)`);

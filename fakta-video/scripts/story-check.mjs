@@ -20,7 +20,7 @@ import { build } from "esbuild";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { faktaShapeProblems, faktaVoiceProblems, faktaWowProblems } from "../../ci/rules.mjs";
+import { faktaShapeProblems, faktaVoiceProblems, faktaWowProblems, faktaWowRepeats, faktaYearProblems } from "../../ci/rules.mjs";
 
 const ep = process.argv[2];
 if (!/^Ep\d{3}$/.test(ep ?? "")) {
@@ -65,9 +65,31 @@ const checkScript = (segs, words = false) => {
 // and never answered its own "kok bisa?"): from Ep033 on the script file names its WOW facts and the hook's payoff,
 // and this check (also before any Gemini request) refuses a script without them. The rules are in ci/rules.mjs.
 const WOW_FROM = 33;
+// owner F17 (8 Dec 2026): every earlier FaktaMantra episode (episode notes, upload title/hook, script, bank row), so the
+// WOW facts can be checked for being new to the channel
+const earlierEpisodes = () => {
+  const n = Number(ep.slice(2));
+  const read = (f) => (existsSync(f) ? readFileSync(f, "utf8") : "");
+  const bank = read(path.join(root, "..", "shared", "FAKTA_BANK.md")).split("\n");
+  const out = [];
+  for (let i = 1; i < n; i++) {
+    const E = `Ep${String(i).padStart(3, "0")}`;
+    const md = read(path.join(root, "episodes", `${E}.md`));
+    const up = read(path.join(root, "uploads", `${E}.txt`));
+    const sc = read(path.join(root, "src", "episodes", `${E.toLowerCase()}-script.ts`));
+    // the bank's topic rows ("| V10 | ... (DONE: Ep018) |"), not the one-line episode log that names every episode
+    const rows = bank.filter((l) => l.startsWith("|") && new RegExp(`DONE: ${E}\\b`).test(l)).join("\n");
+    if (!md && !up && !sc) continue;
+    const field = (name) => (up.match(new RegExp(`^${name}:\\s*(.*)$`, "m")) ?? [])[1] ?? "";
+    out.push({ ep: E, headline: [md.split("\n")[0].replace(/^#\s*/, ""), field("Title"), field("Hook line"), rows].join(" "), text: [md, up, sc, rows].join("\n") });
+  }
+  return out;
+};
 const checkWow = (mod, segs) => {
   if (Number(ep.slice(2)) < WOW_FROM) return;
   for (const p of faktaWowProblems({ segments: segs, wow: mod.WOW, payoff: mod.PAYOFF, shape: mod.SHAPE })) bad("wow", p);
+  for (const p of faktaWowRepeats({ segments: segs, wow: mod.WOW, earlier: earlierEpisodes() })) bad("wow", p);
+  segs.forEach((s, i) => { for (const p of faktaYearProblems(s.say)) bad("voice", `line ${i + 1} (${s.id}) ${p}`); });
 };
 if (process.argv.includes("--script")) {
   if (!existsSync(scriptFile)) { console.error(`story-check: ${scriptFile} not found`); process.exit(2); }

@@ -352,3 +352,61 @@ test("2026-12-08 P-1208-a B6: the format follows the topic shape", async () => {
   assert.equal(faktaShapeProblems(undefined, ["SplitScene"]).length, 1); // SHAPE must be named
   assert.equal(faktaShapeProblems("weird", ["SplitScene"]).length, 1);
 });
+
+// Owner, 8 Dec 2026 ("Yes, use it" + notes): WOW facts must be new to the channel. The Ep031 rewrite revealed
+// "MONAKO", but the Monaco flag twin was Ep018 (a winner): returning viewers are not surprised. A winner's TOPIC may
+// come back; its WOW fact may not, unless a clearly new fact is added on top.
+const EP018 = { ep: "Ep018", headline: "Bendera kita nyaris kembar sama Monako? Bendera Indonesia hampir sama persis dengan bendera Monako!",
+  text: "Bendera Indonesia hampir sama persis dengan bendera Monako! Monako resmi memakainya sejak tahun 1881. Warna merah putih sudah dipakai sejak zaman Majapahit, abad ketiga belas! Kalau dibalik jadi bendera Polandia. Satu desain, tiga negara. Monaco flag adopted 4 April 1881, Grimaldi colours since 1339." };
+const REWRITE = [
+  { id: "hook", part: "hook", say: "Bendera Polandia itu persis Merah Putih kita, cuma kebalik!" },
+  { id: "kok", part: "hook", say: "Kok bisa mirip banget?" },
+  { id: "gula", part: "context", say: "Namanya gula kelapa, merah kayak gula aren, putih kayak kelapa!" },
+  { id: "elang", part: "story", say: "Polandia beda cerita, warnanya dari lambang elang putih di atas perisai merah." },
+  { id: "tebak", part: "twist", say: "Tapi coba tebak, siapa yang pernah protes?" },
+  { id: "monako", part: "twist", reveal: true, say: "MONAKO, tahun 1952 mereka minta kita ganti bendera!" },
+];
+const REWRITE_WOW = [
+  { line: "gula", fact: "Merah putih Majapahit dijuluki gula kelapa, merah gula aren dan putih kelapa", guessable: false, why: "julukan gula kelapa hampir nggak pernah diajarkan di sekolah" },
+  { line: "elang", fact: "Warna Polandia berasal dari lambang elang putih di atas perisai merah", guessable: false, why: "asal warna Polandia butuh sejarah lambang negaranya" },
+  { line: "monako", fact: "Monako minta Indonesia ganti bendera karena sama persis", guessable: false, why: "protes Monako hampir tidak diketahui orang" },
+];
+test("2026-12-08 owner F17: a reveal that a winner already told (Monaco twin, Ep018) is refused", async () => {
+  const { faktaWowRepeats } = await import("../rules.mjs");
+  const p = faktaWowRepeats({ segments: REWRITE, wow: REWRITE_WOW, earlier: [EP018] });
+  assert.ok(p.some((x) => /MONAKO/.test(x) && /Ep018/.test(x)), p.join("\n"));
+  // the new facts (gula kelapa, the eagle) are not flagged
+  assert.ok(!p.some((x) => /WOW 1|WOW 2/.test(x)), p.join("\n"));
+});
+test("2026-12-08 owner F17: a WOW fact an earlier episode already told does not count; new facts on top are fine", async () => {
+  const { faktaWowRepeats } = await import("../rules.mjs");
+  const old = { ep: "Ep018", headline: "x", text: EP018.text };
+  // only repeated WOW facts: refused
+  const onlyOld = faktaWowRepeats({ segments: REWRITE, wow: [{ line: "elang", fact: "Bendera Monako resmi sejak tahun 1881, warna Grimaldi sejak 1339", guessable: false, why: "x x x x x" }], earlier: [old] });
+  assert.ok(onlyOld.some((x) => /Ep018/.test(x) && /no WOW fact is new/.test(x)), onlyOld.join("\n"));
+  // one repeated + one new: fine (a clearly new fact on top)
+  const mixed = faktaWowRepeats({ segments: REWRITE.slice(0, 4), wow: [REWRITE_WOW[0], { line: "elang", fact: "Bendera Monako resmi sejak tahun 1881, warna Grimaldi sejak 1339", guessable: false, why: "x x x x x" }], earlier: [old] });
+  assert.ok(!mixed.some((x) => /no WOW fact is new/.test(x)), mixed.join("\n"));
+  // nothing earlier: nothing to repeat
+  assert.deepEqual(faktaWowRepeats({ segments: REWRITE, wow: REWRITE_WOW, earlier: [] }), []);
+});
+test("2026-12-08 owner F18: years are spoken in full unless the decade is obvious from the line", async () => {
+  const { faktaYearProblems } = await import("../rules.mjs");
+  assert.equal(faktaYearProblems("MONAKO, tahun lima puluh dua mereka minta kita ganti bendera!").length, 1);
+  assert.equal(faktaYearProblems("Tahun empat lima, arek-arek Surabaya nyobek bendera.").length, 1);
+  assert.equal(faktaYearProblems("Tahun 52 Monako protes.").length, 1);
+  assert.deepEqual(faktaYearProblems("Tahun seribu sembilan ratus lima puluh dua, Monako protes!"), []);
+  assert.deepEqual(faktaYearProblems("Tahun dua ribu tiga, orang-orang pada nyoba bikin ulang kapalnya."), []);
+  assert.deepEqual(faktaYearProblems("Lebih dari tujuh ratus tahun lalu, enam bulan penuh berlayar."), []);
+  // the decade is obvious: a full year earlier in the same line
+  assert.deepEqual(faktaYearProblems("Dari tahun seribu sembilan ratus empat puluh lima sampai tahun lima puluhan."), []);
+});
+
+test("2026-12-08 owner F17: a reveal word that an unrelated episode named (Malaysia in Ep011 Kalimantan) is not a repeat", async () => {
+  const { faktaWowRepeats } = await import("../rules.mjs");
+  const EP011 = { ep: "Ep011", headline: "Kalimantan, satu pulau tiga negara: Indonesia, Malaysia, Brunei",
+    text: "Kalimantan pulau terbesar ketiga di dunia, dibagi tiga negara: Indonesia, Malaysia dan Brunei. Luasnya 743.330 km persegi." };
+  const segs = [...REWRITE.slice(0, 5), { id: "malaysia", part: "twist", reveal: true, say: "MALAYSIA, di buku SEA Games bendera kita dicetak kebalik!" }];
+  const wow = [REWRITE_WOW[0], REWRITE_WOW[1], { line: "malaysia", fact: "Tahun 2017 Malaysia salah cetak bendera Indonesia kebalik di buku SEA Games, jadi bendera Polandia", guessable: false, why: "x x x x x" }];
+  assert.deepEqual(faktaWowRepeats({ segments: segs, wow, earlier: [EP011, EP018] }), []);
+});

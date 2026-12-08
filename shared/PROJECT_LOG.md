@@ -1180,3 +1180,20 @@ WAITING FOR QUOTA: Fakta Unik Ep030 cloud run: Gemini quota or per-run request c
 - **CATCH-UP (2026-12-08 15:09 WIB):** FaktaMantra had nothing queued for 2026-12-09 (latest 2026-12-08, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
 - **CHECK NEEDED: Fakta Ep032 (2026-12-08):** Danau Matano, dasar di bawah permukaan laut (geography, bank D17; script ep032-script.ts passes story-check --script). Voice: 3 whole takes plus 1 slow line re-take = 4 requests (the run cap), 3.1 voice A, all lines match the script every time (whisper). make-voice's join check fails every take on "last word cut off: only 0.12 s after its last loud sound" (different lines each take; take 3: lines 1, 5, 6, 7 at 0.12 s, line 2 noise floor). Cause looks like a tool mismatch from the 8 Dec B1 change, not the takes: voice-clean cleanEdges keeps the tail from the last frame above `speech - 20 dB` (80th percentile) but checkLines measures from `top - 20 dB` (loudest frame), so the kept decay is often just under RING_MIN 0.12. Needs a maintainer fix (same reference level in both, or a margin) with a test in ci/test; the takes are cached (data/tts/ep032), so the next run only needs `make-voice` again, no new request. No render yet.
 WAITING FOR QUOTA: Fakta Unik Ep032 cloud run: Gemini quota or per-run request cap (the next run continues): voice join check fails every take at ring-out 0.12 s (voice-clean cleanEdges vs checkLines reference level mismatch, 8 Dec B1 change); 4-r (2026-12-08, https://github.com/pronyprod/shorts-pipeline/actions/runs/48016981322)
+- **Owner F17/F18 (2026-12-08 ~15:15 WIB, laptop; push 9 Dec 08:00 WIB):** owner approved the Ep031 rewrite level ("Yes,
+  use it") with two notes. F17: WOW facts must be new to the channel: story-check --script (from Ep033) compares the WOW
+  facts and the reveal with every earlier Fakta episode (episode notes, upload title/hook, script, bank rows;
+  ci/rules.mjs faktaWowRepeats): a repeated WOW fact does not count, at least one must be new, and the reveal's answer
+  may not be what an earlier episode was about in the same context (v1 revealed MONAKO = Ep018). F18: years in full
+  (faktaYearProblems). Dry run v2 (SEA Games 2017 upside-down flag instead of Monaco) passes; v1 is refused. 44 tests.
+  Undo: revert the commit (or remove the two calls in checkWow in fakta-video/scripts/story-check.mjs).
+- **Ep032 stopped by my own B1 check, fixed (2026-12-08 15:30 WIB, laptop):** live run 48016981322 stopped at the voice
+  join check ("last word cut off: only 0.12 s") on every take and used its 4 requests. Cause: the new ring-out check
+  (P-1208-a B1). gemini-voice cuts each line in the middle of a short pause and make-voice speeds it up slightly, so a
+  natural ending can be just under 0.12 s even though the word has faded. Fix (fakta-video/scripts/voice-clean.mjs): an
+  ending that has already faded (25 dB under the loudest sound, or under -38 dBFS) and is shorter than 0.15 s is padded
+  with silence; the join check only calls a line "cut off" when it is still audible at its very end (a real cut).
+  Digital silence no longer counts as the noise floor. Tests: 4 new (Ep032 short ending, mid-pause ending at -30 dB,
+  padded line next to normal lines, a word cut while loud is still reported); 48 pass. Real Ep013 clips cut by the
+  old -45 dB trim: the loud cuts are still reported. The Ep032 takes are cached (data/tts/ep032), so the resume needs
+  no new Gemini request. Undo: revert this commit (or set the 25 dB / -38 dBFS bars in voice-clean.mjs back to 35 dB).

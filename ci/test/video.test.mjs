@@ -88,3 +88,67 @@ test("2026-12-08 P-1208-a B1: a click right after the last word is dropped witho
   const res = vc.checkLines([out, out], sr)[0];
   assert.ok(!res.problems.some((p) => p.startsWith("last word cut off")), res.problems.join("; "));
 });
+
+// Fakta Ep032 (run 48016981322, 8 Dec 2026): every take failed the join check on "last word cut off: only 0.12 s",
+// although every word was heard. The line clips are cut from the take in the middle of a short pause, so a line can end
+// ~0.1 s after its last loud sound with the word already faded out: that is a natural ending, not a cut. Cut off =
+// short AND still audible at the end; a short natural ending is padded with silence to the 0.15 s minimum.
+test("2026-12-08 Ep032: a line whose word decayed before a short clip end is not 'cut off'", async () => {
+  const vc = await import("../../fakta-video/scripts/voice-clean.mjs");
+  const sr = 24000;
+  // word at full level to 0.6 s, fast natural decay (tau 15 ms), clip ends at 0.71 s (cut in the pause by gemini-voice)
+  const s = new Float32Array(Math.round(0.71 * sr));
+  for (let i = 0; i < s.length; i++) {
+    const t = i / sr;
+    s[i] = 0.14 * (t < 0.6 ? 1 : Math.exp(-(t - 0.6) / 0.015)) * Math.sin(2 * Math.PI * 180 * t);
+  }
+  const out = vc.cleanLine(s, sr);
+  const res = vc.checkLines([out, out], sr)[0];
+  assert.ok(!res.problems.some((p) => p.startsWith("last word cut off")), res.problems.join("; "));
+});
+
+test("2026-12-08 Ep032 fix: a word that is cut while still loud is still reported after cleaning", async () => {
+  const vc = await import("../../fakta-video/scripts/voice-clean.mjs");
+  const sr = 24000;
+  const s = new Float32Array(Math.round(0.64 * sr)); // full level right up to the end: cut mid-word
+  for (let i = 0; i < s.length; i++) s[i] = 0.14 * Math.sin((2 * Math.PI * 180 * i) / sr);
+  const out = vc.cleanLine(s, sr);
+  assert.ok(vc.checkLines([out, out], sr)[0].problems.some((p) => p.startsWith("last word cut off")));
+});
+
+test("2026-12-08 Ep032 fix: padded silence after one line does not look like a tone change against the others", async () => {
+  const vc = await import("../../fakta-video/scripts/voice-clean.mjs");
+  const sr = 24000;
+  let seed = 7;
+  const noise = () => ((seed = (seed * 16807) % 2147483647) / 2147483647 - 0.5) * 0.003; // a floor around -55 dB
+  const line = (len, endAt, decay) => {
+    const s = new Float32Array(Math.round(len * sr));
+    for (let i = 0; i < s.length; i++) {
+      const t = i / sr;
+      const env = t < 0.1 ? 0 : t < endAt ? (Math.floor(t / 0.2) % 2 ? 1 : 0.5) : Math.exp(-(t - endAt) / decay);
+      s[i] = 0.14 * env * Math.sin(2 * Math.PI * 170 * t) + noise();
+    }
+    return s;
+  };
+  const a = vc.cleanLine(line(1.6, 1.2, 0.05), sr); // plenty of tail
+  const b = vc.cleanLine(line(1.31, 1.2, 0.015), sr); // clip ends 0.11 s after the word: padded
+  const res = vc.checkLines([a, b, a], sr);
+  assert.ok(res.every((r) => !r.problems.some((p) => /cut off|tone change/.test(p))), JSON.stringify(res.map((r) => r.problems)));
+});
+
+test("2026-12-08 Ep032 fix: a clip cut mid-pause, ending about 30 dB under its loudest sound, is not 'cut off'", async () => {
+  const vc = await import("../../fakta-video/scripts/voice-clean.mjs");
+  const sr = 24000;
+  let seed = 11;
+  const noise = () => ((seed = (seed * 16807) % 2147483647) / 2147483647 - 0.5) * 0.002;
+  // word until 0.6 s, then a decay that flattens at about -30 dB relative (room tone of the take), clip ends at 0.7 s
+  const s = new Float32Array(Math.round(0.7 * sr));
+  for (let i = 0; i < s.length; i++) {
+    const t = i / sr;
+    const env = t < 0.1 ? 0 : t < 0.6 ? 1 : Math.max(0.032, Math.exp(-(t - 0.6) / 0.02));
+    s[i] = 0.3 * env * Math.sin(2 * Math.PI * 160 * t) + noise();
+  }
+  const a = vc.cleanLine(s, sr);
+  const res = vc.checkLines([a, a], sr);
+  assert.ok(res.every((r) => !r.problems.some((p) => /cut off/.test(p))), JSON.stringify(res.map((r) => r.problems)));
+});

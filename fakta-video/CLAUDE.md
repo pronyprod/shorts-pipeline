@@ -142,10 +142,18 @@ answered it, and its "tebak" was 1945 - 1919. Never again. These come FIRST, bef
    `SHAPE`: `history` (timeline / calendar / before-after, characters), `comparison` (split), `place` (map zoom /
    paper / route), `journey` (route), `legend` (paper / relief / face), `numbers` (numbers / split). The episode
    must use a scene of its shape, plus the 5-7 looks rule.
-6. **Let words ring out** (voice): the last word of every line keeps 0.15-0.25 s of natural decay before the pause
-   (scripts/voice-clean.mjs does it; the join check fails a line that ends cut off, and gemini-voice re-takes a line
+6. **WOW facts are new to the channel** (owner 8 Dec 2026, F17): before writing, read the earlier episodes on the
+   same theme (`episodes/EpNNN.md`, `uploads/EpNNN.txt`, FAKTA_BANK rows). A winner's topic may come back, its WOW
+   fact only with a clearly new fact on top, and the reveal's answer is never what an earlier episode was about (the
+   Monaco flag twin was Ep018). The check compares the WOW facts and the reveal with every earlier episode.
+7. **Years in full** (F18): "tahun seribu sembilan ratus lima puluh dua", never "tahun lima puluh dua", unless a full
+   year earlier in the same line makes the decade obvious.
+8. **Let words ring out** (voice): the last word of every line keeps 0.15-0.25 s of natural decay before the pause
+   (scripts/voice-clean.mjs does it, and pads an ending that has already faded with silence; the join check fails a line
+   that is still audible where it stops, and gemini-voice re-takes a line
    whose last word whisper does not hear). Don't end a line on a word the voice tends to swallow.
-Checked from Ep033 on by `scripts/story-check.mjs EpNNN --script` (before any Gemini request: WOW, PAYOFF, tebak) and
+Checked from Ep033 on by `scripts/story-check.mjs EpNNN --script` (before any Gemini request: WOW, PAYOFF, tebak, new to
+the channel, years in full) and
 the full story-check (SHAPE). Example: the Ep031 rewrite in `episodes/Ep031-rewrite-dryrun.md`.
 
 ## Story, voice, on-screen text and visuals (owner, 4 Dec 2026, after test Ep029 was NOT approved)
