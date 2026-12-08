@@ -82,6 +82,23 @@ one is possible. Never delete a line; a rule the owner lifts gets "(lifted DATE)
 - C5. Length 15-25 s **[machine: verify.mjs]**; cast line max 6 words, take max 8 (only while the cast test runs).
 - C6. Since 3 Dec 2026 only classic Flag Family and Twins (WEEKLY_REVIEW section 0).
 
+## K: weekly compilations (owner, 8 Dec 2026 ~20:30, feedback on the first private tests; ci/compilation.mjs)
+- K1. Don't sell it as "ranked by views": a hype intro of max ~5 s ("Country Flux: this week's best!"), then straight
+  into the first clip. A countdown to #1 is fine; no talk about views anywhere **[machine: compilationScriptProblems]**.
+- K2. Retention over length: ~5-6 min, never padded to 8-10 min **[machine: compilationPlan, over 6.5 min = problem]**.
+- K3. Extras between clips are optional; when used: 10-15 s, clear, VOICED, never boring, real moving visuals from the
+  scene library (map zooms, flag reveals, timelines, numbers), a new visual every 2-3 s; never a still card on a
+  blurred background **[machine: compilationExtraProblems]**.
+- K4. Country Flux: whenever a flag is named, that flag is on screen at that moment, big and clear **[machine:
+  flagNamesIn per line]**.
+- K5. Background music never stops: intro, extras and outro keep music under the voice (ducked); no gap without music
+  over 1 s **[machine: silencedetect on the finished video, musicGapProblems]**.
+- K6. Extras pass the same WOW rules as episodes (F13/F17/F19: new to the channel, not guessable, a known contrast
+  first). "Jawa pulau terpadat" and "Tugu Khatulistiwa di Pontianak" are not wow **[machine: wow.guessable, contrast
+  before the wow and on screen, wow.keys checked against every episode of the channel]**.
+- K7. FaktaMantra: never silent text segments. No spare Gemini quota = no Fakta compilation that week (or only clips
+  with a short voiced intro/outro when quota allows) **[machine: compilationVoice "skip"]**.
+
 ## P: PomProds (paused)
 - P1. Growth and scale must be visible (29 Oct 2026); things in the right size order (30 Nov 2026, water cube vs pyramid).
 - P2. No "You see" **[machine: verify.mjs]**; lines join without loops (26 Nov 2026, Ep020) **[machine: line-join check]**.

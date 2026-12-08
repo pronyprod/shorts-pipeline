@@ -419,38 +419,139 @@ export const faktaYearProblems = (say) => {
 };
 
 // ---------------------------------------------------------------- weekly compilation (P-1208-b item 2, 8 Dec 2026)
-// One 8-10 min 16:9 video per active channel from that week's Shorts, ranked by 48 h views (countdown, best = #1
-// last). Owner: "More new narration": the length comes from NEW segments (the story behind each clip, an extra fact),
-// never from older clips; the new material is at least as long as the clips (YouTube "reused content").
+// One 16:9 video per active channel from that week's Shorts, counted down to the best (#1 last).
+// v2, owner feedback 8 Dec 2026 ~20:30 on the first private tests (shared/OWNER_RULES.md K1-K7):
+//   - retention over length: ~5-6 min, never padded to 8-10 min; a hype intro of max ~5 s, then straight into a clip;
+//   - a countdown is fine, but never talk about views (new viewers don't care);
+//   - extras between clips are optional, 10-15 s, VOICED, moving (a new visual every 2-3 s from the scene library,
+//     never a still card), and pass the same WOW rules as episodes (new to the channel, not guessable, contrast first);
+//   - Country Flux: every flag that is named is on screen at that moment;
+//   - music never stops (no gap over 1 s); FaktaMantra: never silent text segments (no spare quota = no compilation).
 const SHEET_NAMES = { countryballs: "Countryballs", fakta: "Fakta Unik", whatif: "PomProds" };
-export const COMPILATION_MIN_SEC = 480;
-export const COMPILATION_MAX_SEC = 600;
-export const compilationPlan = ({ rows = [], channel, from, to, clipSec = {}, targetSec = 540, minSec = COMPILATION_MIN_SEC, introSec = 25, outroSec = 20, minSeg = 12, maxSeg = 75 }) => {
+export const COMPILATION_INTRO_SEC = 5;
+export const COMPILATION_EXTRA_SEC = [10, 15];
+export const COMPILATION_MAX_SEC = 390;
+export const compilationPlan = ({ rows = [], channel, from, to, clipSec = {}, introSec = COMPILATION_INTRO_SEC, outroSec = 8, extraSec = 13 }) => {
   const views = (r) => r.views48hExact ?? r.views48h;
   const week = rows
     .filter((r) => r.channel === SHEET_NAMES[channel] && r.posted >= from && r.posted <= to && views(r) !== null && views(r) !== undefined && clipSec[r.episode])
     .sort((a, b) => views(a) - views(b));
   const clipTotal = week.reduce((a, r) => a + clipSec[r.episode], 0);
-  // long clips (Fakta ~40 s each) push the target up so the new part is never shorter than the clips, up to 10 min
-  const target = Math.min(COMPILATION_MAX_SEC, Math.max(targetSec, 2 * clipTotal));
-  const per = week.length ? Math.ceil((target - introSec - outroSec - clipTotal) / week.length) : 0;
-  const segSec = Math.max(minSeg, Math.min(maxSeg, per));
-  const clips = week.map((r, i) => ({ rank: week.length - i, episode: r.episode, title: r.title, views: views(r), sec: clipSec[r.episode], segSec }));
-  const newSec = introSec + outroSec + segSec * clips.length;
+  const clips = week.map((r, i) => ({ rank: week.length - i, episode: r.episode, title: r.title, sec: clipSec[r.episode], extraSec }));
+  const newSec = introSec + outroSec + extraSec * clips.length;
   const totalSec = newSec + clipTotal;
   const problems = [];
   if (clips.length < 3) problems.push(`only ${clips.length} Shorts with 48 h views in ${from}..${to} (need 3+)`);
-  if (totalSec < minSec) problems.push(`${Math.round(totalSec)} s is under ${Math.round(minSec / 60)} min even with ${maxSeg} s of new narration per clip`);
-  if (newSec < clipTotal) problems.push(`new material ${Math.round(newSec)} s is less than the clips ${Math.round(clipTotal)} s (reused-content risk)`);
+  if (totalSec > COMPILATION_MAX_SEC) problems.push(`${Math.round(totalSec)} s is over 6.5 min (owner: ~5-6 min, retention over length): drop extras or the weakest clips`);
   return { channel, from, to, introSec, outroSec, clips, clipTotal, newSec, totalSec, problems };
 };
-// Who voices the new segments. Country Flux: Kokoro (local, free). FaktaMantra (owner 8 Dec 2026): Gemini (1-2
-// requests) only when Fakta has 2+ days of stock AND the daily episode's requests (FAKTA_NEED) stay free; otherwise
-// that week's segments are on-screen text with no voice. Daily episodes always come first.
+// Who voices the new parts. Country Flux: Kokoro (local, free). FaktaMantra (owner 8 Dec 2026): Gemini (1-2 requests)
+// only when Fakta has 2+ days of stock AND the daily episode's requests (FAKTA_NEED) stay free; otherwise NO
+// compilation that week ("skip": never silent text segments, owner v2). Daily episodes always come first.
 export const compilationVoice = ({ channel, stockDays = 0, geminiLeft = 0, requests = 2 }) => {
   if (channel === "countryballs") return "kokoro";
   if (channel === "fakta" && stockDays >= FAKTA_STOCK_MIN && geminiLeft - FAKTA_NEED >= requests) return "gemini";
-  return "text";
+  return "skip";
+};
+// Music never stops (owner v2): `silences` from ffmpeg silencedetect over the finished video.
+export const musicGapProblems = (silences = [], maxSec = 1) =>
+  silences
+    .filter((s) => s.end - s.start > maxSec)
+    .map((s) => `${(s.end - s.start).toFixed(1)} s without music at ${Math.floor(s.start / 60)}:${String(Math.floor(s.start % 60)).padStart(2, "0")}`);
+// Country names in a line, as flag codes (ISO 3166 alpha-2, the names of the flag files), in the order they are said.
+// The longest name wins ("Papua New Guinea" is not also "Guinea"; "Nigeria" is not "Niger").
+const NAME_ALIASES = { "czech republic": "cz", czech: "cz", "ivory coast": "ci", turkey: "tr", "united states": "us", usa: "us", america: "us", uk: "gb", britain: "gb", "great britain": "gb", vatican: "va", "vatican city": "va", burma: "mm", "east timor": "tl", swaziland: "sz", "cape verde": "cv", "south korea": "kr", "north korea": "kp", "guinea-bissau": "gw", "bosnia and herzegovina": "ba", bosnia: "ba", "trinidad and tobago": "tt", "antigua and barbuda": "ag", "saint kitts and nevis": "kn", "sao tome and principe": "st", "democratic republic of the congo": "cd", "dr congo": "cd", "republic of the congo": "cg", congo: "cg" };
+const NOT_COUNTRIES = new Set(["EU", "EZ", "UN", "QO", "XA", "XB", "ZZ", "AC", "CP", "CQ", "DG", "EA", "IC", "TA", "AQ", "BV", "HM", "UM"]);
+let NAMES;
+const countryNames = () => {
+  if (NAMES) return NAMES;
+  const dn = new Intl.DisplayNames(["en"], { type: "region" });
+  const list = Object.entries(NAME_ALIASES).map(([name, code]) => [name, code]);
+  for (let a = 65; a <= 90; a++)
+    for (let b = 65; b <= 90; b++) {
+      const code = String.fromCharCode(a, b);
+      if (NOT_COUNTRIES.has(code)) continue;
+      let name;
+      try {
+        name = dn.of(code);
+      } catch {
+        continue;
+      }
+      if (!name || name === code || /[()&-]/.test(name)) continue;
+      list.push([name.toLowerCase().replace(/[’']/g, "'"), code.toLowerCase()]);
+    }
+  NAMES = list.sort((x, y) => y[0].length - x[0].length);
+  return NAMES;
+};
+export const flagNamesIn = (text) => {
+  let s = ` ${String(text).toLowerCase().replace(/[’]/g, "'")} `;
+  const found = [];
+  for (const [name, code] of countryNames()) {
+    const re = new RegExp(`(?<![a-z])${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![a-z])`, "g");
+    s = s.replace(re, (m, at) => {
+      found.push([at, code]);
+      return " ".repeat(m.length);
+    });
+  }
+  return [...new Set(found.sort((a, b) => a[0] - b[0]).map(([, c]) => c))];
+};
+// One extra (between two clips). Shape:
+//   { title, sentences: [{ say, flags: [{ iso2, as?, label? }], beats: [{ look, screen?, ... }] }],
+//     wow: { line, guessable: false, keys: [words only this fact uses], contrast: { line, known, screen } } }
+// The voice reads ~2.3 spoken words/s (Kokoro, 8 Dec 2026), 0.3 s between lines (spokenWords, EXTRA_LEAD_TAIL).
+export const COMPILATION_LOOKS = ["flags", "map", "timeline", "numbers"];
+const WORDS_PER_SEC = 2.3;
+const sayWords = (x) => String(x ?? "").split(/\s+/).filter(Boolean).length;
+// spoken: a year is read as 3 words ("eighteen twenty three"), other numbers as 2 (8 Dec 2026 build, Kokoro)
+const spokenWords = (x) => String(x ?? "").split(/\s+/).filter(Boolean).reduce((a, w) => a + (/^\d{4}\W*$/.test(w) ? 3 : /\d/.test(w) ? 2 : 1), 0);
+// lead-in + tail of an extra's voice track (ci/compilation.mjs voiceTrack: 0.35 s + 0.6 s)
+export const EXTRA_LEAD_TAIL = 0.95;
+export const compilationExtraProblems = ({ extra, past = "" }) => {
+  const out = [];
+  const ss = extra.sentences ?? [];
+  const est = ss.reduce((a, s) => a + spokenWords(s.say) / WORDS_PER_SEC, 0) + 0.3 * Math.max(0, ss.length - 1) + EXTRA_LEAD_TAIL;
+  if (est < COMPILATION_EXTRA_SEC[0] - 0.5 || est > COMPILATION_EXTRA_SEC[1] + 0.5) out.push(`"${extra.title}": about ${est.toFixed(1)} s of voice; an extra is 10-15 s`);
+  let last = "";
+  for (const [i, s] of ss.entries()) {
+    const beats = s.beats ?? [];
+    if (!beats.length) out.push(`"${extra.title}" line ${i}: no visual`);
+    const per = spokenWords(s.say) / WORDS_PER_SEC / Math.max(1, beats.length);
+    if (per > 3.5) out.push(`"${extra.title}" line ${i}: ${per.toFixed(1)} s per visual; a new visual every 2-3 s`);
+    for (const b of beats) {
+      if (!COMPILATION_LOOKS.includes(b.look)) out.push(`"${extra.title}" line ${i}: unknown look "${b.look}"`);
+      if (b.look === last) out.push(`"${extra.title}" line ${i}: the same look "${b.look}" twice in a row`);
+      last = b.look;
+    }
+    const shown = new Set((s.flags ?? []).flatMap((f) => [f.iso2, f.as].filter(Boolean)));
+    const dn = new Intl.DisplayNames(["en"], { type: "region" });
+    for (const code of flagNamesIn(s.say)) if (!shown.has(code)) out.push(`"${extra.title}" line ${i}: names ${dn.of(code.toUpperCase())} but its flag is not on screen`);
+  }
+  const w = extra.wow;
+  if (!w) out.push(`"${extra.title}": no wow fact (an extra must give a fact the viewer could not guess)`);
+  else {
+    if (w.guessable !== false) out.push(`"${extra.title}": the wow fact is guessable (wow.guessable must be false)`);
+    if (!ss[w.line]) out.push(`"${extra.title}": wow.line ${w.line} is not a line`);
+    const c = w.contrast;
+    if (!c || !(c.line < w.line)) out.push(`"${extra.title}": a contrast the viewer knows must come before the wow line`);
+    else {
+      if (sayWords(c.known) < 5) out.push(`"${extra.title}": contrast.known needs 5+ words`);
+      const screens = ss.flatMap((s) => (s.beats ?? []).map((b) => b.screen)).filter(Boolean);
+      if (!screens.includes(c.screen)) out.push(`"${extra.title}": contrast text "${c.screen}" is not on screen`);
+    }
+    if (!w.keys?.length) out.push(`"${extra.title}": wow.keys missing (the words only this fact uses, checked against the channel)`);
+    for (const k of w.keys ?? []) if (String(past).toLowerCase().includes(String(k).toLowerCase())) out.push(`"${extra.title}": already told on the channel (${k})`);
+  }
+  return out;
+};
+const VIEWS_TALK = /\b(views?|viewed|viewers?|ditonton|penonton|tayangan)\b/i;
+export const compilationScriptProblems = ({ channel, voice, script, past = "" }) => {
+  const out = [];
+  if (channel === "fakta" && voice !== "gemini") out.push("FaktaMantra compilation without a voice: never silent text segments (skip this week)");
+  if (sayWords(script.intro?.say) > 12) out.push(`intro is ${sayWords(script.intro?.say)} words; a hype intro of max ~5 s (12 words)`);
+  const texts = [script.title, script.description, script.thumbnail, script.intro?.say, script.outro?.say, ...Object.values(script.chapters ?? {}), ...Object.values(script.extras ?? {}).flatMap((e) => [e.title, ...(e.sentences ?? []).flatMap((s) => [s.say, ...(s.beats ?? []).map((b) => b.screen)])])];
+  for (const t of texts) if (t && VIEWS_TALK.test(t)) out.push(`talks about views ("${String(t).slice(0, 60)}"): new viewers don't care`);
+  for (const e of Object.values(script.extras ?? {})) out.push(...compilationExtraProblems({ extra: e, past }));
+  return out;
 };
 
 // P-1208-b item 3 (owner 8 Dec 2026): FaktaMantra 2/day only after it held 3+ days of stock for 3 days in a row.

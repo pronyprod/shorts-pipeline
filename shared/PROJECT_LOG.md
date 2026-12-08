@@ -1244,3 +1244,15 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 10.
   compilation is never taken for a Short's Uploads row (comment, 48 h snapshot, 48 h analytics); youtube.mjs reads the
   length with the same request (no extra quota). 6 tests. Undo: revert this commit and delete the private test
   videos (YouTube Studio or the API).
+- **2026-12-08 ~21:00 WIB, compilation v2 (owner feedback on the private tests, rules K1-K7):** rules.mjs
+  compilationPlan (~5-6 min, intro 5 s, extras 13 s, over 6.5 min = problem), compilationVoice (Fakta: "skip", never
+  silent text), musicGapProblems (no gap over 1 s), flagNamesIn + compilationExtraProblems (10-15 s, a new visual every
+  2-3 s, named flags on screen, wow not guessable, contrast before it and on screen, wow keys new to the channel),
+  compilationScriptProblems (no talk about views, intro max ~12 words). ci/compilation.mjs build v2: hype intro montage,
+  extras rendered with fakta-video's scene library (new composition CompilationExtra, the CF flag set via a render
+  public folder), one music track running on across all new parts with sidechain ducking, silencedetect check at the
+  end. OWNER_RULES section K; ci/COMPILATION.md (script.json v2). The extras render wide (1920x1080: the scene in the
+  middle, the named flags big on the left, the key words big on the right); the length pre-check counts a year as 3
+  spoken words (the first build had 3 extras at 16.8-17.6 s). Country Flux private test pJGU0A7HvIA (4:12, extras
+  13-15 s, -14.2 LUFS, no music gap). 10 tests (old 8-10 min tests replaced: the owner dropped that target). Undo:
+  revert this commit (the v1 builder is in 64b689f).

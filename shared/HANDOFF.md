@@ -5,9 +5,17 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-08 ~20:00 WIB (Tue)
+Last update: 2026-12-08 ~21:00 WIB (Tue)
 
 ## NOW
+- 2026-12-08 21:00 WIB: **compilation v2** after the owner's verdict on the first private tests ("not good enough to go
+  weekly yet"; weekly workflow stays OFF until approved). Rules K1-K7 in OWNER_RULES (hype intro max ~5 s, no talk about
+  views, ~5-6 min, optional VOICED 10-15 s extras with scene-library visuals and every named flag on screen, music
+  never stops, extras pass the WOW rules, Fakta never silent) with machine checks (ci/rules.mjs, 9 tests). Country Flux
+  rebuilt: 4:12, 7 voiced extras of 13-15 s (fakta-video CompilationExtra, wide: scene in the middle, named flags big
+  left, key words right), all checks pass (no music gap over 1 s, -14.2 LUFS). PRIVATE test pJGU0A7HvIA (21:12),
+  link sent; waiting for the verdict. 4:12 not 5-6 min: the week has only ~2.5 min of CF Shorts and padding is out
+  (K2). FaktaMantra waits until its quota allows a voiced version. v1 tests A8NVMPIcEZE/kdAeKO6Xftg stay private.
 - 2026-12-08 20:00 WIB: P-1208-b. **Item 3 built (local, pushed after 23:30):** until FaktaMantra held 3+ days of
   stock for 3 days in a row, all spare quota builds Fakta stock (the spare-quota stock round now runs up to 3 days, was
   2). The daily health check counts the days in a row and shows it; on the 3rd day it logs READY and opens one issue
@@ -27,19 +35,13 @@ Last update: 2026-12-08 ~20:00 WIB (Tue)
   queued for 9 Dec 19:30 WIB). Round 2 built the first stock episode Ep033 (first under WOW/PAYOFF/F17/F18: its
   script checks passed) but verify stopped it: "the same picture for 10.5 s (max 9 s)"; state check-needed, the next
   Fakta run continues it (no new Gemini request for the voice). The run shows "failure" only because of round 2.
-- 2026-12-08 17:45 WIB: **Tests run 48020177970 failed on my push 94695cd**: the 4 new Ep032 voice tests run ffmpeg,
-  which the Tests runner did not have. Auto-fix did not start (its limit of 3 runs in 24 h was used). Fixed: the Tests
-  workflow installs ffmpeg (so the older ffmpeg test, skipped there until now, also runs) and a machine without ffmpeg
-  skips those tests instead of failing. Working on P-1208-b and the owner's Ep032 lesson (contrast before the reveal).
-- 2026-12-08 15:35 WIB: **Fakta Ep032 (for 9 Dec 19:30) stopped because of my own new check, now fixed.** Run
-  48016981322 stopped at the voice join check ("last word cut off: only 0.12 s") and used its 4 Gemini requests. Cause:
-  the B1 ring-out check counted natural endings as cuts (each line clip ends in the middle of a short pause, then is
-  sped up slightly). Fix: a short ending that has already faded is padded with silence; only a line that is still
-  audible where it stops counts as cut. 4 new tests, 48 pass; real cut clips are still caught. The Ep032 takes are
-  cached, so the resume needs NO new Gemini request. Pushed (94695cd) and resumed via the door: run 48020225240
-  (started ~15:32, expected ready ~17:15; expectation "run succeeds" recorded for the hourly cloud doctor).
 
 ## OWNER DECISIONS (newest first)
+- 2026-12-08 ~20:30 WIB (compilations, with the planning chat): "Not good enough to go weekly yet." Don't sell it as
+  ranked by views; hype intro max ~5 s; ~5-6 min (retention over length); extras optional, 10-15 s, voiced, moving
+  scene-library visuals every 2-3 s, never a still card; CF: a named flag is on screen; music never stops (check: no gap
+  over 1 s); extras pass the WOW rules; Fakta: never silent text, skip the week without spare quota. Rebuild CF, send
+  the new private link; Fakta waits for a voiced version. (Replaces the 18:10 "8-10 min, more narration" decision.)
 - 2026-12-08 ~18:10 WIB (P-1208-b item 2): compilations reach 8-10 min with MORE NEW NARRATION (a longer new segment
   before each clip: an extra fact / the story behind it, plus a fresh intro and outro), not with older clips. Condition:
   FaktaMantra's 1-2 Gemini requests for it only when Fakta has at least 2 days of stock; otherwise that week's new
@@ -100,8 +102,9 @@ Last update: 2026-12-08 ~20:00 WIB (Tue)
 ## PROMPTS RECEIVED
 - [P-1208-b] (8 Dec ~17:35, via the owner) productivity: 1 Claude usage per run + move code-able steps out of Claude;
   2 weekly long-form compilation per channel (private test first); 3 Fakta 2/day gate (3 days of stock for 3 days in a
-  row, report only). Status: partly. 1 measuring live (moves out of Claude wait for per-activity data); 2 built,
-  private tests uploaded, owner verdict pending (then the weekly workflow); 3 built (gate counting + report, never switches on).
+  row, report only). Status: partly. 1 measuring live (moves out of Claude wait for per-activity data); 2 v1 private
+  tests rejected by the owner 20:30, v2 (rules K1-K7) being tested, weekly workflow off until approved; 3 built (gate
+  counting + report, never switches on).
 - [P-1208-a] done (8 Dec 15:05 WIB): A1 3.8 fallback, A2 tests wait for 2 days of stock, A3 stock episode from spare
   quota, B1-B6 rules + machine checks (F11-F16), Ep031 script-only dry run in NOW. Waiting: first real run, owner verdict. (from the planning chat)
 - [P-1206-g] Fakta 75/25 scene vs old-format control: DONE (FAKTA_SCENES=mix, ci/fakta-format.mjs; weekly review 2e
@@ -144,6 +147,8 @@ Last update: 2026-12-08 ~20:00 WIB (Tue)
 - If the owner wants: re-test kopi luwak with rule 4b (not planned).
 
 ## DONE (older)
+- 8 Dec 2026 15:35-17:45: Fakta Ep032 voice-check fix (94695cd, resumed, delivered); Tests run 48020177970 fixed
+  (ffmpeg installed in the Tests workflow, skip without ffmpeg).
 - 8 Dec 2026 morning-15:40 (details in PROJECT_LOG): P-1208-a built and pushed 15:05 (3.8 fallback voice, tests wait
   for 2 days of Fakta stock, spare-quota stock episode, B1-B6 rules F11-F16); make-voice tail-cut fix; owner notes
   F17/F18 with checks (pushed 15:35); Ep031 rewrite dry run v2 (fakta-video/episodes/Ep031-rewrite-dryrun.md); Country
