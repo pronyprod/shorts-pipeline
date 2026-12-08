@@ -494,3 +494,11 @@ test("2026-12-08 expectation for a workflow not pushed yet: a 404 on its runs me
   assert.equal(runOkMet({ runs: [{ created_at: "2026-12-12T03:10:00Z", conclusion: "success" }], after }), true);
   assert.equal(runOkMet({ runs: [{ created_at: "2026-12-11T03:10:00Z", conclusion: "success" }, { created_at: "2026-12-12T03:10:00Z", conclusion: "failure" }], after }), false);
 });
+
+test("2026-12-08 tracking run 48072697041: a one-off YouTube HTTP 500 is retried (twice, with a wait), a quota or auth error is not", async () => {
+  const { googleRetryWait } = await import("../rules.mjs");
+  assert.ok(googleRetryWait(500, 0) > 0);
+  assert.ok(googleRetryWait(503, 1) > googleRetryWait(503, 0));
+  assert.equal(googleRetryWait(500, 2), null);
+  for (const s of [400, 401, 403, 404, 429]) assert.equal(googleRetryWait(s, 0), null);
+});

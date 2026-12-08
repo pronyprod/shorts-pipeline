@@ -8,6 +8,9 @@ tests) is in STATUS.md.
 Last update: 2026-12-08 ~22:30 WIB (Tue)
 
 ## NOW
+- 2026-12-08 22:30 WIB: doctor follow-up: the 20:40 tracking failure was one YouTube HTTP 500; YouTube API calls now
+  retry a server error twice (test first). Everything is committed locally; the push waits for 23:30 WIB, then the
+  compilation expectation is re-added.
 - 2026-12-08 22:30 WIB: **compilation v3 + P-1208-c voice policy** (owner verdict on v2: "very good, two changes").
   K8 title = numbered series + hook ("Flag Family #1: Countries That Secretly Look Related"; counter in
   ci/compilation-series.json, only published ones count), K9 countdown card before every clip (~1 s, the clip's first

@@ -2530,3 +2530,6 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 10.
   (rules.mjs runOkMet: 404 = not met yet; test first); dispatch.mjs `drop --id` and ids in `list`. Undo: revert this
   commit; to stop only the weekly compilation, `bash tools/doctor.sh dispatch var COMPILATIONS ""`. Private tests stay
   private (A8NVMPIcEZE, kdAeKO6Xftg, pJGU0A7HvIA, 0bZlzdEOfk0 and the Fakta test).
+- **2026-12-08 ~22:30 WIB, YouTube API retry:** tracking run 48072697041 (20:40 WIB) failed on one YouTube Analytics
+  HTTP 500. ci/youtube.mjs google() now retries a 5xx answer twice (5 s, then 15 s; rules.mjs googleRetryWait, test
+  first); quota, auth and bad-request answers are never retried. Undo: revert this commit.

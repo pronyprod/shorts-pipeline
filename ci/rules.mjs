@@ -625,3 +625,7 @@ export const runOkMet = ({ runs, error, after }) => {
   }
   return (runs ?? []).some((r) => r.created_at >= after && r.conclusion === "success");
 };
+
+// Google API (YouTube Data / Analytics) answers with a server error now and then (8 Dec 2026: tracking run 48072697041
+// failed on one HTTP 500). Retry 5xx twice, waiting 5 s then 15 s; never retry quota, auth or bad-request answers.
+export const googleRetryWait = (status, attempt) => (status >= 500 && status < 600 && attempt < 2 ? [5000, 15000][attempt] : null);

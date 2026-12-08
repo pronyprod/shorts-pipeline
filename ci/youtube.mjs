@@ -22,6 +22,7 @@
 // Quota (YouTube Data API, 10,000 units a day for free): a comment costs 50, every read 1.
 // A normal day is about 3 comments + 20 reads = under 200 units. Analytics queries have their own quota.
 import { createSign } from "node:crypto";
+import { googleRetryWait } from "./rules.mjs";
 
 const CHANNELS = {
   countryballs: { sheetName: "Countryballs", yt: "Country Flux", time: "07:30", env: "YT_REFRESH_COUNTRYBALLS" },
@@ -122,13 +123,20 @@ class ApiError extends Error {
   }
 }
 const google = async (key, cost, url, params, body) => {
-  quota += cost;
-  const r = await fetch(`${url}?${new URLSearchParams(params)}`, {
-    method: body ? "POST" : "GET",
-    headers: { authorization: `Bearer ${await ytToken(key)}`, "content-type": "application/json" },
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  const j = await r.json().catch(() => ({}));
+  let r, j;
+  for (let attempt = 0; ; attempt++) {
+    quota += cost;
+    r = await fetch(`${url}?${new URLSearchParams(params)}`, {
+      method: body ? "POST" : "GET",
+      headers: { authorization: `Bearer ${await ytToken(key)}`, "content-type": "application/json" },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    j = await r.json().catch(() => ({}));
+    const wait = r.ok ? null : googleRetryWait(r.status, attempt);
+    if (wait === null) break;
+    console.log(`Google API HTTP ${r.status} on ${url.split("/").slice(-2).join("/")}: retry in ${wait / 1000} s`);
+    await new Promise((res) => setTimeout(res, wait));
+  }
   if (!r.ok) throw new ApiError(r.status, j.error?.errors?.[0]?.reason ?? j.error?.status ?? "", (j.error?.message ?? "").slice(0, 200));
   return j;
 };
