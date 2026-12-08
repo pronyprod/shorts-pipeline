@@ -1224,3 +1224,4 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 10.
   a new step after the episode's Claude step, prints where each session's cost went per activity (counts only, no
   commands or text). 4 tests. Undo: revert this commit (or delete the "Where Claude spent this run" step and the
   claude-usage line in weekly-review.yml).
+- **DOCTOR ALERT (2026-12-08 21:08 WIB):** workflow "YouTube comment and tracking" run 48072697041 ended "failure" (12-08 20:40 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48072697041 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
