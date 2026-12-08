@@ -54,6 +54,7 @@ Tracks from the **YouTube Audio Library**, downloaded on 30 Oct 2026 (320 kbps) 
 | Ep030 (`renders/Fakta_Ep030.mp4`, Kebun Raya Bogor vs Singapura) | Mr. Sunny Face | Wayne Jones | Music: "Mr. Sunny Face" by Wayne Jones (YouTube Audio Library) |
 | Ep031 (`renders/Fakta_Ep031.mp4`, Bendera Polandia vs Indonesia) | Sneaky Business | Biz Baz Studio | Music: "Sneaky Business" by Biz Baz Studio (YouTube Audio Library) |
 | Ep032 (`renders/Fakta_Ep032.mp4`, Danau Matano) | The Curious Kitten | Aaron Kenny | Music: "The Curious Kitten" by Aaron Kenny (YouTube Audio Library) |
+| Ep033 (`renders/Fakta_Ep033.mp4`, cap tangan tertua di Pulau Muna) | Brain Trust | Wayne Jones | Music: "Brain Trust" by Wayne Jones (YouTube Audio Library) |
 | Ep001 V1 / V2 (published files) | "Peta Pulse" (generated, retired) | channel | none needed |
 
 All tracks:

@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-08 (Tuesday), Fakta Ep032
+Last updated: 2026-12-08 (Tuesday), Fakta Ep033
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -1027,6 +1027,9 @@ AUTO-REWORD: Fakta Ep029 turki: "Turki juga sekitar tujuh ratus delapan puluh ri
 - **Fakta Ep032 (2026-12-08):** Danau Matano, dasarnya di bawah permukaan laut (590 m dalam, permukaan ~382 m di atas laut, dasar ~208 m di bawah laut; Eiffel 330 m), geography (bank D17; not a timely slot; no series; old-format control), 40.6 s, -14.0 LUFS, true peak -1.6 dBTP, 2 Gemini requests this run (voice A 3.1), ready for 2026-12-09T19:30:00+07:00.
   File: fakta-video\renders\Fakta_Ep032.mp4, uploads\Ep032.txt.
   Uncertain: surface elevation 382 m (Wikipedia) vs 394 m (Lakepedia), so labels say ±380/±200; whisper quirks listed in Ep032.md; two whole-block re-takes for join-check noise floor.
+- **Fakta Ep033 (2026-12-08):** cap tangan tertua di dunia, gua Liang Metanduno Pulau Muna (minimal 67.800 tahun, Nature Jan 2026, vs Lascaux ~20.000 tahun = 3-4x), history (bank S16, Muna variant; not a timely slot; no series; scene format, voice A 3.1), 47.4 s, -14.0 LUFS, true peak -1.5 dBTP, 2 Gemini requests (1 whole take + 1 slow re-take of line 11), ready for 2026-12-10T18:00:00+07:00 (stock).
+  File: fakta-video\renders\Fakta_Ep033.mp4, uploads\Ep033.txt.
+  Uncertain: Lascaux age range 17.000-22.000 said "sekitar dua puluh ribu"; "ada yang ujung jarinya runcing" is general Sulawesi style (sources: some stencils); Leang Karampuang 51.200 dropped (journal not confirmed); whisper quirks listed in Ep033.md.
 - **Fakta Unik Ep029 cloud delivery (2026-12-05):** queued for 2026-12-06T18:00:00+07:00; Queue Fakta row 33, Uploads row 90; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep029/Fakta_Ep029.mp4
 - **TEST STARTED (2026-12-05 17:21 WIB):** test "fakta-ep029-remake" (FaktaMantra) started from the test queue (ci/stock/test-queue.json), start 1 of 3; it leaves the queue when its test release exists.
 - **Voice A kept (owner, 4 Dec 2026, 19:08 WIB):** of the voice A/B samples (release voice-ab-ep028-r47315043083) the owner chose A: FaktaMantra keeps gemini-3.1 with the live prompt; nothing changed.
@@ -1202,3 +1205,4 @@ WAITING FOR QUOTA: Fakta Unik Ep032 cloud run: Gemini quota or per-run request c
   no new Gemini request. Undo: revert this commit (or set the 25 dB / -38 dBFS bars in voice-clean.mjs back to 35 dB).
 - **DOCTOR ALERT (2026-12-08 15:33 WIB):** workflow "Tests" run 48020177970 ended "failure" (12-08 15:30 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48020177970 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
 - **Fakta Unik Ep032 cloud delivery (2026-12-08):** queued for 2026-12-09T19:30:00+07:00; Queue Fakta row 37, Uploads row 97; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep032/Fakta_Ep032.mp4
+CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 10.5 s (max 9 s) (ci/video-looks.mjs); nothing released, state kept at the checks (2026-12-08, https://github.com/pronyprod/shorts-pipeline/actions/runs/48020225240)

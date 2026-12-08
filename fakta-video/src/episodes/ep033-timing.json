@@ -1,0 +1,74 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 5.85,
+    "words": 13
+  },
+  {
+    "id": "muna",
+    "start": 6.35,
+    "end": 9.53,
+    "words": 7
+  },
+  {
+    "id": "tangan",
+    "start": 10.03,
+    "end": 15.3,
+    "words": 13
+  },
+  {
+    "id": "laser",
+    "start": 15.9,
+    "end": 19.4,
+    "words": 9
+  },
+  {
+    "id": "umur",
+    "start": 19.9,
+    "end": 24.91,
+    "words": 11
+  },
+  {
+    "id": "prancis",
+    "start": 25.51,
+    "end": 30.05,
+    "words": 13
+  },
+  {
+    "id": "tebak",
+    "start": 30.85,
+    "end": 33.41,
+    "words": 7
+  },
+  {
+    "id": "reveal",
+    "start": 34.21,
+    "end": 36.33,
+    "words": 6
+  },
+  {
+    "id": "jari",
+    "start": 37.03,
+    "end": 41.23,
+    "words": 12
+  },
+  {
+    "id": "wah",
+    "start": 41.83,
+    "end": 43.24,
+    "words": 3
+  },
+  {
+    "id": "question",
+    "start": 43.84,
+    "end": 45.82,
+    "words": 4
+  },
+  {
+    "id": "tulis",
+    "start": 46.22,
+    "end": 46.98,
+    "words": 3
+  }
+]
