@@ -46,7 +46,9 @@ jobs:
       - name: Open or close the "Tests failed" issue
         if: always()
         run: |
-          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label tests --json number --jq '.[0].number' 2>/dev/null || true)
+          # found by title, not by the "tests" label: that label does not exist, so issue 11 (8 Dec 2026) was made
+          # without it and was never closed when the tests passed again
+          n=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --json number,title --jq '[.[] | select(.title == "Tests failed")][0].number // empty' 2>/dev/null || true)
           url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           if [ "${{ steps.t.outcome }}" = failure ]; then
             body="Commit ${GITHUB_SHA::7} broke the pipeline tests: $url. The auto-fix run repairs it (owner action: none)."
