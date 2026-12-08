@@ -171,7 +171,7 @@ While FAKTA_SCENES is off (old style), live episodes take the next topic in this
 | D14 | "Bali 8 kali Singapura" | ~5.780 km² vs ~735 km²; split overlay | Wikipedia "Bali", "Singapore" |
 | D15 | "Sungai Kapuas 3 kali Sungai Thames" | ~1.143 km vs ~346 km; map + bars | Wikipedia "Kapuas River", "River Thames" |
 | D16 | "Selat Sunda lebih sempit dari Selat Dover" (added by weekly review 2026-12-06) | narrowest Sunda Strait ~ 24-28 km vs Dover Strait ~ 33 km (check each narrowest point); split map to scale | Wikipedia "Sunda Strait", "Strait of Dover" |
-| D17 | "Danau Matano sedalam hampir dua Menara Eiffel" (added by weekly review 2026-12-06) | Lake Matano depth ~ 590 m vs Eiffel Tower 330 m; vertical bars to scale; deepest lake in Southeast Asia (check) | Wikipedia "Lake Matano", "Eiffel Tower" |
+| D17 **(DONE: Ep032)** | "Danau Matano sedalam hampir dua Menara Eiffel" (added by weekly review 2026-12-06) | Lake Matano depth ~ 590 m vs Eiffel Tower 330 m; vertical bars to scale; deepest lake in Southeast Asia (check) | Wikipedia "Lake Matano", "Eiffel Tower" |
 
 ### Horor: ghost stories and urban legends (H1-H10), ALWAYS "legenda / konon / menurut cerita"
 | # | Hook | Real facts + the legend | Sources |

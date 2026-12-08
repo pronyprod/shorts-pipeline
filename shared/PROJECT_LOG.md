@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-08 (Tuesday), Fakta Ep031
+Last updated: 2026-12-08 (Tuesday), Fakta Ep032
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -1024,6 +1024,9 @@ AUTO-REWORD: Fakta Ep029 turki: "Turki juga sekitar tujuh ratus delapan puluh ri
 - **Fakta Ep031 (2026-12-08):** bendera Polandia = Merah Putih kita dibalik (1919 vs 1945, selisih 26 tahun, rasio 5:8 vs 2:3), Kenapa/flag (bank V21; not a timely slot; no series), 39.9 s, -14.1 LUFS, true peak -2.1 dBTP, 4 Gemini requests this run (3 more in the earlier stopped run), ready for 2026-12-08T18:00:00+07:00.
   File: fakta-video\renders\Fakta_Ep031.mp4, uploads\Ep031.txt.
   Uncertain: finalize.mjs left true peak at -0.4 dBTP, so an alimiter pass (limit 0.75) was applied to the final MP4 audio (video copied); first whole take failed the line-join check, second passed; whisper quirks listed in Ep031.md.
+- **Fakta Ep032 (2026-12-08):** Danau Matano, dasarnya di bawah permukaan laut (590 m dalam, permukaan ~382 m di atas laut, dasar ~208 m di bawah laut; Eiffel 330 m), geography (bank D17; not a timely slot; no series; old-format control), 40.6 s, -14.0 LUFS, true peak -1.6 dBTP, 2 Gemini requests this run (voice A 3.1), ready for 2026-12-09T19:30:00+07:00.
+  File: fakta-video\renders\Fakta_Ep032.mp4, uploads\Ep032.txt.
+  Uncertain: surface elevation 382 m (Wikipedia) vs 394 m (Lakepedia), so labels say ±380/±200; whisper quirks listed in Ep032.md; two whole-block re-takes for join-check noise floor.
 - **Fakta Unik Ep029 cloud delivery (2026-12-05):** queued for 2026-12-06T18:00:00+07:00; Queue Fakta row 33, Uploads row 90; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep029/Fakta_Ep029.mp4
 - **TEST STARTED (2026-12-05 17:21 WIB):** test "fakta-ep029-remake" (FaktaMantra) started from the test queue (ci/stock/test-queue.json), start 1 of 3; it leaves the queue when its test release exists.
 - **Voice A kept (owner, 4 Dec 2026, 19:08 WIB):** of the voice A/B samples (release voice-ab-ep028-r47315043083) the owner chose A: FaktaMantra keeps gemini-3.1 with the live prompt; nothing changed.
@@ -1198,3 +1201,4 @@ WAITING FOR QUOTA: Fakta Unik Ep032 cloud run: Gemini quota or per-run request c
   old -45 dB trim: the loud cuts are still reported. The Ep032 takes are cached (data/tts/ep032), so the resume needs
   no new Gemini request. Undo: revert this commit (or set the 25 dB / -38 dBFS bars in voice-clean.mjs back to 35 dB).
 - **DOCTOR ALERT (2026-12-08 15:33 WIB):** workflow "Tests" run 48020177970 ended "failure" (12-08 15:30 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48020177970 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
+- **Fakta Unik Ep032 cloud delivery (2026-12-08):** queued for 2026-12-09T19:30:00+07:00; Queue Fakta row 37, Uploads row 97; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep032/Fakta_Ep032.mp4

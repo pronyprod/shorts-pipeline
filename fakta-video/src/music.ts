@@ -68,6 +68,7 @@ export const USED: Record<number, string> = {
   29: "good-starts", // Ep029 Pulau Papua vs Turki (40.3 s, under the 58 s limit): least recently used (Ep021)
   30: "mr-sunny-face", // Ep030 Kebun Raya Bogor vs Singapura (42.2 s): least recently used (Ep022)
   31: "sneaky-business", // Ep031 bendera Polandia vs Indonesia (40 s): least recently used (Ep023)
+  32: "the-curious-kitten", // Ep032 Danau Matano (40.5 s): least recently used (Ep024)
 };
 
 // Rotation: an episode that already has a track keeps it. A new episode takes the eligible track that was

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 4.9,
+    "words": 12
+  },
+  {
+    "id": "nama",
+    "start": 5.3,
+    "end": 9.64,
+    "words": 8
+  },
+  {
+    "id": "atas",
+    "start": 10.24,
+    "end": 14.06,
+    "words": 11
+  },
+  {
+    "id": "dalam",
+    "start": 14.56,
+    "end": 17.86,
+    "words": 7
+  },
+  {
+    "id": "eiffel",
+    "start": 18.36,
+    "end": 20.42,
+    "words": 6
+  },
+  {
+    "id": "tebak",
+    "start": 21.22,
+    "end": 23.93,
+    "words": 7
+  },
+  {
+    "id": "reveal",
+    "start": 24.73,
+    "end": 27.5,
+    "words": 8
+  },
+  {
+    "id": "ikan",
+    "start": 28.2,
+    "end": 32.4,
+    "words": 12
+  },
+  {
+    "id": "wah",
+    "start": 32.9,
+    "end": 34.29,
+    "words": 3
+  },
+  {
+    "id": "question",
+    "start": 34.89,
+    "end": 36.45,
+    "words": 5
+  },
+  {
+    "id": "tulis",
+    "start": 36.85,
+    "end": 37.77,
+    "words": 3
+  }
+]
