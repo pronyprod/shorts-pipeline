@@ -2535,3 +2535,4 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 10.
   first); quota, auth and bad-request answers are never retried. Undo: revert this commit.
 - **DOCTOR (2026-12-09 00:03 WIB):** auto-fix run started for: run:48072697041, run:48020225240, run:48020177970, run:47965908678, run:47953999832.
 - **Countryballs Ep033 queued from held stock (2026-12-09):** queued for 2026-12-10T17:30:00+07:00; Queue Countryballs row 36, Uploads row 98; nothing was queued for tomorrow; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep033/Ep033.mp4
+- **Countryballs Ep034 queued from held stock (2026-12-09):** queued for 2026-12-11T07:30:00+07:00; Queue Countryballs row 37, Uploads row 99; busiest 24 h window from 12-08 06:21 WIB would hold 4 uploads (limit 4; 3 in the last 24 h, 2 nightly episode(s) that must still come); video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep034/Ep034.mp4
