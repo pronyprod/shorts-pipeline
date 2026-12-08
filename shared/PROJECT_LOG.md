@@ -1225,3 +1225,22 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 10.
   commands or text). 4 tests. Undo: revert this commit (or delete the "Where Claude spent this run" step and the
   claude-usage line in weekly-review.yml).
 - **DOCTOR ALERT (2026-12-08 21:08 WIB):** workflow "YouTube comment and tracking" run 48072697041 ended "failure" (12-08 20:40 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48072697041 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
+- **2026-12-08 ~20:00 WIB, P-1208-b item 3 (FaktaMantra 2/day gate):** until FaktaMantra held 3+ days of stock for 3
+  days in a row, all spare Gemini quota builds Fakta stock: the spare-quota stock round (A3) now runs up to 3 days
+  instead of 2 (rules.mjs FAKTA_SPARE_STOCK = 3; FAKTA_STOCK_MIN stays 2 for tests and the compilation voice). The daily
+  health check counts the days in a row (faktaDoubleGate, state faktaDouble in health-state.json) and shows it in its
+  summary; on the 3rd day it writes a READY line here and opens one issue for the owner's yes. Nothing is switched on.
+  Tests first (2 new, 2 old A3 cases moved from 2 to 3 days). Undo: revert this commit (or set FAKTA_SPARE_STOCK back
+  to 2 and delete the "FaktaMantra 2/day gate" block in ci/health.mjs).
+- **2026-12-08 ~20:00 WIB, P-1208-b item 2 (weekly long-form compilation, TEST only):** ci/compilation.mjs plans
+  (rules.mjs compilationPlan: the week's Shorts by 48 h views, #1 last, 8-10 min reached with longer NEW segments per
+  clip plus intro/outro) and builds a 16:9 video: each clip centred over its own blurred copy with rank + title, a new
+  segment before each clip (the clip blurred to colour behind text cards, music bed, Kokoro narration for Country Flux;
+  FaktaMantra on-screen text only unless it has 2+ days of stock and spare Gemini quota, owner condition,
+  rules.mjs compilationVoice), loudness -14 LUFS, thumbnail from the brightest frame of #1, chapters + sources in the
+  description. ci/yt-upload.mjs uploads through the direct YouTube API (resumable; all status fields sent together;
+  tools/yt-local.mjs upload). Not counted in the Shorts cap (separate path, no sheet row). Private test uploads only;
+  no weekly workflow yet (after the owner's verdict). Guard: rules.mjs findVideo now ignores videos over 3 min, so a
+  compilation is never taken for a Short's Uploads row (comment, 48 h snapshot, 48 h analytics); youtube.mjs reads the
+  length with the same request (no extra quota). 6 tests. Undo: revert this commit and delete the private test
+  videos (YouTube Studio or the API).

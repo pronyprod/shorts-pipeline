@@ -154,6 +154,11 @@ const channelOf = async (key) => {
   return (channelCache[key] = info);
 };
 // The channel's newest uploads (private and scheduled ones included), newest first.
+// ISO 8601 duration (PT9M10S) in seconds; undefined when YouTube has none yet (still processing)
+const isoSec = (d) => {
+  const m = /^P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(d ?? "");
+  return m && d !== "P0D" ? ((+m[1] || 0) * 86400 + (+m[2] || 0) * 3600 + (+m[3] || 0) * 60 + (+m[4] || 0)) || undefined : undefined;
+};
 const videosOf = async (key, maxPages) => {
   const ch = await channelOf(key);
   const ids = [];
@@ -166,8 +171,8 @@ const videosOf = async (key, maxPages) => {
   }
   const out = [];
   for (let i = 0; i < ids.length; i += 50) {
-    const j = await yt(key, 1, "videos", { part: "snippet,status", id: ids.slice(i, i + 50).join(","), maxResults: "50" });
-    for (const v of j.items ?? []) out.push({ id: v.id, title: v.snippet.title, publishedAt: v.status.publishAt ?? v.snippet.publishedAt, privacy: v.status.privacyStatus, publishAt: v.status.publishAt ?? null, snippetAt: v.snippet.publishedAt, status: v.status });
+    const j = await yt(key, 1, "videos", { part: "snippet,status,contentDetails", id: ids.slice(i, i + 50).join(","), maxResults: "50" });
+    for (const v of j.items ?? []) out.push({ id: v.id, title: v.snippet.title, publishedAt: v.status.publishAt ?? v.snippet.publishedAt, privacy: v.status.privacyStatus, publishAt: v.status.publishAt ?? null, snippetAt: v.snippet.publishedAt, status: v.status, durationSec: isoSec(v.contentDetails?.duration) });
   }
   return out;
 };

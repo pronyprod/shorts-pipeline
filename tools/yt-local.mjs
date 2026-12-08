@@ -2,6 +2,7 @@
 //   node tools/yt-local.mjs whoami
 //   node tools/yt-local.mjs comment --dry-run
 //   node tools/yt-local.mjs track --dry-run
+//   node tools/yt-local.mjs upload --channel C --file F ... (ci/yt-upload.mjs)
 // Needs in that folder: the service account key (*.json with "private_key"), SHEET_ID.txt,
 // client_secret....json and yt-tokens.json (made by tools/yt-login.mjs).
 import { readFileSync, readdirSync } from "node:fs";
@@ -23,5 +24,8 @@ const env = {
   YT_REFRESH_WHATIF: tokens.whatif?.refresh ?? "",
   YT_REFRESH_FAKTA: tokens.fakta?.refresh ?? "",
 };
-const r = spawnSync(process.execPath, [path.resolve(import.meta.dirname, "..", "ci", "youtube.mjs"), ...process.argv.slice(2)], { env, stdio: "inherit" });
+// "upload ..." runs the direct uploader (ci/yt-upload.mjs, P-1206-d / P-1208-b); everything else ci/youtube.mjs
+const [first, ...rest] = process.argv.slice(2);
+const script = first === "upload" ? ["yt-upload.mjs", rest] : ["youtube.mjs", process.argv.slice(2)];
+const r = spawnSync(process.execPath, [path.resolve(import.meta.dirname, "..", "ci", script[0]), ...script[1]], { env, stdio: "inherit" });
 process.exit(r.status ?? 1);

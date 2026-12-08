@@ -5,9 +5,24 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-08 ~17:45 WIB (Tue)
+Last update: 2026-12-08 ~20:00 WIB (Tue)
 
 ## NOW
+- 2026-12-08 20:00 WIB: P-1208-b. **Item 3 built (local, pushed after 23:30):** until FaktaMantra held 3+ days of
+  stock for 3 days in a row, all spare quota builds Fakta stock (the spare-quota stock round now runs up to 3 days, was
+  2). The daily health check counts the days in a row and shows it; on the 3rd day it logs READY and opens one issue
+  asking the owner. Nothing switches on by itself. **Item 2:** the compilation builder (ci/compilation.mjs), the direct
+  upload (ci/yt-upload.mjs) and both test compilations are made locally (Country Flux ~9 min with Kokoro narration,
+  FaktaMantra 9:50 with on-screen text because Fakta stock is under 2 days). PRIVATE test uploads done 19:54/19:59:
+  Country Flux A8NVMPIcEZE (9:10, Kokoro), FaktaMantra kdAeKO6Xftg; links sent to the owner, waiting for the verdict.
+  Guard added: a video over 3 min is never matched to a Short's Uploads row (comments, 48 h numbers).
+  Comment job: the two morning failures were the old private Bogor Ep030 upload matched (runs before the 09:45 fix and
+  before the redo went public); the 18:11 run commented on the redo; tonight's runs are green (no fix needed).
+- 2026-12-08 18:15 WIB: P-1208-b. Item 1 measuring is live (pushed 80222e0): baseline last 7 days, API-equivalent US$
+  (nothing billed): total 33.78; per finished episode Fakta 2.15, Country Flux 0.88, PomProds 1.22. Fakta needed 23
+  Claude rounds for 9 episodes (stops and resumes are over half its cost). The "where Claude spent it" table appears in
+  every episode run from now on; the moves out of Claude come from that data (after a few runs). Item 2 (compilation)
+  being built now. Last week's Shorts with 48 h views: Country Flux 7 (~2.5 min of clips), Fakta 7 (~5 min).
 - 2026-12-08 17:45 WIB: **Ep032 result:** run 48020225240 round 1 delivered FaktaMantra Ep032 (release downloadable,
   queued for 9 Dec 19:30 WIB). Round 2 built the first stock episode Ep033 (first under WOW/PAYOFF/F17/F18: its
   script checks passed) but verify stopped it: "the same picture for 10.5 s (max 9 s)"; state check-needed, the next
@@ -23,29 +38,13 @@ Last update: 2026-12-08 ~17:45 WIB (Tue)
   audible where it stops counts as cut. 4 new tests, 48 pass; real cut clips are still caught. The Ep032 takes are
   cached, so the resume needs NO new Gemini request. Pushed (94695cd) and resumed via the door: run 48020225240
   (started ~15:32, expected ready ~17:15; expectation "run succeeds" recorded for the hourly cloud doctor).
-- 2026-12-08 15:40 WIB: laptop closed 16:00-18:00 (owner's corrected hours, PLANNING.md): the cloud doctor watches
-  run 48020225240 meanwhile; this session reads its result when the laptop is back (~18:00) and updates this file.
-- 2026-12-08 15:05 WIB: P-1208-a built and pushed (A1 3.8 fallback voice, A2 tests wait for 2 days of Fakta stock, A3
-  Fakta stock episode from spare quota, B1-B6 owner rules + checks; OWNER_RULES F11-F16). Found the real cause of the
-  cut-off "lho": make-voice cut every line's tail at -45 dB (all Ep013 lines end 0.01-0.06 s after the last loud
-  sound); fixed and checked. Ep032 (today's Fakta run) gets the voice fix; WOW/PAYOFF checks start at Ep033 (today's
-  stock episode if the quota allows). Not yet seen in a real run: the first Fakta run after 15:07 is the test.
-- **Ep031 rewrite dry run, version 2** (owner approved the level of v1 "Yes, use it"; v2 follows the owner's notes
-  F17/F18): fakta-video/episodes/Ep031-rewrite-dryrun.md. Lines 1-6 as approved (gula kelapa, elang putih, kebetulan);
-  the Monaco part (Ep018 already told it) is replaced: 7 "Coba tebak, siapa yang pernah salah cetak?" 8 reveal
-  "MALAYSIA, di buku SEA Games bendera kita dicetak kebalik!" 9 "Tahun dua ribu tujuh belas, jadinya malah bendera
-  Polandia!" 10 "Indonesia protes keras, dan Malaysia akhirnya minta maaf." 11 "Jadi hati-hati, dibalik dikit aja udah
-  jadi negara lain!" 12-13 question. Checks: v2 ok; v1 refused (MONAKO = Ep018, "tahun lima puluh dua").
-- 2026-12-08 ~15:20 WIB: owner notes F17 (WOW facts new to the channel, checked against all
-  earlier episodes) and F18 (years in full) built with machine checks in story-check --script; pushed 15:35.
-- 2026-12-08 10:15 WIB: Country Flux cast LIVE (CF_CAST=on): 2 of every 4 live episodes (from Ep035) get the cast beat
-  + "our take" + sameness guard; review after 2 weeks (~22 Dec weekly review, auto-drop rule in WEEKLY_REVIEW 2d).
-- 2026-12-08 09:45 WIB: pushed the 7 Dec fixes (redo cleanup, monitoring fixes, F9 "lho" check, F10 interest test) and
-  the comment-job fix (it picked the private old Bogor video). Ep031 queued for today 18:00 (hook still has "lho", owner
-  "Let it run"). Cast test Ep032/Ep033 done and mailed 02:46 WIB: waiting for the owner's verdict. Fakta for 9 Dec:
-  after the 15:00 Gemini reset (1 request left now), then the fakta-reliability-gates test at 15:05.
 
 ## OWNER DECISIONS (newest first)
+- 2026-12-08 ~18:10 WIB (P-1208-b item 2): compilations reach 8-10 min with MORE NEW NARRATION (a longer new segment
+  before each clip: an extra fact / the story behind it, plus a fresh intro and outro), not with older clips. Condition:
+  FaktaMantra's 1-2 Gemini requests for it only when Fakta has at least 2 days of stock; otherwise that week's new
+  segments are on-screen text (no voice). Daily episodes always come first.
+- 2026-12-08 ~17:35 WIB: the Ep032 lesson -> OWNER_RULES F19 (contrast before the wow, said and shown); built.
 - 2026-12-08 ~15:35 WIB: "Leave the Ep032 run to the cloud doctor meanwhile; check its result when the laptop is back
   (~18:00) and update HANDOFF." Laptop hours corrected in PLANNING.md (weekdays on 08-16 and 18-06 WIB).
 - 2026-12-08 ~15:20 WIB: "Yes, use it": the Ep031 rewrite is the content level the owner wants. Two rule notes: (1) WOW
@@ -101,22 +100,14 @@ Last update: 2026-12-08 ~17:45 WIB (Tue)
 ## PROMPTS RECEIVED
 - [P-1208-b] (8 Dec ~17:35, via the owner) productivity: 1 Claude usage per run + move code-able steps out of Claude;
   2 weekly long-form compilation per channel (private test first); 3 Fakta 2/day gate (3 days of stock for 3 days in a
-  row, report only). Status: started (A tests fix first, then B, then C1).
+  row, report only). Status: partly. 1 measuring live (moves out of Claude wait for per-activity data); 2 built,
+  private tests uploaded, owner verdict pending (then the weekly workflow); 3 built (gate counting + report, never switches on).
 - [P-1208-a] done (8 Dec 15:05 WIB): A1 3.8 fallback, A2 tests wait for 2 days of stock, A3 stock episode from spare
   quota, B1-B6 rules + machine checks (F11-F16), Ep031 script-only dry run in NOW. Waiting: first real run, owner verdict. (from the planning chat)
-- [P-1206-g] (2026-12-06 ~22:10 WIB) Fakta 75/25 scene vs old-format control, views decide: DONE (goes live at the
-  23:30 push). Instead of FAKTA_SCENES=on the variable becomes FAKTA_SCENES=mix: ci/fakta-format.mjs makes every episode
-  whose number % 8 is 0 or 5 old-format (Ep032, 037, 040, 045, 048...: 25%, never two in a row, parity alternates for
-  the 2/day slots), the rest scenes; the Bogor redo Ep030 = scenes as planned. Old-format episodes keep the owner's
-  fixes (fakta-video/CLAUDE.md "Format mix"; for the old format this is a written rule, not a machine check). Weekly
-  review 2e compares 48 h views after 3 weeks (min 4 old episodes): scene within 15% or better -> HANDOFF asks a
-  session to set FAKTA_SCENES=on; scene 15%+ worse -> owner question with numbers, no switch.
-- [P-1206-e] (2026-12-06 ~23:00 WIB) Read shared/PLANNING.md before acting on any prompt; never edit it; don't read
-  the freelance files: DONE (rule in the root CLAUDE.md, saved in this session's memory). Note: before this rule, this
-  session changed ONE line of PLANNING.md (the freelance HANDOFF path was written as a laptop path with the Windows
-  user name, and tools/scan.sh blocked every push on it); please keep that line without the laptop path. The planning
-  chat's kopi luwak notes (globe pin, repeated village, no luwak/beans, US$ 80 label + caption) are covered by rule 4b
-  + the SHOWS check, rule 3 (never the same words twice) and the removed icon badges.
+- [P-1206-g] Fakta 75/25 scene vs old-format control: DONE (FAKTA_SCENES=mix, ci/fakta-format.mjs; weekly review 2e
+  compares 48 h views after 3 weeks, min 4 old episodes).
+- [P-1206-e] Read shared/PLANNING.md first, never edit it, no freelance files: DONE (root CLAUDE.md). One earlier
+  PLANNING.md line was changed to drop a laptop path that blocked the secrets scan; please keep it without that path.
 - [P-1206-d] (2026-12-06 ~22:45 WIB) Direct YouTube API uploads instead of Zapier: PARTLY (steps 1 and 3 done).
   1: the existing refresh tokens of all three channels have youtube.force-ssl (upload allowed): no re-authorization.
   3/5: one private test upload on Country Flux (video NgdXHmPeDNU, title "TEST upload, please ignore", now PRIVATE):
@@ -142,12 +133,21 @@ Last update: 2026-12-08 ~17:45 WIB (Tue)
   render, checks; due 9 Dec 19:30 WIB. Watch the run; the hourly doctor also checks it against its deadline.
 - The first stock episode (Ep033, first under WOW/PAYOFF/F17/F18; 3.1 or the 3.8 fallback) when quota allows.
 - Fakta test fakta-reliability-gates now waits until Fakta has 2 days of stock (A2).
+- Tonight after 23:30 WIB: push P-1208-b items 2 and 3 (check.sh first, no active run).
+- Compilations: after the owner's verdict on the private tests, a weekly workflow (built Fri, scheduled for Sat) and
+  the Gemini voice for Fakta when it has 2+ days of stock (owner condition).
+- P-1208-b item 1: after a few episode runs with the "where Claude spent it" table, move the code-able steps out of
+  Claude and report the cost per episode before/after.
 - First cast episode Ep035 (next Country Flux run): check its log (cast line, take, sameness guard).
 - ~22 Dec 2026: 2-week cast review (weekly review, WEEKLY_REVIEW 2d).
 - Add a doctor check: an unfinished NON-redo episode vs its publish slot (deadline), like the redo check.
 - If the owner wants: re-test kopi luwak with rule 4b (not planned).
 
 ## DONE (older)
+- 8 Dec 2026 morning-15:40 (details in PROJECT_LOG): P-1208-a built and pushed 15:05 (3.8 fallback voice, tests wait
+  for 2 days of Fakta stock, spare-quota stock episode, B1-B6 rules F11-F16); make-voice tail-cut fix; owner notes
+  F17/F18 with checks (pushed 15:35); Ep031 rewrite dry run v2 (fakta-video/episodes/Ep031-rewrite-dryrun.md); Country
+  Flux cast LIVE 10:15 (from Ep035, review ~22 Dec); 09:45 push of the 7 Dec fixes incl. the comment-job fix.
 - 6-7 Dec 2026 (details with undo steps in shared/PROJECT_LOG.md): Bogor Ep030 redo delivered 7 Dec (old upload set
   private, redo cleanup + duplicate alert built); reliability system built (doctor, check.sh, dispatch door, auto-fix,
   OWNER_RULES checked on every video, watch emails); three monitoring bugs fixed; Fakta Ep031 re-taken and queued for

@@ -188,7 +188,10 @@ export const faktaVoiceProblems = (src) => {
 // upload made private, 7-8 Dec 2026): public first, then scheduled, then the rest, each preferring the row's day.
 // videos: { id, title, publishedAt (publish time, or upload time), privacy }; row: { link, title, date "YYYY-MM-DD" WIB }.
 const linkId = (s) => /(?:shorts\/|v=|youtu\.be\/)([\w-]{11})/.exec(String(s ?? ""))?.[1];
-export const findVideo = (videos, row) => {
+// P-1208-b: long-form compilations (over 3 min; no Short is that long) never stand for a Short's Uploads row.
+export const SHORT_MAX_SEC = 180;
+export const findVideo = (allVideos, row) => {
+  const videos = allVideos.filter((v) => !(v.durationSec > SHORT_MAX_SEC));
   const linked = linkId(row.link);
   if (linked) return { video: videos.find((v) => v.id === linked) ?? { id: linked, title: row.title, publishedAt: null, privacy: "unknown" }, how: "link" };
   const sameDay = (v) => v.publishedAt && wibDate(new Date(v.publishedAt)) === row.date;
@@ -234,14 +237,18 @@ export const faktaVoiceModel = ({ chosen, hasTake = false, left31, left38, fallb
   return { model: FAKTA_MAIN_MODEL, fallback: false, why: `3.1 has only ${left31} left; ${fallback ? `3.8 has only ${left38}` : "fallback not allowed for this episode"}` };
 };
 // the fallback is allowed for a live (never test) Fakta episode that is needed for tomorrow (ahead < 1), or for the
-// A3 stock episode (round 2 while Fakta has under 2 days), and only while PomProds (3.8's owner) is paused
+// A3 stock episode (round 2 while Fakta is under FAKTA_SPARE_STOCK days), and only while PomProds (3.8's owner) is paused
 export const FAKTA_STOCK_MIN = 2;
+// P-1208-b item 3 (owner 8 Dec 2026): until the 2/day gate (3 days of stock for 3 days in a row) all spare quota builds
+// Fakta stock, so the spare-quota stock round runs up to 3 days now (P-1208-a A3 stopped at 2). FAKTA_STOCK_MIN (2)
+// stays the bar for tests and for the compilation's Gemini voice.
+export const FAKTA_SPARE_STOCK = 3;
 export const faktaFallbackAllowed = ({ test, whatifPaused, ahead, round, level }) =>
-  !test && whatifPaused && (ahead < 1 || (round === 2 && level < FAKTA_STOCK_MIN));
-// P-1208-a A3: until Fakta has 2 days (queued + held), round 2 makes a second Fakta episode as STOCK (never a second
-// daily video) from spare quota: 3.1 left after the live episode (need + 2 spare), else idle 3.8 (need + 2 spare).
+  !test && whatifPaused && (ahead < 1 || (round === 2 && level < FAKTA_SPARE_STOCK));
+// P-1208-a A3: until Fakta has FAKTA_SPARE_STOCK days (queued + held), round 2 makes a second Fakta episode as STOCK
+// (never a second daily video) from spare quota: 3.1 left after the live episode (need + 2 spare), else idle 3.8.
 export const faktaStockRound = ({ level, used, whatifPaused, need = FAKTA_NEED, spare = 2, limit = 10 }) => {
-  if (level >= FAKTA_STOCK_MIN) return { make: false, viaFallback: false };
+  if (level >= FAKTA_SPARE_STOCK) return { make: false, viaFallback: false };
   if ((used[FAKTA_MAIN_MODEL] ?? 0) + need + spare <= limit) return { make: true, viaFallback: false };
   if (whatifPaused && (used[FAKTA_FALLBACK_MODEL] ?? 0) + need + spare <= limit) return { make: true, viaFallback: true };
   return { make: false, viaFallback: false };
@@ -409,4 +416,51 @@ export const faktaYearProblems = (say) => {
     else if (!fullSeen) out.push(`"tahun ${ph.join(" ")}": say the full year (e.g. "tahun seribu sembilan ratus lima puluh dua"), unless the decade is clear from a full year earlier in the line (owner F18)`);
   }
   return out;
+};
+
+// ---------------------------------------------------------------- weekly compilation (P-1208-b item 2, 8 Dec 2026)
+// One 8-10 min 16:9 video per active channel from that week's Shorts, ranked by 48 h views (countdown, best = #1
+// last). Owner: "More new narration": the length comes from NEW segments (the story behind each clip, an extra fact),
+// never from older clips; the new material is at least as long as the clips (YouTube "reused content").
+const SHEET_NAMES = { countryballs: "Countryballs", fakta: "Fakta Unik", whatif: "PomProds" };
+export const COMPILATION_MIN_SEC = 480;
+export const COMPILATION_MAX_SEC = 600;
+export const compilationPlan = ({ rows = [], channel, from, to, clipSec = {}, targetSec = 540, minSec = COMPILATION_MIN_SEC, introSec = 25, outroSec = 20, minSeg = 12, maxSeg = 75 }) => {
+  const views = (r) => r.views48hExact ?? r.views48h;
+  const week = rows
+    .filter((r) => r.channel === SHEET_NAMES[channel] && r.posted >= from && r.posted <= to && views(r) !== null && views(r) !== undefined && clipSec[r.episode])
+    .sort((a, b) => views(a) - views(b));
+  const clipTotal = week.reduce((a, r) => a + clipSec[r.episode], 0);
+  // long clips (Fakta ~40 s each) push the target up so the new part is never shorter than the clips, up to 10 min
+  const target = Math.min(COMPILATION_MAX_SEC, Math.max(targetSec, 2 * clipTotal));
+  const per = week.length ? Math.ceil((target - introSec - outroSec - clipTotal) / week.length) : 0;
+  const segSec = Math.max(minSeg, Math.min(maxSeg, per));
+  const clips = week.map((r, i) => ({ rank: week.length - i, episode: r.episode, title: r.title, views: views(r), sec: clipSec[r.episode], segSec }));
+  const newSec = introSec + outroSec + segSec * clips.length;
+  const totalSec = newSec + clipTotal;
+  const problems = [];
+  if (clips.length < 3) problems.push(`only ${clips.length} Shorts with 48 h views in ${from}..${to} (need 3+)`);
+  if (totalSec < minSec) problems.push(`${Math.round(totalSec)} s is under ${Math.round(minSec / 60)} min even with ${maxSeg} s of new narration per clip`);
+  if (newSec < clipTotal) problems.push(`new material ${Math.round(newSec)} s is less than the clips ${Math.round(clipTotal)} s (reused-content risk)`);
+  return { channel, from, to, introSec, outroSec, clips, clipTotal, newSec, totalSec, problems };
+};
+// Who voices the new segments. Country Flux: Kokoro (local, free). FaktaMantra (owner 8 Dec 2026): Gemini (1-2
+// requests) only when Fakta has 2+ days of stock AND the daily episode's requests (FAKTA_NEED) stay free; otherwise
+// that week's segments are on-screen text with no voice. Daily episodes always come first.
+export const compilationVoice = ({ channel, stockDays = 0, geminiLeft = 0, requests = 2 }) => {
+  if (channel === "countryballs") return "kokoro";
+  if (channel === "fakta" && stockDays >= FAKTA_STOCK_MIN && geminiLeft - FAKTA_NEED >= requests) return "gemini";
+  return "text";
+};
+
+// P-1208-b item 3 (owner 8 Dec 2026): FaktaMantra 2/day only after it held 3+ days of stock for 3 days in a row.
+// Counted once a day by the health check (like Country Flux's second video); a short day or a missed check resets the
+// row. `opened` is true only on the day it reaches 3, so the owner is told once. Never switches anything on.
+export const FAKTA_DOUBLE_DAYS = 3;
+export const faktaDoubleGate = ({ prev = {}, today, stockDays }) => {
+  if (prev.date === today) return { ...prev, opened: false };
+  const yesterday = new Date(Date.parse(`${today}T00:00:00Z`) - 86400000).toISOString().slice(0, 10);
+  const row = prev.date === yesterday ? prev.streak ?? 0 : 0;
+  const streak = stockDays >= FAKTA_SPARE_STOCK ? row + 1 : 0;
+  return { streak, date: today, open: streak >= FAKTA_DOUBLE_DAYS, opened: streak === FAKTA_DOUBLE_DAYS };
 };

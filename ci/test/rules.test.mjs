@@ -281,7 +281,7 @@ test("2026-12-08 P-1208-a A1/A3: when the 3.8 fallback is allowed", async () => 
   assert.equal(faktaFallbackAllowed({ ...base, whatifPaused: false }), false); // 3.8 is PomProds' own when it runs
   assert.equal(faktaFallbackAllowed({ ...base, ahead: 1 }), false); // tomorrow covered, round 1: main only
   assert.equal(faktaFallbackAllowed({ ...base, ahead: 1, round: 2, level: 1 }), true); // A3 stock episode under 2 days
-  assert.equal(faktaFallbackAllowed({ ...base, ahead: 2, round: 2, level: 2 }), false); // 2 days reached
+  assert.equal(faktaFallbackAllowed({ ...base, ahead: 3, round: 2, level: 3 }), false); // 3 days reached (P-1208-b: was 2)
 });
 
 test("2026-12-08 P-1208-a A3: a second Fakta episode as stock until Fakta has 2 days", async () => {
@@ -291,8 +291,8 @@ test("2026-12-08 P-1208-a A3: a second Fakta episode as stock until Fakta has 2 
   assert.deepEqual(faktaStockRound({ level: 1, used: q, whatifPaused: true }), { make: true, viaFallback: true });
   // 3.1 still has room: make it with 3.1
   assert.deepEqual(faktaStockRound({ level: 1, used: { ...q, "gemini-3.1-flash-tts-preview": 2 }, whatifPaused: true }), { make: true, viaFallback: false });
-  // at 2 days: not this path (the normal stock rules decide)
-  assert.equal(faktaStockRound({ level: 2, used: q, whatifPaused: true }).make, false);
+  // at 3 days: not this path (P-1208-b: was 2; the normal stock rules decide)
+  assert.equal(faktaStockRound({ level: 3, used: q, whatifPaused: true }).make, false);
   // PomProds running: 3.8 is not spare
   assert.equal(faktaStockRound({ level: 1, used: q, whatifPaused: false }).make, false);
   // both models short: no
@@ -442,4 +442,43 @@ test("2026-12-08 owner Ep032 lesson: the contrast's on-screen text must really b
   const { faktaContrastOnScreen } = await import("../rules.mjs");
   const wow = [{ ...MATANO_WOW, contrast: { line: "tobabottom", known: "x", screen: "TOBA: +400 m" } }];
   assert.match(faktaContrastOnScreen(wow, `<Pill text="MATANO -200 m" />`).join(" "), /not on screen/);
+});
+
+// P-1208-b item 3 (owner 8 Dec 2026): FaktaMantra 2/day only after 3 days of stock for 3 days in a row; until then all
+// spare quota builds stock; the gate is REPORTED when it opens, never switched on without the owner's yes.
+test("2026-12-08 P-1208-b: the Fakta 2/day gate opens after 3 days in a row with 3+ days of stock, counted once a day", async () => {
+  const { faktaDoubleGate } = await import("../rules.mjs");
+  let g = { streak: 0, date: "" };
+  g = faktaDoubleGate({ prev: g, today: "2026-12-09", stockDays: 3 });
+  assert.deepEqual([g.streak, g.open, g.opened], [1, false, false]);
+  assert.equal(faktaDoubleGate({ prev: g, today: "2026-12-09", stockDays: 3 }).streak, 1); // same day: not counted twice
+  g = faktaDoubleGate({ prev: g, today: "2026-12-10", stockDays: 4 });
+  g = faktaDoubleGate({ prev: g, today: "2026-12-11", stockDays: 3 });
+  assert.deepEqual([g.streak, g.open, g.opened], [3, true, true]); // opened today: report once
+  g = faktaDoubleGate({ prev: g, today: "2026-12-12", stockDays: 3 });
+  assert.deepEqual([g.streak, g.open, g.opened], [4, true, false]);
+  assert.deepEqual(faktaDoubleGate({ prev: g, today: "2026-12-13", stockDays: 2 }).streak, 0); // a short day resets
+  assert.equal(faktaDoubleGate({ prev: { streak: 2, date: "2026-12-09" }, today: "2026-12-11", stockDays: 3 }).streak, 1); // a missed day breaks the row
+});
+test("2026-12-08 P-1208-b: until the gate, spare quota builds Fakta stock up to 3 days (was 2)", async () => {
+  const { faktaStockRound, faktaFallbackAllowed } = await import("../rules.mjs");
+  assert.equal(faktaStockRound({ level: 2, used: { "gemini-3.1-flash-tts-preview": 4 }, whatifPaused: true }).make, true);
+  assert.equal(faktaStockRound({ level: 3, used: {}, whatifPaused: true }).make, false);
+  assert.equal(faktaFallbackAllowed({ test: false, whatifPaused: true, ahead: 2, round: 2, level: 2 }), true);
+  assert.equal(faktaFallbackAllowed({ test: false, whatifPaused: true, ahead: 2, round: 2, level: 3 }), false);
+});
+
+test("2026-12-08 P-1208-b: a long-form compilation is never matched to a Short's Uploads row (same publish day)", async () => {
+  const { findVideo } = await import("../rules.mjs");
+  const row = { title: "Mexico's kid DROPPED THE EAGLE", date: "2026-12-12", link: "" };
+  const short = { id: "short1", title: "Mexico kid dropped the eagle (renamed)", publishedAt: "2026-12-12T11:30:00Z", privacy: "public", durationSec: 58 };
+  const comp = { id: "comp1", title: "Flag Family: This Week's Top 7", publishedAt: "2026-12-12T03:00:00Z", privacy: "public", durationSec: 550 };
+  // the Short's title differs on YouTube, so the publish day decides: the compilation must not count
+  assert.equal(findVideo([comp, short], row).video?.id, "short1");
+  // only the compilation that day: no match (never the compilation)
+  assert.equal(findVideo([comp], row).video, null);
+  // a compilation with the same title as a row is still not a Short
+  assert.equal(findVideo([{ ...comp, title: row.title }], row).video, null);
+  // videos without a known length still match as before
+  assert.equal(findVideo([{ ...short, durationSec: undefined }], row).video?.id, "short1");
 });

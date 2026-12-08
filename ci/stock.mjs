@@ -29,7 +29,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { CHANNELS, activeChannels, doubleActive, nextSlot, pausedChannels, sheetGet, slotTimes } from "./sheet.mjs";
-import { FAKTA_STOCK_MIN, faktaFallbackAllowed, faktaStockRound } from "./rules.mjs";
+import { FAKTA_SPARE_STOCK, faktaFallbackAllowed, faktaStockRound } from "./rules.mjs";
 
 const repo = path.resolve(import.meta.dirname, "..");
 const env = process.env;
@@ -282,13 +282,13 @@ if (cmd === "plan") {
   // P-1208-a A3: until FaktaMantra has 2 days (queued + held), a second Fakta episode as STOCK (never a second daily
   // video) from spare quota: 3.1 left after the live episode, else the idle 3.8 of paused PomProds. Comes before the
   // "Country Flux first" rule; everything above (stock on, round 1 delivered, no unfinished episode) still applies.
-  if (channel === "fakta" && env.TEST !== "true" && level(channel) < FAKTA_STOCK_MIN) {
+  if (channel === "fakta" && env.TEST !== "true" && level(channel) < FAKTA_SPARE_STOCK) {
     const used = geminiUsed();
-    lines.push(`Gemini today: ${Object.entries(used).map(([m, n]) => `${m} ${n}`).join(", ") || "none used"}; FaktaMantra has ${level(channel)} of ${FAKTA_STOCK_MIN} days (P-1208-a A3)`);
+    lines.push(`Gemini today: ${Object.entries(used).map(([m, n]) => `${m} ${n}`).join(", ") || "none used"}; FaktaMantra has ${level(channel)} of ${FAKTA_SPARE_STOCK} days (P-1208-a A3 / P-1208-b)`);
     const r = faktaStockRound({ level: level(channel), used, whatifPaused: pausedChannels().includes("whatif") });
-    if (!r.make) decide(false, "gemini-quota", `FaktaMantra is under ${FAKTA_STOCK_MIN} days, but neither 3.1 nor 3.8 has spare quota for a stock episode.`);
+    if (!r.make) decide(false, "gemini-quota", `FaktaMantra is under ${FAKTA_SPARE_STOCK} days, but neither 3.1 nor 3.8 has spare quota for a stock episode.`);
     if (!(await timeOk())) decide(false, "time", "Not enough time left in this run.");
-    decide(true, "stock", `FaktaMantra stock episode (P-1208-a A3: ${level(channel)} of ${FAKTA_STOCK_MIN} days; voice ${r.viaFallback ? "gemini-3.8 fallback" : "3.1"}); queued if the upload window allows, else held.`);
+    decide(true, "stock", `FaktaMantra stock episode (P-1208-a A3 / P-1208-b: ${level(channel)} of ${FAKTA_SPARE_STOCK} days; voice ${r.viaFallback ? "gemini-3.8 fallback" : "3.1"}); queued if the upload window allows, else held.`);
   }
   if (!force && level(channel) >= target) {
     // at the stock target: make an emergency (evergreen) episode while the channel has fewer than 2 (owner 27 Nov 2026)

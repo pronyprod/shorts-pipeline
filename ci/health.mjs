@@ -24,7 +24,7 @@ import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs
 import path from "node:path";
 import { CHANNELS, activeChannels, pausedChannels, sheetGet } from "./sheet.mjs";
 import { activeLimit } from "./claude-limit.mjs";
-import { redoDue as isRedoDue, testStockOk, TEST_MIN_STOCK } from "./rules.mjs";
+import { faktaDoubleGate, FAKTA_DOUBLE_DAYS, FAKTA_SPARE_STOCK, redoDue as isRedoDue, testStockOk, TEST_MIN_STOCK } from "./rules.mjs";
 
 const repo = path.resolve(import.meta.dirname, "..");
 const cmd = process.argv[2];
@@ -145,6 +145,21 @@ if (cmd === "check") {
     if (env.HEALTH_DRY !== "true" && st.date !== today) {
       saveH({ cfDouble: { streak, date: today } });
       if (streak === 7) appendFileSync(path.join(repo, "shared", "PROJECT_LOG.md"), `- **READY (${today}):** all three channels held 3 days of stock for 7 days in a row without a throttle: Country Flux's second daily video may be re-enabled (repository variable DOUBLE_CHANNELS=countryballs, a settings change for the owner or a laptop session).\n`);
+    }
+  }
+  // P-1208-b item 3 (owner 8 Dec 2026): FaktaMantra 2/day only after 3+ days of stock for 3 days in a row. Counted once
+  // a day (rules.mjs faktaDoubleGate); on the day it opens: a READY log line and one issue for the owner's yes. It never
+  // switches anything on (that stays the owner's decision; undo: remove this block).
+  if (cov.fakta) {
+    const g = faktaDoubleGate({ prev: hstate().faktaDouble, today, stockDays: stockDays(cov.fakta) });
+    say(`- **FaktaMantra 2/day gate:** ${stockDays(cov.fakta)} day(s) of stock today; ${g.streak} day(s) in a row at ${FAKTA_SPARE_STOCK}+ (${g.open ? "OPEN: waits for the owner's yes" : `opens at ${FAKTA_DOUBLE_DAYS}`}); until then spare quota builds stock`);
+    if (env.HEALTH_DRY !== "true" && hstate().faktaDouble?.date !== today) {
+      saveH({ faktaDouble: { streak: g.streak, date: g.date } });
+      if (g.opened) {
+        appendFileSync(path.join(repo, "shared", "PROJECT_LOG.md"), `- **READY (${today}):** FaktaMantra held ${FAKTA_SPARE_STOCK}+ days of stock for ${FAKTA_DOUBLE_DAYS} days in a row: a second daily FaktaMantra video is possible. NOT switched on; waits for the owner's yes (P-1208-b item 3).
+`);
+        await gh("POST", "/issues", { title: "FaktaMantra 2/day: the stock gate is open (waits for your yes)", body: `FaktaMantra held ${FAKTA_SPARE_STOCK} or more days of stock for ${FAKTA_DOUBLE_DAYS} days in a row (${today}). Nothing was switched on. Reply here or tell a session "yes" to start a second daily FaktaMantra video.` }).catch((e) => say(`- (could not open the gate issue: ${e.message})`));
+      }
     }
   }
   // stops of the last 2 days
