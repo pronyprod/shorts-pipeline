@@ -1116,3 +1116,5 @@ WAITING FOR QUOTA: Fakta Unik Ep030 cloud run: Gemini quota or per-run request c
 - **DOCTOR (2026-12-08 06:15 WIB):** auto-fix run started for: run:47825698379.
 - **Countryballs Ep032 cloud delivery (2026-12-08):** queued for 2026-12-09T17:30:00+07:00; Queue Countryballs row 35, Uploads row 96; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep032/Ep032.mp4
 - **Countryballs Ep033 held as stock (2026-12-08):** made, checked and released, not queued yet (last queue row added 12-08 06:21 WIB; the next may go from 12-08 08:21 WIB (at least 2 h between any two rows)); the queue-later job queues it when the gap and the upload window allow; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep033/Ep033.mp4
+- **DOCTOR ALERT (2026-12-08 07:36 WIB):** workflow "YouTube comment and tracking" run 47953999832 ended "failure" (12-08 07:28 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/47953999832 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
+- **DOCTOR (2026-12-08 07:36 WIB):** auto-fix run started for: run:47953999832.
