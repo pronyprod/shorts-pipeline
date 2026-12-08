@@ -5,9 +5,16 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-08 ~22:30 WIB (Tue)
+Last update: 2026-12-09 ~00:25 WIB (Wed)
 
 ## NOW
+- 2026-12-09 00:25 WIB: **push done.** Everything is on origin/main: P-1208-b items 2-3 (local 1449741, pushed at
+  23:31 as 614b7c6 after the rebase, same changes), compilation v3 + P-1208-c (55bcc88), YouTube 5xx retry (11f47dc).
+  check.sh passed (scan clean, 75 tests); no episode/Reels run was active (only the hourly Keeper). The Tests run on
+  11f47dc passed. Doctor: 5 PROBLEM lines, all from 8 Dec and explained: Tests 48020177970 (fixed, later runs pass),
+  tracking 48072697041 (one YouTube HTTP 500, retry added), two morning tracking runs (fixed earlier), Daily episode
+  48020225240 (Ep033 verify stop; its expectation is met by the next successful episode run, due 19:30 WIB today).
+  The compilation expectation is back (exp-mxex2dvt, Sat 12 Dec 13:30 WIB).
 - 2026-12-08 22:30 WIB: doctor follow-up: the 20:40 tracking failure was one YouTube HTTP 500; YouTube API calls now
   retry a server error twice (test first). Everything is committed locally; the push waits for 23:30 WIB, then the
   compilation expectation is re-added.
