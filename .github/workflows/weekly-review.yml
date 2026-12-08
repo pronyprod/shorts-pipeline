@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  actions: read # ci/claude-usage.mjs reads the run logs (P-1208-b)
   id-token: write # claude-code-action
 
 concurrency:
@@ -42,6 +43,8 @@ jobs:
         run: |
           node ci/review-data.mjs
           node ci/slot-test.mjs status --out ci-out/review/slots.md || true
+          # P-1208-b: Claude usage per run, last 7 days (WEEKLY_REVIEW 2g); never stops the review
+          GH_TOKEN="${{ github.token }}" timeout 15m node ci/claude-usage.mjs --days 7 --md ci-out/review/claude-usage.md > /dev/null || true
           printf '{ "test": %s, "date": "%s" }\n' "$TEST" "$(date +%F)" > ci-out/context.json
 
       - name: Claude reviews and leans the banks

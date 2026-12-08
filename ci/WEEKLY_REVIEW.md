@@ -97,6 +97,13 @@ episodes, median `views48hExact` and median average % viewed (when available). R
 episodes exist; then, if voice B is 15%+ worse, add an owner note to shared/HANDOFF.md (OPEN QUESTIONS) with the
 numbers (e.g. "keep voice B only as a last resort / build stock earlier instead").
 
+## 2g. Claude usage per run (planning prompt P-1208-b, 8 Dec 2026)
+The workflow measured it before you started: `ci-out/review/claude-usage.md` (ci/claude-usage.mjs: every Claude
+call of the last 7 days from the run logs; cost = API-equivalent US$, a measure of the usage limit, nothing is billed).
+Copy that table as it is into WHAT_WORKS.md under "Claude usage (week of YYYY-MM-DD)", keep the last 4 weeks there
+(delete older ones), and add one line comparing the cost per episode per channel with the week before. If the file
+is missing, write "Claude usage: not measured this week" instead. Never estimate the numbers.
+
 ## 3. Log
 Append to `shared/PROJECT_LOG.md` one entry: `- **Weekly review (YYYY-MM-DD, cloud):**` with 2-4 lines: best and worst
 per channel with numbers, what changed in each bank (moved/added counts), and the top instruction per channel.

@@ -1217,4 +1217,10 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 10.
   faktaContrastProblems in story-check --script, faktaContrastOnScreen in the full story-check; from Ep034, Ep033 was
   already built). OWNER_RULES F19, fakta CLAUDE.md WOW rule 9, Ep031 dry run note. 3 tests; 51 pass. Undo: revert this
   commit (or set CONTRAST_FROM in fakta-video/scripts/story-check.mjs to 9999).
-
+- **P-1208-b item 1, Claude usage measured (2026-12-08 ~18:00 WIB, laptop):** ci/claude-usage.mjs reads every Claude
+  call from the run logs (claude-code-action's result block: API-equivalent cost, turns, minutes) and prints a table
+  per workflow plus the cost per finished episode per channel; the weekly review now runs it before Claude
+  (weekly-review.yml, actions: read) and copies the table into WHAT_WORKS.md (WEEKLY_REVIEW 2g). ci/claude-turns.mjs,
+  a new step after the episode's Claude step, prints where each session's cost went per activity (counts only, no
+  commands or text). 4 tests. Undo: revert this commit (or delete the "Where Claude spent this run" step and the
+  claude-usage line in weekly-review.yml).
