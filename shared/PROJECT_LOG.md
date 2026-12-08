@@ -1207,3 +1207,7 @@ WAITING FOR QUOTA: Fakta Unik Ep032 cloud run: Gemini quota or per-run request c
 - **Fakta Unik Ep032 cloud delivery (2026-12-08):** queued for 2026-12-09T19:30:00+07:00; Queue Fakta row 37, Uploads row 97; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep032/Fakta_Ep032.mp4
 CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 10.5 s (max 9 s) (ci/video-looks.mjs); nothing released, state kept at the checks (2026-12-08, https://github.com/pronyprod/shorts-pipeline/actions/runs/48020225240)
 - **DOCTOR ALERT (2026-12-08 16:04 WIB):** workflow "Daily episode" run 48020225240 ended "failure" (12-08 15:30 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48020225240 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
+- **Tests need ffmpeg (2026-12-08 17:45 WIB, laptop):** Tests run 48020177970 failed on 94695cd: the Ep032 voice tests
+  call voice-clean.cleanLine, which runs ffmpeg; the Tests runner had none (auto-fix held back by its 3-in-24-h limit).
+  Fix: .github/workflows/tests.yml installs ffmpeg; ci/test/video.test.mjs skips the ffmpeg tests on a machine
+  without it. Undo: revert this commit.

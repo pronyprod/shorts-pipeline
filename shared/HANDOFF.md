@@ -5,15 +5,26 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-08 ~15:35 WIB (Tue)
+Last update: 2026-12-08 ~17:45 WIB (Tue)
 
 ## NOW
+- 2026-12-08 17:45 WIB: **Ep032 result:** run 48020225240 round 1 delivered FaktaMantra Ep032 (release downloadable,
+  queued for 9 Dec 19:30 WIB). Round 2 built the first stock episode Ep033 (first under WOW/PAYOFF/F17/F18: its
+  script checks passed) but verify stopped it: "the same picture for 10.5 s (max 9 s)"; state check-needed, the next
+  Fakta run continues it (no new Gemini request for the voice). The run shows "failure" only because of round 2.
+- 2026-12-08 17:45 WIB: **Tests run 48020177970 failed on my push 94695cd**: the 4 new Ep032 voice tests run ffmpeg,
+  which the Tests runner did not have. Auto-fix did not start (its limit of 3 runs in 24 h was used). Fixed: the Tests
+  workflow installs ffmpeg (so the older ffmpeg test, skipped there until now, also runs) and a machine without ffmpeg
+  skips those tests instead of failing. Working on P-1208-b and the owner's Ep032 lesson (contrast before the reveal).
 - 2026-12-08 15:35 WIB: **Fakta Ep032 (for 9 Dec 19:30) stopped because of my own new check, now fixed.** Run
   48016981322 stopped at the voice join check ("last word cut off: only 0.12 s") and used its 4 Gemini requests. Cause:
   the B1 ring-out check counted natural endings as cuts (each line clip ends in the middle of a short pause, then is
   sped up slightly). Fix: a short ending that has already faded is padded with silence; only a line that is still
   audible where it stops counts as cut. 4 new tests, 48 pass; real cut clips are still caught. The Ep032 takes are
-  cached, so the resume needs NO new Gemini request. Pushed and resumed at once (see NEXT).
+  cached, so the resume needs NO new Gemini request. Pushed (94695cd) and resumed via the door: run 48020225240
+  (started ~15:32, expected ready ~17:15; expectation "run succeeds" recorded for the hourly cloud doctor).
+- 2026-12-08 15:40 WIB: laptop closed 16:00-18:00 (owner's corrected hours, PLANNING.md): the cloud doctor watches
+  run 48020225240 meanwhile; this session reads its result when the laptop is back (~18:00) and updates this file.
 - 2026-12-08 15:05 WIB: P-1208-a built and pushed (A1 3.8 fallback voice, A2 tests wait for 2 days of Fakta stock, A3
   Fakta stock episode from spare quota, B1-B6 owner rules + checks; OWNER_RULES F11-F16). Found the real cause of the
   cut-off "lho": make-voice cut every line's tail at -45 dB (all Ep013 lines end 0.01-0.06 s after the last loud
@@ -35,6 +46,8 @@ Last update: 2026-12-08 ~15:35 WIB (Tue)
   after the 15:00 Gemini reset (1 request left now), then the fakta-reliability-gates test at 15:05.
 
 ## OWNER DECISIONS (newest first)
+- 2026-12-08 ~15:35 WIB: "Leave the Ep032 run to the cloud doctor meanwhile; check its result when the laptop is back
+  (~18:00) and update HANDOFF." Laptop hours corrected in PLANNING.md (weekdays on 08-16 and 18-06 WIB).
 - 2026-12-08 ~15:20 WIB: "Yes, use it": the Ep031 rewrite is the content level the owner wants. Two rule notes: (1) WOW
   facts must be new to the channel: check them against all earlier FaktaMantra episodes (titles, scripts, banks);
   reusing a winner TOPIC is fine, reusing its WOW fact is not unless a clearly new fact is added (the Monaco twin was
@@ -86,6 +99,9 @@ Last update: 2026-12-08 ~15:35 WIB (Tue)
   stops running the health job entirely. Needs the owner's signup.
 
 ## PROMPTS RECEIVED
+- [P-1208-b] (8 Dec ~17:35, via the owner) productivity: 1 Claude usage per run + move code-able steps out of Claude;
+  2 weekly long-form compilation per channel (private test first); 3 Fakta 2/day gate (3 days of stock for 3 days in a
+  row, report only). Status: started (A tests fix first, then B, then C1).
 - [P-1208-a] done (8 Dec 15:05 WIB): A1 3.8 fallback, A2 tests wait for 2 days of stock, A3 stock episode from spare
   quota, B1-B6 rules + machine checks (F11-F16), Ep031 script-only dry run in NOW. Waiting: first real run, owner verdict. (from the planning chat)
 - [P-1206-g] (2026-12-06 ~22:10 WIB) Fakta 75/25 scene vs old-format control, views decide: DONE (goes live at the
@@ -122,7 +138,7 @@ Last update: 2026-12-08 ~15:35 WIB (Tue)
 - (no ID, 2026-12-06) Coordination rule + shared/HANDOFF.md + first summary: done (this file, root CLAUDE.md).
 
 ## NEXT
-- 8 Dec after the push: Fakta Ep032 resume (make-voice on the cached takes, no Gemini request), then captions,
+- 8 Dec ~18:00 WIB (laptop back): read run 48020225240's result; then Fakta Ep032 resume (make-voice on the cached takes, no Gemini request), then captions,
   render, checks; due 9 Dec 19:30 WIB. Watch the run; the hourly doctor also checks it against its deadline.
 - The first stock episode (Ep033, first under WOW/PAYOFF/F17/F18; 3.1 or the 3.8 fallback) when quota allows.
 - Fakta test fakta-reliability-gates now waits until Fakta has 2 days of stock (A2).

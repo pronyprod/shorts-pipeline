@@ -8,16 +8,16 @@ Other HANDOFF files:
 - Pipeline: shared/HANDOFF.md (this repo)
 - Freelance: freelance\HANDOFF.md in the owner's "claude video" folder on the laptop (outside this repo)
 
-Last update: 2026-12-07 13:15 WIB
+Last update: 2026-12-08 15:35 WIB
 
-## Owner's laptop hours (stated 7 Dec 2026)
-- Mon-Fri: laptop is usually OPEN 08:00-16:00 WIB; CLOSED 16:00-18:00/19:00; maybe open again in the evening;
-  always CLOSED 23:00-08:00. Weekends (Sat-Sun): usually open most of the day, from whenever the owner wakes up.
-- So nothing may depend on the laptop outside those hours. Anything only a laptop session can do (pushes, repo
-  variables, local renders) should be planned for weekdays 08:00-16:00 WIB. Note: the no-push window 18:30-23:30
-  overlaps the evening hours, so on weekdays the realistic push window is 08:00-16:00 (plan "after 23:30" pushes
-  for the next morning instead, unless the owner says the laptop stays open).
-- Everything live must keep running in the cloud with the laptop closed.
+## Owner's laptop hours (corrected by the owner 8 Dec 2026; replaces the 7 Dec note)
+- Mon-Fri: OPEN about 08:00-16:00 WIB (at the internship). CLOSED about 16:00-18:00 (commute home).
+  OPEN again from about 18:00 and it STAYS ON overnight while the owner sleeps (he sleeps ~22:00-23:00, wakes ~06:00).
+  CLOSED about 06:00-08:00 (commute). So the laptop is usually on from ~18:00 to ~06:00.
+- Weekends (Sat-Sun): usually open most of the day, from whenever the owner wakes up.
+- Owner is awake to answer: weekdays ~08:00-16:00 and ~18:00-22:00/23:00. Overnight the laptop is on but nobody answers.
+- So: pushes after 23:30 WIB on weekday nights are fine again (laptop on). Nothing live may depend on the laptop during
+  16:00-18:00 or 06:00-08:00; everything live must still run in the cloud.
 
 ## Owner priorities (standing)
 - Views and money: Country Flux + FaktaMantra full gas. Winners first: experiments are thin layers, tested on

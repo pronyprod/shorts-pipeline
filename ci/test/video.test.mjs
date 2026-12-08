@@ -2,6 +2,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { H, W, lookStats, looksProblem } from "../video-looks.mjs";
+import { spawnSync as spawnSyncTop } from "node:child_process";
+// voice-clean.cleanLine runs ffmpeg (denoise). The Tests workflow installs ffmpeg (8 Dec 2026: these tests failed there
+// without it); a machine without ffmpeg skips them instead of failing.
+const HAS_FFMPEG = spawnSyncTop("ffmpeg", ["-version"]).status === 0;
 
 const frame = (r, g, b) => Buffer.alloc(W * H * 3).map((_, i) => [r, g, b][i % 3]);
 const repeat = (f, n) => Array.from({ length: n }, () => f);
@@ -93,7 +97,8 @@ test("2026-12-08 P-1208-a B1: a click right after the last word is dropped witho
 // although every word was heard. The line clips are cut from the take in the middle of a short pause, so a line can end
 // ~0.1 s after its last loud sound with the word already faded out: that is a natural ending, not a cut. Cut off =
 // short AND still audible at the end; a short natural ending is padded with silence to the 0.15 s minimum.
-test("2026-12-08 Ep032: a line whose word decayed before a short clip end is not 'cut off'", async () => {
+test("2026-12-08 Ep032: a line whose word decayed before a short clip end is not 'cut off'", async (t) => {
+  if (!HAS_FFMPEG) return t.skip("no ffmpeg here");
   const vc = await import("../../fakta-video/scripts/voice-clean.mjs");
   const sr = 24000;
   // word at full level to 0.6 s, fast natural decay (tau 15 ms), clip ends at 0.71 s (cut in the pause by gemini-voice)
@@ -107,7 +112,8 @@ test("2026-12-08 Ep032: a line whose word decayed before a short clip end is not
   assert.ok(!res.problems.some((p) => p.startsWith("last word cut off")), res.problems.join("; "));
 });
 
-test("2026-12-08 Ep032 fix: a word that is cut while still loud is still reported after cleaning", async () => {
+test("2026-12-08 Ep032 fix: a word that is cut while still loud is still reported after cleaning", async (t) => {
+  if (!HAS_FFMPEG) return t.skip("no ffmpeg here");
   const vc = await import("../../fakta-video/scripts/voice-clean.mjs");
   const sr = 24000;
   const s = new Float32Array(Math.round(0.64 * sr)); // full level right up to the end: cut mid-word
@@ -116,7 +122,8 @@ test("2026-12-08 Ep032 fix: a word that is cut while still loud is still reporte
   assert.ok(vc.checkLines([out, out], sr)[0].problems.some((p) => p.startsWith("last word cut off")));
 });
 
-test("2026-12-08 Ep032 fix: padded silence after one line does not look like a tone change against the others", async () => {
+test("2026-12-08 Ep032 fix: padded silence after one line does not look like a tone change against the others", async (t) => {
+  if (!HAS_FFMPEG) return t.skip("no ffmpeg here");
   const vc = await import("../../fakta-video/scripts/voice-clean.mjs");
   const sr = 24000;
   let seed = 7;
@@ -136,7 +143,8 @@ test("2026-12-08 Ep032 fix: padded silence after one line does not look like a t
   assert.ok(res.every((r) => !r.problems.some((p) => /cut off|tone change/.test(p))), JSON.stringify(res.map((r) => r.problems)));
 });
 
-test("2026-12-08 Ep032 fix: a clip cut mid-pause, ending about 30 dB under its loudest sound, is not 'cut off'", async () => {
+test("2026-12-08 Ep032 fix: a clip cut mid-pause, ending about 30 dB under its loudest sound, is not 'cut off'", async (t) => {
+  if (!HAS_FFMPEG) return t.skip("no ffmpeg here");
   const vc = await import("../../fakta-video/scripts/voice-clean.mjs");
   const sr = 24000;
   let seed = 11;
