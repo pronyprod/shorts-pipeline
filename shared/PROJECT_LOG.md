@@ -1159,3 +1159,4 @@ WAITING FOR QUOTA: Fakta Unik Ep030 cloud run: Gemini quota or per-run request c
   mismatch (never holds a video back). 2-week review with the weekly review of ~22 Dec (ci/WEEKLY_REVIEW.md 2d); a
   "- cast dropped:" line in shared/CF_CAST_BANK.md stops it without a session. Undo: CF_CAST=off
   (`bash tools/doctor.sh dispatch var CF_CAST off`) or revert the commit.
+- WAITING-QUOTA: Fakta Ep032 (2026-12-08 run): Fakta already used 9/10 Gemini requests for the Pacific day 7 Dec (under 2 left); no topic picked yet, nothing marked in the bank. Resumes after 15:00 WIB 8 Dec.
