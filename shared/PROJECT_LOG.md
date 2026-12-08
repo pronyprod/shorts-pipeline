@@ -565,6 +565,10 @@ AUTO-REWORD: Countryballs Ep020 punch2: "Italy: zucchini's mom." -> "Italy: moth
 - **Countryballs Ep033 (2026-12-08, stock, Round 2 of the daily run):** Twins FM→SO, IS→FO, RU→LU, TR→AZ; music "Sand Castle" by Quincas Moreira; bank top-up added (only #76 was unused).
   File: countryballs-video/renders/Ep033.mp4, 20.5 s, -13.9 LUFS (ffmpeg -13.81 LUFS, -1.37 dBTP), ready for 2026-12-10T17:30:00+07:00 (may be held as stock).
   Uncertain: nothing uncertain (childEyes "up" set for Somalia and Azerbaijan so the star and crescent show).
+- **Countryballs Ep034 (cloud, 2026-12-08, classic):** JP→KR, DK→SE, CU→PR, NZ→TV (bank #85, #84, #87, #88), music "At The Fair" by The Green Orbs; no timely slot (34), no series (not enabled).
+  File: countryballs-video/renders/Ep034.mp4, 20.1 s, -14.0 LUFS (ffmpeg -13.91, true peak -1.44 dBTP); whisper 7/7 after one reword; no silence over 1 s; owner rules G1-G7, C1-C6 checked on final-MP4 stills; ready for 2026-12-10T17:30:00+07:00.
+  Uncertain: nothing uncertain (childEyes "up" for South Korea and Tuvalu so the emblem and stars show). Bank now has few unused ready pairs left (#86 RU→NL only): top up next run.
+  AUTO-REWORD: Countryballs Ep034 punch2: "I swapped my colours." -> "I swapped my colors." (whisper heard "I swapped my colors."; passed)
 
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
@@ -1118,3 +1122,4 @@ WAITING FOR QUOTA: Fakta Unik Ep030 cloud run: Gemini quota or per-run request c
 - **Countryballs Ep033 held as stock (2026-12-08):** made, checked and released, not queued yet (last queue row added 12-08 06:21 WIB; the next may go from 12-08 08:21 WIB (at least 2 h between any two rows)); the queue-later job queues it when the gap and the upload window allow; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep033/Ep033.mp4
 - **DOCTOR ALERT (2026-12-08 07:36 WIB):** workflow "YouTube comment and tracking" run 47953999832 ended "failure" (12-08 07:28 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/47953999832 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
 - **DOCTOR (2026-12-08 07:36 WIB):** auto-fix run started for: run:47953999832.
+- **Countryballs Ep034 held as stock (2026-12-08):** made, checked and released, not queued yet (busiest 24 h window from 12-08 01:03 WIB would hold 5 uploads (limit 4; 3 in the last 24 h, 2 nightly episode(s) that must still come)); the queue-later job queues it when the gap and the upload window allow; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep034/Ep034.mp4

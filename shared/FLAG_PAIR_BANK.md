@@ -61,11 +61,11 @@ Created 2026-10-29. Every pair below was checked visually against the flag-icons
 | 39 | TR Turkey | PK Pakistan | Red field with crescent and star → green field, white stripe at the hoist (added by weekly review 2026-11-29; verify visually) | "I went green." | confused | proud |
 | 40 | FR France | IT Italy | Blue-white-red vertical → green-white-red vertical (added by weekly review 2026-11-29; verify visually) | "I traded blue for green." | disappointed | innocent |
 | 41 | AT Austria | PL Poland | Red-white-red → white over red (added by weekly review 2026-11-29; verify visually) | "I lost a stripe." | shocked | defiant |
-| 84 | DK Denmark | SE Sweden | White cross on red → yellow cross on blue (added by weekly review 2026-12-06; verify visually) | "I swapped my colours." | shocked | innocent |
-| 85 | JP Japan | KR South Korea | Red disc on white stays, blue half added, four black symbols in the corners (added by weekly review 2026-12-06; verify visually) | "I added four symbols." | confused | proud |
+| 84 | DK Denmark | SE Sweden | White cross on red → yellow cross on blue (added by weekly review 2026-12-06; verify visually) | "I swapped my colours." | shocked | innocent | **(DONE: Ep034)**
+| 85 | JP Japan | KR South Korea | Red disc on white stays, blue half added, four black symbols in the corners (added by weekly review 2026-12-06; verify visually) | "I added four symbols." | confused | proud | **(DONE: Ep034)**
 | 86 | RU Russia | NL Netherlands | White-blue-red → red-white-blue (flipped over) (added by weekly review 2026-12-06; verify visually) | "I flipped over." | squint | smug |
-| 87 | CU Cuba | PR Puerto Rico | Blue and white stripes + red triangle → red and white stripes + blue triangle (added by weekly review 2026-12-06; verify visually) | "I swapped red and blue." | disappointed | defiant |
-| 88 | NZ New Zealand | TV Tuvalu | Union Jack kept, red stars → nine yellow stars on light blue (added by weekly review 2026-12-06; verify visually) | "I moved north and got lighter." | proud | innocent |
+| 87 | CU Cuba | PR Puerto Rico | Blue and white stripes + red triangle → red and white stripes + blue triangle (added by weekly review 2026-12-06; verify visually) | "I swapped red and blue." | disappointed | defiant | **(DONE: Ep034)**
+| 88 | NZ New Zealand | TV Tuvalu | Union Jack kept, red stars → nine yellow stars on light blue (added by weekly review 2026-12-06; verify visually) | "I moved north and got lighter." | proud | innocent | **(DONE: Ep034)**
 
 ## Suggested episodes (4 rounds each, varied colours and reactions)
 | Episode | Rounds |
@@ -186,7 +186,7 @@ Order Ep028-Ep045 (rewritten by weekly review 2026-12-06 for Ep032-Ep045; Twins 
 - Ep031: Classic Flag Family **(DONE: Ep031)**
 - Ep032: Classic Flag Family **(DONE: Ep032)**
 - Ep033: Twins
-- Ep034: Classic Flag Family
+- Ep034: Classic Flag Family **(DONE: Ep034)**
 - Ep035: Classic Flag Family (timely round)
 - Ep036: Classic Flag Family
 - Ep037: Classic Flag Family
