@@ -1197,3 +1197,4 @@ WAITING FOR QUOTA: Fakta Unik Ep032 cloud run: Gemini quota or per-run request c
   padded line next to normal lines, a word cut while loud is still reported); 48 pass. Real Ep013 clips cut by the
   old -45 dB trim: the loud cuts are still reported. The Ep032 takes are cached (data/tts/ep032), so the resume needs
   no new Gemini request. Undo: revert this commit (or set the 25 dB / -38 dBFS bars in voice-clean.mjs back to 35 dB).
+- **DOCTOR ALERT (2026-12-08 15:33 WIB):** workflow "Tests" run 48020177970 ended "failure" (12-08 15:30 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48020177970 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).

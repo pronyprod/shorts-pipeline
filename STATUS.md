@@ -1,6 +1,6 @@
 # Pipeline status
 
-Last change seen 2026-12-08 15:21 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
+Last change seen 2026-12-08 15:34 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
 
 ## Channels
 - **Country Flux**: tomorrow covered; queued up to 2026-12-09, held 2, 3 day(s) of stock, 0 emergency episode(s)
@@ -22,6 +22,7 @@ Last change seen 2026-12-08 15:21 WIB (written by the hourly health job; nothing
 - nothing
 
 ## Doctor (hourly self-check)
+- workflow "Tests" run 48020177970 ended "failure" (12-08 15:30 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48020177970 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
 - workflow "YouTube comment and tracking" run 47965908678 ended "failure" (12-08 08:50 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/47965908678 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
 - workflow "YouTube comment and tracking" run 47953999832 ended "failure" (12-08 07:28 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/47953999832 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
 - workflow "Daily episode" run 47825698379 ended "failure" (12-07 19:59 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/47825698379 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
