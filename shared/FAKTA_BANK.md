@@ -8,6 +8,12 @@ Created 2026-10-29. Every topic fits the format:
 
 The topic test from breakdowns3: viewers should feel smart or surprised, never depressed, and there must be a clear payoff.
 
+**Interest test (owner, 7 Dec 2026, shared/OWNER_RULES.md F10):** "siapa yg peduli kalo kebun raya singapura lebih tua
+dari kebun raya bogor? ... videonya harus menarik!" A ranking or "older/bigger than" comparison is NOT enough on its own.
+Before picking a topic, write one line in `episodes/EpNNN.md`: "Why an ordinary Indonesian viewer cares: ...". It must
+touch their life (something they use, see, eat, fear or brag about) or be truly jaw-dropping (a friend would say
+"serius?!" and share it). If that line is weak, pick another topic. Bank entries that fail this test are skipped.
+
 **Facts rule:** the anchors below are starting points ONLY. The fakta session must find a source for each, write it in `episodes/EpNNN.md`, and drop or rephrase anything it can't verify. Some topics are marked ⚠ because the science is disputed: present those carefully or skip them.
 
 **Timely slot (owner, 2026-11-10):** about 1 in 5 episodes is timely: every episode number divisible by 5 (Ep010, Ep015, …).

@@ -15,6 +15,7 @@ import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs
 import path from "node:path";
 import { CHANNELS } from "./sheet.mjs";
 import { looksOf, looksProblem } from "./video-looks.mjs";
+import { faktaVoiceProblems } from "./rules.mjs";
 
 const repo = path.resolve(import.meta.dirname, "..");
 const env = process.env;
@@ -145,6 +146,13 @@ if (existsSync(mp4)) {
   } catch (e) {
     console.log(`picture: not measured (${e.message})`);
   }
+}
+// owner, 7 Dec 2026 (OWNER_RULES F9): no "lho" in a FaktaMantra voice line
+if (channel === "fakta") {
+  const sf = path.join(proj, "src", "episodes", `${ep}-script.ts`);
+  const lho = existsSync(sf) ? faktaVoiceProblems(readFileSync(sf, "utf8")) : [];
+  if (lho.length) bad(`voice words: ${lho.join("; ")}`);
+  else ok(existsSync(sf) ? 'no "lho" in the voice lines (F9)' : `voice words: ${ep}-script.ts not found, not checked`);
 }
 if (Array.isArray(checks.ownerRules?.failed) && checks.ownerRules.failed.length) bad(`owner rules broken: ${checks.ownerRules.failed.join(", ")}`);
 if (channel === "fakta" && SCENES) script("story, pacing, text, visual beats", ["scripts/story-check.mjs", result.episode], /story-check ok/);

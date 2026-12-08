@@ -74,10 +74,10 @@ test("Gemini requests left: summed over every channel's counter file", () => {
 });
 
 test("6 Dec 2026: deadline check - a quota-stopped redo can still make 19:30 only after the 15:00 reset", () => {
-  const ok = canMakeDeadline(bogor, "fakta", T("2026-12-06T17:45:00Z"));
+  const ok = canMakeDeadline(bogor, "fakta", T("2026-12-06T17:45:00Z"), 1); // 1 Gemini request left
   assert.equal(ok.ok, true);
   assert.equal(ok.waits, true);
-  const late = canMakeDeadline({ ...bogor, publishAt: "2026-12-07T16:00:00+07:00" }, "fakta", T("2026-12-06T17:45:00Z"));
+  const late = canMakeDeadline({ ...bogor, publishAt: "2026-12-07T16:00:00+07:00" }, "fakta", T("2026-12-06T17:45:00Z"), 1);
   assert.equal(late.ok, false);
   assert.equal(canMakeDeadline({ episode: "Ep031", publishAt: "2026-12-07T07:30:00+07:00" }, "countryballs", T("2026-12-06T23:00:00Z")).ok, true);
 });
@@ -145,4 +145,90 @@ test("7 Dec 2026: watch mails - a redo's new MP4 and a requested test, never dai
   assert.equal(r.mail[0].publishAt, "2026-12-07T19:30:00+07:00");
   assert.equal(r.seen["countryballs-Ep034"], "2026-12-07T13:00:00Z");
   assert.deepEqual(watchItems([rel("fakta-Ep030", "2026-12-07T09:20:00Z")], r.seen, [111]).mail, []); // mailed once only
+});
+
+test("7 Dec 2026 15:09: after the Gemini reset a quota-stopped redo does NOT wait another day (false 'cannot be ready' alert)", () => {
+  const d = canMakeDeadline(bogor, "fakta", T("2026-12-07T08:09:00Z"), 10); // 15:09 WIB, quota fresh
+  assert.equal(d.waits, false);
+  assert.equal(d.ok, true);
+  assert.equal(canMakeDeadline(bogor, "fakta", T("2026-12-06T17:45:00Z"), 1).waits, true); // before the reset, 1 left
+});
+
+test("7 Dec 2026: a redo is delivered as <tag>-v2: it counts as the redo (watch mail) and meets the redo promise", async () => {
+  const { watchItems, releaseMatches } = await import("../rules.mjs");
+  const rel = { tag_name: "fakta-Ep030-v2", prerelease: false, body: "Queued for 2026-12-07T19:30:00+07:00. Redo: x", assets: [{ name: "Fakta_Ep030.mp4", updated_at: "2026-12-07T08:34:06Z", browser_download_url: "u" }] };
+  const r = watchItems([rel], { "fakta-Ep030": "2026-12-06T09:15:48Z" }, []);
+  assert.deepEqual(r.mail.map((m) => [m.tag, m.kind, m.publishAt]), [["fakta-Ep030-v2", "redo", "2026-12-07T19:30:00+07:00"]]);
+  assert.equal(releaseMatches("fakta-Ep030", "fakta-Ep030-v2"), true);
+  assert.equal(releaseMatches("fakta-Ep030", "fakta-Ep030"), true);
+  assert.equal(releaseMatches("fakta-Ep030", "fakta-Ep0301"), false);
+});
+
+// 7 Dec 2026 19:30 WIB: BOTH Bogor videos went public on FaktaMantra (old y3Pr-MnkLe4 and the redo et7yOVDA6i4): the
+// redo marked the old queue row REMOVED, but the old upload was already scheduled on YouTube and nobody unscheduled it.
+// For a scheduled video YouTube reports the UPLOAD time in snippet.publishedAt (= snippetAt here).
+const bogorTitle = "Kebun Raya Bogor lebih tua dari Singapura?";
+const bogorQueue = [
+  { ep: "Ep029", title: "Other", added: "2026-12-05 16:00 (Claude)" },
+  { ep: "Ep030 (REMOVED 7 Dec, scene-format redo)", title: bogorTitle, added: "2026-12-06 16:15 (Claude)" },
+  { ep: "Ep030", title: bogorTitle, added: "2026-12-07 15:34 (Claude)" },
+];
+const oldUp = { id: "y3Pr-MnkLe4", title: bogorTitle, privacy: "private", publishAt: "2026-12-07T12:30:00Z", snippetAt: "2026-12-06T09:31:00Z" };
+const newUp = { id: "et7yOVDA6i4", title: bogorTitle, privacy: "private", publishAt: "2026-12-07T12:30:00Z", snippetAt: "2026-12-07T08:47:00Z" };
+const otherUp = { id: "other000001", title: "Other", privacy: "private", publishAt: "2026-12-08T11:00:00Z", snippetAt: "2026-12-05T09:20:00Z" };
+
+test("7 Dec 2026: the old upload of a redone episode is unscheduled, the redo's own upload never", async () => {
+  const { oldRedoUploads } = await import("../rules.mjs");
+  assert.deepEqual(oldRedoUploads([newUp, oldUp, otherUp], bogorQueue).map((v) => v.id), ["y3Pr-MnkLe4"]);
+  assert.deepEqual(oldRedoUploads([oldUp, otherUp], bogorQueue).map((v) => v.id), ["y3Pr-MnkLe4"]); // before Zapier uploads the redo
+  assert.deepEqual(oldRedoUploads([newUp, { ...oldUp, publishAt: null }], bogorQueue), []); // already unscheduled: nothing twice
+  assert.deepEqual(oldRedoUploads([newUp, { ...oldUp, privacy: "public", publishAt: null }], bogorQueue), []); // public: only the owner decides
+  assert.deepEqual(oldRedoUploads([newUp, oldUp], bogorQueue.filter((r) => !/REMOVED/.test(r.ep))), []); // no redo, nothing
+});
+
+test("7 Dec 2026: the upload watchdog does not count the OLD upload as the redo's upload", async () => {
+  const { queueRowVideo } = await import("../rules.mjs");
+  const row = bogorQueue[2];
+  const at = "2026-12-07T19:30:00+07:00";
+  assert.equal(queueRowVideo([oldUp, otherUp], { ...row, at }), null); // redo not uploaded yet = missing
+  assert.equal(queueRowVideo([newUp, oldUp], { ...row, at })?.id, "et7yOVDA6i4");
+  assert.equal(queueRowVideo([{ ...newUp, privacy: "public", publishAt: null, snippetAt: "2026-12-07T12:30:22Z" }], { ...row, at })?.id, "et7yOVDA6i4");
+  assert.equal(queueRowVideo([{ ...newUp, publishAt: null }], { ...row, at }), null); // private, not scheduled: not the live upload
+  assert.equal(queueRowVideo([otherUp], { ep: "Ep029", title: "Renamed on YouTube", added: "2026-12-05 16:00 (Claude)", at: "2026-12-08T18:00:00+07:00" })?.id, "other000001"); // by publish time
+});
+
+test("7 Dec 2026: two PUBLIC videos with the same title on a channel are reported", async () => {
+  const { publicDuplicates } = await import("../rules.mjs");
+  const pub = (v, at) => ({ ...v, privacy: "public", publishAt: null, snippetAt: at });
+  const d = publicDuplicates([pub(newUp, "2026-12-07T12:30:22Z"), pub(oldUp, "2026-12-07T12:30:34Z"), pub(otherUp, "2026-12-07T11:00:00Z")]);
+  assert.deepEqual(d.map((x) => x.ids.sort()), [["et7yOVDA6i4", "y3Pr-MnkLe4"]]);
+  assert.deepEqual(publicDuplicates([pub(newUp, "2026-12-07T12:30:22Z"), oldUp]), []); // one public, one scheduled: the cleanup's job
+  assert.deepEqual(publicDuplicates([pub(newUp, "2026-12-07T12:30:22Z"), pub(oldUp, "2026-11-01T12:30:00Z")]), []); // a month apart: a reused title
+});
+
+test("7 Dec 2026: a public duplicate is the owner's call, never auto-fixed", async () => {
+  const { autofixable } = await import("../rules.mjs");
+  assert.equal(autofixable("dup:fakta:et7yOVDA6i4,y3Pr-MnkLe4"), false);
+  assert.equal(autofixable("unschedule:fakta:y3Pr-MnkLe4"), true);
+});
+
+test("7 Dec 2026: 'lho' is never in a Fakta voice line (owner: the voice says it oddly; F9)", async () => {
+  const { faktaVoiceProblems } = await import("../rules.mjs");
+  const ep030 = `{ id: "hook", part: "hook", pause: 0.35, say: "Hah? Kebun Raya Bogor ternyata lebih tua dari kebun raya Singapura lho!" },\n  { id: "kok", part: "hook", pause: 0.6, say: "Kok bisa?" },`;
+  assert.equal(faktaVoiceProblems(ep030).length, 1);
+  assert.match(faktaVoiceProblems(ep030)[0], /lho/);
+  assert.deepEqual(faktaVoiceProblems(`{ id: "hook", say: "Hah? Bendera Polandia itu Merah Putih kita yang dibalik!" },\n{ id: "kok", say: "Kok bisa mirip?" },`), []);
+  assert.deepEqual(faktaVoiceProblems(`{ id: "x", say: "Kota Lhokseumawe di Aceh!" }`), []); // a place name is fine
+  assert.equal(faktaVoiceProblems(`{ id: "x", say: 'Lho, kok gitu?' }`).length, 1);
+});
+
+test("8 Dec 2026: the comment job picks the PUBLIC redo, not the old Bogor upload made private (same title, same day)", async () => {
+  const { findVideo } = await import("../rules.mjs");
+  const oldPriv = { id: "y3Pr-MnkLe4", title: bogorTitle, privacy: "private", publishedAt: "2026-12-07T12:30:34Z" };
+  const newPub = { id: "et7yOVDA6i4", title: bogorTitle, privacy: "public", publishedAt: "2026-12-07T12:30:22Z" };
+  const row = { title: bogorTitle, date: "2026-12-07", link: "" };
+  assert.equal(findVideo([oldPriv, newPub], row).video.id, "et7yOVDA6i4");
+  assert.equal(findVideo([newPub, oldPriv], row).video.id, "et7yOVDA6i4");
+  assert.equal(findVideo([oldPriv], row).video.id, "y3Pr-MnkLe4"); // only one: still found (the job then waits for it)
+  assert.equal(findVideo([oldPriv, newPub], { ...row, link: "https://youtube.com/shorts/y3Pr-MnkLe4" }).how, "link"); // a typed link wins
 });

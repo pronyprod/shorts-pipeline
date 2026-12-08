@@ -133,6 +133,14 @@ const google = async (key, cost, url, params, body) => {
   return j;
 };
 const yt = (key, cost, what, params, body) => google(key, cost, `https://www.googleapis.com/youtube/v3/${what}`, params, body);
+// videos.update needs PUT (50 units)
+const ytPut = async (key, what, params, body) => {
+  quota += 50;
+  const r = await fetch(`https://www.googleapis.com/youtube/v3/${what}?${new URLSearchParams(params)}`, { method: "PUT", headers: { authorization: `Bearer ${await ytToken(key)}`, "content-type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new ApiError(r.status, j.error?.errors?.[0]?.reason ?? j.error?.status ?? "", (j.error?.message ?? "").slice(0, 200));
+  return j;
+};
 
 const channelCache = {};
 const channelOf = async (key) => {
@@ -159,24 +167,14 @@ const videosOf = async (key, maxPages) => {
   const out = [];
   for (let i = 0; i < ids.length; i += 50) {
     const j = await yt(key, 1, "videos", { part: "snippet,status", id: ids.slice(i, i + 50).join(","), maxResults: "50" });
-    for (const v of j.items ?? []) out.push({ id: v.id, title: v.snippet.title, publishedAt: v.status.publishAt ?? v.snippet.publishedAt, privacy: v.status.privacyStatus });
+    for (const v of j.items ?? []) out.push({ id: v.id, title: v.snippet.title, publishedAt: v.status.publishAt ?? v.snippet.publishedAt, privacy: v.status.privacyStatus, publishAt: v.status.publishAt ?? null, snippetAt: v.snippet.publishedAt, status: v.status });
   }
   return out;
 };
 const norm = (s) => String(s ?? "").normalize("NFC").replace(/\s+/g, " ").trim().toLowerCase();
 const idFromLink = (s) => /(?:shorts\/|v=|youtu\.be\/)([\w-]{11})/.exec(String(s ?? ""))?.[1];
-// Which video is this Uploads row? By the link in column M, else by exact title, else by the publish day.
-const findVideo = (videos, row) => {
-  const linked = idFromLink(row.link);
-  if (linked) return { video: videos.find((v) => v.id === linked) ?? { id: linked, title: row.title, publishedAt: null, privacy: "unknown" }, how: "link" };
-  const sameDay = (v) => v.publishedAt && wibDate(new Date(v.publishedAt)) === row.date;
-  const byTitle = videos.filter((v) => norm(v.title) === norm(row.title));
-  if (byTitle.length === 1) return { video: byTitle[0], how: "title" };
-  if (byTitle.length > 1) return { video: byTitle.find(sameDay) ?? byTitle.find((v) => v.privacy === "public") ?? byTitle[0], how: "title (several, picked by day)" };
-  const byDay = videos.filter(sameDay);
-  if (byDay.length === 1) return { video: byDay[0], how: "publish day (the title on YouTube differs)" };
-  return { video: null, how: "" };
-};
+// Which video is this Uploads row? ci/rules.mjs findVideo (tested; 8 Dec 2026: a redo and its old upload share a title).
+const { findVideo } = await import("./rules.mjs");
 
 // ---------- Uploads tab ----------
 const readUploads = async () => {
@@ -204,11 +202,20 @@ if (cmd === "whoami") {
 // scheduled publish time. --fix: a missing one is taken out of the queue (Episode "EpNNN (NOT UPLOADED <date>: ...)",
 // Publish at cleared, read back; Uploads Status "Held (Zapier did not upload)") and put in ci/stock/held.json, so the
 // cap-aware queue job queues it again (ci/stock.mjs queue-held). Never touches a row it cannot match clearly.
+// Redo cleanup (7 Dec 2026: both Bogor versions went public): a redo marks the old queue row "EpNNN (REMOVED ...)",
+// but its old upload is already SCHEDULED on YouTube. The old upload (same title as the REMOVED row, still scheduled,
+// uploaded before the redo's row was added; rules.mjs oldRedoUploads) is unscheduled with --fix: private, no publish
+// time (reversible: schedule or publish it again in Studio). Public videos are never changed: two public videos with
+// the same title are reported (ci-out/youtube-check.json -> doctor alert, the owner decides). A row matches only a
+// public or scheduled video uploaded after the row was added (rules.mjs queueRowVideo), so a redo's row is not
+// counted as uploaded because of the OLD upload.
 // A row still missing after 3 h is treated as THROTTLED by Zapier (owner 27 Nov 2026: all 5 were "On hold: This
 // YouTube step was throttled", and a throttled run never retries): the episode gets notBefore = its row's Added time
 // + 24 h, so it is re-queued only after that 24 h window, never at once (the row still counts in the window).
 else if (cmd === "missing") {
   const { CHANNELS: SHEET } = await import("./sheet.mjs");
+  const { queueRowVideo, oldRedoUploads, publicDuplicates } = await import("./rules.mjs");
+  const check = { at: new Date().toISOString(), duplicates: [], unscheduled: [], failed: [] };
   const { existsSync, readFileSync, writeFileSync, appendFileSync } = await import("node:fs");
   const path = await import("node:path");
   const repo = path.resolve(import.meta.dirname, "..");
@@ -228,12 +235,33 @@ else if (cmd === "missing") {
     const rows = (await getRows(`'${tab}'!A1:F`)).map((r, i) => ({ row: i + 1, ep: r[0] ?? "", title: r[1] ?? "", url: r[3] ?? "", at: r[4] ?? "", added: r[5] ?? "" }));
     const live = rows.filter((r) => r.row >= 3 && /^Ep\d{3}$/.test(r.ep) && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(r.at));
     const due = live.filter((r) => nowMs - addedMs(r.added) >= minAge && Date.parse(r.at) >= nowMs - 3 * 86400000);
-    if (!due.length) continue;
+    const redone = rows.some((r) => / \(REMOVED /.test(r.ep) && nowMs - addedMs(r.added) < 14 * 86400000);
+    if (!due.length && !redone) continue;
     const videos = await videosOf(key, 1);
+    for (const d of publicDuplicates(videos)) {
+      check.duplicates.push({ channel: key, ...d });
+      say(`DUPLICATE public videos on ${CHANNELS[key].yt}: "${d.title}" (${d.ids.join(", ")})`);
+    }
+    for (const v of oldRedoUploads(videos, rows)) {
+      const what = `${CHANNELS[key].yt} ${v.id} "${v.title}" (old version of a redone episode, scheduled for ${v.publishAt})`;
+      if (!fix) { say(`would unschedule ${what}`); continue; }
+      try {
+        const st = v.status;
+        const status = { privacyStatus: "private", license: st.license, embeddable: st.embeddable, publicStatsViewable: st.publicStatsViewable, selfDeclaredMadeForKids: st.selfDeclaredMadeForKids, ...(st.containsSyntheticMedia !== undefined ? { containsSyntheticMedia: st.containsSyntheticMedia } : {}) };
+        await ytPut(key, "videos", { part: "status" }, { id: v.id, status });
+        const back = (await yt(key, 1, "videos", { part: "status", id: v.id })).items?.[0]?.status;
+        if (!back || back.privacyStatus !== "private" || back.publishAt) throw new Error(`read back: ${JSON.stringify(back)}`);
+        check.unscheduled.push({ channel: key, id: v.id, title: v.title, was: v.publishAt });
+        say(`unscheduled ${what}`);
+        const d = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
+        appendFileSync(path.join(repo, "shared", "PROJECT_LOG.md"), `- **REDO CLEANUP (${d} WIB):** ${what} unscheduled (private, no publish time), so only the redo publishes. Undo: schedule or publish ${v.id} again in YouTube Studio.\n`);
+      } catch (e) {
+        check.failed.push({ channel: key, id: v.id, title: v.title, was: v.publishAt, error: String(e.message ?? e).slice(0, 200) });
+        note("warning", `could not unschedule ${what}: ${e.message ?? e}`);
+      }
+    }
     for (const r of due) {
-      const t = Date.parse(r.at);
-      const hit = videos.find((v) => norm(v.title) === norm(r.title)) ?? videos.find((v) => v.publishedAt && Math.abs(Date.parse(v.publishedAt) - t) < 90000);
-      if (hit) continue;
+      if (queueRowVideo(videos, r)) continue;
       found.push({ key, tab, ...r });
       say(`MISSING on YouTube: ${CHANNELS[key].yt} ${r.ep} "${r.title}" (queue row ${r.row}, added ${r.added}, publish ${r.at})`);
     }
@@ -258,6 +286,9 @@ else if (cmd === "missing") {
     writeFileSync(heldFile, `${JSON.stringify(held, null, 2)}\n`);
     say(`missing: ${found.length} row(s) taken out and held for re-queue`);
   }
+  const { mkdirSync } = await import("node:fs");
+  mkdirSync(path.join(repo, "ci-out"), { recursive: true });
+  writeFileSync(path.join(repo, "ci-out", "youtube-check.json"), `${JSON.stringify(check, null, 2)}\n`); // read by ci/doctor.mjs
   if (found.length) process.exitCode = 3; // the health job turns this into an alert
 }
 // ---------- recent (read only): the newest uploads with their privacy and publish time ----------

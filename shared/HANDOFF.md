@@ -5,9 +5,32 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-07 ~13:35 WIB (Mon)
+Last update: 2026-12-08 ~09:45 WIB (Tue)
 
 ## NOW
+- 2026-12-08 09:45 WIB: pushed the 7 Dec fixes (redo cleanup, monitoring fixes, F9 "lho" check, F10 interest test) and
+  the comment-job fix (it picked the private old Bogor video). Ep031 queued for today 18:00 (hook still has "lho", owner
+  "Let it run"). Cast test Ep032/Ep033 done and mailed 02:46 WIB: waiting for the owner's verdict. Fakta for 9 Dec:
+  after the 15:00 Gemini reset (1 request left now), then the fakta-reliability-gates test at 15:05.
+- 2026-12-07 20:45 WIB (local, push 8 Dec 08:00-16:00): redo cleanup built + tested (the watchdog unschedules a redone
+  episode's old upload; doctor alert on two public videos with one title); owner feedback F9/F10 written into the rules
+  with a machine check for "lho". 28 tests pass.
+- Fakta Ep031 (Poland vs Indonesia flags, slot 8 Dec 18:00) stopped "check-needed" at 20:08 (voice take too long,
+  4-request cap); script shortened, the next catch-up (~21:00) re-takes it (5 Gemini requests left). Its hook still has
+  "lho" (made before F9). Gap noted: the doctor only reports an unfinished NON-redo episode as info, without checking
+  its deadline; add that check next.
+- 2026-12-07 20:20 WIB: old Bogor video y3Pr-MnkLe4 set to PRIVATE (owner approved); only the redo et7yOVDA6i4 is
+  public on Fakta now.
+- 2026-12-07 20:10 WIB: Bogor redo DONE (released 15:34 WIB as fakta-Ep030-v2, sent to the owner). PROBLEM found by
+  this session, not by the owner: BOTH Bogor videos went public on Fakta at 19:30 (old y3Pr-MnkLe4 and new
+  et7yOVDA6i4), because the redo flow never unschedules the old YouTube upload. Asked the owner whether to set the old
+  one private (reversible). Next: redo cleanup (unschedule the old upload when a redo is delivered) + a doctor check
+  for two public videos with the same title; tests first.
+- 2026-12-07 20:00 WIB: three monitoring bugs fixed locally with tests (23 pass), NOT pushed (no-push window): false
+  "cannot be ready" alert at 15:09 (canMakeDeadline read the old quota text), false AT RISK / MISSED alerts and no
+  watch email because the redo came out as a "-v2" release (releaseMatches). Push 8 Dec 08:00-16:00 WIB.
+- Country Flux cast test cf-cast-take-sameness: still waiting in the test queue behind the Fakta catch-up run
+  47825698379 (queued 19:59 WIB); a watch email comes when its video is ready.
 - 2026-12-07 13:35 WIB: watch emails built (owner "Yes, email me"): "Watch: ..." issues with the MP4 link for a redo or a
   requested test video. First ones expected today: Bogor redo (~16:30), Country Flux cast test (evening).
 - 2026-12-07 13:25 WIB: read the planning chat's PLANNING.md update (owner's laptop hours: weekdays 08:00-16:00, closed
@@ -40,6 +63,13 @@ Last update: 2026-12-07 ~13:35 WIB (Mon)
 - 7 Dec 09:00 WIB: Country Flux test cf-cast-take-sameness (P-1206-c) starts from the test queue.
 
 ## OWNER DECISIONS (newest first)
+- 2026-12-07 ~20:50 WIB: "Let it run": Fakta Ep031 (8 Dec 18:00) is re-taken tonight as it is ("lho" in the hook);
+  F9 applies from Ep032 on (after the 8 Dec push).
+- 2026-12-07 ~20:25 WIB: Bogor video left as is ("gausah di apa-apain"); lessons: no "lho", only "kok bisa" ("voicenya
+  rada aneh ... mending pilih 'kok bisa' aja deh lain kali"); topics must be interesting ("siapa yg peduli kalo kebun
+  raya singapura lebih tua dari kebun raya bogor? ... videonya harus menarik!") -> OWNER_RULES F9, F10.
+- 2026-12-07 ~20:20 WIB: "Yes, make private": the old Bogor video y3Pr-MnkLe4 is now private (undo: public again in
+  Studio).
 - 2026-12-07 ~13:30 WIB: "Yes, email me": GitHub emails the owner a watch link whenever a video for them is ready.
 - 2026-12-07 ~02:30 WIB: "jangan sampe ada eror, dan eror itu baru diperbaiki kalo saya ngeprompt" -> auto-fix
   workflow (see NOW).

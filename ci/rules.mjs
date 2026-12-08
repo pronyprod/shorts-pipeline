@@ -76,7 +76,7 @@ export const redoDue = (state, channel, now = new Date()) => {
 export const AUTOFIX_PER_DAY = 3;
 export const autofixWindowOpen = (now = new Date()) => { const h = wibHour(now); return h < 17.5 || h >= 23.5; };
 // Problems an auto-fix run can work on (a late redo or a wrong repository variable it cannot change: report only).
-export const autofixable = (key) => !/^(redo-late|var|exp-risk):/.test(key);
+export const autofixable = (key) => !/^(redo-late|var|exp-risk|dup):/.test(key); // dup: public content, the owner decides
 export const autofixPick = (alerts, attempts = {}, now = new Date()) =>
   alerts.filter((a) => autofixable(a.key) && (attempts[a.key]?.n ?? 0) < 2 && (!attempts[a.key] || now.getTime() - Date.parse(attempts[a.key].at) >= 6 * 3600000));
 // ---------- videos for the owner to watch (owner 7 Dec 2026: "Yes, email me") ----------
@@ -85,6 +85,8 @@ export const autofixPick = (alerts, attempts = {}, now = new Date()) =>
 // owner asked for; the weekly self-test's videos are not mailed). Returns { mail: [...], seen } where a mail item is
 // { tag, kind: "redo" | "test", url, publishAt }. A live release seen for the first time is a normal daily episode (no
 // mail); the same tag with a NEW MP4 is a redo.
+// A redo is delivered as a NEW release "<tag>-v2" (ci/CLOUD_RULES.md 2b); both count as the episode's release.
+export const releaseMatches = (tag, candidate) => candidate === tag || new RegExp(`^${tag.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}-v\\d+$`).test(candidate);
 export const watchItems = (releases, seen = {}, watchRuns = []) => {
   const next = { ...seen };
   const mail = [];
@@ -97,7 +99,7 @@ export const watchItems = (releases, seen = {}, watchRuns = []) => {
     if (r.prerelease) {
       const run = (r.tag_name.match(/-r(\d+)$/) ?? [])[1];
       if (!before && run && watchRuns.map(String).includes(run)) mail.push({ tag: r.tag_name, kind: "test", url: mp4.browser_download_url, publishAt: "" });
-    } else if (before && before !== mp4.updated_at) mail.push({ tag: r.tag_name, kind: "redo", url: mp4.browser_download_url, publishAt });
+    } else if ((before && before !== mp4.updated_at) || (!before && /-v\d+$/.test(r.tag_name))) mail.push({ tag: r.tag_name, kind: "redo", url: mp4.browser_download_url, publishAt });
   }
   return { mail, seen: next };
 };
@@ -108,8 +110,96 @@ export const RUN_MINUTES = { countryballs: 60, fakta: 75, whatif: 90 };
 export const canMakeDeadline = (state, channel, now = new Date(), quotaLeft = GEMINI_LIMIT) => {
   const at = Date.parse(state?.publishAt ?? "");
   if (!at) return { ok: true, why: "no publish time" };
-  const waits = GEMINI_CHANNELS.has(channel) && (/quota/i.test(String(state.status ?? "")) || quotaLeft < 2);
+  // only the quota that is actually left decides (7 Dec 2026: after the 15:00 reset the state still said
+  // "waiting-quota", and the redo was wrongly told to wait for the NEXT day's reset)
+  const waits = GEMINI_CHANNELS.has(channel) && quotaLeft < 2;
   const start = waits ? Math.max(now.getTime(), geminiResetAt(now).getTime() + 10 * 60000) : now.getTime();
   const done = start + ((RUN_MINUTES[channel] ?? 90) + 30) * 60000;
   return { ok: done <= at, start: new Date(start), done: new Date(done), waits };
+};
+
+// ---------- YouTube uploads vs the queue (7 Dec 2026: both Bogor versions went public at 19:30) ----------
+// videos: { id, title, privacy, publishAt (status.publishAt or null), snippetAt (snippet.publishedAt: the UPLOAD time
+// while a video is scheduled, the publish time once public) }. queue rows: { ep, title, added "YYYY-MM-DD HH:MM", at }.
+const normTitle = (s) => String(s ?? "").normalize("NFC").replace(/\s+/g, " ").trim().toLowerCase();
+const addedAt = (cell) => {
+  const m = /^(\d{4}-\d{2}-\d{2}) (\d{2}):(\d{2})/.exec(String(cell ?? ""));
+  return m ? Date.parse(`${m[1]}T${m[2]}:${m[3]}:00+07:00`) : NaN;
+};
+const scheduled = (v) => v.privacy === "private" && !!v.publishAt;
+const liveUpload = (v) => v.privacy === "public" || v.privacy === "unlisted" || scheduled(v);
+// Zapier uploads a row after it is added; a video uploaded before that belongs to an earlier row (a redo's old version).
+const SKEW_MS = 10 * 60000;
+const uploadedAfter = (v, ms) => Number.isNaN(ms) || Date.parse(v.snippetAt) >= ms - SKEW_MS;
+
+// The video a live queue row was uploaded as, or null (the upload watchdog's match).
+export const queueRowVideo = (videos, row) => {
+  const ms = addedAt(row.added);
+  const ok = videos.filter((v) => liveUpload(v) && uploadedAfter(v, ms));
+  const t = Date.parse(row.at);
+  return ok.find((v) => normTitle(v.title) === normTitle(row.title))
+    ?? ok.find((v) => { const p = Date.parse(v.publishAt ?? (v.privacy === "public" ? v.snippetAt : "")); return Math.abs(p - t) < 90000; })
+    ?? null;
+};
+
+// Old uploads of redone episodes that are still SCHEDULED: they must be unscheduled (private, no publish time) so only
+// the redo publishes. A queue row "EpNNN (REMOVED ...)" plus the live "EpNNN" row added later = a redo. Public videos
+// are never returned (changing public content is the owner's call; publicDuplicates reports them).
+export const oldRedoUploads = (videos, rows) => {
+  const out = [];
+  for (const r of rows) {
+    const m = /^(Ep\d{3}) \(REMOVED /.exec(r.ep ?? "");
+    if (!m) continue;
+    const redo = rows.find((x) => x.ep === m[1] && addedAt(x.added) > addedAt(r.added));
+    if (!redo) continue;
+    const since = addedAt(redo.added);
+    for (const v of videos)
+      if (scheduled(v) && normTitle(v.title) === normTitle(r.title) && Date.parse(v.snippetAt) < since - SKEW_MS && !out.includes(v)) out.push(v);
+  }
+  return out;
+};
+
+// Public videos of one channel sharing a title and published within 3 days of each other.
+export const publicDuplicates = (videos) => {
+  const groups = new Map();
+  for (const v of videos.filter((x) => x.privacy === "public")) {
+    const k = normTitle(v.title);
+    groups.set(k, [...(groups.get(k) ?? []), v]);
+  }
+  const out = [];
+  for (const g of groups.values()) {
+    const close = g.filter((v) => g.some((w) => w !== v && Math.abs(Date.parse(v.snippetAt) - Date.parse(w.snippetAt)) < 3 * 86400000));
+    if (close.length > 1) out.push({ title: close[0].title, ids: close.map((v) => v.id) });
+  }
+  return out;
+};
+
+// ---------- FaktaMantra voice words (owner 7 Dec 2026, OWNER_RULES F9: "lho" sounds odd; "kok bisa" is the reaction) ----------
+// src: an episode script source (lines with say: "..."). Returns one message per line that says "lho".
+export const faktaVoiceProblems = (src) => {
+  const out = [];
+  for (const m of String(src).matchAll(/say:\s*(["'`])((?:\.|(?!\1).)*)\1/g))
+    if (/(^|[^\p{L}])lho(?!\p{L})/iu.test(m[2])) out.push(`says "lho" (owner rule F9: the voice says it oddly; end on "!" or "?", the reaction is "Kok bisa ...?"): "${m[2]}"`);
+  return out;
+};
+
+// ---------- which YouTube video is this Uploads row? (moved from ci/youtube.mjs, 8 Dec 2026) ----------
+// By the link in column M, else by exact title, else by the publish day. Several with one title (a redo and the old
+// upload made private, 7-8 Dec 2026): public first, then scheduled, then the rest, each preferring the row's day.
+// videos: { id, title, publishedAt (publish time, or upload time), privacy }; row: { link, title, date "YYYY-MM-DD" WIB }.
+const linkId = (s) => /(?:shorts\/|v=|youtu\.be\/)([\w-]{11})/.exec(String(s ?? ""))?.[1];
+export const findVideo = (videos, row) => {
+  const linked = linkId(row.link);
+  if (linked) return { video: videos.find((v) => v.id === linked) ?? { id: linked, title: row.title, publishedAt: null, privacy: "unknown" }, how: "link" };
+  const sameDay = (v) => v.publishedAt && wibDate(new Date(v.publishedAt)) === row.date;
+  const byTitle = videos.filter((v) => normTitle(v.title) === normTitle(row.title));
+  if (byTitle.length === 1) return { video: byTitle[0], how: "title" };
+  if (byTitle.length > 1) {
+    const rank = (v) => (v.privacy === "public" ? 0 : v.publishAt || (v.privacy === "private" && v.publishedAt && Date.parse(v.publishedAt) > Date.now()) ? 1 : 2);
+    const sorted = [...byTitle].sort((a, b) => rank(a) - rank(b) || Number(!sameDay(a)) - Number(!sameDay(b)));
+    return { video: sorted[0], how: "title (several, picked by privacy and day)" };
+  }
+  const byDay = videos.filter(sameDay);
+  if (byDay.length === 1) return { video: byDay[0], how: "publish day (the title on YouTube differs)" };
+  return { video: null, how: "" };
 };

@@ -17,7 +17,7 @@
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { CHANNELS, activeChannels, sheetGet } from "./sheet.mjs";
-import { AUTOFIX_PER_DAY, autofixPick, autofixWindowOpen, canMakeDeadline, geminiLeft, repo, resumedRedoEpisode, watchItems, wibDate } from "./rules.mjs";
+import { AUTOFIX_PER_DAY, autofixPick, autofixWindowOpen, canMakeDeadline, geminiLeft, repo, releaseMatches, resumedRedoEpisode, watchItems, wibDate } from "./rules.mjs";
 import { dispatchEpisode, gh, preflightEpisode, readVarJson } from "./ops.mjs";
 
 const env = process.env;
@@ -97,6 +97,21 @@ await guard("unfinished episodes", async () => {
   }
 });
 
+// ---------- 2b. YouTube: two public versions of a video, a redo's old upload that could not be unscheduled ----------
+// (7 Dec 2026: both Bogor versions went public at 19:30.) Written by the upload watchdog (ci/youtube.mjs missing,
+// health step 2) in the same job; a file older than 2 h is from an earlier run and ignored.
+await guard("youtube duplicates", async () => {
+  const f = path.join(repo, "ci-out", "youtube-check.json");
+  if (!existsSync(f)) return;
+  const yc = JSON.parse(readFileSync(f, "utf8"));
+  if (now.getTime() - Date.parse(yc.at) > 2 * 3600000) return;
+  for (const d of yc.duplicates ?? [])
+    alert(`dup:${d.channel}:${[...d.ids].sort().join(",")}`, `${NAME[d.channel]} has ${d.ids.length} PUBLIC videos with the same title "${d.title}" (${d.ids.map((id) => `https://youtube.com/shorts/${id}`).join(", ")}).`, "say which one to keep; a session makes the other private (reversible)");
+  for (const x of yc.failed ?? [])
+    alert(`unschedule:${x.channel}:${x.id}`, `${NAME[x.channel]} ${x.id} "${x.title}" is the OLD version of a redone episode, still scheduled for ${fmt(x.was)}, and could not be unscheduled (${x.error}). Both versions would publish.`, "none yet: the auto-fix run or a session unschedules it before that time");
+  for (const x of yc.unscheduled ?? []) info(`unscheduled the old upload ${x.id} of a redone episode on ${NAME[x.channel]} (was scheduled for ${fmt(x.was)})`);
+});
+
 // ---------- 3. repository variables ----------
 await guard("variables", async () => {
   const expected = JSON.parse(readFileSync(path.join(repo, "ci", "expected-vars.json"), "utf8")).vars;
@@ -134,8 +149,9 @@ await guard("expectations", async () => {
     const c = e.check ?? {};
     if (c.type === "release-updated") {
       try {
-        const rel = await gh("GET", `/releases/tags/${c.tag}`);
-        met = (rel.assets ?? []).some((a) => !/reels/i.test(a.name) && /\.mp4$/i.test(a.name) && a.updated_at > c.after);
+        // the tag itself or its redo release "<tag>-v2" (7 Dec 2026: the Bogor redo came as fakta-Ep030-v2)
+        const rels = ((await gh("GET", "/releases?per_page=30")) ?? []).filter((r) => releaseMatches(c.tag, r.tag_name));
+        met = rels.some((rel) => (rel.assets ?? []).some((a) => !/reels/i.test(a.name) && /\.mp4$/i.test(a.name) && a.updated_at > c.after));
       } catch { met = false; }
     } else if (c.type === "run-ok") {
       const runs = (await gh("GET", `/actions/workflows/${c.workflow}/runs?per_page=20`)).workflow_runs ?? [];

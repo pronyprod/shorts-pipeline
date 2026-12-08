@@ -1124,3 +1124,31 @@ WAITING FOR QUOTA: Fakta Unik Ep030 cloud run: Gemini quota or per-run request c
 - **DOCTOR (2026-12-08 07:36 WIB):** auto-fix run started for: run:47953999832.
 - **Countryballs Ep034 held as stock (2026-12-08):** made, checked and released, not queued yet (busiest 24 h window from 12-08 01:03 WIB would hold 5 uploads (limit 4; 3 in the last 24 h, 2 nightly episode(s) that must still come)); the queue-later job queues it when the gap and the upload window allow; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep034/Ep034.mp4
 - **DOCTOR ALERT (2026-12-08 09:26 WIB):** workflow "YouTube comment and tracking" run 47965908678 ended "failure" (12-08 08:50 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/47965908678 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
+- **Duplicate Bogor video (found by a session 7 Dec 2026 20:00 WIB, not by the owner):** both Fakta Ep030 versions went
+  public at 19:30 WIB: the old upload y3Pr-MnkLe4 and the redo et7yOVDA6i4. Cause: the redo flow marks the old queue
+  and Uploads rows REMOVED but never unschedules the old video on YouTube. Also three monitoring bugs (the 15:09
+  "cannot be ready", 17:05 AT RISK and 19:01 MISSED alerts above were false; no watch email for the "-v2" release):
+  fixed with tests in ci/rules.mjs (canMakeDeadline uses only the quota left; releaseMatches; watchItems mails
+  "-v2" redos) and ci/doctor.mjs. Next: redo cleanup (unschedule the old upload when a redo is delivered) + a doctor
+  check for two public videos with the same title.
+- **Old Bogor video set to private (owner, 7 Dec 2026 ~20:20 WIB: "Yes, make private"):** y3Pr-MnkLe4 on FaktaMantra
+  changed public -> private via the YouTube API (status resent unchanged except privacyStatus; 25 views). Only the
+  redo et7yOVDA6i4 stays public. Undo: set y3Pr-MnkLe4 back to public in YouTube Studio (or videos.update
+  privacyStatus=public).
+- **Redo cleanup built (7 Dec 2026 ~20:40 WIB, local, push 8 Dec morning):** the hourly upload watchdog (ci/youtube.mjs
+  missing, health step 2) now unschedules the OLD upload of a redone episode (still scheduled, same title as the
+  REMOVED queue row, uploaded before the redo's row; rules.mjs oldRedoUploads) -> private without a publish time, with
+  a REDO CLEANUP log line; public videos are never touched, two public videos with the same title raise a doctor alert
+  for the owner (dup:, never auto-fixed). The watchdog also no longer counts the old upload as the redo's upload
+  (queueRowVideo). Tests in ci/test/rules.test.mjs. Undo: revert the commit.
+- **Owner feedback on the Bogor video (7 Dec 2026 ~20:25 WIB, "pelajaran untuk kedepannya", video left as is):** (1) the
+  voice sounds odd on "lho" and "kok bisa": "mending pilih 'kok bisa' aja" -> OWNER_RULES F9, fakta-video/CLAUDE.md 2b,
+  machine check (rules.mjs faktaVoiceProblems in story-check --script, before any Gemini request, and in verify);
+  (2) "siapa yg peduli kalo kebun raya singapura lebih tua dari kebun raya bogor? ... videonya harus menarik!" ->
+  OWNER_RULES F10 + interest test in shared/FAKTA_BANK.md (a "why a viewer cares" line before a topic is used).
+  Ep031 (8 Dec 18:00) is re-voiced tonight before this can be pushed, so its hook still ends in "lho"; from the push
+  on the check stops it. Undo: revert the commit.
+- **Comment job fix (8 Dec 2026 09:40 WIB):** the YouTube comment job failed at 07:28 and 08:50 ("FaktaMantra Ep030:
+  video y3Pr-MnkLe4 is still private"): with two videos of one title it picked the old Bogor upload made private last
+  night instead of the public redo. findVideo moved to ci/rules.mjs (tested): public first, then scheduled, then the
+  row's day. Dry run now targets et7yOVDA6i4. Found by the doctor; auto-fix had used its 3 runs/24 h. Undo: revert.

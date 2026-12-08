@@ -20,6 +20,7 @@ import { build } from "esbuild";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { faktaVoiceProblems } from "../../ci/rules.mjs";
 
 const ep = process.argv[2];
 if (!/^Ep\d{3}$/.test(ep ?? "")) {
@@ -51,6 +52,7 @@ const checkScript = (segs, words = false) => {
     last = Math.max(last, k);
     const sentences = s.say.split(/(?<=[.!?])\s+/).filter((x) => x.trim().split(/\s+/).length >= 3);
     if (sentences.length > 1) bad("voice", `line ${i + 1} (${s.id}) has ${sentences.length} sentences: one sentence per line ("${s.say}")`);
+    for (const p of faktaVoiceProblems(`say: ${JSON.stringify(s.say)}`)) bad("voice", `line ${i + 1} (${s.id}) ${p}`); // owner rule F9, 7 Dec 2026
     const w = s.say.trim().split(/\s+/).length;
     if (!words) return;
     if ((SHORT_IDS.test(s.id) || s.part === "question") && w > 7) bad("voice", `line ${i + 1} (${s.id}) has ${w} words: the Tebak and question lines have at most 7 (they are read too fast otherwise)`);

@@ -164,7 +164,10 @@ Write like the owner TALKS to a friend, not like a textbook. From the owner's re
 - Spoken words, not written ones: "kalo", "sampe", "deket", "nggak", "ngeliatin", "bikin", "orang-orang pada nyoba",
   "cuma modal ...", "nenek moyang kita" (not "leluhur"), "ujungnya" (not "akhirnya tiba di"). Never chat abbreviations
   ("yg", "gk"): the voice reads the line, so write the full spoken word ("yang", "nggak").
-- Particles and reactions carry the feeling: "lho", "ternyata", "Wah, gila ya!", "coba tebak", "kamu berani nggak ...??".
+- Particles and reactions carry the feeling: "ternyata", "Wah, gila ya!", "coba tebak", "kamu berani nggak ...??".
+  **Never "lho"** (owner 7 Dec 2026, Bogor Ep030: the voice says "lho" oddly): end the hook on "!" or "?" instead, and
+  the one reaction line is "Kok bisa ...?" (shared/OWNER_RULES.md F9; verify fails a script with "lho"). The owner's
+  older reference below still has a "lho": drop it when copying the style.
   One short reaction line before the question is welcome ("Wah, gila ya!").
 - Lines link like one story told out loud: point back with "itu" / "kapalnya" and keep the thread
   ("Kapal kayu sembilan belas meter itu ..."), instead of separate encyclopedia facts.

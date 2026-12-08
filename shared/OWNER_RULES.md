@@ -32,6 +32,13 @@ one is possible. Never delete a line; a rule the owner lifts gets "(lifted DATE)
 - F7. Voice never rushed: no line faster than 3.0 words/s, never sped past 1.05x (owner 12 Nov and 4 Dec 2026)
   **[machine: story-check]**.
 - F8. Years without dots (2004, never 2.004); countries keep their real shape (rotated on the sphere, never flat-shifted).
+- F9. No "lho" in any voice line: the voice says it oddly. The one reaction is "Kok bisa ...?", and never "lho" plus
+  "kok bisa" back to back (owner 7 Dec 2026, Bogor Ep030: "voicenya rada aneh, terutama pas ngomong 'lho' dan 'kok
+  bisa', mending pilih 'kok bisa' aja") **[machine: ci/rules.mjs faktaVoiceProblems in verify]**.
+- F10. The topic itself must grab an ordinary Indonesian viewer: the payoff has to matter to them (something they use,
+  see, eat, fear or brag about) or be truly jaw-dropping. A dry "X is older/bigger than Y" ranking nobody cares about
+  is not a topic (owner 7 Dec 2026, Bogor Ep030: "siapa yg peduli kalo kebun raya singapura lebih tua dari kebun raya
+  bogor? ... videonya harus menarik!"). Test before scripting: would a friend say "serius?!" and send it on?
 
 ## C: Country Flux
 - C1. Flags and emblems exactly right (colours, order, nothing mirrored); eyes never cover an emblem.
