@@ -175,6 +175,8 @@ const HandWall: React.FC<{ pointed?: boolean }> = ({ pointed }) => {
   return (
     <>
       <Wall />
+      {/* pale sandstone panel: a different look from the dark cave walls before and after */}
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 45%, #F3DDB4 0%, #D9B07A 62%, #9A6B3F 100%)" }} />
       <svg width={W} height={1920} style={{ position: "absolute", inset: 0 }}>
         <Hand x={540} y={880} h={760} fill={OCHRE} pointed={pointed} rot={Math.sin(t * 1.2) * 1.5} stroke={C.tinta} />
       </svg>
@@ -189,10 +191,14 @@ const HandsQ: React.FC<{ from: number }> = ({ from }) => {
   return (
     <>
       <Wall tone="#3C2A20" />
+      {/* the light changes twice so the picture never holds still: torch glow, then daylight at the cave mouth */}
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 45%, #F2A24A 0%, #B8561F 70%, #5A2410 100%)", opacity: ramp(t, from + 3.2, from + 3.9) * (1 - ramp(t, from + 6.6, from + 7.3)) }} />
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 40%, #CFEFEA 0%, #5FB7B5 65%, #1F5F66 100%)", opacity: ramp(t, from + 6.6, from + 7.3) }} />
       <svg width={W} height={1920} style={{ position: "absolute", inset: 0 }}>
         {spots.map(([x, y, h, r], i) => {
-          const k = ramp(t, from + 0.15 + i * 0.18, from + 0.55 + i * 0.18);
-          return <Hand key={i} x={x} y={y + Math.sin(t * 1.4 + i) * 8} h={h * (0.7 + 0.3 * k)} fill={i % 2 ? OCHRE : "#E07A3E"} rot={r} opacity={k * 0.92} pointed={i === 2} />;
+          const k = ramp(t, from + 0.15 + i * 0.5, from + 0.55 + i * 0.5);
+          const lit = ramp(t, from + 3.2, from + 3.9);
+          return <Hand key={i} x={x} y={y + Math.sin(t * 1.4 + i) * 8} h={h * (0.7 + 0.3 * k)} fill={lit > 0.5 ? (i % 2 ? "#3A1608" : "#6A2A10") : i % 2 ? OCHRE : "#E07A3E"} rot={r} opacity={k * 0.92} pointed={i === 2} />;
         })}
       </svg>
     </>
