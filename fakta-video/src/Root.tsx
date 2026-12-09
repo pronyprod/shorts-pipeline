@@ -39,6 +39,7 @@ import { LiveTest, LIVETEST_SECONDS } from "./episodes/LiveTest";
 import { LiveTest2, LIVETEST2_SECONDS } from "./episodes/LiveTest2";
 import { SceneShowcase, SHOWCASE_SECONDS } from "./episodes/SceneShowcase";
 import { StoryShowcase, STORY_SHOWCASE_SECONDS } from "./episodes/StoryShowcase";
+import { CaveShowcase, CAVE_SHOWCASE_SECONDS } from "./episodes/CaveShowcase";
 import { CompilationExtra, type CompilationExtraProps } from "./episodes/CompilationExtra";
 import { H, W } from "./theme";
 
@@ -53,6 +54,7 @@ export const RemotionRoot: React.FC = () => {
       {/* weekly compilation extras (P-1208-b v2): rendered by ci/compilation.mjs with --props, length from the props */}
       <Composition id="CompilationExtra" component={CompilationExtra} durationInFrames={300} fps={FPS} width={1920} height={1080} defaultProps={{ seconds: 10, beats: [] } as CompilationExtraProps} calculateMetadata={({ props }) => ({ durationInFrames: Math.max(1, Math.ceil(props.seconds * FPS)) })} />
       <Composition id="SceneShowcase" component={SceneShowcase} durationInFrames={Math.ceil(SHOWCASE_SECONDS * FPS)} fps={FPS} width={W} height={H} />
+      <Composition id="CaveShowcase" component={CaveShowcase} durationInFrames={Math.ceil(CAVE_SHOWCASE_SECONDS * FPS)} fps={FPS} width={W} height={H} />
       <Composition id="StoryShowcase" component={StoryShowcase} durationInFrames={Math.ceil(STORY_SHOWCASE_SECONDS * FPS)} fps={FPS} width={W} height={H} />
       <Composition id="LiveTest2" component={LiveTest2} durationInFrames={Math.ceil(LIVETEST2_SECONDS * FPS)} fps={FPS} width={W} height={H} />
       <Composition id="LiveTest2Voice" component={LiveTest2} durationInFrames={Math.ceil(LIVETEST2_SECONDS * FPS)} fps={FPS} width={W} height={H} defaultProps={{ mute: "bed" as const }} />

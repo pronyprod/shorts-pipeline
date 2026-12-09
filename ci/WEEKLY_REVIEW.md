@@ -105,6 +105,13 @@ Copy that table as it is into WHAT_WORKS.md under "Claude usage (week of YYYY-MM
 (delete older ones), and add one line comparing the cost per episode per channel with the week before. If the file
 is missing, write "Claude usage: not measured this week" instead. Never estimate the numbers.
 
+## 2h. Quality gate (owner 9 Dec 2026, OWNER_RULES Q11)
+From the `GATE:` lines of the week in `shared/PROJECT_LOG.md` (ci/verify.mjs writes one per FaktaMantra video): a
+table in WHAT_WORKS.md under "Quality gate (week of YYYY-MM-DD)": per video pass/FAIL, frames scored, lowest score,
+rebuilds, measured frames ok; then the totals (videos, passed first time, rebuilds, parked) and, if a gate item
+(prop, background, layout, polish, words) failed more than once, one line on what to fix in the scene library. Keep
+the last 4 weeks. No GATE lines = "Quality gate: no videos this week". Never estimate.
+
 ## 3. Log
 Append to `shared/PROJECT_LOG.md` one entry: `- **Weekly review (YYYY-MM-DD, cloud):**` with 2-4 lines: best and worst
 per channel with numbers, what changed in each bank (moved/added counts), and the top instruction per channel.

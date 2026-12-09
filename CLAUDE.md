@@ -44,3 +44,6 @@ The owner must never be the one who finds a problem. Design: shared/RELIABILITY_
   so the hourly doctor alerts early if it is at risk, even when no session is open.
 - **Every new owner complaint** becomes a line in shared/OWNER_RULES.md the same day (plus a machine check where
   possible); the cloud checks every video against that list before release.
+- **Quality gate (owner, 9 Dec 2026):** no FaktaMantra video is released without passing the gate (shared/OWNER_RULES.md
+  Q1-Q11, fakta-video/STYLE_GUIDE.md): script checks before any Gemini request, layout and frame checks, scored key
+  frames in `checks.gate` (all >= 4), max 2 rebuilds, then parked; never a failed video released, never an empty day.

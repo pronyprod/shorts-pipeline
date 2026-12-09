@@ -6,9 +6,9 @@
 // `look` names the scene type (map, split, timeline, paper, face, numbers, beforeAfter, ...). The episode check
 // (scripts/scene-check.mjs) counts looks: 4-6 different ones per episode, never the same look twice in a row.
 import React, { createContext, useContext } from "react";
-import { Easing, interpolate } from "remotion";
+import { Easing, interpolate, staticFile } from "remotion";
 import { useT } from "../components/ui";
-import { H, W } from "../theme";
+import { C, H, W } from "../theme";
 
 export type Look = "map" | "split" | "timeline" | "paper" | "face" | "numbers" | "beforeAfter" | "title" | "relief" | "route" | "calendar";
 export type Enter = "zoom" | "slide" | "rise" | "wipe" | "iris" | "fade";
@@ -48,9 +48,10 @@ export const Shot: React.FC<{
   move?: Move;
   amount?: number; // camera move strength (1 = normal)
   bg?: string;
+  backdrop?: boolean; // the rich <Backdrop> under a `bg` shot (default on; quality gate Q4, 9 Dec 2026)
   first?: boolean; // the first shot of the episode: no transition in
   children: React.ReactNode;
-}> = ({ from, to, enter = "zoom", move = "push", amount = 1, bg, first = false, children }) => {
+}> = ({ from, to, enter = "zoom", move = "push", amount = 1, bg, backdrop = true, first = false, children }) => {
   const t = useT();
   const start = first ? from : from - TRANS / 2;
   const end = to + TRANS / 2;
@@ -80,6 +81,7 @@ export const Shot: React.FC<{
             transformOrigin: "50% 46%",
           }}
         >
+          {bg && backdrop && <Backdrop seed={Math.round(from * 7)} />}
           {children}
         </div>
       </div>
@@ -106,6 +108,52 @@ export const Grade: React.FC<{ tint?: string; strength?: number }> = ({ tint = "
     <>
       <div style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse at ${30 + 40 * leak}% 18%, ${tint} 0%, rgba(0,0,0,0) 55%)`, opacity: strength }} />
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)", opacity: strength }} />
+    </>
+  );
+};
+
+/**
+ * The floor for every background (owner 9 Dec 2026, quality gate Q4: "no plain or empty backgrounds: texture, depth,
+ * light, layers/parallax; a flat gradient alone fails"). Drawn automatically under every Shot that has a `bg`, and
+ * usable in an episode's own panels: far soft light blobs (parallax), a stone/paper texture (public/textures/grain.png,
+ * our own, scripts/make-texture.mjs), contour lines (middle plane) and a slow light sweep. It is only the floor: the
+ * episode still puts an ON-TOPIC background on top (cave wall, sea, city... see STYLE_GUIDE.md).
+ */
+export const Backdrop: React.FC<{ seed?: number; tint?: string; accent?: string; texture?: number }> = ({ seed = 1, tint = C.kunyit, accent = C.toska, texture = 0.26 }) => {
+  const { t, cam } = useShot();
+  const par = (d: number): React.CSSProperties => ({
+    position: "absolute",
+    inset: -160,
+    transform: `translate(${cam.x * (d - 1) * 1.6}px, ${cam.y * (d - 1) * 1.6}px)`,
+  });
+  const r = (i: number) => ((Math.sin((seed + 1) * 12.9898 + i * 78.233) * 43758.5453) % 1 + 1) % 1;
+  const blobs = [0, 1, 2, 3, 4].map((i) => ({
+    x: 120 + r(i) * 840 + 60 * Math.sin(t * (0.18 + 0.05 * i) + i),
+    y: 200 + r(i + 9) * 1500 + 50 * Math.cos(t * (0.15 + 0.04 * i) + i * 2),
+    s: 420 + r(i + 17) * 380,
+    c: i % 2 ? accent : tint,
+  }));
+  const sweep = ((t * 0.08 + r(3)) % 1.4) - 0.2;
+  return (
+    <>
+      <div style={par(0.45)}>
+        {blobs.map((b, i) => (
+          <div key={i} style={{ position: "absolute", left: b.x - b.s / 2 + 160, top: b.y - b.s / 2 + 160, width: b.s, height: b.s, borderRadius: "50%", background: `radial-gradient(circle, ${b.c}3A 0%, ${b.c}14 38%, ${b.c}00 70%)`, mixBlendMode: "screen" }} />
+        ))}
+      </div>
+      <div style={{ ...par(0.7), backgroundImage: `url(${staticFile("textures/grain.png")})`, backgroundSize: "700px 700px", backgroundPosition: `${r(5) * 700}px ${r(6) * 700}px`, opacity: texture, mixBlendMode: "overlay" }} />
+      <svg style={{ ...par(0.85), width: W + 320, height: H + 320 }} viewBox={`0 0 ${W + 320} ${H + 320}`}>
+        {Array.from({ length: 16 }, (_, i) => {
+          const y0 = 60 + i * 135;
+          const a = 26 + 18 * r(i + 30);
+          const k = 0.004 + 0.003 * r(i + 40);
+          const ph = r(i + 50) * 6.28 + t * 0.12;
+          const d = Array.from({ length: 29 }, (_, j) => `${j ? "L" : "M"}${j * 50} ${(y0 + a * Math.sin(j * 50 * k + ph)).toFixed(1)}`).join(" ");
+          return <path key={i} d={d} fill="none" stroke="rgba(255,244,224,0.09)" strokeWidth={3} />;
+        })}
+      </svg>
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 44%, rgba(0,0,0,0) 48%, rgba(5,3,12,0.62) 100%)" }} />
+      <div style={{ position: "absolute", inset: 0, background: `linear-gradient(115deg, rgba(255,255,255,0) ${(sweep - 0.18) * 100}%, rgba(255,236,200,0.10) ${sweep * 100}%, rgba(255,255,255,0) ${(sweep + 0.18) * 100}%)` }} />
     </>
   );
 };

@@ -87,6 +87,37 @@ one is possible. Never delete a line; a rule the owner lifts gets "(lifted DATE)
   story-check "energy": every WOW line and the reveal have 2+ visual beats, one big moment and an SFX hit
   (SFX_EXTRA exported, reveal ding counted); enforced from Ep035]**.
 
+## Q: quality gate, every FaktaMantra video (owner 9 Dec 2026, after Ep033: a drawn-out "Hah", a computable tebak, crude blocky hands, plain backgrounds, "GAYA KHAS" floating in a corner)
+Applies to daily, stock, compilation and test videos; the visual items (Q3-Q6) also to Country Flux where they fit.
+A video that fails is never released. Full guide: fakta-video/STYLE_GUIDE.md.
+- Q1. The opening reaction is short and snappy: one quick word ("Hah?!", 0.3-0.5 s) in the same line, straight into
+  the hook; never drawn out. **[machine: story-check --script (one word, no stretched letters or "...", not alone on
+  its line) and the full story-check (reaction word <= 0.6 s, hook within 0.3 s, from the captions)]**.
+- Q2. A tebak's answer is never computable or guessable from what was already said or shown (giving both ages, then
+  "berapa kali lebih tua?" is banned); the reveal is a real WOW fact (F11-F20 still apply). **[machine: story-check
+  --script, before any Gemini request: the reveal's numbers vs ratios/differences/sums of the numbers said before, and
+  comparison questions after 2+ numbers]**.
+- Q3. Props look good and are instantly recognizable (a cave hand stencil = a real hand silhouette with soft sprayed
+  edges, ochre on rock; never crude blocky shapes or spikes). [scored: "prop"]
+- Q4. No plain or empty backgrounds: every frame has a rich, on-topic background (texture, depth, light,
+  layers/parallax); a flat gradient alone fails. **[machine: ci/frame-gate.mjs in verify, a frame every 3 s: max 40%
+  of the picture band without detail; every scene Shot gets the textured <Backdrop> floor]**. [scored: "background"]
+- Q5. One clean layout grid: labels, stamps and captions on fixed rows (top y 140-600, lower y 1120-1320, captions
+  1390-1467), centred or as a symmetric pair, safe margins, clear hierarchy; nothing in a random corner, nothing over
+  the subject. **[machine: story-check "gate" layout check on every Pill/Stamp/Headline]**. [scored: "layout"]
+- Q6. Every frame polished, consistent and eye-catching: strong colour and contrast, one clear focal point.
+  **[machine: frame-gate contrast >= 28]**. [scored: "polish"]
+- Q7. fakta-video/STYLE_GUIDE.md is the reference (layout grid, backgrounds, props, colour, good vs bad examples).
+- Q8. Before release, score key frames (hook, every WOW fact, the tebak, the reveal, the ending, plus one every ~3 s)
+  1-5 on prop, background, layout, polish, matches the words; any frame below 4 = rebuild that shot and re-check.
+  Scores go into result.json `checks.gate` and the run summary. **[machine: verify.mjs refuses a missing or low gate]**.
+- Q9. Machine checks where possible: flat/empty background, labels off the grid, text over the subject, low contrast,
+  the same picture too long (video-looks, 9 s).
+- Q10. Still failing after 2 rebuilds: not released; stock or the emergency episode covers the slot; the video is
+  parked and the owner alerted once. Never release a failed video, never leave a day empty. **[machine: verify.mjs
+  parks it (stop-retry) when the gate fails with rebuilds >= 2]**.
+- Q11. The weekly review reports gate scores and rebuild counts (the GATE lines in PROJECT_LOG).
+
 ## C: Country Flux
 - C1. Flags and emblems exactly right (colours, order, nothing mirrored); eyes never cover an emblem.
 - C2. Captions big, readable, max 6 words, never over the child ball.

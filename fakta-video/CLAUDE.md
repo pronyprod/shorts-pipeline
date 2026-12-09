@@ -169,6 +169,22 @@ Checked from Ep033 on by `scripts/story-check.mjs EpNNN --script` (before any Ge
 the channel, years in full; the contrast from Ep034) and
 the full story-check (SHAPE; the contrast text on screen). Example: the Ep031 rewrite in `episodes/Ep031-rewrite-dryrun.md`.
 
+## QUALITY GATE (owner 9 Dec 2026, permanent; shared/OWNER_RULES.md Q1-Q11; read STYLE_GUIDE.md before every video)
+Every FaktaMantra video (daily, stock, compilation, test) passes this before release; a failing video is never released.
+1. Opening: ONE quick reaction word in the hook line ("Hah?! Tau gak sih, ..."), 0.3-0.5 s, straight into the hook.
+2. Tebak: the answer is never computable or guessable from what was said or shown (no ratio/difference of numbers
+   already given); the reveal is a real, verified WOW fact. Items 1-2 are checked by `story-check --script` before
+   any Gemini request (from Ep033).
+3. Props instantly recognizable and well drawn (a hand stencil = a real hand silhouette, sprayed edges, ochre on rock).
+4. No plain/empty backgrounds: rich, on-topic, textured, with depth and light. Every Shot with `bg` gets `<Backdrop>`
+   (the floor); draw the topic's own world on top.
+5. One layout grid (STYLE_GUIDE.md section 3): text on the top rows (y 140-600) or the lower row (1120-1320), centred
+   or as a mirrored pair; the picture band 600-1120 belongs to the subject. Checked by story-check "gate".
+6. Every frame polished, high contrast, one focal point.
+7. After the final render: key frames (hook, every WOW, tebak, reveal, ending, one every ~3 s), scored 1-5 on prop,
+   background, layout, polish, words; any < 4 = rebuild the shot; write `checks.gate` (CLOUD_RULES.md). Max 2
+   rebuilds, then stop: verify parks it, the slot is covered by stock/emergency.
+
 ## Story, voice, on-screen text and visuals (owner, 4 Dec 2026, after test Ep029 was NOT approved)
 These apply to EVERY Fakta script (the checks run automatically on scene-library episodes: `node scripts/story-check.mjs EpNNN`,
 which the workflow runs; a failure stops the delivery).

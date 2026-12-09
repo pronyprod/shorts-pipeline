@@ -13,7 +13,7 @@ import { createHash } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { CHANNELS } from "./sheet.mjs";
-import { isQuotaStop } from "./rules.mjs";
+import { isQuotaStop, REDO_CUTOFF_H, redoTooLate } from "./rules.mjs";
 import { LIMIT_FILE, isLimit, resetAt } from "./claude-limit.mjs";
 import { GAP_H, HARD_CAP, aheadOf, gapCheck, queueLaterActive, readyHeld, urgency, loadQueues, readHeld, wibDate, windowCheck, writeHeld } from "./stock.mjs";
 
@@ -95,6 +95,13 @@ const fileName = c.file(episode);
 const mp4 = path.join(repo, c.project, "renders", fileName);
 const publishAt = env.PUBLISH_AT;
 if (!publishAt) stop("PUBLISH_AT was not computed");
+// owner 9 Dec 2026 (Ep033 redo): a redo finished less than 2 h before the slot never replaces the queued video; the
+// queued version is the fallback. Logged for the owner, nothing changed, run ends green (a planned outcome).
+if (result.redo && !test && redoTooLate({ publishAt })) {
+  logLine(`REDO TOO LATE: ${c.sheetName} ${episode} redo finished after the cut-off (${REDO_CUTOFF_H} h before its slot ${publishAt}); the queued version stays and is published as planned, nothing replaced (${today}, ${runUrl})`);
+  summary(`**Redo too late** ${c.sheetName} ${episode}: finished less than ${REDO_CUTOFF_H} h before ${publishAt}; the queued version stays.`);
+  process.exit(0);
+}
 
 // ---------- 1. release ----------
 // A redo (owner fixed an already queued episode) gets its own release: <channel>-<episode>-v2, -v3, ...

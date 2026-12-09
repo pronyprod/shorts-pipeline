@@ -2563,7 +2563,7 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 10.
   daily Fakta episode is already covered: the door reads the Fakta queue (rules.mjs faktaTomorrowCovered) and passes
   the new workflow input daily_covered; compilationVoice then needs no daily reserve (tests first). Undo: revert this
   commit (the scheduled Saturday run never sets daily_covered, so it keeps the daily reserve as before).
-- **2026-12-09 ~09:00-10:00 WIB, compilation cloud test result + 3 fixes:** Country Flux run 48204496775 passed
+- **2026-12-09 ~08:00-08:45 WIB, compilation cloud test result + 3 fixes:** Country Flux run 48204496775 passed
   (Plan, Claude script, build 3:31 with 4 extras 12.2-13.9 s, private upload 3Yx_sSnzyz8 checked on YouTube: private,
   processed, 3:32; series counter untouched). FaktaMantra run 48204527406 failed: voice B's full take was split into
   lines at the wrong places (line 4's last word "lift" missing, line 5 starting with it), so 5 of 8 lines failed the
@@ -2575,6 +2575,25 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 10.
   1 left until 15:00 WIB); (3) the voice files are now kept as a 7-day artifact for diagnosis. The door's `schedule`
   can start a compilation (`--action compilation`), run by the hourly cloud doctor: the Fakta test re-runs after the
   15:00 WIB quota reset to capture the audio of the split problem. Undo: revert this commit.
-- **2026-12-09 ~10:10 WIB, note for auto-fix:** the doctor problem "Weekly compilation run 48204527406 ended failure" is
+- **2026-12-09 ~08:45 WIB (label corrected from 10:10), note for auto-fix:** the doctor problem "Weekly compilation run 48204527406 ended failure" is
   handled by the working session (entry above): change nothing for it; the voice B split is fixed by a session from
   the audio of the scheduled 15:02 WIB re-run (fakta-video voice code is shared with the daily episodes).
+- **2026-12-09 ~09:15 WIB, QUALITY GATE for every FaktaMantra video (owner 9 Dec, after Ep033: drawn-out "Hah?",
+  computable tebak "berapa kali lebih tua? 3-4", blocky spiky hands, flat sandstone panels, "GAYA KHAS" in a corner):**
+  OWNER_RULES Q1-Q11; fakta-video/STYLE_GUIDE.md (grid, backgrounds, props, colour, the gate; bad/good example frames in
+  fakta-video/style/); fakta CLAUDE.md "QUALITY GATE"; CLOUD_RULES `checks.gate`; root CLAUDE.md reliability line;
+  WEEKLY_REVIEW 2h. Machine parts (tests first, 87 tests pass): rules.mjs idNumbers + faktaTebakComputable (Q2) and
+  faktaOpeningProblems/faktaOpeningTiming (Q1) in story-check --script and full (from Ep033: the current Ep033 fails
+  both, as the owner said); faktaLayoutProblems (Q5 grid rows, centred or mirrored pairs); gateProblems (Q8 scored
+  key frames >= 4, hook/reveal/ending, no gap > 3.6 s, rebuild count); ci/frame-gate.mjs (flat background: > 40% of
+  the picture band without detail; contrast < 28; calibrated on Ep030-v2/Ep032/Ep033: catches the sandstone panels and
+  the empty tebak frame, passes maps/globe); verify.mjs runs it every 3 s, prints the score table in the run summary,
+  writes a GATE line here, and after 2 failed rebuilds writes a stopped state so stop-retry parks the video (Q10).
+  Scene library: every Shot with `bg` gets the textured <Backdrop> floor (light blobs, own grain texture
+  public/textures/grain.png from scripts/make-texture.mjs, contour lines, light sweep, vignette): the showcase's flat
+  timeline/face/numbers frames now pass; video-looks still fine (11 looks, longest 6 s). Before/after tags centred on
+  the top row (was the top-left corner). New src/scenes/cave.tsx: CaveWall, HandStencil (real hand silhouette, sprayed
+  ochre, Sulawesi pointed variant), StencilWall; composition CaveShowcase. deliver.mjs: a redo finished less than 2 h
+  before its slot never replaces the queued video (rules.mjs redoTooLate; owner: the current Ep033 stays as the fallback
+  if the redo isn't ready by 16:00 WIB 10 Dec). Published episodes are never re-rendered. Undo: revert this commit
+  (the Backdrop alone: `backdrop={false}` on a Shot, or remove the line in shot.tsx).

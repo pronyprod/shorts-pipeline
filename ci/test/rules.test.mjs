@@ -528,3 +528,93 @@ test("2026-12-09 Ep033 resume: the door asks no Gemini quota for a stopped episo
   assert.equal(resumeGeminiNeed({ episode: "Ep034", step: 2, status: "check-needed" }), 5);
   assert.equal(resumeGeminiNeed(null), 5); // a new episode
 });
+
+test("2026-12-09 gate Q2: Indonesian number words are read as numbers", async () => {
+  const { idNumbers } = await import("../rules.mjs");
+  assert.deepEqual(idNumbers("umurnya minimal enam puluh tujuh ribu tahun!"), [67000]);
+  assert.deepEqual(idNumbers("cuma sekitar dua puluh ribu tahun"), [20000]);
+  assert.deepEqual(idNumbers("Tiga sampai empat kali lebih tua!"), [3, 4]);
+  assert.deepEqual(idNumbers("seribu sembilan ratus empat puluh lima, dan 1.200 km"), [1945, 1200]);
+  assert.deepEqual(idNumbers("sebelas pulau dan seratus dua belas orang"), [11, 112]);
+  assert.deepEqual(idNumbers("Wah, gila ya!"), []);
+});
+
+test("2026-12-09 owner Ep033: a tebak whose answer can be computed from what was already said is refused (Q2)", async () => {
+  const { faktaTebakComputable } = await import("../rules.mjs");
+  const ep033 = [
+    { id: "umur", say: "Hasilnya, umur cap tangan itu minimal enam puluh tujuh ribu tahun!" },
+    { id: "prancis", say: "Gua Lascaux di Prancis yang terkenal itu cuma sekitar dua puluh ribu tahun." },
+    { id: "tebak", say: "Coba tebak, kita lebih tua berapa kali?" },
+    { id: "reveal", reveal: true, say: "Tiga sampai empat kali lebih tua!" },
+  ];
+  const p = faktaTebakComputable(ep033);
+  assert.ok(p.length >= 1 && p.some((x) => /computed|hitung/i.test(x)), p.join(" | "));
+  // a real surprise: the answer is new information, nothing to compute it from
+  const ok = [
+    { id: "a", say: "Cap tangan ini umurnya minimal enam puluh tujuh ribu tahun." },
+    { id: "tebak", say: "Coba tebak, cat merahnya dibuat dari apa?" },
+    { id: "reveal", reveal: true, say: "Dari batu oker yang ditumbuk halus!" },
+  ];
+  assert.deepEqual(faktaTebakComputable(ok), []);
+  // a difference question with both numbers given is computable too
+  const diff = [
+    { id: "a", say: "Bogor dibuka tahun seribu delapan ratus tujuh belas." },
+    { id: "b", say: "Singapura tahun seribu delapan ratus lima puluh sembilan." },
+    { id: "tebak", say: "Coba tebak, selisihnya berapa tahun?" },
+    { id: "reveal", reveal: true, say: "Empat puluh dua tahun!" },
+  ];
+  assert.ok(faktaTebakComputable(diff).length >= 1);
+});
+
+test("2026-12-09 owner Ep033: the opening reaction is one quick word flowing into the hook (Q1)", async () => {
+  const { faktaOpeningProblems, faktaOpeningTiming } = await import("../rules.mjs");
+  assert.deepEqual(faktaOpeningProblems([{ id: "hook", say: "Hah?! Tau gak sih, cap tangan tertua di dunia ada di Indonesia?!" }]), []);
+  assert.deepEqual(faktaOpeningProblems([{ id: "hook", say: "Tau gak sih, cap tangan tertua di dunia ada di Indonesia?!" }]), []); // no reaction is fine
+  assert.equal(faktaOpeningProblems([{ id: "hook", say: "Haaaah?! Tau gak sih, ada yang aneh?!" }]).length, 1); // drawn out
+  assert.equal(faktaOpeningProblems([{ id: "hook", say: "Hah... Tau gak sih, ada yang aneh?!" }]).length, 1); // trailing pause
+  assert.equal(faktaOpeningProblems([{ id: "hook", say: "Hah?!" }, { id: "h2", say: "Tau gak sih?" }]).length, 1); // alone on its line
+  assert.equal(faktaOpeningProblems([{ id: "hook", say: "Wah gila banget sih?! Tau gak, ada yang aneh?!" }]).length, 1); // too long
+  // timing on the real voice: the reaction word at most 0.6 s, then the hook within 0.3 s
+  const w = (text, a, b) => ({ text, startMs: a, endMs: b });
+  assert.deepEqual(faktaOpeningTiming([w("Hah?!", 0, 420), w("Tau", 560, 700)]), []);
+  assert.equal(faktaOpeningTiming([w("Hah?", 0, 900), w("Tau", 1000, 1200)]).length, 1);
+  assert.equal(faktaOpeningTiming([w("Hah?", 0, 400), w("Tau", 1100, 1300)]).length, 1);
+  assert.deepEqual(faktaOpeningTiming([w("Tau", 0, 300), w("gak", 320, 500)]), []); // no reaction word
+});
+
+test("2026-12-09 owner Ep033: labels sit on the layout grid, never in a random corner (Q5)", async () => {
+  const { faktaLayoutProblems } = await import("../rules.mjs");
+  const o = (name, x, y, from = 0, to = 2, text = "X") => ({ name, props: { x, y, from, to }, text });
+  // Ep033's overlays: centred, or a symmetric pair on the same row
+  assert.deepEqual(faktaLayoutProblems([o("Headline", 540, 230), o("Pill", 540, 200), o("Stamp", 540, 1180), o("Pill", 300, 1300, 5, 8), o("Pill", 780, 1300, 5.2, 8), o("Stamp", 540, 560)]), []);
+  assert.equal(faktaLayoutProblems([o("Pill", 140, 200)]).length, 1); // a lone pill near the left edge
+  assert.equal(faktaLayoutProblems([o("Pill", 540, 800)]).length, 1); // over the subject (picture band)
+  assert.equal(faktaLayoutProblems([o("Stamp", 540, 1560)]).length, 1); // in the bottom 20 %
+  assert.equal(faktaLayoutProblems([o("Pill", 300, 1300, 0, 2), o("Pill", 700, 1300, 0, 2)]).length, 2); // pair not symmetric
+  assert.deepEqual(faktaLayoutProblems([o("MapLabel", 140, 800)]), []); // map labels follow their pin
+});
+
+test("2026-12-09 owner quality gate: scored key frames, every item >= 4, rebuilds <= 2 (Q8, Q10)", async () => {
+  const { gateProblems, GATE_ITEMS } = await import("../rules.mjs");
+  assert.deepEqual(GATE_ITEMS, ["prop", "background", "layout", "polish", "words"]);
+  const f = (t, kind, s = 5) => ({ t, kind, scores: { prop: s, background: s, layout: s, polish: s, words: s } });
+  const good = { pass: true, rebuilds: 1, frames: [f(0.4, "hook"), f(3, "every3s"), f(6, "wow"), f(9, "every3s"), f(12, "tebak"), f(14, "reveal"), f(17, "every3s"), f(19.5, "ending")] };
+  assert.deepEqual(gateProblems(good, 20), []);
+  assert.ok(gateProblems(undefined, 20).some((p) => /no "gate"/.test(p)));
+  assert.ok(gateProblems({ ...good, frames: good.frames.map((x, i) => (i === 2 ? f(6, "wow", 3) : x)) }, 20).some((p) => /6(\.0)? s.*below 4/.test(p)));
+  assert.ok(gateProblems({ ...good, frames: good.frames.filter((x) => x.kind !== "reveal") }, 20).some((p) => /reveal/.test(p)));
+  assert.ok(gateProblems({ ...good, frames: good.frames.filter((x) => x.t !== 9) }, 20).some((p) => /gap/.test(p)));
+  assert.ok(gateProblems({ ...good, frames: [...good.frames.slice(0, 1), { t: 2, kind: "every3s", scores: { prop: 5 } }, ...good.frames.slice(1)] }, 20).some((p) => /background/.test(p)));
+  assert.ok(gateProblems({ ...good, pass: false }, 20).some((p) => /pass/.test(p)));
+  // the workflow's own measurement fails a frame Claude scored well (a flat panel)
+  assert.ok(gateProblems(good, 20, [{ t: 7.5, problems: ["flat or empty background: 80%"] }]).some((p) => /7\.5 s.*flat/.test(p)));
+});
+
+test("2026-12-09 owner Ep033 redo: a redo never replaces the queued video within 2 h of its publish time (the old one stays as the fallback)", async () => {
+  const { redoTooLate } = await import("../rules.mjs");
+  const pub = "2026-12-10T18:00:00+07:00";
+  assert.equal(redoTooLate({ publishAt: pub, now: new Date("2026-12-10T15:59:00+07:00") }), false);
+  assert.equal(redoTooLate({ publishAt: pub, now: new Date("2026-12-10T16:00:01+07:00") }), true);
+  assert.equal(redoTooLate({ publishAt: pub, now: new Date("2026-12-10T19:00:00+07:00") }), true);
+  assert.equal(redoTooLate({ publishAt: "", now: new Date() }), false); // unknown publish time: not blocked here
+});

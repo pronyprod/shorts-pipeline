@@ -5,10 +5,28 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-09 ~08:30 WIB (Wed)
+Last update: 2026-12-09 ~09:20 WIB (Wed)
 
 ## NOW
-- 2026-12-09 10:00 WIB: **cloud private test of the weekly compilation** (owner: so Saturday is not the first cloud
+- 2026-12-09 09:20 WIB: **owner's new work (9 Dec), in the owner's order: (1) Ep033 redo, (2) the daily Fakta episode,
+  (3) the voice B fix, (4) the compilation re-test.**
+  - **Quality gate built (permanent, every FaktaMantra video):** OWNER_RULES Q1-Q11, fakta-video/STYLE_GUIDE.md (the
+    Ep033 "GAYA KHAS" hand frame is the BAD example, fakta-video/style/), fakta CLAUDE.md, CLOUD_RULES `checks.gate`,
+    WEEKLY_REVIEW 2h. Machine checks (tests first): short opening reaction and non-computable tebak before any Gemini
+    request (the current Ep033 fails both, as the owner said); layout grid; flat-background and contrast measurement
+    of a frame every 3 s in verify; scored key frames (all >= 4) with the table in the run summary; max 2 rebuilds,
+    then parked, never released. Every scene now gets a textured background floor; new cave wall + real hand stencil
+    pieces for the redo (checked on stills: 0% flat, contrast 32-38).
+  - **Ep033 redo:** scheduled through the door for 15:05 WIB (after the Gemini reset; voice A), deadline 16:00 WIB
+    10 Dec. A redo that finishes later than 2 h before the slot now never replaces the queued video (deliver.mjs), so
+    the current Ep033 stays as the fallback. Its new tebak: the Leang Karampuang painting (Sulawesi, at least 51.200
+    years, three human-like figures with a wild pig: the oldest known picture story; Nature 631, 2024); the cloud run
+    verifies it again. Report to the owner: link + 4 key frames with gate scores.
+  - Voice A after 15:00 WIB: 10 requests = the redo (~5) + tonight's daily Ep034 (~5). The compilation re-run (15:02)
+    uses voice B only (no Fakta stock, so never voice A). Owner: a daily that falls back to voice B and fails its
+    checks is not released until the B fix is proven.
+  - Risk: FaktaMantra has no stock and no emergency episode, so a video stopped by the gate leaves only the catch-up run.
+- 2026-12-09 08:40 WIB: **cloud private test of the weekly compilation** (owner: so Saturday is not the first cloud
   run; private, not counted in the series; Fakta voice B only if tomorrow's daily is covered: it was, Ep033 is queued
   for 10 Dec). Started through the door (new `dispatch compilation`).
   - **Country Flux: PASSED.** Run 48204496775, 9 min: plan, Claude's script, build 3:31 (4 extras 12.2-13.9 s), private
@@ -47,34 +65,15 @@ Last update: 2026-12-09 ~08:30 WIB (Wed)
   tracking 48072697041 (one YouTube HTTP 500, retry added), two morning tracking runs (fixed earlier), Daily episode
   48020225240 (Ep033 verify stop; its expectation is met by the next successful episode run, due 19:30 WIB today).
   The compilation expectation is back (exp-mxex2dvt, Sat 12 Dec 13:30 WIB).
-- 2026-12-08 22:30 WIB: doctor follow-up: the 20:40 tracking failure was one YouTube HTTP 500; YouTube API calls now
-  retry a server error twice (test first). Everything is committed locally; the push waits for 23:30 WIB, then the
-  compilation expectation is re-added.
-- 2026-12-08 22:30 WIB: **compilation v3 + P-1208-c voice policy** (owner verdict on v2: "very good, two changes").
-  K8 title = numbered series + hook ("Flag Family #1: Countries That Secretly Look Related"; counter in
-  ci/compilation-series.json, only published ones count), K9 countdown card before every clip (~1 s, the clip's first
-  frame blurred, a big "#N" pops in, whoosh/pop, music runs on, no voice). Country Flux rebuilt: 4:19, all checks pass
-  (cards 1.0 s each, no music gap over 1 s, -14.2 LUFS, extras 13-15 s); PRIVATE test 0bZlzdEOfk0, link sent.
-  **Weekly Country Flux compilation is LIVE from Sat 12 Dec** (owner: live if it passes the checks and only these two
-  things changed): .github/workflows/compilation.yml, Saturday 10:30 WIB build (Shorts Thu..Wed), Claude writes only
-  script.json (ci/COMPILATION.md, `compilation.mjs check`), upload private with publish 18:00 WIB, then `record`
-  (series +1, facts told -> shared/COMPILATION_FACTS.md). Variable COMPILATIONS=countryballs set via the door;
-  expectation: the 12 Dec run succeeds by 13:30 WIB (hourly doctor; dropped at 22:10 and re-added after the push,
-  because the doctor stopped on the 404 of the not-yet-pushed workflow; fixed: a 404 now means "not met yet",
-  rules.mjs runOkMet, test first; new `dispatch drop --id`). The workflow is pushed after 23:30 tonight; its
-  first real run is Saturday (no cloud dry run before; a manual private test run can be started any time).
-  **P-1208-c:** every Fakta video (daily, stock, compilation, test) falls back to voice B (3.8) when voice A is short
-  while PomProds is paused; when both are short the one with more left; every video's voice logged in
-  voice-models.json (OWNER_RULES G8, 4 tests). **FaktaMantra compilation test** (voice B, 3.1 had 2 requests left):
-  "Kompilasi FaktaMantra #1: Pulau Kecil yang Penduduknya Lebih Banyak dari Rusia", 7 clips + 3 voiced extras (Papua
-  has 1,000+ languages vs Turkey; Toba's ash reached India; Java has more people than Russia). 5 voice B requests used
-  (5 left today for tomorrow's daily episode). Built 5:48 (7 clips with countdown cards, extras 14.4/13.4/10.8 s,
-  -14.0 LUFS, peak -1.8 dB, all checks pass); PRIVATE test D-FIGbXvtvg uploaded 22:20, link sent, waiting for the
-  verdict (a weekly FaktaMantra compilation needs the owner's yes, like Country Flux). Found and fixed on the way: voice B single-line re-takes end with a
-  noise burst (with a dropout) after the last word, which failed the join check; make-voice now cuts it
-  (voice-clean cutTrailingBurst, test first; 178 older voice A lines untouched).
 
 ## OWNER DECISIONS (newest first)
+- 2026-12-09 ~09:00 WIB (owner, answer + new work): voice B fix: "yes, after the 15:02 re-run fix the voice B split
+  from its real audio, test first; don't change voice A's behaviour; prove both A and B pass on real takes before
+  pushing"; until then a daily that falls back to B and fails its checks is not released. NEW permanent quality gate
+  for all FaktaMantra videos (Q1-Q11). Redo Ep033 under the gate before 10 Dec 18:00 (current version = fallback if
+  the redo isn't ready by 16:00 WIB 10 Dec), voice A if possible, a short "Hah" into "Tau gak sih...", a new verified
+  surprising cave-art tebak instead of "berapa kali lebih tua? 3-4 kali!", a proper hand stencil, a rich cave wall,
+  labels on the grid; send the link + 4 key frames with gate scores.
 - 2026-12-09 ~08:00 WIB (owner verdicts): Bogor redo Ep030 v2 "the picture matches the words well enough" (scene format
   stays) but "kurang SERU" (rule F20: more energy on the key moments, always matched to the words); Country Flux
   compilation v3 0bZlzdEOfk0 "good enough", weekly from Sat 12 Dec as planned; FaktaMantra compilation test
@@ -96,15 +95,6 @@ Last update: 2026-12-09 ~08:30 WIB (Wed)
   FaktaMantra's 1-2 Gemini requests for it only when Fakta has at least 2 days of stock; otherwise that week's new
   segments are on-screen text (no voice). Daily episodes always come first.
 - 2026-12-08 ~17:35 WIB: the Ep032 lesson -> OWNER_RULES F19 (contrast before the wow, said and shown); built.
-- 2026-12-08 ~15:35 WIB: "Leave the Ep032 run to the cloud doctor meanwhile; check its result when the laptop is back
-  (~18:00) and update HANDOFF." Laptop hours corrected in PLANNING.md (weekdays on 08-16 and 18-06 WIB).
-- 2026-12-08 ~15:20 WIB: "Yes, use it": the Ep031 rewrite is the content level the owner wants. Two rule notes: (1) WOW
-  facts must be new to the channel: check them against all earlier FaktaMantra episodes (titles, scripts, banks);
-  reusing a winner TOPIC is fine, reusing its WOW fact is not unless a clearly new fact is added (the Monaco twin was
-  Ep018, a winner); (2) years spoken in full ("tahun 1952", not "tahun lima puluh dua") unless the decade is obvious
-  from the line. -> OWNER_RULES F17, F18 with machine checks.
-- 2026-12-08 ~10:00 WIB: "Yes, go live": the Country Flux cast (test Ep032/Ep033) goes live in 1 of the 2 daily videos
-  for 2 weeks (P-1206-c item 5).
 - Standing rules (owner): no push 18:30-23:30 WIB or while an episode/Reels run is active; every change reversible and
   logged with its undo; don't break what works; owner effort zero (only logins/payments/legal); free tools only;
   watch Claude usage (stop at ~70% weekly and say so); PomProds (whatif) stays paused.
@@ -134,8 +124,12 @@ Last update: 2026-12-09 ~08:30 WIB (Wed)
 - (no ID, 2026-12-06) Coordination rule + shared/HANDOFF.md + first summary: done (this file, root CLAUDE.md).
 
 ## NEXT
-- 10 Dec 18:00 WIB: Ep033 publishes (queued).
-- 9 Dec after 15:00 WIB: the scheduled Fakta compilation test re-run; read its voice artifact, fix the voice B split.
+- 9 Dec 15:05 WIB: Ep033 redo run (door schedule); check it against the gate, send the owner the link + 4 key frames.
+- 9 Dec after 15:02 WIB: the scheduled Fakta compilation test re-run; read its voice artifact, fix the voice B split
+  (test first, voice A unchanged, prove A and B on real takes before pushing).
+- 9 Dec 21:20 WIB: daily Fakta Ep034 for 11 Dec: the first under the gate; check its GATE line.
+- 10 Dec 18:00 WIB: Ep033 publishes (the redo if it passes in time, else the current version).
+- Compilations: the gate's machine checks are not yet in compilation.yml (their clips are released episodes).
 - Sat 12 Dec 10:30 WIB: first weekly compilations (Flag Family #1, then Kompilasi FaktaMantra #1; Shorts 3-9 Dec),
   public 18:00 WIB; check both runs and videos; the doctor alerts if the run has not succeeded by 16:00.
 - Planning chat (PLANNING.md): after the Bogor approval, next are FaktaMantra 2/day (gate counting) and P-1206-c
@@ -146,29 +140,18 @@ Last update: 2026-12-09 ~08:30 WIB (Wed)
 - ~22 Dec 2026: 2-week cast review (weekly review, WEEKLY_REVIEW 2d).
 - Add a doctor check: an unfinished NON-redo episode vs its publish slot (deadline), like the redo check.
 
-## DONE (older)
-- Owner decisions 7 Dec 2026 (full text in git history of this file): reliability system (RELIABILITY_PLAN.md, built the
-  same night), auto-fix workflow, watch-link emails, old Bogor video private, F9/F10 (no "lho", interesting topics),
-  Ep031 re-taken as it was.
-- 8 Dec 2026 20:00-21:00 WIB: P-1208-b item 3 (Fakta 2/day gate counting, report only) and item 2 compilation v1/v2
-  (private tests A8NVMPIcEZE, kdAeKO6Xftg, pJGU0A7HvIA; rules K1-K7); details in PROJECT_LOG.
-- Owner decisions 4-6 Dec 2026 (full text in git history of this file and PROJECT_LOG): API test video deleted; this
-  coordination file; kopi luwak lesson -> rule 4b + SHOWS check; Bogor Ep030 redo in the scene format; no round icon
-  badges; FAKTA_SCENES live; owner's spoken style (2b, Borobudur reference); Papua vs Turki test dropped; keeper job;
-  voice A kept; all 4 Dec reliability items.
-- 8 Dec 2026 17:45-18:15: Ep032 delivered (run 48020225240; round 2 stock Ep033 stopped by verify, continues next
-  run); P-1208-b item 1 measuring live (80222e0; per episode Fakta 2.15, Country Flux 0.88 API-equivalent US$).
-- 8 Dec 2026 15:35-17:45: Fakta Ep032 voice-check fix (94695cd, resumed, delivered); Tests run 48020177970 fixed
-  (ffmpeg installed in the Tests workflow, skip without ffmpeg).
-- 8 Dec 2026 morning-15:40 (details in PROJECT_LOG): P-1208-a built and pushed 15:05 (3.8 fallback voice, tests wait
-  for 2 days of Fakta stock, spare-quota stock episode, B1-B6 rules F11-F16); make-voice tail-cut fix; owner notes
-  F17/F18 with checks (pushed 15:35); Ep031 rewrite dry run v2 (fakta-video/episodes/Ep031-rewrite-dryrun.md); Country
-  Flux cast LIVE 10:15 (from Ep035, review ~22 Dec); 09:45 push of the 7 Dec fixes incl. the comment-job fix.
-- 6-7 Dec 2026 (details with undo steps in shared/PROJECT_LOG.md): Bogor Ep030 redo delivered 7 Dec (old upload set
-  private, redo cleanup + duplicate alert built); reliability system built (doctor, check.sh, dispatch door, auto-fix,
-  OWNER_RULES checked on every video, watch emails); three monitoring bugs fixed; Fakta Ep031 re-taken and queued for
-  8 Dec 18:00; Country Flux cast test Ep032/Ep033 made (owner: "Yes, go live").
-
-- Tests made: test-fakta-Ep030-r47508984237 (Borobudur remake, scene format), test-fakta-Ep031-r47632260780 (kopi
-  luwak, owner style; picture mismatch found), test-fakta-Ep029-r47184240522 (first Ep029 remake, not approved 4 Dec).
-- Keeper running since 5 Dec; health job now runs about hourly.
+## DONE (older; full text with undo steps in shared/PROJECT_LOG.md and this file's git history)
+- 8 Dec 2026 evening: doctor follow-up (YouTube 5xx retry, test first); compilation v3 (K8 numbered title, K9
+  countdown cards) and the weekly Country Flux compilation live from Sat 12 Dec; P-1208-c voice policy (voice B
+  fallback for every Fakta video, voice logged per video, G8); FaktaMantra compilation test D-FIGbXvtvg; make-voice
+  cuts a trailing noise burst (cutTrailingBurst, test first).
+- 8 Dec 2026 owner decisions: ~15:35 leave Ep032 to the cloud doctor; ~15:20 the Ep031 rewrite is the content level
+  (F17 new-to-the-channel WOW facts, F18 years in full); ~10:00 Country Flux cast live (review ~22 Dec).
+- 8 Dec 2026 daytime: P-1208-a built (3.8 fallback, stock gate, F11-F16); Ep032 voice-check fix and delivery; Tests
+  workflow ffmpeg fix; P-1208-b items 1-3 (Claude usage measured; Fakta 2/day counting; compilation tests A8NVMPIcEZE,
+  kdAeKO6Xftg, pJGU0A7HvIA, rules K1-K7).
+- 4-7 Dec 2026: reliability system (doctor, check.sh, dispatch door, auto-fix, OWNER_RULES on every video, watch
+  emails); Bogor Ep030 redo delivered; kopi luwak lesson (rule 4b + SHOWS); no round badges; FAKTA_SCENES live; the
+  owner's spoken style (2b); F9/F10 (no "lho"); voice A kept.
+- Tests made: test-fakta-Ep030-r47508984237 (Borobudur remake), test-fakta-Ep031-r47632260780 (kopi luwak),
+  test-fakta-Ep029-r47184240522 (first Ep029 remake, not approved).

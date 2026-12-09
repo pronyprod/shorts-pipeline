@@ -20,7 +20,7 @@ import { build } from "esbuild";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { faktaContrastOnScreen, faktaContrastProblems, faktaEnergyProblems, faktaShapeProblems, faktaVoiceProblems, faktaWowProblems, faktaWowRepeats, faktaYearProblems } from "../../ci/rules.mjs";
+import { faktaContrastOnScreen, faktaContrastProblems, faktaEnergyProblems, faktaLayoutProblems, faktaOpeningProblems, faktaOpeningTiming, faktaTebakComputable, faktaShapeProblems, faktaVoiceProblems, faktaWowProblems, faktaWowRepeats, faktaYearProblems } from "../../ci/rules.mjs";
 
 const ep = process.argv[2];
 if (!/^Ep\d{3}$/.test(ep ?? "")) {
@@ -71,6 +71,8 @@ const CONTRAST_FROM = 34;
 // owner F20 (9 Dec 2026, Bogor redo v2: "kurang SERU"): every WOW line and the reveal get 2+ quick visual changes, a big
 // moment and an SFX hit (the episode exports SFX_EXTRA). Checked from Ep035 (Ep034 may already be in progress).
 const ENERGY_FROM = 35;
+// quality gate (owner 9 Dec 2026, OWNER_RULES Q1-Q11): from Ep033 (its redo is the first video under the gate)
+const GATE_FROM = 33;
 // owner F17 (8 Dec 2026): every earlier FaktaMantra episode (episode notes, upload title/hook, script, bank row), so the
 // WOW facts can be checked for being new to the channel
 const earlierEpisodes = () => {
@@ -97,6 +99,10 @@ const checkWow = (mod, segs) => {
   for (const p of faktaWowRepeats({ segments: segs, wow: mod.WOW, earlier: earlierEpisodes() })) bad("wow", p);
   segs.forEach((s, i) => { for (const p of faktaYearProblems(s.say)) bad("voice", `line ${i + 1} (${s.id}) ${p}`); });
   if (Number(ep.slice(2)) >= CONTRAST_FROM) for (const p of faktaContrastProblems({ segments: segs, wow: mod.WOW })) bad("wow", p);
+  if (Number(ep.slice(2)) >= GATE_FROM) {
+    for (const p of faktaOpeningProblems(segs)) bad("gate", p);
+    for (const p of faktaTebakComputable(segs)) bad("gate", p);
+  }
 };
 if (process.argv.includes("--script")) {
   if (!existsSync(scriptFile)) { console.error(`story-check: ${scriptFile} not found`); process.exit(2); }
@@ -274,6 +280,12 @@ if (!ev.some((e) => e.t <= 0.3 && /starts/.test(e.why))) bad("visuals", "no scen
 if (!overlays.some((o) => o.props.from <= 0.6)) bad("visuals", "the hook has no text/icon on screen in the first 0.6 s");
 for (let i = 1; i < times.length; i++) {
   if (times[i] - times[i - 1] > 3.0) bad("visuals", `nothing new on screen from ${r2(times[i - 1])} to ${r2(times[i])} s (${r2(times[i] - times[i - 1])} s): add a new visual idea every 2-3 s`);
+}
+
+// ---------------------------------------------------------------- 6. quality gate: short opening, layout grid (Q1, Q5)
+if (Number(ep.slice(2)) >= GATE_FROM) {
+  for (const p of faktaOpeningTiming(captions)) bad("gate", p);
+  for (const p of faktaLayoutProblems(overlays.map((o) => ({ ...o, text: textOf(o.props.children) })))) bad("gate", p);
 }
 
 // ---------------------------------------------------------------- 5. energy on the key moments (F20)

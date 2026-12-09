@@ -345,7 +345,11 @@ const BeforeAfterInner: React.FC<{ at: number; before: React.ReactNode; after: R
   const k = ramp(t, at, at + 0.9);
   const x = k * W;
   const tag = (text: string, show: number, bg: string) => (
-    <div style={{ position: "absolute", left: 60, top: 170, padding: "8px 26px", borderRadius: 40, background: bg, border: `5px solid ${C.tinta}`, ...label(54, C.tinta), textShadow: "none", opacity: show }}>{text}</div>
+    // on the layout grid (quality gate Q5, owner 9 Dec 2026: Ep033's "GAYA KHAS" sat in the top-left corner): centred
+    // on the top label row, the same place as every episode's top <Pill>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 150, display: "flex", justifyContent: "center", opacity: show }}>
+      <div style={{ padding: "10px 30px", borderRadius: 999, background: bg, border: `5px solid ${C.tinta}`, ...label(58, C.tinta), textShadow: "none", boxShadow: "0 8px 0 rgba(27,16,40,0.85)" }}>{text}</div>
+    </div>
   );
   return (
     <>

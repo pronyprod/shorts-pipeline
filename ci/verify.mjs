@@ -15,7 +15,8 @@ import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs
 import path from "node:path";
 import { CHANNELS } from "./sheet.mjs";
 import { looksOf, looksProblem } from "./video-looks.mjs";
-import { faktaVoiceProblems } from "./rules.mjs";
+import { faktaVoiceProblems, GATE_ITEMS, GATE_MAX_REBUILDS, gateProblems } from "./rules.mjs";
+import { frameProblems, frameStats, grabGray } from "./frame-gate.mjs";
 
 const repo = path.resolve(import.meta.dirname, "..");
 const env = process.env;
@@ -173,6 +174,33 @@ if (Array.isArray(checks.ownerRules?.failed) && checks.ownerRules.failed.length)
 if (channel === "fakta" && SCENES) script("story, pacing, text, visual beats", ["scripts/story-check.mjs", result.episode], /story-check ok/);
 if (channel === "countryballs") script("voice check (whisper)", ["--no-warnings", "scripts/check-voices.mjs", ep], /All \d+ lines match/);
 
+// ---------- 4. the quality gate (owner 9 Dec 2026, OWNER_RULES Q1-Q11, fakta-video/STYLE_GUIDE.md) ----------
+// FaktaMantra from Ep033 (its redo is the first video under the gate): Claude scores every key frame 1-5 in
+// checks.gate; the workflow measures its own frame every 3 s (flat / empty background, low contrast). Any frame below 4
+// or a measured problem = not released. Still failing after 2 rebuilds = parked (stop-retry moves it aside), never
+// released; the slot is covered by stock or the catch-up run.
+let gateParked = false;
+if (channel === "fakta" && Number(ep.slice(2)) >= 33) {
+  const durG = Number(run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4]).stdout);
+  const machine = [];
+  if (existsSync(mp4) && durG > 0) {
+    for (let t = 1.5; t < durG - 0.3; t += 3) {
+      try { machine.push({ t, problems: frameProblems(frameStats(grabGray(mp4, t))) }); } catch (e) { console.log(`gate: frame ${t} s not measured (${e.message})`); }
+    }
+  }
+  const gp = gateProblems(checks.gate, durG || 0, machine);
+  const frames = Array.isArray(checks.gate?.frames) ? checks.gate.frames : [];
+  const minScore = frames.length ? Math.min(...frames.flatMap((f) => GATE_ITEMS.map((i) => Number(f.scores?.[i] ?? 0)))) : 0;
+  const table = [`| t (s) | kind | ${GATE_ITEMS.join(" | ")} |`, `|---|---|${GATE_ITEMS.map(() => "---").join("|")}|`, ...frames.map((f) => `| ${f.t} | ${f.kind} | ${GATE_ITEMS.map((i) => f.scores?.[i] ?? "-").join(" | ")} |`)].join("\n");
+  if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, `### Quality gate (${result.episode}): ${frames.length} frames, lowest score ${minScore}, rebuilds ${checks.gate?.rebuilds ?? "?"}, measured ${machine.filter((m) => m.problems.length).length} of ${machine.length} frames failing\n${table}\n\n`);
+  // one GATE line per video for the weekly review (ci/WEEKLY_REVIEW.md)
+  const day = new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10);
+  appendFileSync(LOG, `GATE: ${c.sheetName} ${result.episode} ${gp.length ? "FAIL" : "pass"}, ${frames.length} frames scored, lowest ${minScore}, rebuilds ${checks.gate?.rebuilds ?? "?"}, measured ${machine.length - machine.filter((m) => m.problems.length).length}/${machine.length} ok (${day})\n`);
+  for (const g of gp) bad(g);
+  if (!gp.length) ok(`quality gate: ${frames.length} key frames, all >= 4; measured ${machine.length} frames ok; rebuilds ${checks.gate.rebuilds}`);
+  else if (Number(checks.gate?.rebuilds) >= GATE_MAX_REBUILDS) gateParked = true;
+}
+
 // ---------- verdict ----------
 const runUrl = `${env.GITHUB_SERVER_URL}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID}`;
 const report = `### Mandatory checks, verified by the workflow (${c.sheetName} ${result.episode})\n${lines.join("\n")}`;
@@ -186,7 +214,12 @@ const text = readFileSync(LOG, "utf8");
 writeFileSync(LOG, `${text.replace(/\s*$/, "")}\nCHECK NEEDED: ${c.sheetName} ${result.episode} ${reason}; nothing released, state kept at the checks (${today}, ${runUrl})\n`);
 writeFileSync(RESULT, `${JSON.stringify({ status: "check-needed", episode: result.episode, reason, redo: result.redo }, null, 2)}\n`);
 const STATE = path.join(proj, ".episode_state.json");
-if (!existsSync(STATE)) {
+if (gateParked) {
+  // Q10: failed the gate after 2 rebuilds: never released; the next run's stop-retry parks it (one owner alert:
+  // the PARKED line, and the doctor's empty-slot check if nothing covers the day)
+  writeFileSync(STATE, `${JSON.stringify({ episode: result.episode, step: RULES.resumeStep, status: "stopped", publishAt: env.PUBLISH_AT, redo: !!result.redo, reason, cloudStop: { reason: `quality gate failed after ${checks.gate.rebuilds} rebuilds: ${reason}`.slice(0, 300), retried: true, date: today } }, null, 2)}\n`);
+  console.log("::error::quality gate failed after 2 rebuilds: parked, never released");
+} else if (!existsSync(STATE)) {
   writeFileSync(STATE, `${JSON.stringify({ episode: result.episode, step: RULES.resumeStep, status: "check-needed", publishAt: env.PUBLISH_AT, redo: !!result.redo, reason, note: `The workflow's verification of the mandatory checks failed (${today}). The render is kept in renders/ (work-in-progress cache). Resume at the mandatory checks: run every one yourself, write all of them with their numbers into result.json; fix (and re-render) only what fails.` }, null, 2)}\n`);
 }
 console.log(`verify: ${problems.length} problem(s); not released`);

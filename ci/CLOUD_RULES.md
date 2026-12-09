@@ -129,9 +129,18 @@ but `lineJoins`):
   "facts":     { "pass": true, "sources": 8, "detail": "<self-test summary, or: every row of EpNNN.md has its source>" },
   "file":      { "pass": true, "video": "h264 1080x1920", "audio": "aac", "decodeErrors": 0 },
   "visual":    { "pass": true, "stills": 11, "beats": 9, "issues": [], "fixed": ["<what you fixed before release>"] },
-  "ownerRules": { "pass": true, "checked": 14, "failed": [], "detail": "<rule numbers checked, e.g. G1-G6, F1-F8>" }
+  "ownerRules": { "pass": true, "checked": 14, "failed": [], "detail": "<rule numbers checked, e.g. G1-G6, F1-F8>" },
+  "gate":      { "pass": true, "rebuilds": 0, "frames": [{ "t": 0.4, "kind": "hook", "scores": { "prop": 5, "background": 5, "layout": 5, "polish": 4, "words": 5 }, "note": "..." }] }
 }
 ```
+
+**Quality gate (FaktaMantra from Ep033, owner 9 Dec 2026, OWNER_RULES Q1-Q11, fakta-video/STYLE_GUIDE.md).** `gate` is
+required for FaktaMantra: score key frames of the FINAL MP4 (hook, every WOW line, tebak, reveal, ending, one every ~3 s,
+no gap over 3.6 s) 1-5 on prop, background, layout, polish, words, after LOOKING at each one
+(`node ../ci/frame-gate.mjs renders/EpNNN.mp4 --times ... --out $RUNNER_TEMP/gate` saves them and prints the machine
+numbers). Any score below 4 or a machine FAIL = rebuild that shot and score again; `rebuilds` = how many times. The
+workflow measures its own frame every 3 s too. Still failing after 2 rebuilds: write the honest scores and stop; verify
+parks the video (never released; stock/emergency covers the slot).
 
 **Owner rules check (every channel, owner 7 Dec 2026: problems must never again be found by the owner first).** On the
 same final-MP4 stills as the visual check, go through EVERY line of `shared/OWNER_RULES.md` that applies to this channel

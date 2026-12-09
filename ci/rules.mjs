@@ -670,3 +670,131 @@ export const faktaTomorrowCovered = (rows = [], now = new Date()) => {
   const tomorrow = wibDate(new Date(now.getTime() + 86400000));
   return rows.some((r) => /^Ep\d{3}$/.test(r?.[0] ?? "") && Date.parse(r?.[4] ?? "") && wibDate(new Date(Date.parse(r[4]))) === tomorrow);
 };
+
+// ---------- FaktaMantra quality gate, script part (owner 9 Dec 2026, after Ep033; OWNER_RULES Q1-Q2) ----------
+// Indonesian number words (and digits with thousands dots) -> numbers, in the order they are said.
+const ID_UNIT = { nol: 0, satu: 1, se: 1, dua: 2, tiga: 3, empat: 4, lima: 5, enam: 6, tujuh: 7, delapan: 8, sembilan: 9 };
+export const idNumbers = (text) => {
+  const toks = String(text).toLowerCase().replace(/[^\p{L}\p{N}.\s]/gu, " ").split(/\s+/).filter(Boolean);
+  const out = [];
+  let total = 0, cur = 0, any = false;
+  const flush = () => { if (any) out.push(total + cur); total = 0; cur = 0; any = false; };
+  for (const raw of toks) {
+    const w = raw.replace(/\.$/, "");
+    if (/^\d{1,3}(\.\d{3})+$/.test(w) || /^\d+$/.test(w)) { flush(); out.push(Number(w.replace(/\./g, ""))); continue; }
+    if (w in ID_UNIT && w !== "se") { cur += ID_UNIT[w]; any = true; continue; }
+    if (w === "sepuluh") { cur += 10; any = true; continue; }
+    if (w === "sebelas") { cur += 11; any = true; continue; }
+    if (w === "seratus") { cur += 100; any = true; continue; }
+    if (w === "seribu") { total += 1000; any = true; continue; }
+    if (w === "sejuta") { total += 1e6; any = true; continue; }
+    if (w === "belas" && any) { cur = (cur % 10) + 10 + (cur - (cur % 10)); continue; }
+    if (w === "puluh" && any) { const u = cur % 10; cur = cur - u + u * 10; continue; }
+    if (w === "ratus" && any) { const u = cur % 10; cur = cur - u + u * 100; continue; }
+    if ((w === "ribu" || w === "juta" || w === "miliar") && any) { total = (total + (cur || 1)) * { ribu: 1e3, juta: 1e6, miliar: 1e9 }[w]; cur = 0; continue; }
+    flush();
+  }
+  flush();
+  return out;
+};
+// Q2: a tebak's answer must never be computable from what was already said (owner: "giving both ages, then asking how
+// many times older is banned"). segments in spoken order; the tebak line contains "tebak", its reveal follows it.
+const COMPARE_Q = /\b(berapa kali|kali lipat|lebih (tua|muda|besar|kecil|banyak|sedikit|tinggi|lama|jauh|dalam|luas)|selisih|beda(nya)?|bedanya|sisa(nya)?|total(nya)?|jumlah(nya)?)\b/i;
+export const faktaTebakComputable = (segments = []) => {
+  const p = [];
+  segments.forEach((s, i) => {
+    if (!/\btebak\b/i.test(s.say ?? "")) return;
+    const rev = segments.slice(i + 1).find((x) => x.reveal);
+    if (!rev) return;
+    const before = segments.slice(0, i).flatMap((x) => idNumbers(x.say));
+    const ans = idNumbers(rev.say);
+    const q = s.say ?? "";
+    const near = (a, b) => Math.abs(a - b) <= Math.max(0.15 * Math.abs(b), 0.5);
+    let computable = false;
+    for (const a of before) for (const b of before) {
+      if (a === b) continue;
+      const cands = [a / b, a - b, a + b];
+      const lo = Math.min(...ans), hi = Math.max(...ans);
+      if (ans.length && cands.some((c) => ans.some((v) => near(v, c)) || (ans.length > 1 && c >= lo - 0.5 && c <= hi + 0.5))) computable = true;
+    }
+    if (computable) p.push(`tebak "${s.id}": its answer (${ans.join("-")}) can be computed from numbers already said (${before.join(", ")}): ask about something the viewer cannot work out; the reveal must be a new WOW fact (Q2)`);
+    else if (COMPARE_Q.test(q) && before.length >= 2) p.push(`tebak "${s.id}" asks for a comparison ("${q.match(COMPARE_Q)[0]}") after ${before.length} numbers were already said: the answer is computable, not a surprise (Q2)`);
+  });
+  return p;
+};
+// Q1: the opening reaction is one quick word ("Hah?!") flowing straight into the hook in the same line; never drawn out.
+export const faktaOpeningProblems = (segments = []) => {
+  const say = String(segments[0]?.say ?? "").trim();
+  const m = say.match(/^([^?!.,…]+?)\s*([?!.,…]+)\s*(.*)$/s);
+  if (!m) return [];
+  const [, head, punct, rest] = m;
+  const words = head.trim().split(/\s+/);
+  const isReaction = words.length <= 4 && /[?!.…]/.test(punct) && /^(hah|hah+|wah|wa+h|eh|loh|lho|weh|wih|wow|astaga|waduh|gila|serius|ha+h|heh|lah)\b/i.test(head.trim());
+  if (!isReaction) return [];
+  const p = [];
+  if (words.length > 1) p.push(`opening reaction "${head.trim()}${punct}" is ${words.length} words: one quick word ("Hah?!"), then straight into the hook (Q1)`);
+  else if (/([a-z])\1\1/i.test(head) || /\.\.|…/.test(punct)) p.push(`opening reaction "${head.trim()}${punct}" is drawn out: a quick "Hah?!" (0.3-0.5 s), no stretched letters or "..." (Q1)`);
+  else if (!rest.trim()) p.push(`opening reaction "${head.trim()}${punct}" stands alone on its line: put the hook right after it in the same line (Q1)`);
+  return p;
+};
+// Q1 on the real voice (captions = whisper words in ms): a reaction word lasts at most 0.6 s and the hook starts within 0.3 s
+export const faktaOpeningTiming = (words = []) => {
+  const [a, b] = words;
+  if (!a || !/^(hah+|wah+|eh|loh|lho|weh|wih|wow|heh|lah|ha+h)[?!.,]*$/i.test(String(a.text).trim())) return [];
+  const p = [];
+  const d = (a.endMs - a.startMs) / 1000;
+  if (d > 0.6) p.push(`opening reaction "${a.text.trim()}" lasts ${d.toFixed(2)} s (max 0.6 s, aim 0.3-0.5 s) (Q1)`);
+  if (b && (b.startMs - a.endMs) / 1000 > 0.3) p.push(`${((b.startMs - a.endMs) / 1000).toFixed(2)} s of pause after the opening reaction (max 0.3 s: straight into the hook) (Q1)`);
+  return p;
+};
+// Q5 layout grid (STYLE_GUIDE.md): text overlays sit on fixed rows, centred (x = 540) or as a symmetric pair on the
+// same row (x1 + x2 = 1080, shown at the same time); the picture band in between (y 600-1120) belongs to the subject.
+// Rows: top label/headline zone y 140-600, lower pill/stamp row y 1120-1320; nothing below 1536. MapLabel and pins
+// follow their map point and are exempt.
+export const GRID = { top: [140, 600], lower: [1120, 1320], centre: 540, pairTol: 24, centreTol: 12 };
+export const faktaLayoutProblems = (overlays = []) => {
+  const p = [];
+  const placed = overlays.filter((o) => /^(Pill|Stamp|Headline|Counter|Chip)$/.test(o.name) && Number.isFinite(o.props?.x) && Number.isFinite(o.props?.y));
+  for (const o of placed) {
+    const { x, y, from, to } = o.props;
+    const label = `${o.name} "${String(o.text ?? "").trim().slice(0, 24)}" at (${Math.round(x)}, ${Math.round(y)})`;
+    const inRow = (y >= GRID.top[0] && y <= GRID.top[1]) || (y >= GRID.lower[0] && y <= GRID.lower[1]);
+    if (!inRow) { p.push(`${label} is off the grid rows (top y ${GRID.top.join("-")}, lower y ${GRID.lower.join("-")}; the band between is the subject's, below 1536 the app UI's) (Q5)`); continue; }
+    if (Math.abs(x - GRID.centre) <= GRID.centreTol) continue;
+    const twin = placed.find((q) => q !== o && Math.abs(q.props.y - y) <= 40 && Math.abs(q.props.x + x - 2 * GRID.centre) <= GRID.pairTol && q.props.from < to && from < q.props.to);
+    if (!twin) p.push(`${label} is neither centred (x = ${GRID.centre}) nor half of a symmetric pair on its row (Q5)`);
+  }
+  return p;
+};
+// Q8 the scored gate (result.json checks.gate, written by Claude after looking at every key frame of the final MP4):
+//   { pass, rebuilds, frames: [{ t, kind: hook|wow|tebak|reveal|ending|every3s, scores: { prop, background, layout,
+//     polish, words } (1-5), note }] }. machine = the workflow's own frame measurements (ci/frame-gate.mjs) [{ t, problems }].
+export const GATE_ITEMS = ["prop", "background", "layout", "polish", "words"];
+export const GATE_MIN = 4;
+export const GATE_MAX_REBUILDS = 2;
+export const gateProblems = (gate, seconds, machine = []) => {
+  const p = [];
+  if (!gate || typeof gate !== "object") return ['result.json has no "gate" check (quality gate Q8: score every key frame 1-5 on prop, background, layout, polish, words)'];
+  if (gate.pass !== true) p.push(`"gate" check did not pass (${String(gate.detail ?? "").slice(0, 120)})`);
+  const frames = Array.isArray(gate.frames) ? [...gate.frames].sort((a, b) => a.t - b.t) : [];
+  for (const k of ["hook", "reveal", "ending"]) if (!frames.some((x) => x.kind === k)) p.push(`gate: no "${k}" key frame scored`);
+  for (const x of frames) {
+    const missing = GATE_ITEMS.filter((i) => !Number.isFinite(x.scores?.[i]));
+    if (missing.length) { p.push(`gate: frame at ${x.t} s has no score for ${missing.join(", ")}`); continue; }
+    const low = GATE_ITEMS.filter((i) => x.scores[i] < GATE_MIN);
+    if (low.length) p.push(`gate: frame at ${x.t} s (${x.kind}) scores below ${GATE_MIN} on ${low.map((i) => `${i} ${x.scores[i]}`).join(", ")}: rebuild that shot`);
+  }
+  const ts = [0, ...frames.map((x) => x.t), seconds];
+  for (let i = 1; i < ts.length; i++) if (ts[i] - ts[i - 1] > 3.6) { p.push(`gate: a ${(ts[i] - ts[i - 1]).toFixed(1)} s gap without a scored frame (${ts[i - 1]}-${ts[i]} s; one every ~3 s)`); break; }
+  if (!Number.isFinite(gate.rebuilds)) p.push("gate: no rebuilds count");
+  for (const m of machine) if (m.problems?.length) p.push(`gate (measured): frame at ${m.t} s: ${m.problems.join("; ")}`);
+  return p;
+};
+// owner 9 Dec 2026 (Ep033 redo): "the current version stays queued as the fallback if the redo isn't ready by 16:00 WIB"
+// (2 h before its 18:00 slot). A redo delivered later than 2 h before the publish time would swap the queue rows while
+// the upload is about to happen, so ci/deliver.mjs keeps the queued version and only logs the redo.
+export const REDO_CUTOFF_H = 2;
+export const redoTooLate = ({ publishAt, now = new Date() }) => {
+  const p = Date.parse(publishAt ?? "");
+  return Number.isFinite(p) && now.getTime() > p - REDO_CUTOFF_H * 3600000;
+};
