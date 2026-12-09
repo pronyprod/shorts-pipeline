@@ -20,7 +20,7 @@ import { build } from "esbuild";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { faktaContrastOnScreen, faktaContrastProblems, faktaShapeProblems, faktaVoiceProblems, faktaWowProblems, faktaWowRepeats, faktaYearProblems } from "../../ci/rules.mjs";
+import { faktaContrastOnScreen, faktaContrastProblems, faktaEnergyProblems, faktaShapeProblems, faktaVoiceProblems, faktaWowProblems, faktaWowRepeats, faktaYearProblems } from "../../ci/rules.mjs";
 
 const ep = process.argv[2];
 if (!/^Ep\d{3}$/.test(ep ?? "")) {
@@ -68,6 +68,9 @@ const WOW_FROM = 33;
 // owner F19 (8 Dec 2026, after Ep032 Danau Matano): every WOW fact framed with a known contrast, said and shown before
 // it. From Ep034 (Ep033 was already built when the rule came)
 const CONTRAST_FROM = 34;
+// owner F20 (9 Dec 2026, Bogor redo v2: "kurang SERU"): every WOW line and the reveal get 2+ quick visual changes, a big
+// moment and an SFX hit (the episode exports SFX_EXTRA). Checked from Ep035 (Ep034 may already be in progress).
+const ENERGY_FROM = 35;
 // owner F17 (8 Dec 2026): every earlier FaktaMantra episode (episode notes, upload title/hook, script, bank row), so the
 // WOW facts can be checked for being new to the channel
 const earlierEpisodes = () => {
@@ -271,6 +274,14 @@ if (!ev.some((e) => e.t <= 0.3 && /starts/.test(e.why))) bad("visuals", "no scen
 if (!overlays.some((o) => o.props.from <= 0.6)) bad("visuals", "the hook has no text/icon on screen in the first 0.6 s");
 for (let i = 1; i < times.length; i++) {
   if (times[i] - times[i - 1] > 3.0) bad("visuals", `nothing new on screen from ${r2(times[i - 1])} to ${r2(times[i])} s (${r2(times[i] - times[i - 1])} s): add a new visual idea every 2-3 s`);
+}
+
+// ---------------------------------------------------------------- 5. energy on the key moments (F20)
+if (Number(ep.slice(2)) >= ENERGY_FROM) {
+  if (!Array.isArray(mod.SFX_EXTRA)) bad("energy", `${ep}.tsx must export SFX_EXTRA (the extra SFX hits it gives SfxLayer2)`);
+  const sfx = [...(mod.SFX_EXTRA ?? []), ...timing.filter((t) => t.id === "reveal").map((t) => ({ at: t.start, name: "ding" }))];
+  const lines = timing.map((t) => ({ ...t, reveal: byId[t.id]?.reveal === true }));
+  for (const p of faktaEnergyProblems({ lines, wowIds: (script.WOW ?? []).map((w) => w.line), beats: ev, sfx })) bad("energy", p);
 }
 
 console.log(`story-check ${ep}: ${segs.length} lines (${segs.map((s) => s.part).join(" > ")}), ${texts.length} labels, ${pages.length} caption pages, ${ev.length} visual beats, ${r2(SECONDS)} s`);

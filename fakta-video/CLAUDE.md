@@ -159,6 +159,12 @@ answered it, and its "tebak" was 1945 - 1919. Never again. These come FIRST, bef
    di BAWAH laut!" Each WOW entry gets `contrast: { line, known, screen }`: `line` = the SEGMENTS id that says the
    familiar thing (before the wow line), `known` = what the viewer already knows, `screen` = the exact on-screen text
    that shows it (it must appear in EpNNN.tsx). From Ep034.
+10. **Make it SERU on the key moments** (owner 9 Dec 2026, F20, after the Bogor redo Ep030 v2: the picture matched the
+   words but was "kurang SERU"). On every WOW line and the reveal: 2+ quick visual changes while the line is said, one
+   BIG moment (scene change, `<Stamp>`, `<Counter>`, `overlayAt`, wipe, a reaction: FaceScene mood, crew mood, speech
+   bubble), a camera push on the wow word, and an SFX hit (impact/whoosh/hit/boing) on the wow word in `SFX_EXTRA`.
+   Always about what is being said: energy never means unrelated effects. Export `SFX_EXTRA` (the list you give
+   `<SfxLayer2 extra>`). Applies from Ep034; the full story-check ("energy") enforces it from Ep035.
 Checked from Ep033 on by `scripts/story-check.mjs EpNNN --script` (before any Gemini request: WOW, PAYOFF, tebak, new to
 the channel, years in full; the contrast from Ep034) and
 the full story-check (SHAPE; the contrast text on screen). Example: the Ep031 rewrite in `episodes/Ep031-rewrite-dryrun.md`.

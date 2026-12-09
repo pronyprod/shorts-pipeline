@@ -80,6 +80,12 @@ one is possible. Never delete a line; a rule the owner lifts gets "(lifted DATE)
   mountains too, yet its bottom is ~200 m BELOW sea level. **[machine: every WOW entry has contrast { line, known,
   screen }: the line comes before the wow line and says it (story-check --script, before any Gemini request), and the
   screen text is in the episode file (full story-check, scene-library episodes); from Ep034]**.
+- F20. Make it SERU: energy on the key moments, always matching the words (owner 9 Dec 2026, Bogor redo Ep030 v2: "the
+  picture matches the words, but kurang SERU"). On every wow fact and the reveal: faster visual changes (2+ new things
+  while the line is said), a bigger reveal (scene change, Stamp, Counter, overlay move, wipe), a camera move and an SFX
+  hit on the wow word, and reactions (a face/crew mood, a speech bubble, a "WAH!" stamp) where they fit. **[machine:
+  story-check "energy": every WOW line and the reveal have 2+ visual beats, one big moment and an SFX hit
+  (SFX_EXTRA exported, reveal ding counted); enforced from Ep035]**.
 
 ## C: Country Flux
 - C1. Flags and emblems exactly right (colours, order, nothing mirrored); eyes never cover an emblem.

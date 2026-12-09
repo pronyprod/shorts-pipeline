@@ -2545,3 +2545,15 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 10.
 - **Fakta Ep033 re-render (2026-12-09, cloud):** the workflow's picture check failed (same look 10.5 s); the sandstone panel behind the before/after hands and light changes in the final wall of hands fixed it (longest same look now 7.5 s, 13 looks). Voice and script unchanged (0 Gemini requests). 47.4 s, -14.0 LUFS, -1.5 dBTP, ready for 2026-12-10T18:00:00+07:00.
 - **Fakta Unik Ep033 cloud delivery (2026-12-09):** queued for 2026-12-10T18:00:00+07:00; Queue Fakta row 38, Uploads row 100; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep033/Fakta_Ep033.mp4
 - **DOCTOR ALERT (2026-12-09 08:05 WIB):** repository variable COMPILATIONS is "countryballs,fakta" but ci/expected-vars.json says "countryballs". Owner action: none: a session sets it back (or updates ci/expected-vars.json if the change was meant).
+- **2026-12-09 ~08:00-08:30 WIB, owner verdicts + Ep033 resume:** (1) Bogor redo Ep030 v2: picture matches (scene
+  format stays), but "kurang SERU" -> rule F20 (OWNER_RULES; fakta-video/CLAUDE.md WOW rule 10): every WOW line and the
+  reveal get 2+ quick visual changes, one big moment, a camera push and an SFX hit on the wow word, reactions where they
+  fit, always matching the words. Machine check: story-check "energy" (rules.mjs faktaEnergyProblems; the episode
+  exports SFX_EXTRA; reveal ding counted), enforced from Ep035 because Ep034 may already be in progress. (2) Country Flux
+  compilation weekly from 12 Dec as planned. (3) FaktaMantra weekly too: COMPILATIONS=countryballs,fakta (door; was
+  countryballs), voice B only, voice A stays for the daily episodes. Expectation: Saturday's compilation run succeeds by
+  16:00 WIB. Ep033 (stopped 8 Dec at the picture check, same picture 10.5 s) is resumed by the scheduled Fakta run
+  48199566908 (07:50 WIB); expectation: its release updated by 12:00 WIB. Door fix (test first): a resume past the
+  voice (state step 5+, not a redo) needs no Gemini quota (rules.mjs resumeGeminiNeed; before: 5, which blocked the
+  resume until 15:00 WIB). Undo: revert this commit; FaktaMantra weekly off: `bash tools/doctor.sh dispatch var
+  COMPILATIONS countryballs`.

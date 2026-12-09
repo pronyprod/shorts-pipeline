@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { activeLimit } from "./claude-limit.mjs";
 import { CHANNELS, pausedChannels } from "./sheet.mjs";
-import { GEMINI_CHANNELS, RUN_MINUTES, geminiLeft, geminiResetAt, repo } from "./rules.mjs";
+import { GEMINI_CHANNELS, RUN_MINUTES, geminiLeft, geminiResetAt, repo, resumeGeminiNeed } from "./rules.mjs";
 
 const env = process.env;
 export const REPO_NAME = () => env.GITHUB_REPOSITORY || "pronyprod/shorts-pipeline";
@@ -75,8 +75,9 @@ export const preflightEpisode = async ({ channel, redo = "", deadline = null, te
   if (st) notes.push(`resumes ${st.episode} (${st.status ?? `step ${st.step}`}${st.redo ? ", redo" : ""})`);
   if (GEMINI_CHANNELS.has(channel)) {
     const left = geminiLeft(CHANNELS[channel].project, now);
-    // a resume after a quota stop needs a few requests; a new episode or redo up to the run cap of 4 (+1 spare)
-    const need = st && /quota/i.test(String(st.status ?? "")) ? 2 : 5;
+    // a resume after a quota stop needs a few requests, a resume past the voice none; a new episode or redo up to the
+    // run cap of 4 (+1 spare) (rules.mjs resumeGeminiNeed)
+    const need = redo ? 5 : resumeGeminiNeed(st);
     notes.push(`Gemini: ${left} of 10 left today (needs about ${need}); resets ${fmtWib(geminiResetAt(now))} WIB`);
     if (left < need) problems.push(`Gemini quota: ${left} left, needs about ${need}; start after ${fmtWib(geminiResetAt(now))} WIB`);
   }

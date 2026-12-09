@@ -629,3 +629,35 @@ export const runOkMet = ({ runs, error, after }) => {
 // Google API (YouTube Data / Analytics) answers with a server error now and then (8 Dec 2026: tracking run 48072697041
 // failed on one HTTP 500). Retry 5xx twice, waiting 5 s then 15 s; never retry quota, auth or bad-request answers.
 export const googleRetryWait = (status, attempt) => (status >= 500 && status < 600 && attempt < 2 ? [5000, 15000][attempt] : null);
+
+// Fakta energy (owner 9 Dec 2026, Bogor redo v2: picture matched, but "kurang SERU"): the key moments (every WOW line and
+// the reveal) get fast visual changes (2+ new things while the line is said), a big moment (a scene change, stamp, counter,
+// overlay move, wipe, reaction...) and an SFX hit on the line. `beats` = { t, why } from story-check's visual beats,
+// `sfx` = the episode's SFX_EXTRA plus the automatic reveal ding.
+export const ENERGY_BIG = /starts$|^Stamp|^Counter|wipe|overlay move|counters|grid fills|mood|crew|speech bubble|lightning|eruption|relief comes alive/;
+export const ENERGY_HITS = new Set(["impact", "whoosh", "hit", "thud", "boing", "shake", "crack", "gasp", "pop", "ding"]);
+export const faktaEnergyProblems = ({ lines = [], wowIds = [], beats = [], sfx = [] }) => {
+  const out = [];
+  const keys = [...new Set([...wowIds, ...lines.filter((l) => l.id === "reveal" || l.reveal).map((l) => l.id)])];
+  for (const id of keys) {
+    const l = lines.find((x) => x.id === id);
+    if (!l) { out.push(`wow line ${id}: not in the timing file, so its energy cannot be checked`); continue; }
+    const [a, b] = [l.start - 0.3, l.end + 0.5];
+    const inWin = beats.filter((e) => e.t >= a && e.t <= b);
+    const where = `wow/reveal line ${id} (${l.start.toFixed(1)}-${l.end.toFixed(1)} s)`;
+    if (inWin.length < 2) out.push(`${where}: ${inWin.length} new visual(s) while it is said; give the key moment 2+ quick changes (pop, stamp, zoom, counter, scene change)`);
+    if (!inWin.some((e) => ENERGY_BIG.test(e.why))) out.push(`${where}: no big moment (scene change, Stamp, Counter, overlay move, wipe, reaction mood/crew/bubble, lightning...)`);
+    if (!sfx.some((s) => s.at >= a && s.at <= b && ENERGY_HITS.has(s.name))) out.push(`${where}: no SFX hit (add an impact/whoosh/hit/boing to SFX_EXTRA on the wow word)`);
+  }
+  return out;
+};
+
+// Gemini requests a Fakta run needs before the door starts it (9 Dec 2026: Ep033 stopped at the picture check after its
+// voice was done; the door still asked for 5 requests and would have blocked the resume until the 15:00 WIB reset).
+// Step 5 = render and later (ci/CLOUD_RULES.md); a redo may re-voice, so it keeps the full need.
+export const resumeGeminiNeed = (state) => {
+  if (!state) return 5;
+  if (/quota/i.test(String(state.status ?? ""))) return 2;
+  if (!state.redo && Number(state.step) >= 5) return 0;
+  return 5;
+};

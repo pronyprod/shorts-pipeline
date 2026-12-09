@@ -502,3 +502,29 @@ test("2026-12-08 tracking run 48072697041: a one-off YouTube HTTP 500 is retried
   assert.equal(googleRetryWait(500, 2), null);
   for (const s of [400, 401, 403, 404, 429]) assert.equal(googleRetryWait(s, 0), null);
 });
+
+test("2026-12-09 owner Bogor v2 verdict 'kurang SERU': every wow line and the reveal get fast visual changes, a big moment and an SFX hit", async () => {
+  const { faktaEnergyProblems } = await import("../rules.mjs");
+  const lines = [{ id: "hook", start: 0, end: 2 }, { id: "wow", start: 10, end: 13 }, { id: "reveal", start: 20, end: 22 }];
+  const good = {
+    lines, wowIds: ["wow"],
+    beats: [{ t: 10.1, why: "Pill \"x\"" }, { t: 11.5, why: "Stamp \"WAH!\"" }, { t: 20, why: "SplitScene starts" }, { t: 21, why: "overlay move" }],
+    sfx: [{ at: 11.5, name: "impact" }, { at: 20, name: "ding" }],
+  };
+  assert.deepEqual(faktaEnergyProblems(good), []);
+  // flat wow line: one pill, no big moment, no hit
+  const flat = faktaEnergyProblems({ ...good, beats: [{ t: 10.1, why: "Pill \"x\"" }, ...good.beats.slice(2)], sfx: [{ at: 20, name: "ding" }] });
+  assert.equal(flat.length, 3);
+  assert.ok(flat.every((p) => /wow/.test(p)));
+  // a wow id that is not in the timing is reported, not ignored
+  assert.equal(faktaEnergyProblems({ ...good, wowIds: ["nope"] }).length, 1);
+});
+
+test("2026-12-09 Ep033 resume: the door asks no Gemini quota for a stopped episode whose voice is done (step 5+, not a redo)", async () => {
+  const { resumeGeminiNeed } = await import("../rules.mjs");
+  assert.equal(resumeGeminiNeed({ episode: "Ep033", step: 5, status: "check-needed", redo: false }), 0);
+  assert.equal(resumeGeminiNeed({ episode: "Ep033", step: 3, status: "waiting-quota" }), 2);
+  assert.equal(resumeGeminiNeed({ episode: "Ep030", step: 5, status: "check-needed", redo: true }), 5); // a redo may re-voice
+  assert.equal(resumeGeminiNeed({ episode: "Ep034", step: 2, status: "check-needed" }), 5);
+  assert.equal(resumeGeminiNeed(null), 5); // a new episode
+});
