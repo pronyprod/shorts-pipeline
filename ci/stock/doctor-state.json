@@ -7,7 +7,11 @@
     "exp-mxfycjyw": "2026-12-09T10:28:00.768Z",
     "exp-mxfzvw41": "2026-12-09T10:52:55.779Z",
     "exp-mxfydsoq": "2026-12-09T20:08:32.886Z",
-    "exp-mxghpdlv": "2026-12-09T20:08:32.886Z"
+    "exp-mxghpdlv": "2026-12-09T20:08:32.886Z",
+    "exp-mxfhsdxq": "2026-12-09T20:50:21.861Z",
+    "exp-mxfmwsll": "2026-12-09T20:50:21.861Z",
+    "exp-mxgcrgf3": "2026-12-09T20:50:21.861Z",
+    "exp-mxghp3uh": "2026-12-09T20:50:21.861Z"
   },
   "done": {
     "sch-mxfsnm01": {
@@ -33,7 +37,8 @@
     "exp-risk:exp-mxfmwsll": "2026-12-10",
     "run:48351619334": "2026-12-10",
     "exp-risk:exp-mxgcrgf3": "2026-12-10",
-    "exp-missed:exp-mxfmwsll": "2026-12-10"
+    "exp-missed:exp-mxfmwsll": "2026-12-10",
+    "unschedule:fakta:Qs4MH5ozAws": "2026-12-10"
   },
   "autofix": {
     "run:47825698379": {
@@ -92,7 +97,6 @@
     "test-fakta-Ep029-r47184240522": "2026-12-03T19:44:16Z",
     "whatif-Ep027": "2026-12-02T12:16:41Z",
     "fakta-Ep026": "2026-12-02T12:51:25Z",
-    "fakta-Ep025": "2026-12-01T12:20:00Z",
     "fakta-Ep030-v2": "2026-12-07T08:34:06Z",
     "fakta-Ep031": "2026-12-07T18:03:16Z",
     "test-countryballs-Ep033-r47886230958": "2026-12-07T18:26:52Z",
@@ -102,6 +106,7 @@
     "countryballs-Ep034": "2026-12-08T02:25:39Z",
     "fakta-Ep032": "2026-12-08T08:47:17Z",
     "countryballs-Ep035": "2026-12-08T23:43:37Z",
-    "fakta-Ep033": "2026-12-09T01:03:58Z"
+    "fakta-Ep033": "2026-12-09T01:03:58Z",
+    "fakta-Ep033-v2": "2026-12-09T20:49:24Z"
   }
 }
