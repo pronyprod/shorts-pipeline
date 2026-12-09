@@ -11,7 +11,7 @@ export const SEGMENTS = [
   { id: "umur", part: "story", pause: 0.6, say: "Hasilnya, umur cap tangan itu minimal enam puluh tujuh ribu tahun!" },
   { id: "jari", part: "story", pause: 0.8, say: "Ada yang ujung jarinya dibuat runcing, gaya yang cuma ditemukan di Sulawesi." },
   { id: "tebak", part: "twist", pause: 0.8, say: "Coba tebak, lukisan gua Sulawesi lainnya apa?" },
-  { id: "reveal", part: "twist", reveal: true, pause: 0.7, say: "Tiga sosok mirip manusia dengan seekor babi hutan!" },
+  { id: "reveal", part: "twist", reveal: true, pause: 0.7, say: "Tiga sosok mirip manusia dan seekor babi hutan!" },
   { id: "tua", part: "twist", pause: 0.6, say: "Itu cerita bergambar tertua di dunia, umurnya minimal lima puluh satu ribu tahun." },
   { id: "wah", part: "today", pause: 0.6, say: "Wah, gila ya!" },
   { id: "question", part: "question", pause: 0.4, say: "Kamu pernah masuk gua?" },

@@ -2663,3 +2663,9 @@ WAITING FOR QUOTA: Fakta Unik Ep033 cloud run: Gemini quota or per-run request c
 - **Countryballs Ep035 queued from held stock (2026-12-09):** queued for 2026-12-12T17:30:00+07:00; Queue Countryballs row 38, Uploads row 101; busiest 24 h window from 12-09 00:03 WIB would hold 4 uploads (limit 4; 3 in the last 24 h, 2 nightly episode(s) that must still come); video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep035/Ep035.mp4
 - **DOCTOR (2026-12-10 00:14 WIB):** auto-fix run started for: run:48281417215, run:48204527406, exp-missed:exp-mxfydsoq.
 - **DOCTOR ALERT (2026-12-10 01:12 WIB):** AT RISK: "FaktaMantra daily run tonight succeeds: Ep034 (first daily under the quality gate) in round 1; round 2 builds the first emergency episode with voice B (owner 9 Dec)" is due 12-10 02:30 WIB and not met yet. Owner action: none yet.
+- **Fakta Ep033 REDO (2026-12-10):** quality-gate redo: new script (cap tangan Muna 67.800 th + Leang Karampuang 51.200 th), new voice, scene visuals; 55.21 s, -14.0 LUFS, true peak -1.6 dBTP, 2 Gemini requests this run (line 8 take + reworded retake), gate 1 rebuild (map/hands contrast), ready for 2026-12-10T18:00:00+07:00.
+  File: fakta-video\renders\Fakta_Ep033.mp4, uploads\Ep033.txt.
+  Uncertain: nothing.
+AUTO-REWORD: Fakta Ep033 reveal: "Tiga sosok mirip manusia dengan seekor babi hutan!" -> "Tiga sosok mirip manusia dan seekor babi hutan!" (whisper heard "Tiga sosok mirip manusia dan seekor babih hutan"; passed)
+GATE: Fakta Unik Ep033 pass, 21 frames scored, lowest 4, rebuilds 1, measured 18/18 ok (2026-12-10)
+CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 18.5 s (max 9 s) (ci/video-looks.mjs); nothing released, state kept at the checks (2026-12-10, https://github.com/pronyprod/shorts-pipeline/actions/runs/48351619334)

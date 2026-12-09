@@ -44,31 +44,31 @@
   {
     "id": "reveal",
     "start": 37.04,
-    "end": 42.33,
+    "end": 41.44,
     "words": 8
   },
   {
     "id": "tua",
-    "start": 43.03,
-    "end": 50.27,
+    "start": 42.14,
+    "end": 49.38,
     "words": 13
   },
   {
     "id": "wah",
-    "start": 50.87,
-    "end": 52.54,
+    "start": 49.98,
+    "end": 51.65,
     "words": 3
   },
   {
     "id": "question",
-    "start": 53.14,
-    "end": 54.61,
+    "start": 52.25,
+    "end": 53.72,
     "words": 4
   },
   {
     "id": "tulis",
-    "start": 55.01,
-    "end": 55.77,
+    "start": 54.12,
+    "end": 54.88,
     "words": 3
   }
 ]

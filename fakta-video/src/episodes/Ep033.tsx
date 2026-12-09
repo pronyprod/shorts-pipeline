@@ -9,6 +9,7 @@ import { captionMoments2, hideCaptions, LiveCaptions2, planCaptions2, PunchIn } 
 import { SfxLayer2 } from "../components/SfxLayer2";
 import { Soundtrack } from "../components/Soundtrack";
 import { Headline, Pill, Stamp } from "../components/ui";
+import { useCurrentFrame, useVideoConfig } from "remotion";
 import { BeforeAfterScene, CaveWall, Grade, HandShape, HandStencil, MapZoomScene, Shot, StencilWall, lerp, ramp, useShot } from "../scenes";
 import { pickTrack } from "../music";
 import { C, W } from "../theme";
@@ -150,7 +151,7 @@ const HandsQ: React.FC<{ from: number }> = ({ from }) => {
   const spots: [number, number, number, number, boolean][] = [[250, 780, 330, -14, false], [830, 740, 310, 12, false], [540, 960, 380, 3, true], [210, 1160, 300, 10, false], [860, 1150, 320, -10, false], [540, 640, 240, -4, false]];
   return (
     <>
-      <CaveWall seed={9} tone="#5C3B28" />
+      <CaveWall seed={9} tone="#8A5A3C" torch={1.4} />
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 45%, #F2A24A 0%, #B8561F 70%, #5A2410 100%)", mixBlendMode: "soft-light", opacity: ramp(t, from + 3.2, from + 3.9) * (1 - ramp(t, from + 6.6, from + 7.3)) }} />
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 40%, #CFEFEA 0%, #5FB7B5 65%, #1F5F66 100%)", mixBlendMode: "soft-light", opacity: ramp(t, from + 6.6, from + 7.3) }} />
       <svg width={W} height={1920} style={{ position: "absolute", inset: 0 }}>
@@ -161,6 +162,12 @@ const HandsQ: React.FC<{ from: number }> = ({ from }) => {
       </svg>
     </>
   );
+};
+
+// quality gate (9 Dec 2026): a light and dark pattern over the dim satellite map lifts its contrast (overlay blend)
+const Contrast: React.FC<{ from: number; to: number }> = ({ from, to }) => {
+  const t = useCurrentFrame() / useVideoConfig().fps;
+  return <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 42%, #FFFFFF 0%, #8A8A8A 45%, #000000 100%)", mixBlendMode: "overlay", opacity: ramp(t, from, from + 0.05) * (1 - ramp(t, to - 0.5, to - 0.1)) }} />;
 };
 
 export const Scenes: React.FC = () => (
@@ -174,6 +181,7 @@ export const Scenes: React.FC = () => (
     </Shot>
     <BeforeAfterScene from={B[3]} to={B[4]} at={at("jari", "runcing")} before={<StencilWall seed={3} extra={false} />} after={<StencilWall seed={4} pointed extra={false} />} beforeText="Tangan biasa" afterText="Gaya khas" enter="slide" move="push" />
     <MapZoomScene from={B[4]} to={B[5]} target={MAROS} startKm={5200} endKm={1500} startAt={[122.7, -4.9]} zoomShare={0.7} enter="zoom" pins={[{ at: MAROS, text: "Gua lain", from: at("tebak", "Coba") + 0.3, dy: -95 }]} />
+    <Contrast from={B[4]} to={B[5]} />
     <Shot from={B[5]} to={B[6]} look="relief" enter="iris" move="push">
       <NarrativeInner from={B[5]} />
     </Shot>
@@ -244,7 +252,7 @@ export const Overlays: React.FC = () => (
 
     {/* REVEAL + TUA + WAH */}
     <Pill x={W / 2} y={190} from={S.reveal} to={B[6]} size={TXT} bg={C.toska}>Leang Karampuang</Pill>
-    <Pill x={W / 2} y={330} from={at("reveal", "dengan")} to={at("reveal", "babi")} size={TXT} bg={C.kunyit}>Lukisan cat oker</Pill>
+    <Pill x={W / 2} y={330} from={at("reveal", "dan")} to={at("reveal", "babi")} size={TXT} bg={C.kunyit}>Lukisan cat oker</Pill>
     <Pill x={W / 2} y={330} from={at("reveal", "babi")} to={at("tua", "cerita")} size={TXT} bg={C.krim}>Manusia + hewan</Pill>
     <Pill x={W / 2} y={330} from={at("tua", "cerita")} to={at("tua", "umurnya")} size={TXT} bg={C.toska}>Kisah purba</Pill>
     <Pill x={W / 2} y={330} from={at("tua", "umurnya")} to={at("tua", "lima")} size={TXT} bg={C.kunyit}>Umur terbaru</Pill>

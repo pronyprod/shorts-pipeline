@@ -1,9 +1,15 @@
 {
   "episode": "Ep033",
-  "redo": true,
-  "step": 3,
+  "step": 5,
   "status": "check-needed",
   "publishAt": "2026-12-10T18:00:00+07:00",
-  "reason": "story-check pacing: line 8 (reveal) 1.51 words/s (voice drags); the run's 4-request cap was used up (3 retakes of lines 9-11, 1 retake of line 10), 2 Gemini requests left today",
-  "note": "Owner 9 Dec redo under quality gate. DONE: script, Ep033.md, uploads, Ep033.tsx (visual gaps fixed, scene-check ok, story-check only fails line 8 pacing), voice lines all pass whisper and join check, make-voice/captions done on current take. TODO: retake ONLY line 8 (reveal): the old dragging take is data/tts/ep033/raw/line08-dragging-old.wav (cache gone for line08.wav so gemini-voice sends 1 request; style in ep033-script.ts reveal was edited to steady pace); then make-voice, make-captions, story-check, lint, stills, render, checks, gate. If line 8 still drags: reword it once (e.g. 'Ada tiga sosok mirip manusia dan seekor babi hutan!') per CLOUD_RULES section 2. Do not re-take other lines."
+  "redo": true,
+  "reason": "workflow check: picture: the same picture for 18.5 s (max 9 s) (ci/video-looks.mjs)",
+  "note": "The workflow's verification of the mandatory checks failed (2026-12-10). The render is kept in renders/ (work-in-progress cache). Resume at the mandatory checks: run every one yourself, write all of them with their numbers into result.json; fix (and re-render) only what fails.",
+  "cloudStop": {
+    "fixMark": "a1099fa4b03e8d414818b3e001264f8c81f4783d",
+    "retried": false,
+    "date": "2026-12-10",
+    "reason": "workflow check: picture: the same picture for 18.5 s (max 9 s) (ci/video-looks.mjs)"
+  }
 }
