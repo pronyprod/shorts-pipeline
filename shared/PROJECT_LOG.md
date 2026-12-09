@@ -2671,3 +2671,32 @@ GATE: Fakta Unik Ep033 pass, 21 frames scored, lowest 4, rebuilds 1, measured 18
 CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 18.5 s (max 9 s) (ci/video-looks.mjs); nothing released, state kept at the checks (2026-12-10, https://github.com/pronyprod/shorts-pipeline/actions/runs/48351619334)
 - **DOCTOR ALERT (2026-12-10 01:53 WIB):** workflow "Daily episode" run 48351619334 ended "failure" (12-09 23:38 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48351619334 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - **DOCTOR ALERT (2026-12-10 01:53 WIB):** AT RISK: "Fakta Unik episode run 48351619334 succeeds" is due 12-10 03:38 WIB and not met yet. Owner action: none yet.
+
+## 2026-12-09 23:45 WIB: overnight fixes (owner asleep; "don't wait for my answers, note it in HANDOFF")
+- **Ep033 redo started through the door with --force** (run 48351619334, 23:38 WIB): GitHub fired none of tonight's
+  episode crons (12:20/13:20/14:20 UTC; recent "schedule" runs come 9-12 h late), so the 21:20 run that was to finish
+  the redo never ran. The door refused because it budgets ~5 Gemini requests for a "check-needed" resume and voice A
+  has 2 left until 15:00 WIB 10 Dec; the state file asks for 1 (retake line 8, reword once if it still drags).
+  Undo: none needed (a failed run releases nothing; the current Ep033 stays queued for 10 Dec 18:00).
+- **Missed first Facebook fact post (19:40 WIB): cause and fix.** fb-posts.yml's crons never fired (same GitHub
+  schedule delay). Fix: the hourly health job (which does run, through the keeper) now starts fb-posts.yml when a
+  post is due: ci/rules.mjs `fbPostDue` (11:00-22:00 WIB, under FB_POSTS_PER_DAY today, 4 h gap, no fb-posts run going
+  or started in the last 75 min), `ci/health.mjs fbposts`, health.yml step 5a. Test first (ci/test/facebook.test.mjs,
+  the 9 Dec miss). Undo: `git revert` this commit, or `bash tools/doctor.sh dispatch var FB_FACT_POSTS off`.
+- **Reels record not saved since 22 Nov: cause and fix.** meta-post.yml committed with
+  `git add ci/meta/posted.json ci/meta/mode.json ... 2>/dev/null || true`; mode.json does not exist (it appears only
+  when the safety brake trips), git refuses the whole command, `|| true` hid it, so every run said "nothing to commit".
+  Effects: no 48 h Reels insights were ever stored after 22 Nov, the brake had no data, and the daily count started
+  from the 22 Nov record (the Uploads sheet links stopped double posts). Fix: every multi-file `git add ... || true`
+  in the workflows (meta-post, cf-backlog, health, fb-posts) now adds each file only if it exists; test
+  ci/test/workflow-git-add.test.mjs fails on the old lines. Undo: `git revert` this commit.
+- **Facebook audit (read-only):** `node ci/fb-posts.mjs audit` (fb-posts.yml job "audit", door `dispatch fbposts
+  --job audit`): every Page the token manages, followers, 28-day Page metrics, the last Reels (video_reels endpoint)
+  with plays/reach, recent post types, Instagram views for the same videos; artifact ci-out/fb-audit.json, changes
+  nothing. Undo: `git revert` this commit.
+- **Ep033 redo round 1 (run 48351619334, 10 Dec 00:00-01:52 WIB):** line 8 retaken (voice A 0 left until 15:00),
+  voice 12/12, gate 21 key frames all >= 4; NOT released: verify picture check "the same picture for 18.5 s (max 9 s)"
+  (the brown cave wall behind most scenes reads as one look to the 18x32 check; ~39-51 s is one figure scene with
+  changing labels). State: step 5 check-needed, re-render only. Door fix (test first, ci/test/rules.test.mjs
+  "2026-12-10 Ep033 redo stopped ONLY on the picture check"): `resumeGeminiNeed` returns 0 for a redo at step 5+
+  stopped only by a picture/scene-variety check (it budgeted 5 and refused). Undo: `git revert` this commit.

@@ -14,7 +14,7 @@ on:
       job:
         description: "What to run"
         type: choice
-        options: [post, stats, next]
+        options: [post, stats, next, audit]
         default: post
       test:
         description: "Test: upload UNPUBLISHED, then delete; record nothing"
@@ -57,8 +57,11 @@ jobs:
       - name: Page numbers (read-only)
         if: github.event_name == 'schedule' || inputs.job == 'stats'
         run: node ci/fb-posts.mjs stats || echo "::warning::Facebook Page numbers could not be read this run"
+      - name: Page audit (read-only)
+        if: env.JOB == 'audit'
+        run: node ci/fb-posts.mjs audit
       - name: Fact post
-        if: env.POSTING == 'true' && env.JOB != 'stats'
+        if: env.POSTING == 'true' && env.JOB != 'stats' && env.JOB != 'audit'
         run: |
           if [ "$JOB" = next ]; then set -- next; else set -- post; [ "$TEST" = true ] && set -- "$@" --test; fi
           [ -n "$EP" ] && set -- "$@" --episode "$EP"
@@ -71,12 +74,13 @@ jobs:
           path: |
             ci-out/fb-post/*.jpg
             ci-out/fb-post/*.txt
+            ci-out/fb-audit.json
           if-no-files-found: ignore
           retention-days: 14
       - name: Commit the record
         if: always() && env.TEST != 'true'
         run: |
-          git add ci/meta/fb-posts.json ci/stock/fb-page.json 2>/dev/null || true
+          for f in ci/meta/fb-posts.json ci/stock/fb-page.json; do if [ -e "$f" ]; then git add "$f"; fi; done # each only if it exists (a missing one made git add nothing, 9 Dec)
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

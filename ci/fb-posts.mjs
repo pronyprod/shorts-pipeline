@@ -198,4 +198,53 @@ if (cmd === "next") {
   mkdirSync(path.dirname(PAGE_LOG), { recursive: true });
   writeFileSync(PAGE_LOG, `${JSON.stringify(log, null, 2)}\n`);
   summary(`FaktaMantra Facebook: ${row.followers} followers${eta.perDay !== null ? `, ${eta.perDay}/day over 14 days` : ""}; 500 (Stars): ${eta.eta ?? "not enough data yet"}; ${Object.entries(row).filter(([k]) => k.startsWith("page_")).map(([k, v]) => `${k} ${v}`).join(", ") || "no insights"}`);
-} else fail("usage: fb-posts.mjs next [--episode EpNNN] | post [--test] [--episode EpNNN] | stats");
+} else if (cmd === "audit") {
+  // READ-ONLY (owner 9 Dec 2026: "FaktaMantra Page has 0 followers and ~8-9 media views a day; why?"): every Page the
+  // token manages, its followers and 28-day views, how its last videos were published (Reels or plain videos) with
+  // their plays/reach, and Instagram views for the same videos. Writes ci-out/fb-audit.json; changes nothing.
+  const pages = (await graph("GET", "me/accounts", { fields: "id,name,access_token,followers_count,fan_count,category,instagram_business_account{id,username,followers_count,media_count}", limit: "100" })).data ?? [];
+  const tryGet = (url, params, token) => graph("GET", url, params, token).catch((e) => ({ error: e.message.slice(0, 160) }));
+  const out = [];
+  const since = Math.floor(Date.now() / 1000) - 28 * 86400, until = Math.floor(Date.now() / 1000);
+  for (const p of pages) {
+    const t = p.access_token;
+    const row = { page: p.name, id: p.id, category: p.category, followers: p.followers_count, likes: p.fan_count, insights28: {}, reels: [], videos: [], posts: [], instagram: null };
+    for (const m of ["page_media_view", "page_total_media_view_unique", "page_views_total", "page_daily_follows_unique", "page_post_engagements", "page_video_views"]) {
+      const j = await tryGet(`${p.id}/insights`, { metric: m, period: "day", since, until }, t);
+      row.insights28[m] = j.error ? `n/a (${j.error.slice(0, 60)})` : (j.data?.[0]?.values ?? []).reduce((s, v) => s + (typeof v.value === "number" ? v.value : 0), 0);
+    }
+    const reels = await tryGet(`${p.id}/video_reels`, { fields: "id,created_time,permalink_url,length", limit: "10" }, t);
+    for (const r of (reels.data ?? []).slice(0, 8)) {
+      const ins = {};
+      for (const m of ["blue_reels_play_count", "fb_reels_total_plays", "post_impressions_unique", "post_video_avg_time_watched", "post_video_followers"]) {
+        const j = await tryGet(`${r.id}/video_insights`, { metric: m }, t);
+        ins[m] = j.error ? "n/a" : j.data?.[0]?.values?.[0]?.value ?? null;
+      }
+      row.reels.push({ id: r.id, at: r.created_time, link: r.permalink_url, ...ins });
+    }
+    if (reels.error) row.reels = reels.error;
+    const vids = await tryGet(`${p.id}/videos`, { fields: "id,created_time,permalink_url,published,is_crosspost_video", limit: "10" }, t);
+    row.videos = vids.error ?? (vids.data ?? []).map((v) => ({ id: v.id, at: v.created_time, link: v.permalink_url, published: v.published }));
+    const posts = await tryGet(`${p.id}/published_posts`, { fields: "id,created_time,permalink_url,status_type", limit: "10" }, t);
+    row.posts = posts.error ?? (posts.data ?? []).map((x) => ({ at: x.created_time, type: x.status_type, link: x.permalink_url }));
+    const ig = p.instagram_business_account;
+    if (ig) {
+      const media = await tryGet(`${ig.id}/media`, { fields: "id,media_product_type,timestamp,permalink,like_count,comments_count", limit: "8" }, t);
+      const items = [];
+      for (const m of media.data ?? []) {
+        const ins = {};
+        for (const k of ["views", "reach", "ig_reels_avg_watch_time"]) {
+          const j = await tryGet(`${m.id}/insights`, { metric: k }, t);
+          ins[k] = j.error ? "n/a" : j.data?.[0]?.values?.[0]?.value ?? j.data?.[0]?.total_value?.value ?? null;
+        }
+        items.push({ at: m.timestamp, type: m.media_product_type, link: m.permalink, likes: m.like_count, comments: m.comments_count, ...ins });
+      }
+      row.instagram = { username: ig.username, followers: ig.followers_count, media: ig.media_count, recent: media.error ?? items };
+    }
+    out.push(row);
+    const med = (a) => { const v = a.filter((x) => typeof x === "number").sort((x, y) => x - y); return v.length ? v[Math.floor(v.length / 2)] : "-"; };
+    summary(`AUDIT ${p.name}: ${p.followers_count} followers; 28 d ${Object.entries(row.insights28).map(([k, v]) => `${k.replace("page_", "")} ${v}`).join(", ")}; Reels endpoint ${Array.isArray(row.reels) ? row.reels.length : "error"} (median plays ${Array.isArray(row.reels) ? med(row.reels.map((r) => r.blue_reels_play_count)) : "-"}, median reach ${Array.isArray(row.reels) ? med(row.reels.map((r) => r.post_impressions_unique)) : "-"}); published posts ${Array.isArray(row.posts) ? row.posts.map((x) => x.type).join("/") : "error"}${ig ? `; Instagram @${ig.username} ${ig.followers_count} followers, median views ${Array.isArray(row.instagram.recent) ? med(row.instagram.recent.map((r) => r.views)) : "-"}` : "; no Instagram"}`);
+  }
+  mkdirSync(path.join(repo, "ci-out"), { recursive: true });
+  writeFileSync(path.join(repo, "ci-out", "fb-audit.json"), `${JSON.stringify(out, null, 2)}\n`);
+} else fail("usage: fb-posts.mjs next [--episode EpNNN] | post [--test] [--episode EpNNN] | stats | audit");

@@ -115,7 +115,7 @@ if (cmd === "episode") {
   // P-1209-c (owner 9 Dec 2026): the FaktaMantra Facebook fact-post workflow. A test (unpublished, then deleted) unless
   // --live; --job stats only reads the Page numbers. Pre-flight: no fact-post run going (they share one record file).
   const job = opt("job") ?? "post";
-  if (!["post", "stats", "next"].includes(job)) die("fbposts [--job post|stats|next] [--live] [--episode EpNNN]");
+  if (!["post", "stats", "next", "audit"].includes(job)) die("fbposts [--job post|stats|next|audit] [--live] [--episode EpNNN]");
   const live = flag("live");
   let busy = 0;
   for (const s of ["in_progress", "queued", "waiting", "pending", "requested"])

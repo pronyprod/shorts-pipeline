@@ -667,6 +667,9 @@ export const resumeGeminiNeed = (state) => {
   if (!state) return 5;
   if (/quota/i.test(String(state.status ?? ""))) return 2;
   if (!state.redo && Number(state.step) >= 5) return 0;
+  // a redo stopped at step 5+ ONLY by a picture check (voice already passed): a re-render, no voice (10 Dec 2026)
+  const why = String(state.reason ?? "").replace(/^workflow check:\s*/i, "");
+  if (Number(state.step) >= 5 && /^(picture|scene variety):/i.test(why) && !/voice|whisper|audio|loudness|silence|line/i.test(why)) return 0;
   return 5;
 };
 
@@ -1115,4 +1118,24 @@ export const followerEta = (history, target = 500) => {
   const perDay = days >= 3 ? (last.followers - from.followers) / days : null;
   const eta = perDay > 0 ? new Date(Date.parse(last.date) + Math.ceil((target - last.followers) / perDay) * 86400000).toISOString().slice(0, 10) : null;
   return { followers: last.followers, perDay: perDay === null ? null : Math.round(perDay * 10) / 10, eta };
+};
+
+// Facebook fact-post kick (9 Dec 2026: the 19:40 WIB fb-posts.yml schedule never fired; GitHub starts this repo's
+// schedules hours late or not at all). The hourly health job starts the post run itself when one is due:
+// posting on, 11:00-21:59 WIB, fewer than perDay posts today, the last post 4 h+ ago, no fb-posts run in the last
+// 75 minutes (finished, running or queued). Returns { start, why }.
+export const fbPostDue = ({ on, nowMs, posts = [], runs = [], perDay = 1 }) => {
+  if (!on) return { start: false, why: "FB_FACT_POSTS is off" };
+  const wib = new Date(nowMs + 7 * 3600000);
+  const h = wib.getUTCHours();
+  if (h < 11 || h >= 22) return { start: false, why: `outside 11:00-22:00 WIB (${h}:xx)` };
+  const day = wib.toISOString().slice(0, 10);
+  const real = posts.filter((p) => !p.test);
+  const today = real.filter((p) => new Date(Date.parse(p.at) + 7 * 3600000).toISOString().slice(0, 10) === day).length;
+  if (today >= perDay) return { start: false, why: `${today} of ${perDay} posted today` };
+  const last = Math.max(0, ...real.map((p) => Date.parse(p.at)));
+  if (nowMs - last < 4 * 3600000) return { start: false, why: "the last post is under 4 h old" };
+  const recent = runs.find((r) => r.status !== "completed" || nowMs - Date.parse(r.created_at) < 75 * 60000);
+  if (recent) return { start: false, why: `an fb-posts run is ${recent.status === "completed" ? "recent" : recent.status}` };
+  return { start: true, why: `${today} of ${perDay} posted today, none running` };
 };

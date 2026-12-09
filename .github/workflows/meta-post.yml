@@ -85,7 +85,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add ci/meta/posted.json ci/meta/mode.json shared/PROJECT_LOG.md 2>/dev/null || true
+          for f in ci/meta/posted.json ci/meta/mode.json shared/PROJECT_LOG.md; do if [ -e "$f" ]; then git add "$f"; fi; done # each only if it exists (a missing one made git add nothing, 9 Dec)
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

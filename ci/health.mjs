@@ -262,6 +262,19 @@ if (cmd === "check") {
     say(`reels: started the Reels job (last run ${Math.round(age)} min ago)`);
   }
   summary();
+} else if (cmd === "fbposts") {
+  // 9 Dec 2026: the fb-posts.yml schedule did not fire; start the FaktaMantra fact post when one is due (rules.mjs fbPostDue)
+  const { fbPostDue } = await import("./rules.mjs");
+  const runs = (await gh("GET", "/actions/workflows/fb-posts.yml/runs?per_page=5")).workflow_runs ?? [];
+  const rec = existsSync(path.join(repo, "ci", "meta", "fb-posts.json")) ? JSON.parse(readFileSync(path.join(repo, "ci", "meta", "fb-posts.json"), "utf8")) : { posts: [] };
+  const d = fbPostDue({ on: env.FB_FACT_POSTS === "on", nowMs: now.getTime(), posts: rec.posts ?? [], runs, perDay: Number(env.FB_POSTS_PER_DAY ?? 1) });
+  if (!d.start) say(`fact post: nothing to do (${d.why})`);
+  else if (env.HEALTH_DRY === "true") say(`fact post (dry): would start the post run (${d.why})`);
+  else {
+    await gh("POST", "/actions/workflows/fb-posts.yml/dispatches", { ref: "main", inputs: { job: "post", test: false, episode: "" } });
+    say(`fact post: started the FaktaMantra Facebook post run (${d.why})`);
+  }
+  summary();
 } else if (cmd === "emergency") {
   const cov = await coverage();
   const h = wibHour(now);

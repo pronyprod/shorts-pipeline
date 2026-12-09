@@ -529,6 +529,20 @@ test("2026-12-09 Ep033 resume: the door asks no Gemini quota for a stopped episo
   assert.equal(resumeGeminiNeed(null), 5); // a new episode
 });
 
+test("2026-12-10 Ep033 redo stopped ONLY on the picture check (voice 12/12 passed): the door asks no Gemini quota", async () => {
+  // run 48351619334: every check passed except "the same picture for 18.5 s"; voice A was at 0 until 15:00 WIB and
+  // the door refused the re-render (it budgeted 5 requests for any redo), with the owner's 16:00 WIB deadline.
+  const { resumeGeminiNeed } = await import("../rules.mjs");
+  const st = { episode: "Ep033", step: 5, status: "check-needed", redo: true, reason: "workflow check: picture: the same picture for 18.5 s (max 9 s) (ci/video-looks.mjs)" };
+  assert.equal(resumeGeminiNeed(st), 0);
+  assert.equal(resumeGeminiNeed({ ...st, reason: "workflow check: scene variety: only 3 looks" }), 0);
+  // anything that may touch the voice still budgets a full redo
+  assert.equal(resumeGeminiNeed({ ...st, reason: "workflow check: voice: line 8 not matched" }), 5);
+  assert.equal(resumeGeminiNeed({ ...st, reason: "workflow check: picture: x; voice: y" }), 5);
+  assert.equal(resumeGeminiNeed({ ...st, reason: "" }), 5);
+  assert.equal(resumeGeminiNeed({ ...st, step: 3 }), 5);
+});
+
 test("2026-12-09 gate Q2: Indonesian number words are read as numbers", async () => {
   const { idNumbers } = await import("../rules.mjs");
   assert.deepEqual(idNumbers("umurnya minimal enam puluh tujuh ribu tahun!"), [67000]);

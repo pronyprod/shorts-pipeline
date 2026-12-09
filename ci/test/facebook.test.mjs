@@ -71,3 +71,21 @@ test("2026-12-09 weekly money paths: Country Flux YPP + lower tier, Facebook fol
   assert.match(md, /End CTA A\/B \(countryballs, since 2026-12-10\)/);
   assert.match(moneyPaths({ report: json, date: "2026-12-14" }), /No Facebook Page numbers yet/);
 });
+
+test("2026-12-09 the 19:40 fact post was missed (schedule never fired): the hourly health job starts it", async () => {
+  const { fbPostDue } = await import("../rules.mjs");
+  const at = (wib) => Date.parse(`${wib}+07:00`);
+  // the missed evening: posting on, nothing posted, no run at all
+  assert.equal(fbPostDue({ on: true, nowMs: at("2026-12-09T20:15:00"), posts: [], runs: [] }).start, true);
+  assert.equal(fbPostDue({ on: false, nowMs: at("2026-12-09T20:15:00") }).start, false);
+  assert.equal(fbPostDue({ on: true, nowMs: at("2026-12-09T23:15:00") }).start, false); // night: wait for 11:00
+  assert.equal(fbPostDue({ on: true, nowMs: at("2026-12-10T10:15:00") }).start, false);
+  const posted = [{ ep: "Ep014", at: "2026-12-10T04:45:00Z" }];
+  assert.equal(fbPostDue({ on: true, nowMs: at("2026-12-10T15:15:00"), posts: posted }).start, false); // 1 of 1 today
+  assert.equal(fbPostDue({ on: true, nowMs: at("2026-12-10T15:15:00"), posts: posted, perDay: 2 }).start, false); // < 4 h
+  assert.equal(fbPostDue({ on: true, nowMs: at("2026-12-10T17:15:00"), posts: posted, perDay: 2 }).start, true);
+  assert.equal(fbPostDue({ on: true, nowMs: at("2026-12-10T12:15:00"), runs: [{ status: "queued", created_at: "2026-12-10T04:00:00Z" }] }).start, false);
+  assert.equal(fbPostDue({ on: true, nowMs: at("2026-12-10T12:15:00"), runs: [{ status: "completed", created_at: "2026-12-10T04:40:00Z" }] }).start, false); // 35 min ago
+  assert.equal(fbPostDue({ on: true, nowMs: at("2026-12-10T12:15:00"), runs: [{ status: "completed", created_at: "2026-12-10T02:40:00Z" }] }).start, true);
+  assert.equal(fbPostDue({ on: true, nowMs: at("2026-12-10T12:15:00"), posts: [{ ep: "Ep014", at: "2026-12-10T04:00:00Z", test: true }] }).start, true); // tests don't count
+});
