@@ -126,6 +126,16 @@ In WHAT_WORKS.md, right after the 3-line summary at the top, add a "Growth to mo
 - **Bank order uses views AND subscribers:** when you re-order (section 2), a topic type that is in the top third for
   subs per 1,000 views and not in the bottom third for views moves up; one that gets views but no subscribers stays,
   but is not added more often. Name the subscriber-converting topics in "Next 2 weeks".
+- **Money paths (P-1209-c, owner 9 Dec 2026):** `ci-out/review/growth.md` ends with a "Money paths" part (Country Flux
+  YPP full and lower tier, FaktaMantra Facebook followers / reach / engagement and the date it reaches 500 followers,
+  the fact posts, the running experiments from ci/stock/growth.json). Copy it into WHAT_WORKS.md under "Growth to
+  monetization" and add one line per experiment: which number it moved since its start date, with the numbers
+  ("early sign" under 3 data points; "no effect yet" is a fine answer).
+- **Long-form proposal (P-1209-c item 1):** in the first review on or after 2026-12-26 (two weekly compilations
+  measured), add a "Long-form proposal" part to WHAT_WORKS.md: an ORIGINAL 6-10 min Country Flux format (e.g. "Flag
+  Family explained" deep dives built from our scene library and flag pairs, not re-cut Shorts), why (the compilations'
+  watch hours, average view duration and retention from growth.json), and a test plan (2 episodes, what counts as a
+  win, what stops it). Proposal only: nothing is built until the owner says yes.
 
 ## 3. Log
 Append to `shared/PROJECT_LOG.md` one entry: `- **Weekly review (YYYY-MM-DD, cloud):**` with 2-4 lines: best and worst

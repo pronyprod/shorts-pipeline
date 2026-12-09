@@ -707,7 +707,12 @@ else if (cmd === "growth") {
       videos28: rowsOf(await a({ startDate: day(28), endDate: day(0), metrics: "views,subscribersGained,averageViewPercentage", dimensions: "video", sort: "-views", maxResults: "200" })),
     };
   }
-  const { json, md } = growthReport(data);
+  const { json, md: ytMd } = growthReport(data);
+  // P-1209-c item 3: money paths (Country Flux YPP, FaktaMantra Facebook, running experiments)
+  const { moneyPaths } = await import("./growth.mjs");
+  const fsm = await import("node:fs");
+  const rj = (f, d) => { try { return JSON.parse(fsm.readFileSync(f, "utf8")); } catch { return d; } };
+  const md = `${ytMd}\n${moneyPaths({ report: json, facebook: rj("ci/stock/fb-page.json", null), fbPosts: rj("ci/meta/fb-posts.json", null), experiments: rj("ci/stock/growth.json", {}).experiments, date: today })}`;
   if (!DRY) {
     const fs = await import("node:fs");
     fs.mkdirSync(outDir, { recursive: true });

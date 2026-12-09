@@ -2643,3 +2643,13 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 10.
   ci/CLOUD_RULES.md bullet; ci/rules.mjs titleSpoiler + test; ci/verify.mjs reports a flag emoji in a Country Flux quiz
   title as a warning (never a failure).
 - Undo: `git revert` this commit (no YouTube or sheet change was made).
+
+## 2026-12-09 17:00 WIB: [P-1209-c] items 2-3, FaktaMantra Facebook fact posts and weekly money paths
+- ci/fb-posts.mjs (next / post [--test] / stats), .github/workflows/fb-posts.yml (11:40 and 19:40 WIB; posting only
+  when the variable FB_FACT_POSTS is "on"; Page numbers read every scheduled run), door `dispatch fbposts`.
+  ci/rules.mjs faktaSegments / factPost / digitsOf / followerEta, tests in ci/test/facebook.test.mjs. Checked locally
+  on real releases: Ep014, Ep017, Ep027 frames and captions.
+- ci/growth.mjs moneyPaths + youtube.mjs growth appends it; ci/stock/growth.json "experiments"; WEEKLY_REVIEW 2i
+  (money paths, long-form proposal on/after 26 Dec).
+- Undo: `bash tools/doctor.sh dispatch var FB_FACT_POSTS off` stops the posts (a posted photo is removed on the Page
+  or with DELETE /{photo id}, ids in ci/meta/fb-posts.json); `git revert` this commit removes the rest.

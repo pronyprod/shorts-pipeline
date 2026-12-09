@@ -8,7 +8,7 @@ tests) is in STATUS.md.
 Last update: 2026-12-09 ~17:00 WIB (Wed)
 
 ## NOW
-- 2026-12-09 17:00 WIB: **[P-1209-c] monetization: item 1 (Country Flux views) done and pushed; Facebook posts next.**
+- 2026-12-09 17:00 WIB: **[P-1209-c] monetization: items 1-3 built; Facebook posts start after their cloud test.**
   - **Why Country Flux views fell after 15 Nov** (YouTube Analytics, new read-only `youtube.mjs diagnose`): Ep001-010
     (5-15 Nov, laptop-made, all classic "This kid ..." titles) averaged ~19,000 views and ~43 subs per video. From
     16 Nov (the cloud pipeline's first day) videos got ~1,000-5,000: first the formats that are now paused (Words
@@ -25,8 +25,17 @@ Last update: 2026-12-09 ~17:00 WIB (Wed)
     Ep034/Ep035 (already built) still have flag emoji titles (🇰🇷, 🇲🇹); left as they are.
   - **Long-form (item 1b):** the proposal for an original Country Flux long format comes after 2 weeks of compilation
     data (first compilation Sat 12 Dec -> proposal ~26 Dec).
-  - **Next (items 2-3):** FaktaMantra Facebook fact posts (1-2 a day, image + fact + question, test first),
-    Facebook followers/reach/engagement + the 500-follower date in the weekly review, and its "money paths" section.
+  - **Facebook fact posts (item 2), built and tested locally:** one of our published FaktaMantra episodes a day
+    becomes a photo post on the Page: the video's frame at its question ("TEBAK DULU DI KOMENTAR ???" over the map)
+    + a caption made from that episode's own script (its hook, facts, question; the answer below "Jawabannya:"),
+    numbers as digits, no "lho", dated episodes (Ep010/020/025) skipped, wording of the ask rotates. First in line:
+    Ep014 (718 bahasa daerah, "Indonesia nomor berapa di dunia?"). 11:40 WIB (FB_POSTS_PER_DAY=1; 2 later), oldest
+    first, never twice. Workflow fb-posts.yml; door `dispatch fbposts`. Switched on only after the cloud test passes
+    (variable FB_FACT_POSTS). Page followers / reach / engagement are read twice a day into ci/stock/fb-page.json.
+  - **Weekly "money paths" (item 3):** the weekly review's growth report now ends with Country Flux YPP (full and the
+    lower fan-funding tier), FaktaMantra Facebook followers + the date it reaches 500 (Stars), fact posts, and the
+    running experiments (ci/stock/growth.json) with what each should move. The review on/after 26 Dec writes the
+    long-form proposal (original 6-10 min Country Flux format + test plan; proposal only).
 - 2026-12-09 14:45 WIB: **[P-1209-b] subscribers part 1 LIVE** (details: PROJECT_LOG 9 Dec 14:45). Real numbers:
   Country Flux 371 subs, Shorts 90 d 293,030 (2.9% of 10M), watch hours 0; FaktaMantra 78 subs. Playlists made
   (CF "Flag Family", "Flag Twins"; Fakta "Indonesia vs Dunia", "Sejarah yang Gak Diajarin", "Kenapa? ...", "Fakta Alam
@@ -95,7 +104,7 @@ Last update: 2026-12-09 ~17:00 WIB (Wed)
   (item 5: needs Claude per day; plan: max 10 per channel per day in the comment job), Community posts, trailer.
 - [P-1209-c] (9 Dec ~14:00, rest resent ~16:40) monetization strategy: PARTLY. Done: item 1 Country Flux view drop
   (cause + Western-known round 1 + title rule). Left: long-form proposal (~26 Dec, after 2 weeks of compilation data),
-  item 2 Facebook fact posts + tracking, item 3 weekly "money paths" section.
+  item 2 built (switch on after the cloud test), item 3 built (first weekly review with it: Sun 13 Dec).
 - [P-1208-c] (8 Dec ~22:00) voice policy: DONE (rules.mjs faktaVoiceModel/faktaFallbackAllowed/compilationVoice,
   fakta-voice.mjs logs every video, OWNER_RULES G8; FaktaMantra compilation test used voice B).
 - [P-1208-b] (8 Dec ~17:35, via the owner) productivity: 1 Claude usage per run + move code-able steps out of Claude;

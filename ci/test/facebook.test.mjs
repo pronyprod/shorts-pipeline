@@ -1,0 +1,73 @@
+// P-1209-c item 2 (owner 9 Dec 2026): FaktaMantra Facebook fact posts and the 500-follower date.
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+import { test } from "node:test";
+import { factPost, faktaSegments, followerEta } from "../rules.mjs";
+
+const dir = path.resolve(import.meta.dirname, "..", "..", "fakta-video", "src", "episodes");
+const script = (ep) => readFileSync(path.join(dir, `${ep}-script.ts`), "utf8");
+
+test("2026-12-09 a quiz episode becomes a post: hook, facts, its own question, the answer below", () => {
+  const p = factPost(faktaSegments(script("ep032")), 32);
+  assert.ok(p.quiz);
+  assert.equal(p.frame, "tebak");
+  assert.match(p.caption, /^Hah\? Ada danau di Sulawesi/);
+  assert.match(p.caption, /Danau Matano/);
+  assert.match(p.caption, /Coba tebak, dasarnya di bawah laut berapa\?/);
+  assert.match(p.caption, /Jawabannya: Sekitar 200 meter di bawah permukaan laut!/);
+  assert.ok(p.caption.indexOf("Coba tebak") < p.caption.indexOf("Jawabannya"));
+  assert.doesNotMatch(p.caption, /Tulis di komentar!\n/); // the video's own call line is not copied
+  assert.ok((p.caption.match(/#\w+/g) ?? []).length <= 3);
+});
+
+test("2026-12-09 every script gives a post (only dated ones skipped), no two captions alike, digits not words", () => {
+  const eps = readdirSync(dir).filter((f) => /^ep\d{3}-script\.ts$/.test(f)).map((f) => f.slice(0, 5));
+  const caps = new Set();
+  const skipped = [];
+  for (const ep of eps) {
+    const p = factPost(faktaSegments(script(ep)), Number(ep.slice(2)));
+    if (!p) { skipped.push(ep); continue; }
+    assert.doesNotMatch(p.caption, /(seribu|ratus|puluh|belas)/i, `${ep}: a number is still spelled out`);
+    assert.doesNotMatch(p.caption, /lho/i, `${ep}: "lho" (OWNER_RULES F9)`);
+    assert.ok(p.caption.length < 1500, `${ep}: caption too long (${p.caption.length})`);
+    caps.add(p.caption);
+  }
+  assert.equal(caps.size, eps.length - skipped.length);
+  // Ep010 (17 Nov meteor shower), Ep020 (13 Dec Geminid), Ep025 (22 Dec solstice) are dated: "nanti" goes stale
+  assert.deepEqual(skipped, ["ep010", "ep020", "ep025"]);
+});
+
+test("2026-12-09 the asks rotate so consecutive posts don't read alike", () => {
+  const segs = faktaSegments(script("ep032"));
+  assert.notEqual(factPost(segs, 1).caption, factPost(segs, 2).caption);
+});
+
+test("2026-12-09 500-follower date from the last 14 days", () => {
+  assert.deepEqual(followerEta([]), { followers: null, perDay: null, eta: null });
+  assert.equal(followerEta([{ date: "2026-12-01", followers: 600 }]).eta, "reached");
+  const h = [{ date: "2026-12-01", followers: 100 }, { date: "2026-12-11", followers: 200 }];
+  assert.deepEqual(followerEta(h), { followers: 200, perDay: 10, eta: "2027-01-10" });
+  assert.equal(followerEta([{ date: "2026-12-10", followers: 100 }, { date: "2026-12-11", followers: 101 }]).eta, null); // too short
+  assert.equal(followerEta([{ date: "2026-12-01", followers: 100 }, { date: "2026-12-11", followers: 90 }]).eta, null); // falling
+});
+
+test("2026-12-09 weekly money paths: Country Flux YPP + lower tier, Facebook followers and 500 date, experiments", async () => {
+  const { moneyPaths, growthReport } = await import("../growth.mjs");
+  const { json } = growthReport({ date: "2026-12-14", channels: { countryballs: { name: "Country Flux", subscribers: 400, byType90: [{ creatorContentType: "SHORTS", views: 300000 }], byType365: [{ creatorContentType: "VIDEO_ON_DEMAND", estimatedMinutesWatched: 6000 }] } } });
+  const md = moneyPaths({
+    report: json,
+    facebook: { rows: [{ date: "2026-12-01", followers: 100 }, { date: "2026-12-07", followers: 130 }, { date: "2026-12-14", followers: 170, page_post_engagements: 900 }] },
+    fbPosts: { posts: [{ ep: "Ep014", at: "2026-12-12T04:40:00Z", link: "https://www.facebook.com/1" }] },
+    experiments: [{ name: "End CTA A/B", channel: "countryballs", since: "2026-12-10", moves: "subs per 1,000 views" }],
+    date: "2026-12-14",
+  });
+  assert.match(md, /Full YPP: subscribers \[########------------\] 40%/);
+  assert.match(md, /Lower tier \(fan funding\): subscribers \[################----\] 80%/);
+  assert.match(md, /Closer path now: Shorts views \(90 d\) \(3\.0% of the goal\)/);
+  assert.match(md, /Followers: \*\*170\*\* .* \+40 in 7 days; 500 reached: about 2027-02-14 at 5\.4\/day/);
+  assert.match(md, /post engagements 900/);
+  assert.match(md, /Fact posts: 1 in the last 7 days, 1 in all; latest Ep014/);
+  assert.match(md, /End CTA A\/B \(countryballs, since 2026-12-10\)/);
+  assert.match(moneyPaths({ report: json, date: "2026-12-14" }), /No Facebook Page numbers yet/);
+});

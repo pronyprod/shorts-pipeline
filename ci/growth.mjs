@@ -6,6 +6,8 @@
 // The Analytics API has no "valid public Shorts feed views" metric: Shorts views here are all views of Shorts
 // (creatorContentType SHORTS), so the bar is an upper estimate; YouTube Studio's Earn tab is the official number.
 
+import { followerEta } from "./rules.mjs";
+
 export const YPP = [
   { from: "2026-01-01", subs: 1000, shortsViews90: 10_000_000, watchHours365: 4000 },
   { from: "2027-02-01", subs: 1000, shortsViews90: 20_000_000, watchHours365: 8000 },
@@ -69,4 +71,48 @@ export const growthReport = (data) => {
     md.push("");
   }
   return { json, md: `${md.join("\n")}\n` };
+};
+
+// ---------- Money paths (P-1209-c item 3, owner 9 Dec 2026) ----------
+// Country Flux = the YouTube money channel (YPP: full tier, and the lower fan-funding tier available in Indonesia:
+// 500 subs + 3 uploads in 90 days + 3,000 h or 3M Shorts views); FaktaMantra = Facebook Content Monetization (invite
+// only; 500 followers unlock Stars). input: the growthReport json, ci/stock/fb-page.json, ci/meta/fb-posts.json,
+// ci/stock/growth.json experiments. Returns markdown; the weekly review says which experiment moved which number.
+export const LOWER_TIER = { subs: 500, shortsViews90: 3_000_000, watchHours365: 3000 };
+export const moneyPaths = ({ report, facebook, fbPosts, experiments, date }) => {
+  const md = ["## Money paths", ""];
+  const cf = report?.channels?.countryballs;
+  if (cf) {
+    const now = report.rules.now, next = report.rules.next;
+    const paths = [
+      ["Shorts views (90 d)", cf.shortsViews90 / now.shortsViews90],
+      ["long-form watch hours (365 d)", cf.longWatchHours365 / now.watchHours365],
+    ].sort((a, b) => b[1] - a[1]);
+    md.push(`**Country Flux (YouTube Partner Programme)**`);
+    md.push(`- Full YPP: subscribers ${bar(cf.subscribers, now.subs)}; Shorts 90 d ${bar(cf.shortsViews90, now.shortsViews90)}; watch hours ${bar(cf.longWatchHours365, now.watchHours365)}${next ? `; from ${next.from} Shorts ${bar(cf.shortsViews90, next.shortsViews90)}, hours ${bar(cf.longWatchHours365, next.watchHours365)} (and Shorts revenue then needs 10M+ Shorts views/90 d even inside YPP; long-form revenue does not)` : ""}`);
+    md.push(`- Lower tier (fan funding): subscribers ${bar(cf.subscribers, LOWER_TIER.subs)}; Shorts 90 d ${bar(cf.shortsViews90, LOWER_TIER.shortsViews90)}; watch hours ${bar(cf.longWatchHours365, LOWER_TIER.watchHours365)}`);
+    md.push(`- Closer path now: ${paths[0][0]} (${(paths[0][1] * 100).toFixed(1)}% of the goal)`);
+    md.push("");
+  }
+  const rows = facebook?.rows ?? [];
+  md.push(`**FaktaMantra (Facebook Content Monetization)**`);
+  if (rows.length) {
+    const last = rows[rows.length - 1];
+    const weekAgo = rows.filter((r) => r.date <= new Date(Date.parse(last.date) - 7 * 86400000).toISOString().slice(0, 10)).pop();
+    const eta = followerEta(rows, 500);
+    md.push(`- Followers: **${last.followers}** ${bar(last.followers, 500)} of 500 (Stars)${weekAgo ? `; ${last.followers - weekAgo.followers >= 0 ? "+" : ""}${last.followers - weekAgo.followers} in 7 days` : ""}; 500 reached: ${eta.eta === "reached" ? "yes" : eta.eta ? `about ${eta.eta} at ${eta.perDay}/day` : "not enough data yet"}`);
+    const ins = Object.entries(last).filter(([k]) => k.startsWith("page_"));
+    if (ins.length) md.push(`- Page, ${last.date}: ${ins.map(([k, v]) => `${k.replace(/^page_/, "").replace(/_/g, " ")} ${Number(v).toLocaleString("en-US")}`).join("; ")}`);
+  } else md.push("- No Facebook Page numbers yet (ci/stock/fb-page.json fills from the first fb-posts run).");
+  const posts = (fbPosts?.posts ?? []).filter((p) => !p.test);
+  const week = posts.filter((p) => Date.parse(p.at) > Date.parse(`${date}T00:00:00Z`) - 7 * 86400000);
+  md.push(`- Fact posts: ${week.length} in the last 7 days, ${posts.length} in all${posts.length ? `; latest ${posts[posts.length - 1].ep} ${posts[posts.length - 1].link}` : ""}`);
+  md.push("- Invite status: Professional Dashboard > Monetization (only the owner can see it; ask once a month).");
+  md.push("");
+  if (experiments?.length) {
+    md.push("**Experiments running (say which moved which number; 3+ data points behind a claim, else \"early sign\")**");
+    for (const e of experiments) md.push(`- ${e.name} (${e.channel}, since ${e.since}): watch ${e.moves}`);
+    md.push("");
+  }
+  return `${md.join("\n")}\n`;
 };

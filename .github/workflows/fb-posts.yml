@@ -1,0 +1,89 @@
+name: FaktaMantra Facebook fact posts
+
+# No Claude here (P-1209-c item 2, owner 9 Dec 2026): ci/fb-posts.mjs turns one of our published FaktaMantra episodes
+# into a Facebook photo post (a frame at its question + a caption from its own script lines), FB_POSTS_PER_DAY (1) a
+# day, oldest episode first, and records the Page's followers / reach / engagement in ci/stock/fb-page.json (read
+# every run; the weekly review shows it with the date the Page reaches 500 followers).
+# Posting only when the repository variable FB_FACT_POSTS is "on" (switch: bash tools/doctor.sh dispatch var ...).
+on:
+  schedule:
+    - cron: "40 4 * * *" # 11:40 WIB
+    - cron: "40 12 * * *" # 19:40 WIB
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "What to run"
+        type: choice
+        options: [post, stats, next]
+        default: post
+      test:
+        description: "Test: upload UNPUBLISHED, then delete; record nothing"
+        type: boolean
+        default: true
+      episode:
+        description: "This episode (EpNNN) instead of the next one"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fb-posts
+  cancel-in-progress: false
+
+jobs:
+  posts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: Asia/Jakarta
+      META_TOKEN: ${{ secrets.META_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+      FB_POSTS_PER_DAY: ${{ vars.FB_POSTS_PER_DAY || '1' }}
+      JOB: ${{ inputs.job || 'post' }}
+      TEST: ${{ (github.event_name == 'workflow_dispatch' && inputs.test) && 'true' || 'false' }}
+      EP: ${{ inputs.episode || '' }}
+      POSTING: ${{ github.event_name == 'workflow_dispatch' || vars.FB_FACT_POSTS == 'on' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Secrets present?
+        run: |
+          [ -n "$META_TOKEN" ] || { echo "::error::Missing repository secret META_TOKEN"; exit 1; }
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null; }
+      - name: Page numbers (read-only)
+        if: github.event_name == 'schedule' || inputs.job == 'stats'
+        run: node ci/fb-posts.mjs stats || echo "::warning::Facebook Page numbers could not be read this run"
+      - name: Fact post
+        if: env.POSTING == 'true' && env.JOB != 'stats'
+        run: |
+          if [ "$JOB" = next ]; then set -- next; else set -- post; [ "$TEST" = true ] && set -- "$@" --test; fi
+          [ -n "$EP" ] && set -- "$@" --episode "$EP"
+          node ci/fb-posts.mjs "$@"
+      - name: Picture and caption (artifact)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fb-post
+          path: |
+            ci-out/fb-post/*.jpg
+            ci-out/fb-post/*.txt
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Commit the record
+        if: always() && env.TEST != 'true'
+        run: |
+          git add ci/meta/fb-posts.json ci/stock/fb-page.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          REMOTE="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git commit -q -m "facebook: fact post / page numbers (run $GITHUB_RUN_ID)"
+          for i in 1 2 3; do
+            git pull -q --rebase "$REMOTE" main && git push -q "$REMOTE" HEAD:refs/heads/main && exit 0
+            sleep 20
+          done
+          echo "::error::git push failed"; exit 1

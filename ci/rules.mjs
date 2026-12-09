@@ -1009,3 +1009,110 @@ export const titleSpoiler = (title) => {
   if (!flags.length || !/\b(guess|spot|which|who)\b/i.test(String(title))) return "";
   return `quiz title carries a flag emoji (${flags.join(", ")}), which often names the answer: use an object emoji instead (shared/FLAG_PAIR_BANK.md)`;
 };
+
+// ---------- FaktaMantra Facebook fact posts (P-1209-c item 2, owner 9 Dec 2026) ----------
+// Money path for FaktaMantra = Facebook Content Monetization (invite-only; pays for Reels, photos and text posts;
+// original content only, templated or reposted content is demonetized). Besides the Reels, 1-2 photo posts a day:
+// a frame of one of our own published episodes + a caption made from that episode's own script lines (so every
+// caption is different: its own hook, facts, question and answer). Pure functions; the CLI is ci/fb-posts.mjs.
+// Reads the SEGMENTS of a fakta-video/src/episodes/epNNN-script.ts (old and new formats): [{ id, part, say, reveal }]
+export const faktaSegments = (ts) => {
+  const block = /export const SEGMENTS\s*=\s*\[([\s\S]*?)\]\s*as const/.exec(String(ts ?? ""))?.[1] ?? "";
+  return [...block.matchAll(/\{\s*id:\s*"([^"]+)"([^\n]*?)say:\s*"((?:[^"\\]|\\.)*)"/g)].map((m) => ({
+    id: m[1],
+    part: /part:\s*"([^"]+)"/.exec(m[2])?.[1] ?? "",
+    reveal: /reveal:\s*true/.test(m[2]),
+    say: m[3].replace(/\\"/g, '"').trim(),
+  }));
+};
+const CALL = /komentar|follow|subscribe|ikuti|langganan/i;
+// Scripts spell numbers out for the voice ("seribu sembilan ratus empat puluh lima"); a post shows digits ("1945").
+// One word under 10 stays a word ("dua kali"); "dua koma lima" -> "2,5"; 10,000 and up get dots ("4.800" stays 4800).
+const NUM_UNIT = { satu: 1, dua: 2, tiga: 3, empat: 4, lima: 5, enam: 6, tujuh: 7, delapan: 8, sembilan: 9 };
+const NUM_WORD = /^(nol|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|sebelas|belas|puluh|seratus|ratus|seribu|ribu|juta|miliar)$/i;
+export const digitsOf = (text) => {
+  const toks = String(text ?? "").split(/(\s+)/); // words at even positions, spaces at odd
+  const out = [];
+  for (let i = 0; i < toks.length; ) {
+    const m0 = /^([A-Za-z]+)(.*)$/s.exec(toks[i]);
+    if (!m0 || !NUM_WORD.test(m0[1])) { out.push(toks[i]); i++; continue; }
+    let total = 0, cur = 0, pend = 0, n = 0, j = i, tail = "";
+    for (; j < toks.length; j += 2) {
+      const m = /^([A-Za-z]+)(.*)$/s.exec(toks[j]);
+      if (!m || !NUM_WORD.test(m[1])) break;
+      const w = m[1].toLowerCase();
+      if (w in NUM_UNIT) { if (pend) break; pend = NUM_UNIT[w]; }
+      else if (w === "nol") { if (pend) break; pend = 0; }
+      else if (w === "sepuluh") cur += 10;
+      else if (w === "sebelas") cur += 11;
+      else if (w === "belas") { cur += pend + 10; pend = 0; }
+      else if (w === "puluh") { cur += pend * 10; pend = 0; }
+      else if (w === "seratus") cur += 100;
+      else if (w === "ratus") { cur += pend * 100; pend = 0; }
+      else if (w === "seribu") total += 1000;
+      else if (w === "ribu") { total += (cur + pend || 1) * 1000; cur = pend = 0; }
+      else if (w === "juta") { total = (total + cur + pend || 1) * 1e6; cur = pend = 0; }
+      else if (w === "miliar") { total = (total + cur + pend || 1) * 1e9; cur = pend = 0; }
+      n++;
+      tail = m[2];
+      if (tail) { j += 2; break; } // punctuation ("lima," "tiga.") ends the number
+    }
+    const value = total + cur + pend;
+    if (n === 1 && value < 10 && (tail || !/^koma$/i.test(toks[j] ?? ""))) { out.push(toks[i]); i++; continue; }
+    let s = value >= 1e9 && value % 1e9 === 0 ? `${value / 1e9} miliar` : value >= 1e6 && value % 1e6 === 0 ? `${value / 1e6} juta` : value >= 10000 ? value.toLocaleString("de-DE") : String(value);
+    // "dua koma lima" -> "2,5"
+    if (!tail && /^koma$/i.test(toks[j] ?? "")) {
+      let k = j + 2, dec = "";
+      for (; k < toks.length; k += 2) {
+        const m = /^([A-Za-z]+)(.*)$/s.exec(toks[k]);
+        if (!m || !(m[1].toLowerCase() in NUM_UNIT || m[1].toLowerCase() === "nol")) break;
+        dec += m[1].toLowerCase() === "nol" ? "0" : NUM_UNIT[m[1].toLowerCase()];
+        tail = m[2];
+        if (tail) { k += 2; break; }
+      }
+      if (dec) { s += `,${dec}`; j = k; }
+    }
+    out.push(s + tail);
+    i = Math.min(j - 1, toks.length); // j is the next word; j - 1 the space before it, pushed by the loop
+  }
+  return out.join("");
+};
+const DATED = /\b(nanti|besok|lusa|malam ini|minggu ini|bulan ini|pekan ini|minggu depan|bulan depan)\b/i;
+const words = (s) => s.split(/\s+/).filter(Boolean).length;
+// { caption, frame: segment id for the picture, quiz } or null when the script is too thin for a post.
+// n (episode number) picks the wording of the ask, so consecutive posts never read alike.
+export const factPost = (segs, n = 0) => {
+  if (!Array.isArray(segs) || segs.length < 4) return null;
+  if (segs.some((s) => DATED.test(s.say))) return null; // a timely episode ("malam tiga belas Desember nanti") goes stale
+  segs = segs.map((s) => ({ ...s, say: digitsOf(s.say.replace(/,?\s+lho\b/gi, "")) })); // OWNER_RULES F9: no "lho"
+  const hook = segs[0];
+  const tebak = segs.find((s) => s.id === "tebak" || (s.part === "twist" && !s.reveal && /\?/.test(s.say)));
+  const reveal = tebak ? segs.find((s, i) => i > segs.indexOf(tebak) && (s.reveal || s.id === "reveal")) : null;
+  const quiz = Boolean(tebak && reveal);
+  const stop = quiz ? segs.indexOf(tebak) : segs.length;
+  const body = segs.slice(1, stop).filter((s) => !["question", "cta"].includes(s.part) && !CALL.test(s.say) && words(s.say) > 3).slice(0, 4).map((s) => s.say);
+  if (body.length < 1) return null;
+  const own = [...segs].reverse().find((s) => (s.part === "question" || s.id === "question") && /\?/.test(s.say) && !CALL.test(s.say));
+  const asks = quiz
+    ? ["Tulis tebakanmu di komentar 👇", "Tebakanmu berapa? Jawab di komentar dulu, baru intip jawabannya 👇", "Coba jawab dulu di komentar, jangan langsung lihat ke bawah 👇"]
+    : ["Kamu sudah tahu ini? Tulis di komentar 👇", "Menurutmu gimana? Tulis di komentar 👇", "Siapa yang baru tahu? Angkat tangan di komentar 👇"];
+  const ask = asks[Math.abs(n) % asks.length];
+  const parts = [hook.say, body.join(" ")];
+  if (quiz) parts.push(`${tebak.say}\n${CALL.test(tebak.say) ? "Jangan intip jawabannya dulu 👇" : ask}`, `.\n.\n.\nJawabannya: ${reveal.say}`);
+  else parts.push(own ? `${own.say}\n${ask}` : ask);
+  parts.push("#faktaunik #indonesia");
+  return { caption: parts.join("\n\n"), frame: quiz ? tebak.id : (body.length > 1 ? segs[2].id : segs[1].id), quiz };
+};
+// Facebook "Stars" need 500 followers. history: [{ date: "YYYY-MM-DD", followers }] (one per day, any order).
+// Returns { followers, perDay, eta: "YYYY-MM-DD" | "reached" | null } from the last 14 days' trend.
+export const followerEta = (history, target = 500) => {
+  const h = [...(history ?? [])].filter((x) => Number.isFinite(x?.followers)).sort((a, b) => a.date.localeCompare(b.date));
+  if (!h.length) return { followers: null, perDay: null, eta: null };
+  const last = h[h.length - 1];
+  if (last.followers >= target) return { followers: last.followers, perDay: null, eta: "reached" };
+  const from = h.filter((x) => (Date.parse(last.date) - Date.parse(x.date)) / 86400000 <= 14)[0];
+  const days = (Date.parse(last.date) - Date.parse(from.date)) / 86400000;
+  const perDay = days >= 3 ? (last.followers - from.followers) / days : null;
+  const eta = perDay > 0 ? new Date(Date.parse(last.date) + Math.ceil((target - last.followers) / perDay) * 86400000).toISOString().slice(0, 10) : null;
+  return { followers: last.followers, perDay: perDay === null ? null : Math.round(perDay * 10) / 10, eta };
+};

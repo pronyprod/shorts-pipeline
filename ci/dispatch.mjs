@@ -14,6 +14,7 @@
 //   var NAME VALUE   set a repository variable AND ci/expected-vars.json (commit that file with the next push)
 //   list             the open expectations and scheduled actions
 //   drop --id ID     remove one open expectation or scheduled action (ids: list)
+//   fbposts [--job post|stats|next] [--live] [--episode EpNNN]   the FaktaMantra Facebook fact-post workflow (test unless --live)
 //   compilation --channel countryballs|fakta [--live]
 //            start the weekly compilation workflow (a private test unless --live; a test never counts in the series).
 //            Pre-flight: no compilation run going. Fakta: reads the Fakta queue; only when tomorrow's daily episode is
@@ -110,6 +111,27 @@ if (cmd === "episode") {
   const back = (await gh("GET", `/actions/variables/${name}`)).value;
   if (back !== value) die(`${name} reads back "${back}", not "${value}"`);
   console.log(`${name}="${value}" set and read back; ci/expected-vars.json updated (commit it with the next push)`);
+} else if (cmd === "fbposts") {
+  // P-1209-c (owner 9 Dec 2026): the FaktaMantra Facebook fact-post workflow. A test (unpublished, then deleted) unless
+  // --live; --job stats only reads the Page numbers. Pre-flight: no fact-post run going (they share one record file).
+  const job = opt("job") ?? "post";
+  if (!["post", "stats", "next"].includes(job)) die("fbposts [--job post|stats|next] [--live] [--episode EpNNN]");
+  const live = flag("live");
+  let busy = 0;
+  for (const s of ["in_progress", "queued", "waiting", "pending", "requested"])
+    busy += (await gh("GET", `/actions/workflows/fb-posts.yml/runs?status=${s}&per_page=1`)).total_count ?? 0;
+  if (busy) die(`${busy} fact-post run(s) going or waiting: nothing started`);
+  console.log(`- ${job}${job === "post" ? (live ? ": LIVE, published on the FaktaMantra Page" : ": test, uploaded unpublished and deleted again") : ""}`);
+  if (DRY) { console.log("(dry) nothing started"); process.exit(0); }
+  const since = new Date(Date.now() - 5000).toISOString();
+  await gh("POST", "/actions/workflows/fb-posts.yml/dispatches", { ref: "main", inputs: { job, test: live ? "false" : "true", episode: opt("episode") ?? "" } });
+  let run = null;
+  for (let i = 0; i < 12 && !run; i++) {
+    await new Promise((r) => setTimeout(r, 5000));
+    run = ((await gh("GET", "/actions/workflows/fb-posts.yml/runs?event=workflow_dispatch&per_page=5")).workflow_runs ?? []).find((r) => r.created_at >= since.slice(0, 19)) ?? null;
+  }
+  console.log(run ? `started: ${run.html_url}` : "dispatched, but the run did not show up within a minute: check Actions");
+  await addExpectation({ what: `Facebook fact-post ${job}${live ? " (live)" : " (test)"}${run ? ` run ${run.id}` : ""} succeeds`, by: new Date(Date.now() + 2 * 3600000).toISOString(), check: { type: "run-ok", workflow: "fb-posts.yml", after: since } });
 } else if (cmd === "compilation") {
   const channel = opt("channel");
   if (!["countryballs", "fakta"].includes(channel)) die("compilation --channel countryballs|fakta [--live]");
