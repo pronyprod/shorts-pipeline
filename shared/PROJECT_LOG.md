@@ -2653,3 +2653,4 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 10.
   (money paths, long-form proposal on/after 26 Dec).
 - Undo: `bash tools/doctor.sh dispatch var FB_FACT_POSTS off` stops the posts (a posted photo is removed on the Page
   or with DELETE /{photo id}, ids in ci/meta/fb-posts.json); `git revert` this commit removes the rest.
+- **DOCTOR (2026-12-09 17:28 WIB):** scheduled action "Ep033 redo under the new quality gate (owner 9 Dec), moved from 15:05 to after the 16:30 WIB Claude 5-hour reset" started run 48281417215 (Gemini: 10 of 10 left today (needs about 5); resets 12-10 15:00 WIB; would be ready about 12-09 19:13 WIB; deadline 12-10 16:00 WIB).
