@@ -2597,3 +2597,5 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 10.
   before its slot never replaces the queued video (rules.mjs redoTooLate; owner: the current Ep033 stays as the fallback
   if the redo isn't ready by 16:00 WIB 10 Dec). Published episodes are never re-rendered. Undo: revert this commit
   (the Backdrop alone: `backdrop={false}` on a Shot, or remove the line in shot.tsx).
+- **DOCTOR ALERT (2026-12-09 09:43 WIB):** workflow "Weekly compilation" run 48204527406 ended "failure" (12-09 08:24 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48204527406 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
+- **DOCTOR (2026-12-09 09:43 WIB):** auto-fix run started for: run:48204527406.
