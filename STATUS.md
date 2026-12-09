@@ -1,6 +1,6 @@
 # Pipeline status
 
-Last change seen 2026-12-09 17:36 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
+Last change seen 2026-12-09 17:53 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
 
 ## Channels
 - **Country Flux**: tomorrow covered; queued up to 2026-12-11, held 1, 3 day(s) of stock, 0 emergency episode(s)
@@ -8,7 +8,7 @@ Last change seen 2026-12-09 17:36 WIB (written by the hourly health job; nothing
 - **FaktaMantra**: tomorrow covered; queued up to 2026-12-10, held 0, 1 day(s) of stock, 0 emergency episode(s); unfinished Ep033
 
 ## Gemini voice (free: 10 requests per model per day, resets 15:00 WIB)
-- gemini-3.1-flash-tts-preview: 6 of 10 left
+- gemini-3.1-flash-tts-preview: 2 of 10 left
 
 ## Test episodes
 - 1. fakta-reliability-gates (FaktaMantra): next when the quota and live episodes allow
