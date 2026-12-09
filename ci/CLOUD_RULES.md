@@ -245,6 +245,9 @@ One rewording per line per episode; never reword a line that passed, and never c
   - no date, no "this week", no timely or news topic, no age or count that changes, no series;
   - a topic that stays true for years;
   - everything else as usual, every check included.
+  - FaktaMantra (owner 9 Dec 2026): a strong, timeless topic from the winner-ordered bank (shared/FAKTA_BANK.md, the
+    categories that won before), never one already made; it must pass the full quality gate (STYLE_GUIDE.md). Its
+    voice is voice B first (gemini-voice picks it from `kind`), so voice A stays for the dailies.
 
   The workflow keeps it apart (released, not queued). It is used only if a day would otherwise be empty.
 - **Parked episodes:** an episode that stopped twice is moved to `<project>/parked/EpNNN.json`, and this run makes

@@ -29,7 +29,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { CHANNELS, activeChannels, doubleActive, nextSlot, pausedChannels, sheetGet, slotTimes } from "./sheet.mjs";
-import { FAKTA_SPARE_STOCK, faktaFallbackAllowed, faktaStockRound } from "./rules.mjs";
+import { FAKTA_FALLBACK_MODEL, FAKTA_SPARE_STOCK, faktaEmergencyRound, faktaFallbackAllowed, faktaStockRound } from "./rules.mjs";
 
 const repo = path.resolve(import.meta.dirname, "..");
 const env = process.env;
@@ -279,6 +279,16 @@ if (cmd === "plan") {
     lines.push(`time: ${used} min since this run started; a ${c.sheetName} episode takes about ${NEED[channel].minutes} min; limit 200`);
     return used + NEED[channel].minutes <= 200;
   };
+  // owner 9 Dec 2026: once voice B's split fix is proven (ci/stock/voice-b.json), FaktaMantra's second round makes
+  // 1-2 evergreen EMERGENCY episodes with voice B first (before the stock round below and the weekly compilation)
+  if (channel === "fakta") {
+    const vb = path.join(repo, "ci", "stock", "voice-b.json");
+    const proven = existsSync(vb) && JSON.parse(readFileSync(vb, "utf8")).proven === true;
+    const used = geminiUsed();
+    const er = faktaEmergencyRound({ emergency: emergencyOf(channel), voiceBProven: proven, left38: 10 - (used[FAKTA_FALLBACK_MODEL] ?? 0), test: env.TEST === "true", whatifPaused: pausedChannels().includes("whatif") });
+    lines.push(`FaktaMantra emergency episodes: ${emergencyOf(channel)} (${er.why})`);
+    if (er.make && (await timeOk())) decide(true, "emergency", `FaktaMantra emergency (evergreen) episode with voice B (owner 9 Dec 2026): ${er.why}; released, not queued.`);
+  }
   // P-1208-a A3: until FaktaMantra has 2 days (queued + held), a second Fakta episode as STOCK (never a second daily
   // video) from spare quota: 3.1 left after the live episode, else the idle 3.8 of paused PomProds. Comes before the
   // "Country Flux first" rule; everything above (stock on, round 1 delivered, no unfinished episode) still applies.

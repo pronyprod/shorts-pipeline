@@ -5,9 +5,30 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-09 ~09:20 WIB (Wed)
+Last update: 2026-12-09 ~11:50 WIB (Wed)
 
 ## NOW
+- 2026-12-09 11:50 WIB: **owner's follow-up (emergency episodes) acted on; voice B split FIXED and PROVEN.**
+  - **Voice B cause** (found on the cached 8 Dec voice B take, 0 requests): voice B READ the bracketed style
+    directions aloud ("amazed, punch on the surprising part"), so the cut points moved. Fix (tests first): voice B gets
+    its own prompt (directions in a separate block, a plain transcript; fakta-video/scripts/voice-prompt.mjs); its
+    cuts take a pause that overlaps the whisper window; a short-gap noise burst is cut; the join check measures the
+    noise floor on real pauses only (a line with no pause got a false "tone change").
+  - **Proof on real audio:** one real voice B take of the comp261206 script (1 request): 11/11 lines split and matched,
+    join check passed, 45.1 s, 132 wpm (the old prompt on the same script: 4 wrong lines). **Voice A unchanged:**
+    prompts byte-identical (test), same split rule, and the join check + burst cut give identical results on Ep013's
+    real voice A lines. Marked proven in ci/stock/voice-b.json (undo: proven false).
+  - **Emergency episodes** (owner 1): round 2 of a Fakta run now makes an evergreen EMERGENCY episode (winner-ordered
+    bank topic, full gate, voice B first) while fewer than 2 exist, voice B has 4+ requests left and PomProds is paused
+    (rules.mjs faktaEmergencyRound). First chance: round 2 of tonight's 21:20 WIB run, after Ep034 (a redo run makes no
+    second episode). Expectation recorded (run succeeds by 02:30 WIB 10 Dec). I report here when the first one exists.
+  - **Compilation voice** (owner 2): the Fakta compilation takes no voice quota until at least 1 emergency episode
+    exists (compilationVoice "skip": that week's Fakta compilation is skipped, Country Flux unaffected).
+  - **Gate in the compilations** (owner 3, part): Fakta clips whose frames fail the flat/contrast measurement are left
+    out; each extra is measured every 3 s and fails a Fakta build; Country Flux only reports. Still open: scored key
+    frames for compilations.
+  - The 15:02 compilation re-run was dropped (its job, real voice B audio, was done locally). Doctor: the 4 PROBLEM
+    lines are older failures already replaced by successful runs, plus the compilation voice failure fixed here.
 - 2026-12-09 09:20 WIB: **owner's new work (9 Dec), in the owner's order: (1) Ep033 redo, (2) the daily Fakta episode,
   (3) the voice B fix, (4) the compilation re-test.**
   - **Quality gate built (permanent, every FaktaMantra video):** OWNER_RULES Q1-Q11, fakta-video/STYLE_GUIDE.md (the
@@ -22,51 +43,16 @@ Last update: 2026-12-09 ~09:20 WIB (Wed)
     the current Ep033 stays as the fallback. Its new tebak: the Leang Karampuang painting (Sulawesi, at least 51.200
     years, three human-like figures with a wild pig: the oldest known picture story; Nature 631, 2024); the cloud run
     verifies it again. Report to the owner: link + 4 key frames with gate scores.
-  - Voice A after 15:00 WIB: 10 requests = the redo (~5) + tonight's daily Ep034 (~5). The compilation re-run (15:02)
-    uses voice B only (no Fakta stock, so never voice A). Owner: a daily that falls back to voice B and fails its
-    checks is not released until the B fix is proven.
-  - Risk: FaktaMantra has no stock and no emergency episode, so a video stopped by the gate leaves only the catch-up run.
-- 2026-12-09 08:40 WIB: **cloud private test of the weekly compilation** (owner: so Saturday is not the first cloud
-  run; private, not counted in the series; Fakta voice B only if tomorrow's daily is covered: it was, Ep033 is queued
-  for 10 Dec). Started through the door (new `dispatch compilation`).
-  - **Country Flux: PASSED.** Run 48204496775, 9 min: plan, Claude's script, build 3:31 (4 extras 12.2-13.9 s), private
-    upload 3Yx_sSnzyz8 (checked on YouTube: private, processed, 3:32, "Flag Family #1: Flag Kids Who Changed One Tiny
-    Detail"); series counter untouched. Saturday's Country Flux compilation is ready.
-  - **FaktaMantra: FAILED at the voice, no video.** Run 48204527406: voice B's full take was split into lines at the
-    wrong places (line 4's last word missing, line 5 starting with it); 5 of 8 lines failed the join check (ends cut
-    off, clicks). 4 voice B requests used. Not yet understood: the raw audio was not kept.
-  - Found and fixed (tests first, pushed): a failed build reported "success" (pipe into tee without pipefail; 3 steps in
-    all workflows fixed) and the upload then ran; the record step never committed the Gemini counter (one `git add` of
-    4 paths failed on a file that only exists after a live run; counter corrected by hand: voice B 1 left until 15:00
-    WIB); the Fakta voice files are now kept 7 days as an artifact.
-  - Next: the Fakta test re-runs by itself after the 15:00 WIB quota reset (door `schedule --action compilation`, run
-    by the hourly cloud doctor; tomorrow's daily is covered), to capture the audio; then the split is fixed from it.
-    **Auto-fix: change nothing for run 48204527406** (handled by this session; the voice code is shared with the daily
-    episodes and must not be changed without the captured audio).
-    If Saturday's Fakta voice still fails, only that compilation is skipped (the build now stops cleanly; Country
-    Flux is not affected).
-- 2026-12-09 08:30 WIB: **owner verdicts (9 Dec)** acted on. (1) Bogor redo Ep030 v2: picture matches -> question
-  closed, the scene format stays; "kurang SERU" -> new rule F20 (OWNER_RULES; fakta-video/CLAUDE.md rule 10): every
-  WOW line and the reveal get 2+ quick visual changes, a big moment, a camera push + SFX hit on the wow word, reactions
-  where they fit, always matching the words; machine check story-check "energy" (rules.mjs faktaEnergyProblems, test)
-  enforced from Ep035 (Ep034 may already be in progress). (2) Country Flux compilation weekly from Sat 12 Dec as
-  planned. (3) FaktaMantra weekly too: COMPILATIONS=countryballs,fakta set via the door; same rules K1-K9 + G8, voice B
-  (3.8) only, voice A stays for the daily episodes (compilationVoice keeps the daily need). Saturday's run builds both
-  one after the other; expectation: run succeeds by 16:00 WIB 12 Dec. Pushed 08:10 WIB.
-- 2026-12-09 08:05 WIB: **Ep033 (cap tangan Muna) delivered**, queued for 10 Dec 18:00 WIB (Queue Fakta row 38). The
-  scheduled Fakta run 48199566908 (07:50 WIB) resumed it at the failed picture check: a sandstone panel and two light
-  changes behind the hands (longest same look 10.5 -> 7.5 s), re-rendered, all checks pass; 47.4 s, -14.0 LUFS,
-  -1.5 dBTP; voice unchanged, 0 Gemini requests. Door fix (test first): a resume past the voice (step 5+, not a redo)
-  needs no Gemini quota (rules.mjs resumeGeminiNeed); before, the door would have refused until the 15:00 WIB reset.
-- 2026-12-09 00:25 WIB: **push done.** Everything is on origin/main: P-1208-b items 2-3 (local 1449741, pushed at
-  23:31 as 614b7c6 after the rebase, same changes), compilation v3 + P-1208-c (55bcc88), YouTube 5xx retry (11f47dc).
-  check.sh passed (scan clean, 75 tests); no episode/Reels run was active (only the hourly Keeper). The Tests run on
-  11f47dc passed. Doctor: 5 PROBLEM lines, all from 8 Dec and explained: Tests 48020177970 (fixed, later runs pass),
-  tracking 48072697041 (one YouTube HTTP 500, retry added), two morning tracking runs (fixed earlier), Daily episode
-  48020225240 (Ep033 verify stop; its expectation is met by the next successful episode run, due 19:30 WIB today).
-  The compilation expectation is back (exp-mxex2dvt, Sat 12 Dec 13:30 WIB).
-
+  - Voice A after 15:00 WIB: 10 requests = the redo (~5) + tonight's daily Ep034 (~5). Voice B (10 after
+    15:00 WIB) goes to the first emergency episode (round 2 tonight).
+  - Risk until the first emergency episode exists: FaktaMantra has no stock, so a video stopped by the gate leaves
+    only the catch-up run.
 ## OWNER DECISIONS (newest first)
+- 2026-12-09 morning (owner): "FaktaMantra has no stock and no emergency episode, and the stricter gate makes a
+  rejected video more likely." After the redo and Ep034: (1) once the voice B split is fixed and proven on real audio,
+  use voice B's remaining quota for 1-2 evergreen EMERGENCY Fakta episodes (winner-ordered bank, full gate), before
+  the weekly Fakta compilation; (2) until 1 exists, the Fakta compilation never takes quota an emergency or stock
+  episode could use; (3) add the quality gate to the weekly compilations. Report here when the first one exists.
 - 2026-12-09 ~09:00 WIB (owner, answer + new work): voice B fix: "yes, after the 15:02 re-run fix the voice B split
   from its real audio, test first; don't change voice A's behaviour; prove both A and B pass on real takes before
   pushing"; until then a daily that falls back to B and fails its checks is not released. NEW permanent quality gate
@@ -125,11 +111,10 @@ Last update: 2026-12-09 ~09:20 WIB (Wed)
 
 ## NEXT
 - 9 Dec 15:05 WIB: Ep033 redo run (door schedule); check it against the gate, send the owner the link + 4 key frames.
-- 9 Dec after 15:02 WIB: the scheduled Fakta compilation test re-run; read its voice artifact, fix the voice B split
-  (test first, voice A unchanged, prove A and B on real takes before pushing).
-- 9 Dec 21:20 WIB: daily Fakta Ep034 for 11 Dec: the first under the gate; check its GATE line.
+- 9 Dec 21:20 WIB: daily Fakta Ep034 for 11 Dec: the first under the gate; check its GATE line. Round 2: the first
+  emergency episode (voice B); report here when it exists (ci/stock/emergency.json).
 - 10 Dec 18:00 WIB: Ep033 publishes (the redo if it passes in time, else the current version).
-- Compilations: the gate's machine checks are not yet in compilation.yml (their clips are released episodes).
+- Compilations: scored key frames (gate items 7) are not yet in the compilation build; machine checks are.
 - Sat 12 Dec 10:30 WIB: first weekly compilations (Flag Family #1, then Kompilasi FaktaMantra #1; Shorts 3-9 Dec),
   public 18:00 WIB; check both runs and videos; the doctor alerts if the run has not succeeded by 16:00.
 - Planning chat (PLANNING.md): after the Bogor approval, next are FaktaMantra 2/day (gate counting) and P-1206-c
@@ -141,6 +126,11 @@ Last update: 2026-12-09 ~09:20 WIB (Wed)
 - Add a doctor check: an unfinished NON-redo episode vs its publish slot (deadline), like the redo check.
 
 ## DONE (older; full text with undo steps in shared/PROJECT_LOG.md and this file's git history)
+- 9 Dec 2026 morning: Ep033 (cap tangan Muna) resumed and queued for 10 Dec (0 Gemini requests; door: a resume past
+  the voice needs no quota); owner verdicts (Bogor v2 picture OK but "kurang SERU" -> F20; Country Flux and FaktaMantra
+  compilations weekly from 12 Dec); cloud compilation test: Country Flux passed (private 3Yx_sSnzyz8), FaktaMantra
+  failed at voice B's split (fixed 11:50, above); pipefail/record-step/voice-artifact fixes; push at 00:25 (all of
+  8 Dec on origin).
 - 8 Dec 2026 evening: doctor follow-up (YouTube 5xx retry, test first); compilation v3 (K8 numbered title, K9
   countdown cards) and the weekly Country Flux compilation live from Sat 12 Dec; P-1208-c voice policy (voice B
   fallback for every Fakta video, voice logged per video, G8); FaktaMantra compilation test D-FIGbXvtvg; make-voice

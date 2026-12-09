@@ -19,6 +19,8 @@ import { loadEpisode } from "./episode.mts";
 import { guardGeminiRequest, refundGeminiRequest } from "../../ci/gemini-guard.mjs";
 // @ts-ignore plain JS module shared by the cloud runs (P-1208-a A1: 3.8 fallback voice)
 import { pickFaktaVoice, rememberFaktaVoice } from "../../ci/fakta-voice.mjs";
+// @ts-ignore plain JS module (voice A / voice B prompt formats, ci/test/voiceprompt.test.mjs)
+import { pickCut, voicePrompt, VOICE_B } from "./voice-prompt.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const arg = (n: string) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split("=")[1];
@@ -115,8 +117,10 @@ const tts = async (name: string, text: string): Promise<string> => {
   writeFileSync(wav, Buffer.concat([h, pcm]));
   return wav;
 };
-const promptFor = (segs: readonly { id: string; say: string }[]) =>
-  `${persona}\n\n${segs.map((s) => `(${styles[s.id as keyof typeof styles]}) ${s.say}`).join("\n")}\n`;
+// voice A: the proven "(direction) line" format, unchanged; voice B: the directions in their own block, because it
+// read the bracketed ones aloud (9 Dec 2026). scripts/voice-prompt.mjs
+const promptFor = (segs: readonly { id: string; say: string }[], single = false, extra = "") =>
+  voicePrompt({ model, persona, styles: styles as Record<string, string>, segs, single, extra }) as string;
 
 // ---------------- whisper (local) ----------------
 const WHISPER = path.join(root, "whisper");
@@ -270,8 +274,9 @@ const sil = silences(take);
 const cuts = [0];
 for (let k = 0; k < SEGMENTS.length - 1; k++) {
   const lo = (lineTimes[k]?.last ?? cuts[k]) - 0.2, hi = (lineTimes[k + 1]?.first ?? dur) + 0.4;
-  const c = sil.filter((s) => s.mid > Math.max(lo, cuts[k] + 0.5) && s.mid < hi).sort((x, y) => y.len - x.len)[0];
-  cuts.push(c ? c.mid : Math.max(cuts[k] + 0.5, ((lineTimes[k]?.last ?? lo) + (lineTimes[k + 1]?.first ?? hi)) / 2));
+  const fallback = Math.max(cuts[k] + 0.5, ((lineTimes[k]?.last ?? lo) + (lineTimes[k + 1]?.first ?? hi)) / 2);
+  // voice A: the proven rule; voice B also takes a pause that only overlaps the window (9 Dec 2026, voice-prompt.mjs)
+  cuts.push(pickCut({ sil, lo, hi, prev: cuts[k], fallback, overlap: model === VOICE_B }));
 }
 cuts.push(dur);
 
@@ -296,8 +301,8 @@ for (const slow of [false, true]) {
     const seg = SEGMENTS[r.n - 1];
     const nn = String(r.n).padStart(2, "0");
     const prompt = slow
-      ? `${persona}\n\n(${styles[seg.id as keyof typeof styles]}; ${SLOWER}) ${seg.say}\n`
-      : promptFor([seg]).replace(" with a clear one-second pause between lines", "");
+      ? promptFor([seg], true, SLOWER)
+      : promptFor([seg], true);
     let wav: string;
     try {
       wav = await tts(`line${nn}${slow ? "-slow" : ""}`, prompt);

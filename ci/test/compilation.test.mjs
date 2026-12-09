@@ -118,12 +118,12 @@ test("2026-12-08 compilation v2 build: years are read as 3 words, so a year-heav
 
 test("2026-12-08 P-1208-c voice policy: a FaktaMantra compilation uses voice A, else any good voice with quota (3.8), never waits", () => {
   const A = "gemini-3.1-flash-tts-preview", B = "gemini-3.8-flash-tts";
-  assert.equal(compilationVoice({ channel: "fakta", stockDays: 2, left31: 10, left38: 10, whatifPaused: true }), A); // best fit first
+  assert.equal(compilationVoice({ channel: "fakta", faktaEmergency: 1, stockDays: 2, left31: 10, left38: 10, whatifPaused: true }), A); // best fit first
   // 8 Dec evening: 3.1 has 2 left, 3.8 is idle: voice B, and 4 stay free on 3.8 for tomorrow's episode
-  assert.equal(compilationVoice({ channel: "fakta", stockDays: 1, left31: 2, left38: 10, whatifPaused: true }), B);
-  assert.equal(compilationVoice({ channel: "fakta", stockDays: 1, left31: 2, left38: 7, whatifPaused: true }), "skip");
+  assert.equal(compilationVoice({ channel: "fakta", faktaEmergency: 1, stockDays: 1, left31: 2, left38: 10, whatifPaused: true }), B);
+  assert.equal(compilationVoice({ channel: "fakta", faktaEmergency: 1, stockDays: 1, left31: 2, left38: 7, whatifPaused: true }), "skip");
   // under 2 days of stock, 3.1 stays for the daily episodes even when it has room: 3.8 takes the compilation
-  assert.equal(compilationVoice({ channel: "fakta", stockDays: 1, left31: 10, left38: 4, whatifPaused: true }), B);
+  assert.equal(compilationVoice({ channel: "fakta", faktaEmergency: 1, stockDays: 1, left31: 10, left38: 4, whatifPaused: true }), B);
   assert.match(compilationScriptProblems({ channel: "fakta", voice: B, script: { hook: "Fakta yang bikin kaget", intro: { say: "" }, outro: {}, extras: {} } }).join(" ") || "ok", /^ok$/);
 });
 
@@ -165,7 +165,7 @@ test("2026-12-08 owner K8: a live upload counts the series up once and records i
 });
 
 test("2026-12-09 owner: a compilation may use voice B's last requests only when tomorrow's daily Fakta episode is already covered", () => {
-  const base = { channel: "fakta", left31: 2, left38: 5, whatifPaused: true };
+  const base = { channel: "fakta", faktaEmergency: 1, left31: 2, left38: 5, whatifPaused: true };
   assert.equal(compilationVoice(base), "skip"); // the daily may still need 3.8 today
   assert.equal(compilationVoice({ ...base, dailyCovered: true }), "gemini-3.8-flash-tts");
   assert.equal(compilationVoice({ ...base, left38: 3, dailyCovered: true }), "skip"); // not enough for the take
@@ -180,4 +180,23 @@ test("2026-12-09 door: tomorrow's daily Fakta counts as covered only when a queu
   assert.equal(faktaTomorrowCovered([row("Ep032", "2026-12-09T18:00:00+07:00")], now), false);
   assert.equal(faktaTomorrowCovered([row("Ep033", "2026-12-10T00:30:00+07:00")], new Date("2026-12-09T23:50:00+07:00")), true);
   assert.equal(faktaTomorrowCovered([], now), false);
+});
+
+test("2026-12-09 owner: until FaktaMantra has an emergency episode, its compilation takes no voice quota", async () => {
+  const { compilationVoice, FAKTA_FALLBACK_MODEL } = await import("../rules.mjs");
+  const base = { channel: "fakta", stockDays: 0, left31: 10, left38: 10, whatifPaused: true, dailyCovered: true, requests: 4 };
+  assert.equal(compilationVoice({ ...base, faktaEmergency: 0 }), "skip");
+  assert.equal(compilationVoice({ ...base }), "skip"); // unknown = none
+  assert.equal(compilationVoice({ ...base, faktaEmergency: 1 }), FAKTA_FALLBACK_MODEL);
+  assert.equal(compilationVoice({ ...base, channel: "countryballs", faktaEmergency: 0 }), "kokoro");
+});
+
+test("2026-12-09 owner quality gate in compilations: FaktaMantra clips with a failing frame are left out (Country Flux: reported only)", async () => {
+  const { compilationClipGate } = await import("../rules.mjs");
+  const ok = [{ t: 1.5, problems: [] }, { t: 4.5, problems: [] }];
+  const bad = [{ t: 1.5, problems: [] }, { t: 4.5, problems: ["flat or empty background: 80%"] }];
+  assert.deepEqual(compilationClipGate({ channel: "fakta", frames: ok }), { keep: true, failing: 0 });
+  assert.equal(compilationClipGate({ channel: "fakta", frames: bad }).keep, false);
+  assert.equal(compilationClipGate({ channel: "countryballs", frames: bad }).keep, true);
+  assert.equal(compilationClipGate({ channel: "countryballs", frames: bad }).failing, 1);
 });

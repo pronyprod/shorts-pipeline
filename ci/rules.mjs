@@ -227,10 +227,12 @@ export const testStockOk = (channel, stockDays) => stockDays >= (TEST_MIN_STOCK[
 export const FAKTA_MAIN_MODEL = "gemini-3.1-flash-tts-preview";
 export const FAKTA_FALLBACK_MODEL = "gemini-3.8-flash-tts";
 export const FAKTA_NEED = 4; // requests an episode needs (1 take + re-takes), the same as ci/stock.mjs NEED.fakta
-export const faktaVoiceModel = ({ chosen, hasTake = false, left31, left38, fallback = false, need = FAKTA_NEED }) => {
+// preferB (owner 9 Dec 2026): an emergency (evergreen) episode uses voice B's quota first, so voice A stays for the dailies
+export const faktaVoiceModel = ({ chosen, hasTake = false, left31, left38, fallback = false, preferB = false, need = FAKTA_NEED }) => {
   if (chosen === FAKTA_MAIN_MODEL || chosen === FAKTA_FALLBACK_MODEL)
     return { model: chosen, fallback: chosen === FAKTA_FALLBACK_MODEL, why: "kept: this episode already uses it" };
   if (hasTake) return { model: FAKTA_MAIN_MODEL, fallback: false, why: "kept: this episode's takes were made with 3.1" };
+  if (preferB && left38 >= need) return { model: FAKTA_FALLBACK_MODEL, fallback: true, why: `emergency episode: voice B first (3.8 has ${left38}), voice A kept for the dailies` };
   if (left31 >= need) return { model: FAKTA_MAIN_MODEL, fallback: false, why: `3.1 has ${left31} requests left` };
   if (fallback && left38 >= need)
     return { model: FAKTA_FALLBACK_MODEL, fallback: true, why: `3.1 has only ${left31} left (needs ${need}); 3.8 has ${left38}` };
@@ -496,9 +498,12 @@ export const compilationPlan = ({ rows = [], channel, from, to, clipSec = {}, in
 export const COMPILATION_GEMINI_REQUESTS = 4; // one take + re-takes of wrong lines
 // dailyCovered (owner 9 Dec 2026): tomorrow's daily Fakta episode is already queued, so no daily run needs 3.8 before the
 // quota resets and the compilation may use voice B's last requests (the door checks the queue for a manual run).
-export const compilationVoice = ({ channel, stockDays = 0, left31 = 0, left38 = 0, whatifPaused = false, dailyCovered = false, requests = COMPILATION_GEMINI_REQUESTS }) => {
+// owner 9 Dec 2026: until FaktaMantra has at least 1 emergency (evergreen) episode, its compilation never takes voice
+// quota an emergency or stock episode could use (faktaEmergency = episodes in ci/stock/emergency.json; unknown = 0).
+export const compilationVoice = ({ channel, stockDays = 0, left31 = 0, left38 = 0, whatifPaused = false, dailyCovered = false, faktaEmergency = 0, requests = COMPILATION_GEMINI_REQUESTS }) => {
   if (channel === "countryballs") return "kokoro";
   if (channel !== "fakta") return "skip";
+  if (!(faktaEmergency >= 1)) return "skip";
   if (stockDays >= FAKTA_STOCK_MIN && left31 - FAKTA_NEED >= requests) return FAKTA_MAIN_MODEL;
   const dailyReserve = dailyCovered || left31 >= FAKTA_NEED ? 0 : FAKTA_NEED;
   if (whatifPaused && left38 - dailyReserve >= requests) return FAKTA_FALLBACK_MODEL;
@@ -797,4 +802,23 @@ export const REDO_CUTOFF_H = 2;
 export const redoTooLate = ({ publishAt, now = new Date() }) => {
   const p = Date.parse(publishAt ?? "");
   return Number.isFinite(p) && now.getTime() > p - REDO_CUTOFF_H * 3600000;
+};
+// owner 9 Dec 2026: compilations pass the quality gate too. Every source clip is measured (ci/frame-gate.mjs, a frame
+// every 3 s); a FaktaMantra clip with a failing frame is left out. Country Flux: reported only until the machine
+// thresholds are calibrated on its style (they were set on FaktaMantra frames).
+export const compilationClipGate = ({ channel, frames = [] }) => {
+  const failing = frames.filter((f) => f.problems?.length).length;
+  return { keep: channel === "fakta" ? failing === 0 : true, failing };
+};
+// owner 9 Dec 2026 (after the quality gate made a stopped video more likely; FaktaMantra had no stock and no emergency
+// episode): once voice B's split fix is proven on real audio (ci/stock/voice-b.json), voice B's spare quota builds 1-2
+// evergreen EMERGENCY episodes first (before stock rounds and the weekly compilation). Only while PomProds is paused.
+export const FAKTA_EMERGENCY_TARGET = 2;
+export const faktaEmergencyRound = ({ emergency = 0, voiceBProven = false, left38 = 0, test = false, whatifPaused = false, need = FAKTA_NEED }) => {
+  if (test) return { make: false, why: "test run" };
+  if (emergency >= FAKTA_EMERGENCY_TARGET) return { make: false, why: `${emergency} emergency episodes (target ${FAKTA_EMERGENCY_TARGET})` };
+  if (!voiceBProven) return { make: false, why: "voice B's split fix is not proven yet (ci/stock/voice-b.json)" };
+  if (!whatifPaused) return { make: false, why: "3.8 belongs to PomProds (not paused)" };
+  if (left38 < need) return { make: false, why: `voice B has only ${left38} requests left (needs ${need})` };
+  return { make: true, why: `${emergency} of ${FAKTA_EMERGENCY_TARGET} emergency episodes; voice B has ${left38} left` };
 };

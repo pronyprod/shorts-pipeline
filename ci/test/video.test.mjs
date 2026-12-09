@@ -197,4 +197,45 @@ test("2026-12-08 compilation voice B: a loud burst after the last word of a re-t
   assert.equal(vc.cutTrailingBurst(good, sr).cut, 0);
   // no pause before the loud end (one word cut off in the middle): not this case, left for the join check
   assert.equal(vc.cutTrailingBurst(make([{ kind: "word", sec: 1.2 }, { kind: "burst", sec: 0.3 }]), sr).cut, 0);
+  // 2026-12-09 real voice B take (comp26120699 line 11), rebuilt from its measured 10 ms frame levels: only 0.06 s of
+  // quiet before a burst with a dropout. A dropout never happens in speech, so a short pause is enough then; the
+  // same end WITHOUT the dropout keeps the old 0.15 s rule (nothing cut: voice A unchanged)
+  const fromLevels = (levels) => {
+    const n = Math.round(0.01 * sr);
+    const out = new Float32Array(levels.length * n);
+    levels.forEach((d, k) => { const amp = d <= -100 ? 0 : 10 ** (d / 20) * Math.sqrt(3); for (let i = 0; i < n; i++) out[k * n + i] = amp * (Math.random() * 2 - 1); });
+    return out;
+  };
+  const speech = Array.from({ length: 100 }, (_, k) => -10 - (k % 7));
+  const tail = [-23, -18, -40, -39, -31, -36, -45, -42, -49, -53, -54, -49, -50, -53, -7, -5, -6, -6, -14, -120, -120, -8, -6, -6, -6, -5, -6, -5, -3, -3];
+  const rs = vc.cutTrailingBurst(fromLevels([...speech, ...tail]), sr);
+  assert.ok(rs.cut >= 0.12 && rs.cut <= 0.2, `short-gap dropout burst cut ${rs.cut.toFixed(2)} s`);
+  assert.equal(vc.cutTrailingBurst(fromLevels([...speech, ...tail.map((d) => (d < -100 ? -6 : d))]), sr).cut, 0);
+});
+
+// 2026-12-09 voice B proof take (comp26120699 line 8, "Rusia adalah negara paling luas di dunia."): a line with NO
+// pause got a "noise floor -56 dB vs -72 dB (tone change)" from its word onsets and its last word's decay alone. The
+// floor is measured on real pauses only (80 ms+ of quiet); a real hiss in a pause is still caught.
+test("2026-12-09 join check: onsets and decay are not a noise floor; real pauses and hiss still are", async () => {
+  const vc = await import("../../fakta-video/scripts/voice-clean.mjs");
+  const sr = 24000;
+  let seed = 5;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1;
+  const fromLevels = (levels) => {
+    const n = Math.round(0.01 * sr);
+    const out = new Float32Array(levels.length * n);
+    levels.forEach((d, k) => { const amp = d <= -100 ? 0 : 10 ** (d / 20) * Math.sqrt(3); for (let i = 0; i < n; i++) out[k * n + i] = amp * rnd(); });
+    return out;
+  };
+  const speech = (n) => Array.from({ length: n }, (_, k) => -16 - (k % 9));
+  const decay = [-58, -51, -50, -52, -56, -58, -68, -88];
+  // the measured line: onset, words, a 30 ms gap between two words, words, the last word's decay
+  const noPause = fromLevels([-98, -98, -57, -52, -52, ...speech(110), -56, -63, -57, ...speech(95), ...decay]);
+  const pause = (d) => Array.from({ length: 25 }, (_, k) => d - (k % 3));
+  const normal = fromLevels([-98, ...speech(80), ...pause(-72), ...speech(80), ...decay]);
+  const hiss = fromLevels([-98, ...speech(80), ...pause(-52), ...speech(80), ...decay]);
+  const res = vc.checkLines([normal, noPause, normal], sr);
+  assert.ok(!res[1].problems.some((p) => /noise floor/.test(p)), JSON.stringify(res[1].problems));
+  const res2 = vc.checkLines([normal, hiss, normal], sr);
+  assert.ok(res2[1].problems.some((p) => /noise floor/.test(p)), "a hissy pause is still caught");
 });

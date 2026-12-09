@@ -36,13 +36,24 @@ export const fallbackAllowed = (env = process.env) => {
     return false;
   }
 };
+// an emergency (evergreen) episode uses voice B first (owner 9 Dec 2026): context.json "kind": "emergency" (written by
+// the episode workflow from ci/stock.mjs plan), or FAKTA_VOICE_PREFER_B=true
+export const preferB = (env = process.env) => {
+  if (env.FAKTA_VOICE_PREFER_B === "true") return true;
+  try {
+    const c = JSON.parse(readFileSync(path.join(repo, "ci-out", "context.json"), "utf8"));
+    return c.kind === "emergency" && c.channel === "fakta";
+  } catch {
+    return false;
+  }
+};
 // work = data/tts/<ep> (model.json there keeps one model per episode; .wav files in raw/ = takes already made)
 export const pickFaktaVoice = (work, env = process.env) => {
   const mf = path.join(work, "model.json");
   const chosen = existsSync(mf) ? JSON.parse(readFileSync(mf, "utf8")).model : undefined;
   const raw = path.join(work, "raw");
   const hasTake = !chosen && existsSync(raw) && readdirSync(raw).some((f) => f.endsWith(".wav"));
-  return faktaVoiceModel({ chosen, hasTake, left31: leftFor(FAKTA_MAIN_MODEL), left38: leftFor(FAKTA_FALLBACK_MODEL), fallback: fallbackAllowed(env) });
+  return faktaVoiceModel({ chosen, hasTake, left31: leftFor(FAKTA_MAIN_MODEL), left38: leftFor(FAKTA_FALLBACK_MODEL), fallback: fallbackAllowed(env), preferB: preferB(env) });
 };
 // called by gemini-voice.mts with its first request: fixes the episode's model, and records which voice every video
 // used in fakta-video/voice-models.json (P-1208-c: the weekly review shows views per voice, information only; before

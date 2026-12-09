@@ -14,7 +14,8 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync,
 import { createRequire } from "node:module";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { COMPILATION_CARD_SEC, COMPILATION_EXTRA_SEC, COMPILATION_MAX_SEC, FAKTA_FALLBACK_MODEL, FAKTA_MAIN_MODEL, compilationPlan, compilationScriptProblems, compilationTitle, compilationTitleProblems, compilationVoice, musicGapProblems } from "./rules.mjs";
+import { COMPILATION_CARD_SEC, compilationClipGate, COMPILATION_EXTRA_SEC, COMPILATION_MAX_SEC, FAKTA_FALLBACK_MODEL, FAKTA_MAIN_MODEL, compilationPlan, compilationScriptProblems, compilationTitle, compilationTitleProblems, compilationVoice, musicGapProblems } from "./rules.mjs";
+import { measureEvery } from "./frame-gate.mjs";
 
 const repo = path.resolve(import.meta.dirname, "..");
 const args = process.argv.slice(2);
@@ -74,6 +75,10 @@ if (cmd === "record") {
   process.exit(0);
 }
 
+const emergencyCount = (k) => {
+  const f = path.join(repo, "ci", "stock", "emergency.json");
+  return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")).filter((e) => e.channel === k).length : 0;
+};
 if (cmd === "plan") {
   const rows = JSON.parse(readFileSync(path.join(repo, "ci-out", "review", "episodes.json"), "utf8"));
   const from = opt("from");
@@ -97,15 +102,19 @@ if (cmd === "plan") {
       if (!res.ok) throw new Error(`download ${asset.name}: HTTP ${res.status}`);
       writeFileSync(file, Buffer.from(await res.arrayBuffer()));
     }
+    // quality gate (owner 9 Dec 2026): a FaktaMantra clip with a failing frame is left out; Country Flux: reported
+    const gate = compilationClipGate({ channel, frames: measureEvery(file, dur(file)) });
+    if (gate.failing) console.log(`gate: ${r.episode} has ${gate.failing} frame(s) failing the machine gate (flat background / low contrast)${gate.keep ? " (reported only)" : ": left out"}`);
+    if (!gate.keep) continue;
     clipSec[r.episode] = Math.round(dur(file) * 100) / 100;
   }
   const plan = compilationPlan({ rows, channel, from, to, clipSec });
   // P-1208-c: the best-fitting good voice with quota (counters in the .tts-quota.json files; PAUSED_CHANNELS from the
   // repository variable in the cloud, or --whatif-paused true|false)
   const { leftFor } = await import("./fakta-voice.mjs");
-  const v = { channel, stockDays: Number(opt("stock-days", 0)), left31: Number(opt("left31", leftFor(FAKTA_MAIN_MODEL))), left38: Number(opt("left38", leftFor(FAKTA_FALLBACK_MODEL))), whatifPaused: opt("whatif-paused", String(/\bwhatif\b/.test(process.env.PAUSED_CHANNELS ?? ""))) === "true", dailyCovered: opt("daily-covered", "false") === "true" };
+  const v = { channel, stockDays: Number(opt("stock-days", 0)), left31: Number(opt("left31", leftFor(FAKTA_MAIN_MODEL))), left38: Number(opt("left38", leftFor(FAKTA_FALLBACK_MODEL))), whatifPaused: opt("whatif-paused", String(/\bwhatif\b/.test(process.env.PAUSED_CHANNELS ?? ""))) === "true", dailyCovered: opt("daily-covered", "false") === "true", faktaEmergency: emergencyCount("fakta") };
   plan.voice = compilationVoice(v);
-  plan.voiceWhy = `stock ${v.stockDays} day(s), 3.1 left ${v.left31}, 3.8 left ${v.left38}, PomProds ${v.whatifPaused ? "paused" : "active"}, next daily Fakta ${v.dailyCovered ? "already queued" : "not known to be queued (its quota is kept)"}`;
+  plan.voiceWhy = `stock ${v.stockDays} day(s), 3.1 left ${v.left31}, 3.8 left ${v.left38}, PomProds ${v.whatifPaused ? "paused" : "active"}, next daily Fakta ${v.dailyCovered ? "already queued" : "not known to be queued (its quota is kept)"}, FaktaMantra emergency episodes ${v.faktaEmergency}${v.faktaEmergency < 1 ? " (none yet: no voice quota for the compilation, owner 9 Dec)" : ""}`;
   writeFileSync(path.join(work, "plan.json"), JSON.stringify(plan, null, 2) + "\n");
   console.log(`plan ${channel} ${from}..${to}: ${plan.clips.length} clips (${Math.round(plan.clipTotal)} s), room for ${plan.extras} extras of ${plan.clips[0]?.extraSec ?? 0} s, total ${Math.round(plan.totalSec)} s, voice ${plan.voice}`);
   for (const c of plan.clips) console.log(`  #${c.rank} ${c.episode} ${c.sec} s: ${c.title}`);
@@ -317,6 +326,8 @@ const extraPart = async (id, ex, title) => {
   const voice = await voiceTrack(id, ex.sentences.map((s) => s.say));
   // wide render: the scene in the middle, the named flags big on the left, the key words big on the right (K3/K4)
   const v = remotion(id, { seconds: voice.sec, beats: beatsOf(ex.sentences, voice), title });
+  // quality gate (owner 9 Dec 2026): the scene in the middle of the wide render, measured every 3 s
+  for (const f of measureEvery(v, voice.sec, 3, "crop=ih*9/16:ih")) if (f.problems.length) gateProblems.push(`extra after ${id} at ${f.t.toFixed(1)} s: ${f.problems.join("; ")}`);
   const out = `parts/${id}.mp4`;
   run("ffmpeg", ["-y", "-v", "error", "-i", path.relative(work, v), ...musicFor(voice.sec), "-i", path.relative(work, voice.file), "-filter_complex", `[0:v]fps=${FPS},format=yuv420p[v];${duck(1, 2, voice.sec)}`, "-map", "[v]", "-map", "[a]", "-t", voice.sec.toFixed(3), ...enc, out]);
   return { file: out, sec: dur(path.join(work, out)) };
@@ -386,6 +397,7 @@ const cardPart = (c) => {
   return { file: out, sec: dur(path.join(work, out)) };
 };
 
+const gateProblems = [];
 const parts = [];
 const chapters = [];
 let t = 0;
@@ -446,6 +458,8 @@ const ends = [...sil.matchAll(/silence_end: ([\d.]+)/g)].map((x) => Number(x[1])
 const total = dur(path.join(work, "compilation.mp4"));
 const problems = musicGapProblems(starts.map((s, i) => ({ start: s, end: ends[i] ?? total })));
 for (const [ep, s] of Object.entries(extraLen)) if (s < COMPILATION_EXTRA_SEC[0] - 0.5 || s > COMPILATION_EXTRA_SEC[1] + 0.5) problems.push(`extra after ${ep} is ${s.toFixed(1)} s (10-15 s)`);
+// FaktaMantra: a failing extra stops the build (never uploaded); Country Flux: reported only (see compilationClipGate)
+for (const g of gateProblems) channel === "fakta" ? problems.push(`gate: ${g}`) : console.log(`gate (reported): ${g}`);
 if (total > COMPILATION_MAX_SEC) problems.push(`${total.toFixed(0)} s is over 6.5 min`);
 if (cardLen.length !== plan.clips.length || cardLen.some((s) => s < 0.8 || s > 1.3)) problems.push(`countdown cards ${cardLen.map((s) => s.toFixed(2)).join("/")} s: one ~1 s card before every clip (K9)`);
 console.log(`compilation ${channel}: ${ts(total)} (${total.toFixed(1)} s), ${chapters.length} chapters, extras ${Object.values(extraLen).map((s) => s.toFixed(1)).join("/")} s; ${path.join(work, "compilation.mp4")}`);

@@ -2599,3 +2599,20 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 10.
   (the Backdrop alone: `backdrop={false}` on a Shot, or remove the line in shot.tsx).
 - **DOCTOR ALERT (2026-12-09 09:43 WIB):** workflow "Weekly compilation" run 48204527406 ended "failure" (12-09 08:24 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48204527406 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
 - **DOCTOR (2026-12-09 09:43 WIB):** auto-fix run started for: run:48204527406.
+- **2026-12-09 ~11:50 WIB, voice B split fixed and proven; FaktaMantra emergency episodes; gate in the compilations
+  (owner 9 Dec: "FaktaMantra has no stock and no emergency episode"):** cause found on the cached 8 Dec voice B take
+  (0 requests): voice B (gemini-3.8) read the bracketed style directions aloud, which moved the cut points. Fixes, tests
+  first (95 tests pass): voice B's own prompt, directions in a separate block and a plain transcript
+  (fakta-video/scripts/voice-prompt.mjs voicePrompt; voice A's prompts byte-identical); voice B's cut may use a pause
+  that only overlaps the whisper window (pickCut; voice A rule unchanged); cutTrailingBurst accepts a 0.04 s gap when
+  the burst has a digital dropout (never in speech); the join check's noise floor is measured on real pauses only
+  (runs of 80 ms+ between words; onsets and the last word's decay gave a line with no pause a false "tone change").
+  Proof: one real voice B take of the comp261206 script (1 request, 3.8 at 0 until 15:00 WIB): 11/11 lines split and
+  matched, join check passed, 45.1 s, 132 wpm. Voice A: identical join-check and burst-cut results on Ep013's real
+  voice A lines. ci/stock/voice-b.json marks it proven. ci/stock.mjs round 2: a FaktaMantra emergency (evergreen) episode
+  with voice B first while fewer than 2 exist (rules.mjs faktaEmergencyRound; fakta-voice.mjs preferB for kind
+  emergency); the Fakta compilation gets no voice until 1 emergency episode exists (compilationVoice "skip"); the
+  compilation drops Fakta clips with failing frames (compilationClipGate) and measures each extra every 3 s (Fakta
+  fails, Country Flux reports). The scheduled 15:02 compilation re-run and its expectation were dropped (job done
+  locally); expectation added for tonight's Fakta run. Undo: revert this commit; emergency round alone: set
+  `proven` to false in ci/stock/voice-b.json.

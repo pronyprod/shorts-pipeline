@@ -618,3 +618,23 @@ test("2026-12-09 owner Ep033 redo: a redo never replaces the queued video within
   assert.equal(redoTooLate({ publishAt: pub, now: new Date("2026-12-10T19:00:00+07:00") }), true);
   assert.equal(redoTooLate({ publishAt: "", now: new Date() }), false); // unknown publish time: not blocked here
 });
+
+test("2026-12-09 owner: an emergency FaktaMantra episode uses voice B first (voice A stays for the dailies)", async () => {
+  const { faktaVoiceModel, FAKTA_FALLBACK_MODEL, FAKTA_MAIN_MODEL } = await import("../rules.mjs");
+  assert.equal(faktaVoiceModel({ left31: 10, left38: 8, preferB: true }).model, FAKTA_FALLBACK_MODEL);
+  assert.equal(faktaVoiceModel({ left31: 10, left38: 2, preferB: true }).model, FAKTA_MAIN_MODEL); // B short: A as usual
+  assert.equal(faktaVoiceModel({ left31: 10, left38: 8 }).model, FAKTA_MAIN_MODEL); // normal episodes unchanged
+  assert.equal(faktaVoiceModel({ chosen: FAKTA_MAIN_MODEL, left31: 10, left38: 8, preferB: true }).model, FAKTA_MAIN_MODEL); // kept
+});
+
+test("2026-12-09 owner: FaktaMantra emergency episodes come first once voice B is proven (before stock and the compilation)", async () => {
+  const { faktaEmergencyRound } = await import("../rules.mjs");
+  const base = { emergency: 0, voiceBProven: true, left38: 8, test: false, whatifPaused: true };
+  assert.equal(faktaEmergencyRound(base).make, true);
+  assert.equal(faktaEmergencyRound({ ...base, voiceBProven: false }).make, false);
+  assert.equal(faktaEmergencyRound({ ...base, left38: 3 }).make, false);
+  assert.equal(faktaEmergencyRound({ ...base, emergency: 2 }).make, false);
+  assert.equal(faktaEmergencyRound({ ...base, emergency: 1 }).make, true);
+  assert.equal(faktaEmergencyRound({ ...base, test: true }).make, false);
+  assert.equal(faktaEmergencyRound({ ...base, whatifPaused: false }).make, false);
+});

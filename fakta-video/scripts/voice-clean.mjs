@@ -247,7 +247,10 @@ export const cutTrailingBurst = (s, sr, maxBurst = 0.6, minGap = 0.15) => {
   let j = i;
   while (j >= 0 && f[j].l <= quiet) j--; // back over the quiet before it
   const gap = (i - j) * FRAME;
-  if (j < 0 || gap < minGap) return { s, cut: 0 };
+  // a dropout inside the loud end never happens in speech: then a short pause before it is enough (voice B take
+  // comp26120699 line 11, 9 Dec 2026: 0.06 s); without a dropout the 0.15 s rule stays
+  const dropout = f.slice(i + 1).some((x) => x.l < -100);
+  if (j < 0 || gap < (dropout ? 0.04 : minGap)) return { s, cut: 0 };
   const keep = Math.min(TAIL_MAX, gap - FRAME);
   const end = Math.round((j + 1 + Math.round(keep / FRAME)) * FRAME * sr);
   const out = fades(s.slice(0, end), sr);
@@ -265,8 +268,22 @@ export const checkLines = (clips, sr) => {
     const speech = ls[Math.floor(ls.length * 0.8)] ?? -120;
     // noise floor = the pauses only (frames 30+ dB under the speech); lines with almost no pause have no floor
     // (digital silence, e.g. the padding after a short natural ending, is not a noise floor: left out, Ep032 8 Dec 2026)
-    const pauses = f.filter((x) => x.l < speech - 30 && x.l > -100).map((x) => x.l).sort((a, b) => a - b);
-    const floor = pauses.length >= 8 ? pauses[Math.floor(pauses.length / 2)] : null;
+    // Only REAL pauses count: runs of 8+ quiet frames (80 ms), without the 2 frames at each end of the run; word
+    // onsets and a last word's decay are no floor (9 Dec 2026, voice B take: a line with no pause got "tone change")
+    // and only between words: quiet before the first loud frame or after the last one is onset / ring-out
+    const quiet = (x) => x.l < speech - 30 && x.l > -100;
+    const loud = f.map((x, k) => (x.l >= speech - 30 ? k : -1)).filter((k) => k >= 0);
+    const firstLoudF = loud[0] ?? f.length, lastLoudF = loud[loud.length - 1] ?? -1;
+    const pauses = [];
+    for (let i = 0; i < f.length; ) {
+      if (!quiet(f[i])) { i++; continue; }
+      let j = i;
+      while (j < f.length && quiet(f[j])) j++;
+      if (j - i >= 8 && i > firstLoudF && j <= lastLoudF) for (let k = i + 2; k < j - 2; k++) pauses.push(f[k].l);
+      i = j;
+    }
+    pauses.sort((a, b) => a - b);
+    const floor = pauses.length >= 4 ? pauses[Math.floor(pauses.length / 2)] : null;
     const n5 = Math.max(1, Math.round(0.005 * sr));
     const lvl = (a, b) => {
       let t = 0;

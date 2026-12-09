@@ -1,0 +1,6 @@
+{
+  "proven": true,
+  "at": "2026-12-09T05:00:00Z",
+  "why": "Voice B (gemini-3.8) split fix proven on a real take (owner 9 Dec 2026: fix and prove on real audio before use). Cause: voice B read the bracketed style directions aloud, so the cut points moved. Fix: a voice-B-only prompt (directions in their own block, plain transcript; fakta-video/scripts/voice-prompt.mjs), cuts at pauses that overlap the whisper window (pickCut), the short-gap dropout burst cut and the join check floor measured on real pauses only (voice-clean.mjs). Proof: one real voice B take of the comp261206 script (1 request): 11 of 11 lines split and matched the script, join check passed, 45.1 s, 132 wpm. Voice A unchanged: prompts byte-identical (ci/test/voiceprompt.test.mjs), split rule identical, join check and burst cut give identical results on the real voice A lines of Ep013.",
+  "undo": "set proven to false (or delete this file): ci/stock.mjs then stops the FaktaMantra emergency round"
+}

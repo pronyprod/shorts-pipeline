@@ -58,12 +58,19 @@ export const frameProblems = (st) => {
   return p;
 };
 
-export const grabGray = (mp4, t, ffmpeg = process.env.FFMPEG_BIN || "ffmpeg") => {
-  const r = spawnSync(ffmpeg, ["-v", "error", "-ss", String(t), "-i", mp4, "-frames:v", "1", "-vf", `scale=${GATE_W}:${GATE_H},format=gray`, "-f", "rawvideo", "-"], { maxBuffer: 1e8 });
+// pre = an ffmpeg filter run first (e.g. a centre crop of a 16:9 compilation extra: "crop=ih*9/16:ih")
+export const grabGray = (mp4, t, ffmpeg = process.env.FFMPEG_BIN || "ffmpeg", pre = "") => {
+  const r = spawnSync(ffmpeg, ["-v", "error", "-ss", String(t), "-i", mp4, "-frames:v", "1", "-vf", `${pre ? `${pre},` : ""}scale=${GATE_W}:${GATE_H},format=gray`, "-f", "rawvideo", "-"], { maxBuffer: 1e8 });
   if (r.status !== 0 || r.stdout.length < GATE_W * GATE_H) throw new Error(`ffmpeg frame at ${t} s failed: ${String(r.stderr).slice(0, 200)}`);
   return new Uint8Array(r.stdout.buffer, r.stdout.byteOffset, GATE_W * GATE_H);
 };
 
+// a frame every `step` seconds from 1.5 s, measured: [{ t, problems }]
+export const measureEvery = (mp4, seconds, step = 3, pre = "") => {
+  const out = [];
+  for (let t = 1.5; t < seconds - 0.3; t += step) out.push({ t, problems: frameProblems(frameStats(grabGray(mp4, t, undefined, pre))) });
+  return out;
+};
 // key-frame times: the given kinds plus one every `step` seconds, merged when closer than 0.8 s
 export const keyTimes = (marks = [], seconds = 0, step = 3) => {
   const all = [...marks];
