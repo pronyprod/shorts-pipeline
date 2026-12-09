@@ -226,7 +226,10 @@ export const Overlays: React.FC = () => (
     <Pill x={W / 2} y={200} from={S.laser + 0.1} to={B[2]} size={TXT} bg={C.toska}>Uji uranium-torium</Pill>
     <Stamp x={W / 2} y={1250} from={at("laser", "pakai") + 0.6} to={B[2]} color={C.kunyit} size={64}>Super teliti</Stamp>
 
+    <Pill x={W / 2} y={330} from={at("laser", "kerak")} to={B[2]} size={TXT} bg={C.krim}>Lapisan kalsit</Pill>
+
     {/* UMUR */}
+    <Pill x={W / 2} y={300} from={at("umur", "umur")} to={at("umur", "enam")} size={TXT} bg={C.toska}>Temuan Januari 2026</Pill>
     <Headline x={W / 2} y={280} from={at("umur", "enam")} to={B[3]} size={120} color={C.kunyit}>67.800 tahun</Headline>
     <Pill x={W / 2} y={1230} from={at("umur", "enam") + 0.4} to={B[3]} size={TXT} bg={C.krim}>Seni cadas tertua</Pill>
 
@@ -236,10 +239,15 @@ export const Overlays: React.FC = () => (
     {/* TEBAK */}
     <Pill x={W / 2} y={190} from={at("tebak", "Coba")} to={B[5]} size={TXT} bg={C.kunyit}>Tebak dulu di komentar</Pill>
     <Headline x={W / 2} y={380} from={at("tebak", "Coba")} to={B[5]} size={190} color={C.kunyit}>???</Headline>
-    <Pill x={W / 2} y={1230} from={at("tebak", "gua")} to={B[5]} size={TXT} bg={C.koral} fg={C.putih}>Apa isinya?</Pill>
+    <Pill x={W / 2} y={1230} from={at("tebak", "gua")} to={at("tebak", "lainnya")} size={TXT} bg={C.koral} fg={C.putih}>Apa isinya?</Pill>
+    <Stamp x={W / 2} y={1230} from={at("tebak", "lainnya")} to={B[5]} color={C.kunyit} size={72}>Ayo jawab!</Stamp>
 
     {/* REVEAL + TUA + WAH */}
     <Pill x={W / 2} y={190} from={S.reveal} to={B[6]} size={TXT} bg={C.toska}>Leang Karampuang</Pill>
+    <Pill x={W / 2} y={330} from={at("reveal", "dengan")} to={at("reveal", "babi")} size={TXT} bg={C.kunyit}>Lukisan cat oker</Pill>
+    <Pill x={W / 2} y={330} from={at("reveal", "babi")} to={at("tua", "cerita")} size={TXT} bg={C.krim}>Manusia + hewan</Pill>
+    <Pill x={W / 2} y={330} from={at("tua", "cerita")} to={at("tua", "umurnya")} size={TXT} bg={C.toska}>Kisah purba</Pill>
+    <Pill x={W / 2} y={330} from={at("tua", "umurnya")} to={at("tua", "lima")} size={TXT} bg={C.kunyit}>Umur terbaru</Pill>
     <Headline x={W / 2} y={360} from={at("tua", "lima")} to={B[6]} size={120} color={C.kunyit}>51.200 tahun</Headline>
     <Stamp x={W / 2} y={1230} from={at("tua", "tertua")} to={S.wah} color={C.koral} size={72}>Rekor dunia!</Stamp>
     <Stamp x={W / 2} y={1230} from={S.wah} to={B[6]} color={C.kunyit} size={96}>Wow!</Stamp>

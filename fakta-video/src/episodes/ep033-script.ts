@@ -56,7 +56,7 @@ export const VOICE = {
     umur: "the big number: clear lift on 'enam puluh tujuh ribu tahun', impressed",
     tua: "clear, impressed, steady, a lift on 'tertua di dunia'",
     tebak: "playful challenge to the viewer, slowing slightly at the end",
-    reveal: "the key line: a clear happy reveal, punch on 'Tiga sosok'",
+    reveal: "the key line: a clear happy reveal at a steady natural pace, each word flowing into the next (not drawn out), punch on 'Tiga sosok'",
     jari: "friendly storytelling, curious, small lift on 'runcing'",
     wah: "amazed and amused, short",
     tulis: "warm, friendly, a smile in the voice",

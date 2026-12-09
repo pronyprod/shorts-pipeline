@@ -7,68 +7,68 @@
   },
   {
     "id": "muna",
-    "start": 6.35,
-    "end": 9.53,
+    "start": 6.15,
+    "end": 9.33,
     "words": 7
   },
   {
     "id": "tangan",
-    "start": 10.03,
-    "end": 15.3,
+    "start": 9.83,
+    "end": 15.1,
     "words": 13
   },
   {
     "id": "laser",
-    "start": 15.9,
-    "end": 19.4,
+    "start": 15.7,
+    "end": 19.2,
     "words": 9
   },
   {
     "id": "umur",
-    "start": 19.9,
-    "end": 24.91,
+    "start": 19.7,
+    "end": 25.77,
     "words": 11
   },
   {
-    "id": "prancis",
-    "start": 25.51,
-    "end": 30.05,
-    "words": 13
+    "id": "jari",
+    "start": 26.37,
+    "end": 31.33,
+    "words": 12
   },
   {
     "id": "tebak",
-    "start": 30.85,
-    "end": 33.41,
+    "start": 32.13,
+    "end": 36.24,
     "words": 7
   },
   {
     "id": "reveal",
-    "start": 34.21,
-    "end": 36.33,
-    "words": 6
+    "start": 37.04,
+    "end": 42.33,
+    "words": 8
   },
   {
-    "id": "jari",
-    "start": 37.03,
-    "end": 41.23,
-    "words": 12
+    "id": "tua",
+    "start": 43.03,
+    "end": 50.27,
+    "words": 13
   },
   {
     "id": "wah",
-    "start": 41.83,
-    "end": 43.24,
+    "start": 50.87,
+    "end": 52.54,
     "words": 3
   },
   {
     "id": "question",
-    "start": 43.84,
-    "end": 45.82,
+    "start": 53.14,
+    "end": 54.61,
     "words": 4
   },
   {
     "id": "tulis",
-    "start": 46.22,
-    "end": 46.98,
+    "start": 55.01,
+    "end": 55.77,
     "words": 3
   }
 ]
