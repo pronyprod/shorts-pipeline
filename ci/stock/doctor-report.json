@@ -1,8 +1,9 @@
 {
-  "at": "2026-12-09T10:36:36.091Z",
+  "at": "2026-12-09T12:24:08.494Z",
   "problems": [
     "workflow \"Daily episode\" run 48281417215 ended \"failure\" (12-09 17:28 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48281417215 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.",
     "workflow \"Weekly compilation\" run 48204527406 ended \"failure\" (12-09 08:24 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48204527406 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).",
-    "workflow \"YouTube comment and tracking\" run 48072697041 ended \"failure\" (12-08 20:40 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48072697041 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md)."
+    "workflow \"YouTube comment and tracking\" run 48072697041 ended \"failure\" (12-08 20:40 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48072697041 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).",
+    "AT RISK: \"First FaktaMantra Facebook fact post (Ep014) published by the 19:40 WIB run\" is due 12-09 20:30 WIB and not met yet. Owner action: none yet."
   ]
 }
