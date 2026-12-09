@@ -45,6 +45,9 @@ export type Episode = {
   cast?: { who: import("./cast").CastId; line: string; after?: number };
   // Optional "our take": one short opinion line shown on a 1.6 s card before the loop fade (never at the start).
   take?: string;
+  // Optional end CTA (P-1209-b, owner 9 Dec 2026; ci/grow.mjs plan decides which episodes get it): the kid says `say`
+  // (kokoro, cta.wav) while `show` is on screen, 1-1.5 s (on the take card when there is one), after the last round and the take, before the loop fade.
+  cta?: { say: string; show: string };
 };
 
 export type TemplateVersion = 1 | 2 | 3;
@@ -59,4 +62,6 @@ export type VoiceManifest = {
   punchlines: number[];
   // Length of the cast line (cast.wav), when the episode has `cast`
   cast?: number;
+  // Length of the CTA line (cta.wav), when the episode has `cta`
+  cta?: number;
 };

@@ -22,4 +22,8 @@ export const CAST_LEAD = 0.25;
 export const CAST_MAX = 2.8;
 export const CAST_MIN = 1.8;
 export const TAKE_SECONDS = 1.6;
+// End CTA (P-1209-b): the card lasts the voice line + padding, 1-1.5 s; the line itself may be at most 1.35 s ("Follow for more!" ~1.1 s, "Follow for part 2!" ~1.3 s).
+export const CTA_LEAD = 0.1;
+export const CTA_VOICE_MAX = 1.35;
+export const ctaSeconds = (voice: number) => Math.min(1.5, Math.max(1.0, CTA_LEAD + voice + 0.2));
 export const castSeconds = (voice: number) => Math.min(CAST_MAX, Math.max(CAST_MIN, CAST_LEAD + voice + 0.45));

@@ -822,3 +822,180 @@ export const faktaEmergencyRound = ({ emergency = 0, voiceBProven = false, left3
   if (left38 < need) return { make: false, why: `voice B has only ${left38} requests left (needs ${need})` };
   return { make: true, why: `${emergency} of ${FAKTA_EMERGENCY_TARGET} emergency episodes; voice B has ${left38} left` };
 };
+// P-1209-b (owner 9 Dec 2026, subscribers): Uploads column U "Subs per 1,000 views" = Tracking "Subscribers gained" /
+// "Views at 48h" x 1000 (both from the same 36 h Analytics window). Only empty U cells of live rows are filled; a row
+// with no numbers yet stays empty. Returns [range, value] pairs (row numbers are 1-based sheet rows).
+export const SUBS1K_HEADER = "Subs per 1,000 views";
+export const subsPer1kCells = (tracking, uploads, sheetNames) => {
+  const num = (v) => {
+    const n = Number(String(v ?? "").replace(/[,%\s]/g, ""));
+    return String(v ?? "").trim() === "" || Number.isNaN(n) ? null : n;
+  };
+  const t = new Map();
+  for (const r of tracking.slice(1)) if (r[3] === "YouTube" && sheetNames[r[1]]) t.set(`${r[1]}|${r[2]}`, { views: num(r[4]), subs: num(r[7]) });
+  const out = [];
+  uploads.forEach((r, i) => {
+    if (i === 0 || !r[0] || !r[1] || /^removed/i.test(r[9] ?? "") || String(r[20] ?? "").trim() !== "") return;
+    const x = t.get(`${r[0]}|${r[1]}`);
+    if (!x || x.subs === null || !x.views) return;
+    out.push([`Uploads!U${i + 1}`, Math.round((x.subs / x.views) * 10000) / 10]);
+  });
+  return out;
+};
+
+// ---------- Growth layer (P-1209-b, owner 9 Dec 2026: subscribers, "gaspol menuju monetisasi") ----------
+// State: ci/stock/growth.json { cta: {channel: off|ab|cta|none}, ctaSince: {channel: date}, pairs: {channel: off|on},
+// seriesTitles: {channel: off|on} }. Everything starts "off"; a session switches a part on after its test passed.
+export const CTA_LINES = {
+  // spoken (in the video's own voice) + on screen; ~1-1.5 s (Fakta's Indonesian line up to 2 s), after the payoff, before the loop fade
+  countryballs: { cta: { say: "Follow for more!", show: "NEW FLAG FAMILY EVERY DAY" }, part2: { say: "Follow for part 2!", show: "PART 2 IS NEXT" } },
+  fakta: { cta: { say: "Follow biar gak ketinggalan!", show: "FAKTA BARU TIAP HARI" }, part2: { say: "Part 2 besok, follow ya!", show: "PART 2 BESOK!" } },
+};
+export const CTA_MAX_SECONDS = { countryballs: 1.5, fakta: 2.0 };
+// Cliffhanger pairs: about one pair per channel per week. Part 1 on the first number of each window (Country Flux makes
+// 2 a day: a 14-episode window; FaktaMantra 1 a day: 7) where neither part falls on a reserved slot (Country Flux timely
+// round: numbers divisible by 5; FaktaMantra old-format control: number % 8 is 0 or 5, ci/fakta-format.mjs).
+export const PAIR_WINDOWS = { countryballs: { every: 14, offset: 1 }, fakta: { every: 7, offset: 3 } };
+const pairReserved = (channel, n) => (channel === "countryballs" ? n % 5 === 0 : channel === "fakta" ? [0, 5].includes(n % 8) : true);
+export const pairPart = ({ channel, n }) => {
+  const w = PAIR_WINDOWS[channel];
+  if (!w || !Number.isInteger(n)) return 0;
+  const base = n - ((((n - w.offset) % w.every) + w.every) % w.every);
+  for (let s = base; s < base + w.every - 1; s++) if (!pairReserved(channel, s) && !pairReserved(channel, s + 1)) return n === s ? 1 : n === s + 1 ? 2 : 0;
+  return 0;
+};
+// The end-CTA arm of one episode. A/B: even episode numbers get the CTA, odd ones none (balanced over formats, slots and
+// voices; the A/B decision uses what the video really has, see ctaDecision). A pair's Part 1 always gets the "part 2" CTA
+// and is left out of the A/B comparison; Part 2 follows the normal arm.
+export const ctaArm = ({ channel, n, mode = "off", pairs = "off" }) => {
+  if (pairs === "on" && pairPart({ channel, n }) === 1) return "part2";
+  if (mode === "ab") return n % 2 === 0 ? "cta" : "none";
+  if (mode === "cta") return "cta";
+  return "none";
+};
+export const SHORTS_SERIES = {
+  countryballs: { classic: "Flag Family", twins: "Flag Twins" },
+  fakta: { "vs dunia": "Indonesia vs Dunia", sejarah: "Sejarah yang Gak Diajarin", horor: "Misteri Nusantara", mitos: "Misteri Nusantara" },
+};
+// Series tag at the END of the title (the hook stays first): "<title> | Flag Family #34". YouTube allows 100 characters.
+export const seriesTitle = (title, series, n) => {
+  if (!series || !Number.isInteger(n)) return title;
+  const tag = ` | ${series} #${n}`;
+  return title.length + tag.length <= 100 ? `${title}${tag}` : title;
+};
+// The A/B decision (weekly review, after 2 weeks): pooled subscribers per 1,000 views (views at 48 h) of the videos that
+// really had the CTA vs those that had none, posted since the test started. Needs 14 days and 6 videos with numbers in
+// each arm. The CTA wins only with more subscribers per 1,000 views AND median views not more than 15% lower (owner
+// priority: experiments are kept only if views do not drop). A tie keeps the simpler video (no CTA).
+export const CTA_MIN_DAYS = 14;
+export const CTA_MIN_PER_ARM = 6;
+export const ctaDecision = ({ records, since, today }) => {
+  const days = (Date.parse(today) - Date.parse(since)) / 86400000;
+  const arm = (a) => records.filter((r) => r.posted >= since && r.cta === a && r.views48h > 0 && r.subs !== null && r.subs !== undefined);
+  const stat = (rs) => {
+    const views = rs.reduce((s, r) => s + r.views48h, 0);
+    const subs = rs.reduce((s, r) => s + r.subs, 0);
+    const v = rs.map((r) => r.views48h).sort((a, b) => a - b);
+    const median = v.length ? (v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2) : 0;
+    return { videos: rs.length, views, subs, per1k: views ? Math.round((subs / views) * 10000) / 10 : 0, medianViews: median };
+  };
+  const yes = stat(arm(true));
+  const no = stat(arm(false));
+  const numbers = { cta: yes, none: no, days: Math.floor(days) };
+  if (!(days >= CTA_MIN_DAYS)) return { decided: false, why: `${Math.floor(days)} of ${CTA_MIN_DAYS} days`, numbers };
+  if (yes.videos < CTA_MIN_PER_ARM || no.videos < CTA_MIN_PER_ARM) return { decided: false, why: `videos with numbers: CTA ${yes.videos}, none ${no.videos} (need ${CTA_MIN_PER_ARM} each)`, numbers };
+  const viewsOk = yes.medianViews >= no.medianViews * 0.85;
+  const winner = yes.per1k > no.per1k && viewsOk ? "cta" : "none";
+  const why = winner === "cta" ? `CTA ${yes.per1k} vs ${no.per1k} subs per 1,000 views, median views ${yes.medianViews} vs ${no.medianViews}` : !viewsOk && yes.per1k > no.per1k ? `CTA converts better (${yes.per1k} vs ${no.per1k}) but median views drop ${Math.round((1 - yes.medianViews / no.medianViews) * 100)}% (limit 15%)` : `no CTA ${no.per1k} vs CTA ${yes.per1k} subs per 1,000 views`;
+  return { decided: true, winner, why, numbers };
+};
+
+// ---------- Series playlists (P-1209-b item 4, owner 9 Dec 2026) ----------
+// Each Short goes into the playlist(s) of its series/category, worked out from the Uploads "Topic" and "Title" cells.
+// A playlist is only created once it has a video. Compilations (long-form) go by their title prefix
+// (COMPILATION_SERIES). `say` is the description line ("▶ <say>: <playlist link>").
+export const PLAYLISTS = {
+  countryballs: {
+    family: { title: "Flag Family 🏳️ Guess the Flag", say: "All Flag Family episodes" },
+    twins: { title: "Flag Twins 👯 Spot the Twin", say: "All Flag Twins episodes" },
+    compilations: { title: "Flag Family Compilations (long videos)", say: "Flag Family compilations" },
+  },
+  fakta: {
+    vsdunia: { title: "Indonesia vs Dunia", say: "Semua episode Indonesia vs Dunia" },
+    sejarah: { title: "Sejarah yang Gak Diajarin", say: "Semua episode Sejarah yang Gak Diajarin" },
+    misteri: { title: "Misteri Nusantara (legenda & horor)", say: "Semua episode Misteri Nusantara" },
+    kenapa: { title: "Kenapa? Jawabannya Bikin Kaget", say: "Semua episode Kenapa?" },
+    alam: { title: "Fakta Alam & Rekor Indonesia", say: "Semua Fakta Alam & Rekor Indonesia" },
+    compilations: { title: "Kompilasi FaktaMantra (video panjang)", say: "Kompilasi FaktaMantra" },
+  },
+};
+const VS_WORLD = /\bvs\.?\b|\bdunia\b|lebih (?:lebar|luas|tua|besar|kecil|panjang|tinggi) dari|monako|polandia|singapura|amerika|turki|belanda|inggris|australia|jepang|afrika/i;
+export const playlistKeysFor = ({ channel, topic = "", title = "" }) => {
+  const t = `${topic} ${title}`;
+  if (channel === "countryballs") {
+    if (/^compilation\b/i.test(topic) || /^Flag Family #\d+/.test(title)) return ["compilations"];
+    if (/twins?\b/i.test(topic) || /spot the twin/i.test(title)) return ["twins"];
+    if (/^(Reverse quiz:\s*)?[A-Z]{2}→[A-Z]{2}/.test(topic.trim())) return ["family"];
+    return [];
+  }
+  if (channel === "fakta") {
+    if (/^Kompilasi FaktaMantra #\d+/.test(title)) return ["compilations"];
+    const cat = (/\(([^)]*)\)\s*$/.exec(topic)?.[1] ?? "").toLowerCase();
+    const keys = [];
+    if (/horor|mitos|legenda|kasus|misteri/.test(cat)) keys.push("misteri");
+    if (/history|sejarah/.test(cat)) keys.push("sejarah");
+    if (/vs dunia/.test(cat) || VS_WORLD.test(t)) keys.push("vsdunia");
+    if (/kenapa/.test(cat) || /^kenapa\b/i.test(topic)) keys.push("kenapa");
+    if (!keys.length && /geography|animals|records|science|food|language|timely|alam/.test(cat)) keys.push("alam");
+    return [...new Set(keys)];
+  }
+  return [];
+};
+// The description line that points to the video's first series playlist (ids in ci/stock/playlists.json); "" if none yet.
+export const playlistLine = ({ channel, topic, title }, ids = {}) => {
+  const key = playlistKeysFor({ channel, topic, title }).find((k) => ids[k]);
+  return key ? `▶ ${PLAYLISTS[channel][key].say}: https://www.youtube.com/playlist?list=${ids[key]}` : "";
+};
+// Channel pages (P-1209-b item 4): the About text with a clear promise and the upload schedule, and the series
+// playlists shown as sections (after "popular uploads"). `node ci/youtube.mjs channel-page apply` sets them.
+export const CHANNEL_PAGE = {
+  countryballs: {
+    description: "A new flag family every day. 🏳️\n\nTwo flags have a kid: can you guess which flag it is? Country Flux turns the world's flags into one big family, with twins, rivals and running jokes.\n\n🕢 Two new Shorts every day, morning and evening (Jakarta time).\n📺 Every Saturday: the week's best in one long video (Flag Family compilations).\n\nSubscribe so you never miss the next flag family.",
+    sections: ["family", "twins", "compilations"],
+  },
+  fakta: {
+    description: "Fakta Indonesia yang bikin kaget, tiap hari. 🇮🇩\n\nSejarah yang gak diajarin di sekolah, Indonesia vs dunia, misteri Nusantara dan jawaban dari \"kenapa?\" yang bikin melongo. Semua dicek dari sumbernya.\n\n🕕 Video baru tiap hari, sore menjelang malam (WIB).\n📺 Kompilasi fakta terbaik dalam satu video panjang, di playlist Kompilasi.\n\nSubscribe biar gak ketinggalan fakta besok!",
+    sections: ["vsdunia", "sejarah", "kenapa", "alam", "misteri", "compilations"],
+  },
+};
+// Reels (P-1209-b item 6): every Instagram/Facebook caption says the series continues daily on YouTube, by handle
+// (plain text, no link), on its own line just before "Voiceover: AI". Added once.
+export const YT_HANDLE_LINE = {
+  countryballs: "A new flag family every day on YouTube: @countryflux",
+  fakta: "Lanjut tiap hari di YouTube: @faktamantra",
+};
+export const withYouTubeLine = (text, channel) => {
+  const line = YT_HANDLE_LINE[channel];
+  const t = String(text ?? "");
+  if (!line || t.includes(line)) return t;
+  return /\nVoiceover: AI/.test(t) ? t.replace(/\n(\n?)Voiceover: AI/, `\n${line}\n$1Voiceover: AI`) : `${t}\n\n${line}`;
+};
+// Fakta end CTA (P-1209-b item 1): the optional `part: "cta"` line (id "follow") of a script given the CTA by
+// `node ci/grow.mjs plan`: one line, the very last, after the question, at most 5 words (~1.5-2 s).
+export const ctaLineProblems = (segs) => {
+  const out = [];
+  const i = segs.findIndex((s) => s.part === "cta");
+  if (i < 0) return out;
+  if (segs.filter((s) => s.part === "cta").length > 1) out.push("more than one cta line");
+  if (i !== segs.length - 1) out.push(`the cta line (${segs[i].id}) must be the last line`);
+  if (!segs.slice(0, i).some((s) => s.part === "question")) out.push("the cta line must come after the question line");
+  if (String(segs[i].say ?? "").trim().split(/\s+/).length > 5) out.push(`the cta line has more than 5 words ("${segs[i].say}")`);
+  return out;
+};
+// The A/B record (P-1209-b): does this episode really have the end CTA? From its own data/script file; null = unknown.
+export const hasEndCta = (channel, text) => {
+  if (!text) return null;
+  if (channel === "countryballs") return /(^|[,{])\s*cta\s*:\s*\{/m.test(text);
+  if (channel === "fakta") return /part:\s*"cta"/.test(text);
+  return null;
+};

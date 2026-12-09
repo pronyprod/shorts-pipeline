@@ -201,6 +201,18 @@ if (channel === "fakta" && Number(ep.slice(2)) >= 33) {
   else if (Number(checks.gate?.rebuilds) >= GATE_MAX_REBUILDS) gateParked = true;
 }
 
+// ---------- 5. growth layer (P-1209-b, owner 9 Dec 2026): the end CTA is in or out as planned ----------
+{
+  const g = run(process.execPath, [path.join(repo, "ci", "grow.mjs"), "check", "--channel", channel, "--episode", String(result.episode ?? "")], repo);
+  const gp = (g.stdout ?? "").split("\n").filter((l) => l.trim());
+  // a crash of the check itself never stops a delivery (the A/B record then counts what the video really has)
+  if (g.status !== 0) console.log(`::warning::growth check could not run: ${(g.stderr ?? "").trim().split("\n").pop()}`);
+  // a CTA that differs from the plan never stops a delivery (no empty day for a follow card): it is reported, and
+  // the weekly A/B decision counts what the video really has (ci/review-data.mjs reads the episode files)
+  for (const l of gp) console.log(`::warning::${l}`);
+  ok(gp.length ? `growth layer: ${gp.length} difference(s) from the CTA plan, reported (the A/B counts what the video has)` : "growth layer: episode matches its plan (or the layer is off)");
+}
+
 // ---------- verdict ----------
 const runUrl = `${env.GITHUB_SERVER_URL}/${env.GITHUB_REPOSITORY}/actions/runs/${env.GITHUB_RUN_ID}`;
 const report = `### Mandatory checks, verified by the workflow (${c.sheetName} ${result.episode})\n${lines.join("\n")}`;

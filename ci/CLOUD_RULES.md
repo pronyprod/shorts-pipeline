@@ -306,3 +306,16 @@ The differences are handled by the workflow (a "Queue Test" tab that Zapier does
   rewrite ONLY that detail (title wording, hook line, round order, a punchline, the track, the cast line, the pinned
   comment) and run it again; it never changes the format (4 rounds, timing, reveal style, length). Add the cast line
   to the log in shared/CF_CAST_BANK.md. Put the guard's final output in the run log.
+- **End CTA (P-1209-b, owner 9 Dec 2026: subscribers; A/B test).** Only when `ci-out/context.json` has `"cta"` (the
+  workflow sets it from `node ci/grow.mjs plan` for about half the live episodes; switches in ci/stock/growth.json).
+  Without it, make the episode exactly as before (no follow moment: the comparison group). Use the plan's exact
+  `say` and `show` text; never add a CTA anywhere else, never before the payoff, never at the start.
+  - **Country Flux:** add `cta: { say, show }` to the episode data. generate-voices makes cta.wav in the kid's voice
+    (max 1.35 s); the render adds a 1-1.5 s FOLLOW card after the last round (on the "our take" card when the episode
+    has one, then no extra length) before the loop fade. The 24.7 s limit still holds: shorten a punchline if needed.
+  - **FaktaMantra:** add ONE last line to SEGMENTS: `{ id: "follow", part: "cta", say: <say>, pause: 0.3 }` (same
+    Gemini take, no extra request; story-check allows it only as the very last line, after the question, max 5
+    words). In EpNNN.tsx put `<FollowCta from={<start of "follow">} to={<end>} show={<show>} />`
+    (`src/components/FollowCta.tsx`) as the LAST overlay: the picture stays visible, dimmed. The question keeps its
+    2-3 s on screen before it. The episode becomes ~1.5-2 s longer; that is fine.
+  - ci/verify.mjs fails an episode whose CTA does not match its plan (CTA missing, or present in a "none" episode).

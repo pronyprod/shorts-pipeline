@@ -9,9 +9,9 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { CastBeat, TakeCard } from "./components/CastBeat";
+import { CastBeat, CtaCard, TakeCard } from "./components/CastBeat";
 import { Round } from "./components/Round";
-import { castSeconds, TAKE_SECONDS } from "./cast";
+import { castSeconds, CTA_VOICE_MAX, ctaSeconds, TAKE_SECONDS } from "./cast";
 import type { Episode, VoiceManifest } from "./types";
 import { EPISODES } from "./episodes";
 import { FADE_IN, FADE_OUT, TRACKS } from "./music";
@@ -62,7 +62,9 @@ const extras = (episode: Episode, voices: VoiceManifest, fps: number) => {
   const castAfter = episode.cast ? Math.min(Math.max(episode.cast.after ?? 2, 1), episode.rounds.length) : 0;
   const castLen = episode.cast ? Math.ceil(castSeconds(voices.cast ?? 0) * fps) : 0;
   const takeLen = episode.take ? Math.round(TAKE_SECONDS * fps) : 0;
-  return { castAfter, castLen, takeLen };
+  // the CTA rides on the take card when there is one (no extra length), else its own 1-1.5 s card
+  const ctaLen = episode.cta && !episode.take ? Math.ceil(ctaSeconds(voices.cta ?? 0) * fps) : 0;
+  return { castAfter, castLen, takeLen, ctaLen };
 };
 
 export const calculateFlagFamilyMetadata: CalculateMetadataFunction<FlagFamilyProps> = async ({
@@ -100,6 +102,11 @@ export const calculateFlagFamilyMetadata: CalculateMetadataFunction<FlagFamilyPr
     if (voices.cast > 2.1) throw new Error(`${episode.id}: cast line is ${voices.cast.toFixed(2)} s, max 2.1 s (beat max 2.8 s): shorten it`);
   }
   if (episode.take && episode.take.trim().split(/\s+/).length > 8) throw new Error(`${episode.id}: take over 8 words`);
+  // P-1209-b end CTA: one short spoken line (cta.wav, max 1.35 s), card 1-1.5 s
+  if (episode.cta) {
+    if (voices.cta === undefined) throw new Error(`${episode.id}: no cta voice (run generate-voices)`);
+    if (voices.cta > CTA_VOICE_MAX) throw new Error(`${episode.id}: cta line is ${voices.cta.toFixed(2)} s, max ${CTA_VOICE_MAX} s`);
+  }
   const childColors = await Promise.all(
     episode.rounds.map((r) => r.childColor ?? dominantColor(r.child)),
   );
@@ -107,9 +114,10 @@ export const calculateFlagFamilyMetadata: CalculateMetadataFunction<FlagFamilyPr
     episode.rounds.reduce((sum, _, i) => sum + roundFrames(voices, i, fps), 0) +
     Math.round(OUTRO * fps) +
     extras(episode, voices, fps).castLen +
-    extras(episode, voices, fps).takeLen;
-  // Country Flux stays 15-25 s (ci/verify.mjs): with the cast beat or the take card the total must stay under 24.7 s
-  if ((episode.cast || episode.take) && total / fps > 24.7) throw new Error(`${episode.id}: ${(total / fps).toFixed(1)} s with the cast beat/take, over 24.7 s: shorten the cast line or drop the take`);
+    extras(episode, voices, fps).takeLen +
+    extras(episode, voices, fps).ctaLen;
+  // Country Flux stays 15-25 s (ci/verify.mjs): with the cast beat, the take card or the CTA the total must stay under 24.7 s
+  if ((episode.cast || episode.take || episode.cta) && total / fps > 24.7) throw new Error(`${episode.id}: ${(total / fps).toFixed(1)} s with the cast beat/take/CTA, over 24.7 s: shorten the cast line or a punchline`);
   return { durationInFrames: total, props: { ...props, childColors } };
 };
 
@@ -124,7 +132,7 @@ export const FlagFamilyEpisode: React.FC<FlagFamilyProps> = ({
   const template = TEMPLATES[episode.template ?? LATEST_TEMPLATE];
   const track = episode.music ? TRACKS[episode.music] : null;
 
-  const { castAfter, castLen, takeLen } = extras(episode, voices, fps);
+  const { castAfter, castLen, takeLen, ctaLen } = extras(episode, voices, fps);
   let start = 0;
   const rounds = episode.rounds.map((round, i) => {
     const length = roundFrames(voices, i, fps);
@@ -153,9 +161,15 @@ export const FlagFamilyEpisode: React.FC<FlagFamilyProps> = ({
       </React.Fragment>
     );
   });
+  const last = episode.rounds[episode.rounds.length - 1];
   const take = episode.take ? (
-    <Sequence from={start} durationInFrames={takeLen} name="Our take">
-      <TakeCard text={episode.take} />
+    <Sequence from={start} durationInFrames={takeLen} name={episode.cta ? "Our take + CTA" : "Our take"}>
+      {episode.cta ? <CtaCard show={episode.cta.show} child={last.child} episodeId={episodeId} take={episode.take} /> : <TakeCard text={episode.take} />}
+    </Sequence>
+  ) : null;
+  const cta = episode.cta && !episode.take ? (
+    <Sequence from={start + takeLen} durationInFrames={ctaLen} name="End CTA">
+      <CtaCard show={episode.cta.show} child={last.child} episodeId={episodeId} />
     </Sequence>
   ) : null;
 
@@ -163,6 +177,7 @@ export const FlagFamilyEpisode: React.FC<FlagFamilyProps> = ({
     <AbsoluteFill style={{ backgroundColor: END_COLOR }}>
       {rounds}
       {take}
+      {cta}
       {/* fade to near-black at the end so the video loops */}
       <AbsoluteFill
         style={{

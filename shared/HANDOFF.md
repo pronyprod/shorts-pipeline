@@ -5,49 +5,51 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-09 ~11:50 WIB (Wed)
+Last update: 2026-12-09 ~14:45 WIB (Wed)
 
 ## NOW
-- 2026-12-09 11:50 WIB: **owner's follow-up (emergency episodes) acted on; voice B split FIXED and PROVEN.**
-  - **Voice B cause** (found on the cached 8 Dec voice B take, 0 requests): voice B READ the bracketed style
-    directions aloud ("amazed, punch on the surprising part"), so the cut points moved. Fix (tests first): voice B gets
-    its own prompt (directions in a separate block, a plain transcript; fakta-video/scripts/voice-prompt.mjs); its
-    cuts take a pause that overlaps the whisper window; a short-gap noise burst is cut; the join check measures the
-    noise floor on real pauses only (a line with no pause got a false "tone change").
-  - **Proof on real audio:** one real voice B take of the comp261206 script (1 request): 11/11 lines split and matched,
-    join check passed, 45.1 s, 132 wpm (the old prompt on the same script: 4 wrong lines). **Voice A unchanged:**
-    prompts byte-identical (test), same split rule, and the join check + burst cut give identical results on Ep013's
-    real voice A lines. Marked proven in ci/stock/voice-b.json (undo: proven false).
-  - **Emergency episodes** (owner 1): round 2 of a Fakta run now makes an evergreen EMERGENCY episode (winner-ordered
-    bank topic, full gate, voice B first) while fewer than 2 exist, voice B has 4+ requests left and PomProds is paused
-    (rules.mjs faktaEmergencyRound). First chance: round 2 of tonight's 21:20 WIB run, after Ep034 (a redo run makes no
-    second episode). Expectation recorded (run succeeds by 02:30 WIB 10 Dec). I report here when the first one exists.
-  - **Compilation voice** (owner 2): the Fakta compilation takes no voice quota until at least 1 emergency episode
-    exists (compilationVoice "skip": that week's Fakta compilation is skipped, Country Flux unaffected).
-  - **Gate in the compilations** (owner 3, part): Fakta clips whose frames fail the flat/contrast measurement are left
-    out; each extra is measured every 3 s and fails a Fakta build; Country Flux only reports. Still open: scored key
-    frames for compilations.
-  - The 15:02 compilation re-run was dropped (its job, real voice B audio, was done locally). Doctor: the 4 PROBLEM
-    lines are older failures already replaced by successful runs, plus the compilation voice failure fixed here.
-- 2026-12-09 09:20 WIB: **owner's new work (9 Dec), in the owner's order: (1) Ep033 redo, (2) the daily Fakta episode,
-  (3) the voice B fix, (4) the compilation re-test.**
-  - **Quality gate built (permanent, every FaktaMantra video):** OWNER_RULES Q1-Q11, fakta-video/STYLE_GUIDE.md (the
-    Ep033 "GAYA KHAS" hand frame is the BAD example, fakta-video/style/), fakta CLAUDE.md, CLOUD_RULES `checks.gate`,
-    WEEKLY_REVIEW 2h. Machine checks (tests first): short opening reaction and non-computable tebak before any Gemini
-    request (the current Ep033 fails both, as the owner said); layout grid; flat-background and contrast measurement
-    of a frame every 3 s in verify; scored key frames (all >= 4) with the table in the run summary; max 2 rebuilds,
-    then parked, never released. Every scene now gets a textured background floor; new cave wall + real hand stencil
-    pieces for the redo (checked on stills: 0% flat, contrast 32-38).
-  - **Ep033 redo:** scheduled through the door for 15:05 WIB (after the Gemini reset; voice A), deadline 16:00 WIB
-    10 Dec. A redo that finishes later than 2 h before the slot now never replaces the queued video (deliver.mjs), so
-    the current Ep033 stays as the fallback. Its new tebak: the Leang Karampuang painting (Sulawesi, at least 51.200
-    years, three human-like figures with a wild pig: the oldest known picture story; Nature 631, 2024); the cloud run
-    verifies it again. Report to the owner: link + 4 key frames with gate scores.
-  - Voice A after 15:00 WIB: 10 requests = the redo (~5) + tonight's daily Ep034 (~5). Voice B (10 after
-    15:00 WIB) goes to the first emergency episode (round 2 tonight).
-  - Risk until the first emergency episode exists: FaktaMantra has no stock, so a video stopped by the gate leaves
-    only the catch-up run.
+- 2026-12-09 14:45 WIB: **[P-1209-b] subscribers: first part built, tested and LIVE; [P-1209-c] not started.**
+  - **Cleanup (0):** the half-finished edits the remotion-studio session left were reviewed. Kept: the CTA rules and
+    A/B decision, the growth report, the Country Flux CTA card, the FaktaMantra FollowCta, the subs-per-1,000 column,
+    7 tests. Fixed: the upload description called a function that did not exist (every delivery would have failed);
+    a growth-check crash would have stopped a delivery. Nothing of it had touched YouTube (only read-only Analytics).
+  - **Live numbers (API, 9 Dec):** Country Flux **371 subscribers** (not ~500), Shorts views 90 d 293,030 (2.9% of
+    10M), long-form watch hours 0 of 4,000; last week +37/-12, 0.8 subs per 1,000 views (week before 2.3).
+    FaktaMantra **78 subscribers**, Shorts 90 d 83,123, 0.5 subs per 1,000 views. Best converters: CF 2.5-3.3 per
+    1,000, Fakta 1.1-2.7. No new OAuth scope needed (the logins already allow playlists, sections, replies).
+  - **Playlists made (item 4)** and the 58 past Shorts sorted into them: Country Flux "Flag Family 🏳️ Guess the Flag"
+    (21), "Flag Twins 👯 Spot the Twin" (4); FaktaMantra "Indonesia vs Dunia" (14), "Sejarah yang Gak Diajarin" (5),
+    "Kenapa? Jawabannya Bikin Kaget" (6), "Fakta Alam & Rekor Indonesia" (8). Made when they get a first video:
+    "Misteri Nusantara (legenda & horor)", "Flag Family Compilations", "Kompilasi FaktaMantra". New videos are added
+    automatically after every comment run (youtube.yml); every new description gets a "▶ All Flag Family episodes:
+    <playlist>" line.
+  - **Channel pages:** new About texts ("A new flag family every day." / "Fakta Indonesia yang bikin kaget, tiap
+    hari.") with the schedule; sections: popular uploads + the series playlists. Old texts saved
+    (ci/stock/channel-page-backup-*.json; undo `node tools/yt-local.mjs channel-page restore`).
+  - **End-CTA A/B test plan (item 1):** even episode numbers get a 1-1.5 s follow moment at the very end (after the
+    last round / the question, before the loop fade), odd numbers none. Country Flux: the kid says "Follow for more!"
+    with "NEW FLAG FAMILY EVERY DAY" + a FOLLOW button (on the "our take" card when there is one: no extra length);
+    rendered and checked on Ep034/Ep035 data (stills in ci-out/cta-test-sheet.png, local). **LIVE for Country Flux
+    from Ep036** (ci/stock/growth.json). FaktaMantra ("Follow biar gak ketinggalan!", last line of the same Gemini
+    take + FollowCta) is built but OFF until Ep034 passed the gate (not two new things in one night). After 14 days
+    and 6+ videos per arm the weekly review keeps the winner automatically: more subs per 1,000 views AND median views
+    not more than 15% lower. A CTA that differs from the plan never stops a delivery (reported only).
+  - **Measuring (item 2):** Uploads column U "Subs per 1,000 views" (filled by the daily track job), the weekly review
+    gets a "Growth to monetization" part (progress bars vs 1,000 subs / 10M Shorts / 4,000 h and the 1 Feb 2027 rules)
+    and orders the banks by views AND subscribers (WEEKLY_REVIEW 2i).
+  - **Reels (item 6):** every IG/FB caption gets "A new flag family every day on YouTube: @countryflux" / "Lanjut tiap
+    hari di YouTube: @faktamantra" (no links). The pinned comment already has a follow line + the next episode.
+  - **Series names (item 3):** Country Flux "Flag Family" + "Flag Twins"; FaktaMantra "Indonesia vs Dunia",
+    "Sejarah yang Gak Diajarin", "Misteri Nusantara". Shown through playlists and description lines now. A "#N" in
+    Shorts titles is built but OFF: the weekly long-form is already "Flag Family #N", so numbered Shorts would clash.
+  - **Cliffhanger pairs:** rule built (one pair a week per channel, never on a timely or old-format slot): first
+    slots Country Flux Ep043/Ep044, FaktaMantra Ep038/Ep039. OFF until the topics are picked from the banks.
+  - **Ep033 redo moved to 16:40 WIB** (door; was 15:05): this session had used 81% of the Claude 5-hour window,
+    which the cloud runs share; it resets 16:30. The deadline (16:00 WIB 10 Dec) is unchanged.
 ## OWNER DECISIONS (newest first)
+- 2026-12-09 ~14:00 (owner via the planning chat, P-1209-b/c): subscribers "gaspol menuju monetisasi" (end-CTA A/B,
+  subs per video, series, playlists/sections/About, comment replies, Reels line, weekly growth part), then the
+  monetization strategy. Usage may be spent; guard: keep enough Claude usage for the evening runs.
 - 2026-12-09 morning (owner): "FaktaMantra has no stock and no emergency episode, and the stricter gate makes a
   rejected video more likely." After the redo and Ep034: (1) once the voice B split is fixed and proven on real audio,
   use voice B's remaining quota for 1-2 evergreen EMERGENCY Fakta episodes (winner-ordered bank, full gate), before
@@ -86,10 +88,21 @@ Last update: 2026-12-09 ~11:50 WIB (Wed)
   watch Claude usage (stop at ~70% weekly and say so); PomProds (whatif) stays paused.
 
 ## OPEN QUESTIONS for the owner
+- P-1209-c arrived cut off (it ends at "Long-form watch hours are the"): please resend the rest; nothing of P-1209-c
+  is started yet.
+- For you to click (the API cannot): (1) a channel trailer for visitors: Studio > Customisation > Layout > "Channel
+  trailer for people who haven't subscribed"; we can make a 30-45 s "best moments" video for it when you want. (2)
+  Community posts: 2 ready-to-paste posts per channel per week will come here (polls: "which flag next?") once the
+  next part is built. (3) Banner and profile picture: no change needed for the new promise.
 - Optional, not blocking: a free healthchecks.io check (secret HEALTHCHECKS_URL) would email the owner if GitHub
   stops running the health job entirely. Needs the owner's signup.
 
 ## PROMPTS RECEIVED
+- [P-1209-b] (9 Dec ~14:00) subscribers: PARTLY. Done: cleanup of the misplaced session's edits, items 1 (CTA A/B,
+  Country Flux live), 2 (subs per 1,000 + growth report), 4 (playlists, sections, About), 6 (Reels line, playlist in
+  descriptions), 7 (weekly review part). Left: FaktaMantra CTA switch-on, cliffhanger pair topics, comment replies
+  (item 5: needs Claude per day; plan: max 10 per channel per day in the comment job), Community posts, trailer.
+- [P-1209-c] (9 Dec ~14:00) monetization strategy: NOT STARTED (the prompt arrived cut off; after P-1209-b).
 - [P-1208-c] (8 Dec ~22:00) voice policy: DONE (rules.mjs faktaVoiceModel/faktaFallbackAllowed/compilationVoice,
   fakta-voice.mjs logs every video, OWNER_RULES G8; FaktaMantra compilation test used voice B).
 - [P-1208-b] (8 Dec ~17:35, via the owner) productivity: 1 Claude usage per run + move code-able steps out of Claude;
@@ -110,7 +123,10 @@ Last update: 2026-12-09 ~11:50 WIB (Wed)
 - (no ID, 2026-12-06) Coordination rule + shared/HANDOFF.md + first summary: done (this file, root CLAUDE.md).
 
 ## NEXT
-- 9 Dec 15:05 WIB: Ep033 redo run (door schedule); check it against the gate, send the owner the link + 4 key frames.
+- 10 Dec after Ep034's GATE line: switch the FaktaMantra CTA on; pick the first pair topics; comment replies.
+- 10-11 Dec: first Country Flux episodes with the end CTA (Ep036 and every even number); check the card.
+- 9 Dec 16:40 WIB: Ep033 redo run (door schedule, moved from 15:05); check it against the gate, send the owner the
+  link + 4 key frames.
 - 9 Dec 21:20 WIB: daily Fakta Ep034 for 11 Dec: the first under the gate; check its GATE line. Round 2: the first
   emergency episode (voice B); report here when it exists (ci/stock/emergency.json).
 - 10 Dec 18:00 WIB: Ep033 publishes (the redo if it passes in time, else the current version).
@@ -126,6 +142,12 @@ Last update: 2026-12-09 ~11:50 WIB (Wed)
 - Add a doctor check: an unfinished NON-redo episode vs its publish slot (deadline), like the redo check.
 
 ## DONE (older; full text with undo steps in shared/PROJECT_LOG.md and this file's git history)
+- 9 Dec 2026 11:50: voice B split fixed and proven on a real take (its own prompt without spoken directions, cut in
+  the real pause, burst + noise-floor fixes; voice A unchanged); emergency Fakta episodes in round 2 while fewer than
+  2 exist (voice B first); Fakta compilation takes no voice until 1 exists; machine gate checks in the compilations.
+- 9 Dec 2026 09:20: quality gate Q1-Q11 built for every FaktaMantra video (script checks before Gemini, layout grid,
+  frame measurement, scored key frames, max 2 rebuilds then parked); Ep033 redo planned under it (voice A, new
+  Leang Karampuang tebak, cave wall + real hand stencil).
 - 9 Dec 2026 morning: Ep033 (cap tangan Muna) resumed and queued for 10 Dec (0 Gemini requests; door: a resume past
   the voice needs no quota); owner verdicts (Bogor v2 picture OK but "kurang SERU" -> F20; Country Flux and FaktaMantra
   compilations weekly from 12 Dec); cloud compilation test: Country Flux passed (private 3Yx_sSnzyz8), FaktaMantra
@@ -143,5 +165,3 @@ Last update: 2026-12-09 ~11:50 WIB (Wed)
 - 4-7 Dec 2026: reliability system (doctor, check.sh, dispatch door, auto-fix, OWNER_RULES on every video, watch
   emails); Bogor Ep030 redo delivered; kopi luwak lesson (rule 4b + SHOWS); no round badges; FAKTA_SCENES live; the
   owner's spoken style (2b); F9/F10 (no "lho"); voice A kept.
-- Tests made: test-fakta-Ep030-r47508984237 (Borobudur remake), test-fakta-Ep031-r47632260780 (kopi luwak),
-  test-fakta-Ep029-r47184240522 (first Ep029 remake, not approved).

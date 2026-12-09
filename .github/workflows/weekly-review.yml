@@ -40,8 +40,17 @@ jobs:
         env:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
           SHEET_ID: ${{ secrets.SHEET_ID }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_COUNTRYBALLS: ${{ secrets.YT_REFRESH_COUNTRYBALLS }}
+          YT_REFRESH_WHATIF: ${{ secrets.YT_REFRESH_WHATIF }}
+          YT_REFRESH_FAKTA: ${{ secrets.YT_REFRESH_FAKTA }}
         run: |
           node ci/review-data.mjs
+          # P-1209-b: growth to monetization (subscribers, Shorts views 90 d, long-form watch hours, subs per 1,000
+          # views per video) and the end-CTA A/B state (WEEKLY_REVIEW 2i); never stops the review
+          node ci/youtube.mjs growth --out ci-out/review > /dev/null || echo "::warning::growth report failed"
+          node ci/grow.mjs decide > ci-out/review/cta-decision.json || echo "::warning::CTA decision failed"
           node ci/slot-test.mjs status --out ci-out/review/slots.md || true
           # P-1208-b: Claude usage per run, last 7 days (WEEKLY_REVIEW 2g); never stops the review
           GH_TOKEN="${{ github.token }}" timeout 15m node ci/claude-usage.mjs --days 7 --md ci-out/review/claude-usage.md > /dev/null || true
@@ -89,6 +98,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           die() { echo "::error title=Commit step::$1"; exit 1; }
+          # P-1209-b: after 2 weeks the CTA A/B keeps its winner automatically (ci/grow.mjs decide, rules.mjs ctaDecision)
+          if [ -f ci/stock/growth.json ]; then node ci/grow.mjs decide --write > /dev/null || echo "::warning::CTA decision failed"; git add ci/stock/growth.json; fi
           git add shared/WHAT_WORKS.md shared/*_BANK.md shared/PROJECT_LOG.md
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           bash tools/scan.sh > "$RUNNER_TEMP/scan.txt" 2>&1 || { cat "$RUNNER_TEMP/scan.txt"; die "secrets scan failed"; }

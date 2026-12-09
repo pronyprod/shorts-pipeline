@@ -1,0 +1,7 @@
+{
+  "note": "P-1209-b growth switches (ci/grow.mjs, rules.mjs ctaArm/pairPart/ctaDecision). cta: off | ab (even episode numbers get the end CTA) | cta | none; the weekly review writes the winner after 14 days and 6 videos per arm. Undo: set a channel to off.",
+  "cta": { "countryballs": "ab", "fakta": "off" },
+  "ctaSince": { "countryballs": "2026-12-10" },
+  "pairs": { "countryballs": "off", "fakta": "off" },
+  "seriesTitles": { "countryballs": "off", "fakta": "off" }
+}

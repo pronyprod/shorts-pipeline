@@ -20,7 +20,7 @@ import { build } from "esbuild";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { faktaContrastOnScreen, faktaContrastProblems, faktaEnergyProblems, faktaLayoutProblems, faktaOpeningProblems, faktaOpeningTiming, faktaTebakComputable, faktaShapeProblems, faktaVoiceProblems, faktaWowProblems, faktaWowRepeats, faktaYearProblems } from "../../ci/rules.mjs";
+import { ctaLineProblems, faktaContrastOnScreen, faktaContrastProblems, faktaEnergyProblems, faktaLayoutProblems, faktaOpeningProblems, faktaOpeningTiming, faktaTebakComputable, faktaShapeProblems, faktaVoiceProblems, faktaWowProblems, faktaWowRepeats, faktaYearProblems } from "../../ci/rules.mjs";
 
 const ep = process.argv[2];
 if (!/^Ep\d{3}$/.test(ep ?? "")) {
@@ -41,14 +41,16 @@ const r2 = (x) => Math.round(x * 100) / 100;
 // (also the script-only check: `story-check.mjs EpNNN --script`, run by gemini-voice.mts BEFORE the first Gemini
 // request, so a script that would fail is fixed without spending the daily quota; owner 4 Dec 2026, "no more errors")
 const PARTS = ["hook", "context", "story", "twist", "today", "question"];
+// P-1209-b: an optional last "cta" line (the end follow line, only when ci/grow.mjs plan gives the episode the CTA)
+const PARTS_ALL = [...PARTS, "cta"];
 const MAX_WORDS = 18; // one calm breath at 2.75 words/s is about 6.5 s
 const SHORT_IDS = /^(tebak|question)$/; // CLAUDE.md: the Tebak and question lines have at most 7 words
 const checkScript = (segs, words = false) => {
   let last = -1;
   segs.forEach((s, i) => {
-    const k = PARTS.indexOf(s.part);
-    if (k < 0) bad("story", `line ${i + 1} (${s.id}) has no valid part (one of ${PARTS.join(", ")})`);
-    else if (k < last) bad("story", `line ${i + 1} (${s.id}) is "${s.part}" after a "${PARTS[last]}" line: keep the order ${PARTS.join(" -> ")}`);
+    const k = PARTS_ALL.indexOf(s.part);
+    if (k < 0) bad("story", `line ${i + 1} (${s.id}) has no valid part (one of ${PARTS_ALL.join(", ")})`);
+    else if (k < last) bad("story", `line ${i + 1} (${s.id}) is "${s.part}" after a "${PARTS_ALL[last]}" line: keep the order ${PARTS.join(" -> ")}`);
     last = Math.max(last, k);
     const sentences = s.say.split(/(?<=[.!?])\s+/).filter((x) => x.trim().split(/\s+/).length >= 3);
     if (sentences.length > 1) bad("voice", `line ${i + 1} (${s.id}) has ${sentences.length} sentences: one sentence per line ("${s.say}")`);
@@ -59,6 +61,7 @@ const checkScript = (segs, words = false) => {
     else if (w > MAX_WORDS) bad("voice", `line ${i + 1} (${s.id}) has ${w} words: at most ${MAX_WORDS} per line, or it is read too fast`);
   });
   for (const p of PARTS) if (!segs.some((s) => s.part === p)) bad("story", `no "${p}" line`);
+  for (const p of ctaLineProblems(segs)) bad("story", p);
   if (segs[0] && segs[0].part !== "hook") bad("story", "the first line must be the hook");
 };
 // P-1208-a B3-B5 (owner via the planning chat, 8 Dec 2026, after Ep031 Poland vs Indonesia only restated the obvious

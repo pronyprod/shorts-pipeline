@@ -4,6 +4,8 @@ name: YouTube comment and tracking
 #   comment: shortly after each channel's publish time, posts the "Pinned comment" text (Uploads column Q)
 #            on that day's video, as the channel, once (record: Uploads column R). The API cannot pin.
 #   track:   once a day, fills the empty numbers in the Tracking tab for videos posted 3 or more days ago.
+#   playlists (after every comment run; P-1209-b): adds the new public videos to their series playlists
+#            (ci/youtube.mjs playlists); a playlist made here is recorded in ci/stock/playlists.json (committed).
 # Times (WIB = UTC+7). GitHub often starts scheduled runs 5-30 minutes late, so each comment time has a
 # second try an hour later; a run with nothing left to do costs no YouTube quota.
 on:
@@ -19,14 +21,14 @@ on:
         description: "What to run"
         type: choice
         required: true
-        options: [comment, track, whoami]
+        options: [comment, track, playlists, whoami]
       dry_run:
         description: "Dry run: show what would be posted or filled, change nothing"
         type: boolean
         default: true
 
 permissions:
-  contents: read
+  contents: write # only ci/stock/playlists.json, when a new series playlist was made
 
 concurrency:
   group: youtube-jobs
@@ -63,3 +65,14 @@ jobs:
       - name: Run
         run: |
           if [ "$JOB" = whoami ]; then node ci/youtube.mjs whoami; else node ci/youtube.mjs "$JOB" $DRY; fi
+      - name: Series playlists (P-1209-b)
+        if: env.JOB == 'comment' || env.JOB == 'playlists'
+        run: |
+          node ci/youtube.mjs playlists $DRY
+          if [ -n "$(git status --porcelain ci/stock/playlists.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add ci/stock/playlists.json
+            git commit -m "playlists: new series playlist recorded"
+            for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          fi

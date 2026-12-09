@@ -112,6 +112,21 @@ rebuilds, measured frames ok; then the totals (videos, passed first time, rebuil
 (prop, background, layout, polish, words) failed more than once, one line on what to fix in the scene library. Keep
 the last 4 weeks. No GATE lines = "Quality gate: no videos this week". Never estimate.
 
+## 2i. Growth to monetization (planning prompt P-1209-b, owner 9 Dec 2026: "gaspol menuju monetisasi")
+In WHAT_WORKS.md, right after the 3-line summary at the top, add a "Growth to monetization" part:
+- Copy `ci-out/review/growth.md` (per channel: subscribers with a progress bar to 1,000, gained/lost this week and the
+  week before, Shorts views last 90 days vs 10M, long-form watch hours last 365 days vs 4,000, and the 1 Feb 2027 rules
+  20M / 8,000 h). Say in one line per channel which path is closer and what would move it most.
+- **Subs per 1,000 views** per episode: `subs` / `views48h` x 1000 from episodes.json (also the Uploads column "Subs
+  per 1,000 views"). Add it to each channel's episode table, and name the 3 topics/formats that convert viewers into
+  subscribers best and worst (3+ episodes behind a claim, else "early sign").
+- **Experiments and subscribers:** end CTA vs none (`cta` in episodes.json; the automatic decision is in
+  `ci-out/review/cta-decision.json`: report it, never change ci/stock/growth.json yourself), cast vs no-cast (2d),
+  cliffhanger pairs and series once they run: median subs per 1,000 views and median views of each side.
+- **Bank order uses views AND subscribers:** when you re-order (section 2), a topic type that is in the top third for
+  subs per 1,000 views and not in the bottom third for views moves up; one that gets views but no subscribers stays,
+  but is not added more often. Name the subscriber-converting topics in "Next 2 weeks".
+
 ## 3. Log
 Append to `shared/PROJECT_LOG.md` one entry: `- **Weekly review (YYYY-MM-DD, cloud):**` with 2-4 lines: best and worst
 per channel with numbers, what changed in each bank (moved/added counts), and the top instruction per channel.

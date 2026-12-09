@@ -326,7 +326,13 @@ if (!isMain) {
   const hashRows = await get("Hashtags!A:B");
   const core = hashRows.find((r) => r[0] === c.sheetName)?.[1];
   if (!core) fail(`Hashtags tab has no row for "${c.sheetName}"`, 2);
-  const description = `${up.hook}\n\nVoiceover: AI\nMusic: ${up.music} (YouTube Audio Library)\n\n${core} ${up.tags}`;
+  // P-1209-b item 6: the description names the video's series playlist (ids in ci/stock/playlists.json, made by
+  // `node ci/youtube.mjs playlists`); no line while the playlist does not exist yet
+  const { playlistLine } = await import("./rules.mjs");
+  const plFile = path.join(repo, "ci", "stock", "playlists.json");
+  const pls = existsSync(plFile) ? JSON.parse(readFileSync(plFile, "utf8")) : {};
+  const plLine = playlistLine({ channel: opt("channel"), topic: topic || up.topic || "", title: up.title }, pls[opt("channel")]?.ids ?? {});
+  const description = `${up.hook}${plLine ? `\n\n${plLine}` : ""}\n\nVoiceover: AI\nMusic: ${up.music} (YouTube Audio Library)\n\n${core} ${up.tags}`;
   const added = `${wibParts(new Date()).slice(0, 16).replace("T", " ")} (Claude)`;
 
   const queueTab = test ? TEST_QUEUE : c.queueTab;

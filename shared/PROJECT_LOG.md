@@ -2616,3 +2616,19 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 10.
   fails, Country Flux reports). The scheduled 15:02 compilation re-run and its expectation were dropped (job done
   locally); expectation added for tonight's Fakta run. Undo: revert this commit; emergency round alone: set
   `proven` to false in ci/stock/voice-b.json.
+
+- **2026-12-09 ~14:45 WIB, P-1209-b subscribers, part 1 (laptop):** reviewed the uncommitted edits the remotion-studio
+  session left (kept the CTA rules/decision, growth report, CF CtaCard, Fakta FollowCta, subs-per-1,000 column; fixed
+  the missing playlistLine that would have broken every delivery). Built, tests first (growth.test.mjs, 11 tests):
+  series playlists (rules.mjs PLAYLISTS/playlistKeysFor/playlistLine; `ci/youtube.mjs playlists`, daily in
+  youtube.yml after the comment job; 6 playlists made, 58 Shorts added, ids in ci/stock/playlists.json); channel
+  pages (`ci/youtube.mjs channel-page show|apply|restore`: About texts from rules.mjs CHANNEL_PAGE, sections popular
+  uploads + playlists); Reels captions name the YouTube handle (withYouTubeLine in meta.mjs); end-CTA wiring
+  (episode.yml runs `ci/grow.mjs plan`, context.json "cta", CLOUD_RULES "End CTA", story-check allows a last "cta"
+  line, verify reports a mismatch without stopping, review-data records `cta` per video); weekly review: growth
+  report + CTA decision (weekly-review.yml, WEEKLY_REVIEW 2i). Switches (ci/stock/growth.json): Country Flux CTA A/B
+  ON from Ep036 (CF CTA card rendered on Ep034/Ep035 data with local kokoro voices, then restored), FaktaMantra CTA,
+  pairs and series titles OFF. Ep033 redo moved by the door from 15:05 to 16:40 WIB (Claude 5-hour window at 81%,
+  shared with the cloud). Undo: set growth.json switches to off; `node tools/yt-local.mjs channel-page restore`
+  (About texts; sections/playlists stay, remove in Studio if wanted); revert this commit (playlist sync, captions line,
+  description line, CTA wiring).

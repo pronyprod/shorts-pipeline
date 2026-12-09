@@ -174,6 +174,8 @@ if (onlyLine) {
     manifest[onlyLine] = await make(onlyLine, onlyLine === "mom" ? "My mom." : "My dad.", onlyLine);
   } else if (onlyLine === "cast" && episode.cast) {
     manifest.cast = await make("cast", episode.cast.line, CAST[episode.cast.who].voice);
+  } else if (onlyLine === "cta" && episode.cta) {
+    manifest.cta = await make("cta", episode.cta.say, "child");
   } else if (onlyLine === "me") {
     manifest.me = await make("me", "Me.", "child");
   } else {
@@ -202,6 +204,8 @@ if (episode.rounds.some((r) => r.intro)) {
 }
 // Optional recurring-cast beat (P-1206-c)
 if (episode.cast) manifest.cast = await make("cast", episode.cast.line, CAST[episode.cast.who].voice);
+// Optional end CTA (P-1209-b), in the kid's voice
+if (episode.cta) manifest.cta = await make("cta", episode.cta.say, "child");
 
 writeFileSync(manifestFile, JSON.stringify(manifest, null, 2) + "\n");
 console.log("Done.");

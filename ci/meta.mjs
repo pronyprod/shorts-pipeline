@@ -60,6 +60,7 @@ const POSTED = path.join(repo, "ci", "meta", "posted.json");
 const MODE = path.join(repo, "ci", "meta", "mode.json");
 const CAPDIR = path.join(repo, "ci", "meta", "captions");
 const LOG = path.join(repo, "shared", "PROJECT_LOG.md");
+const { withYouTubeLine } = await import("./rules.mjs");
 const args = process.argv.slice(2);
 const cmd = args[0];
 const opt = (name) => {
@@ -225,6 +226,8 @@ const chooseCaption = (e, pf, mode) => {
   const c = pickCaption(e, pf, mode);
   // Reels with our own music bed (META_AUDIO=own) must not credit the YouTube Audio Library track
   if (process.env.META_AUDIO === "own") c.text = c.text.split("\n").filter((l) => !/^Music:/.test(l)).join("\n");
+  // P-1209-b item 6: the series continues daily on YouTube (handle, no link)
+  c.text = withYouTubeLine(c.text, e.channel);
   return c;
 };
 const pickCaption = (e, pf, mode) => {

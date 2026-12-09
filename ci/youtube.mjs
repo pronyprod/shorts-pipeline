@@ -141,6 +141,14 @@ const google = async (key, cost, url, params, body) => {
   return j;
 };
 const yt = (key, cost, what, params, body) => google(key, cost, `https://www.googleapis.com/youtube/v3/${what}`, params, body);
+// PUT / DELETE (channels.update, channelSections.delete): no retry, the caller checks the result
+const ytSend = async (key, cost, method, what, params, body) => {
+  quota += cost;
+  const r = await fetch(`https://www.googleapis.com/youtube/v3/${what}?${new URLSearchParams(params)}`, { method, headers: { authorization: `Bearer ${await ytToken(key)}`, "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+  const j = r.status === 204 ? {} : await r.json().catch(() => ({}));
+  if (!r.ok) throw new ApiError(r.status, j.error?.errors?.[0]?.reason ?? j.error?.status ?? "", (j.error?.message ?? "").slice(0, 200));
+  return j;
+};
 // videos.update needs PUT (50 units)
 const ytPut = async (key, what, params, body) => {
   quota += 50;
@@ -187,7 +195,7 @@ const videosOf = async (key, maxPages) => {
 const norm = (s) => String(s ?? "").normalize("NFC").replace(/\s+/g, " ").trim().toLowerCase();
 const idFromLink = (s) => /(?:shorts\/|v=|youtu\.be\/)([\w-]{11})/.exec(String(s ?? ""))?.[1];
 // Which video is this Uploads row? ci/rules.mjs findVideo (tested; 8 Dec 2026: a redo and its old upload share a title).
-const { findVideo } = await import("./rules.mjs");
+const { findVideo, subsPer1kCells, SUBS1K_HEADER } = await import("./rules.mjs");
 
 // ---------- Uploads tab ----------
 const readUploads = async () => {
@@ -522,6 +530,191 @@ else if (cmd === "track" || cmd === "compare") {
     if (wrong.length) fail(`Tracking read-back differs in ${wrong.map((w) => w.range).join(", ")}`);
   }
   if (cmd === "track") say(`Tracking: ${filled} row(s) filled${DRY ? " (dry run)" : ""}, ${todo.length - filled} waiting or skipped`);
+  // P-1209-b: Uploads column U "Subs per 1,000 views" from the Tracking numbers (views at 48 h, subscribers gained)
+  if (cmd === "track") {
+    const tr = await getRows("Tracking!A1:J", true);
+    const up = await getRows("Uploads!A1:U");
+    const writesU = subsPer1kCells(tr, up, Object.fromEntries(Object.values(CHANNELS).map((c) => [c.sheetName, true])));
+    if ((up[0]?.[20] ?? "") !== SUBS1K_HEADER) writesU.unshift(["Uploads!U1", SUBS1K_HEADER]);
+    if (writesU.length && !DRY) await putCells(writesU);
+    say(`Uploads "${SUBS1K_HEADER}": ${writesU.filter(([r]) => r !== "Uploads!U1").length} cell(s) ${DRY ? "would be " : ""}filled`);
+  }
+}
+
+// ---------- playlists (P-1209-b item 4): one playlist per series/category, every Short added automatically ----------
+//   node ci/youtube.mjs playlists [--dry-run] [--channel X]
+// Finds the channel's playlists by title (made once if missing and a video belongs in it), records their ids in
+// ci/stock/playlists.json (the description line, ci/sheet.mjs) and adds every Uploads video that is not in its
+// playlist yet (public videos only, oldest first, so a playlist plays in episode order). Never removes anything.
+// Cost: a playlist 50 units, an added video 50 units (the first run ~60 videos = ~3,000 of 10,000 units).
+else if (cmd === "playlists") {
+  const { PLAYLISTS, playlistKeysFor, COMPILATION_SERIES } = await import("./rules.mjs");
+  const fs = await import("node:fs");
+  const plFile = new URL("./stock/playlists.json", import.meta.url);
+  const saved = fs.existsSync(plFile) ? JSON.parse(fs.readFileSync(plFile, "utf8")) : {};
+  const rows = await readUploads();
+  const topics = Object.fromEntries((await getRows("Uploads!A1:C")).map((r, i) => [i + 1, r[2] ?? ""]));
+  let added = 0;
+  for (const key of wanted.filter((k) => PLAYLISTS[k])) {
+    const c = CHANNELS[key];
+    const defs = PLAYLISTS[key];
+    const mine = [];
+    let pageToken;
+    do {
+      const j = await yt(key, 1, "playlists", { part: "snippet", mine: "true", maxResults: "50", ...(pageToken ? { pageToken } : {}) });
+      mine.push(...(j.items ?? []));
+      pageToken = j.nextPageToken;
+    } while (pageToken);
+    const ids = { ...(saved[key]?.ids ?? {}) };
+    const fresh = new Set();
+    for (const [k, d] of Object.entries(defs)) ids[k] ??= mine.find((p) => p.snippet.title === d.title)?.id;
+    // what belongs where: Uploads rows (live, with a public video) + long-form compilations by title prefix
+    const videos = await videosOf(key, 4);
+    const want = Object.fromEntries(Object.keys(defs).map((k) => [k, []]));
+    for (const u of rows.filter((r) => r.channel === c.sheetName && r.episode && !/^removed/i.test(r.status))) {
+      const v = findVideo(videos, u).video;
+      if (!v || v.privacy !== "public") continue;
+      for (const k of playlistKeysFor({ channel: key, topic: topics[u.row] ?? "", title: u.title })) want[k].push(v);
+    }
+    for (const v of videos) if (v.privacy === "public" && v.title.startsWith(`${COMPILATION_SERIES[key]} #`) && want.compilations) want.compilations.push(v);
+    for (const [k, list] of Object.entries(want)) {
+      const vids = [...new Map(list.map((v) => [v.id, v])).values()].sort((a, b) => String(a.publishedAt).localeCompare(String(b.publishedAt)));
+      if (!vids.length) continue;
+      if (!ids[k]) {
+        if (DRY) {
+          say(`${c.yt}: would make playlist "${defs[k].title}" with ${vids.length} video(s)`);
+          continue;
+        }
+        const desc = key === "fakta" ? `${defs[k].say}, urut dari yang pertama. Fakta baru tiap hari di FaktaMantra.` : `${defs[k].say}, in order. A new flag family every day on Country Flux.`;
+        const p = await yt(key, 50, "playlists", { part: "snippet,status" }, { snippet: { title: defs[k].title, description: desc, defaultLanguage: key === "fakta" ? "id" : "en" }, status: { privacyStatus: "public" } });
+        ids[k] = p.id;
+        fresh.add(k);
+        say(`${c.yt}: made playlist "${defs[k].title}" (${p.id})`);
+        // record at once, so a stop later never makes the same playlist twice
+        saved[key] = { ids: Object.fromEntries(Object.entries(ids).filter(([, v]) => v)) };
+        fs.writeFileSync(plFile, `${JSON.stringify(saved, null, 2)}
+`);
+      }
+      const inList = new Set();
+      let tok;
+      // a playlist made seconds ago is empty and not listable yet (HTTP 404)
+      if (!fresh.has(k)) do {
+        const j = await yt(key, 1, "playlistItems", { part: "contentDetails", playlistId: ids[k], maxResults: "50", ...(tok ? { pageToken: tok } : {}) });
+        for (const it of j.items ?? []) inList.add(it.contentDetails.videoId);
+        tok = j.nextPageToken;
+      } while (tok);
+      const todo = vids.filter((v) => !inList.has(v.id));
+      for (const v of todo) {
+        for (let attempt = 0; !DRY; attempt++) {
+          try {
+            await yt(key, 50, "playlistItems", { part: "snippet" }, { snippet: { playlistId: ids[k], resourceId: { kind: "youtube#video", videoId: v.id } } });
+            break;
+          } catch (e) {
+            if (e.status !== 404 || attempt >= 5) throw e; // a new playlist takes a few seconds to appear
+            await new Promise((res) => setTimeout(res, 10000));
+          }
+        }
+        added++;
+      }
+      say(`${c.yt} "${defs[k].title}": ${inList.size} in it, ${todo.length} ${DRY ? "would be " : ""}added`);
+    }
+    saved[key] = { ids: Object.fromEntries(Object.entries(ids).filter(([, v]) => v)) };
+  }
+  if (!DRY) fs.writeFileSync(plFile, `${JSON.stringify(saved, null, 2)}\n`);
+  say(`playlists: ${added} video(s) ${DRY ? "would be " : ""}added`);
+}
+
+// ---------- channel page (P-1209-b item 4): description + sections ----------
+//   node ci/youtube.mjs channel-page show [--channel X]       current description, keywords and sections (read-only)
+//   node ci/youtube.mjs channel-page apply [--channel X] [--dry-run]
+// apply: saves the current description + sections to ci/stock/channel-page-backup-<channel>.json first (the undo:
+// `channel-page restore`), then sets the description from rules.mjs CHANNEL_PAGE and adds the missing sections
+// (popular uploads, the series playlists). Never deletes a section.
+else if (cmd === "channel-page") {
+  const { CHANNEL_PAGE, PLAYLISTS } = await import("./rules.mjs");
+  const fs = await import("node:fs");
+  const sub = args[1];
+  const pls = JSON.parse(fs.readFileSync(new URL("./stock/playlists.json", import.meta.url), "utf8"));
+  for (const key of wanted.filter((k) => CHANNEL_PAGE[k])) {
+    const ch = await channelOf(key);
+    const c = (await yt(key, 1, "channels", { part: "brandingSettings,snippet", id: ch.id })).items[0];
+    const secs = (await yt(key, 1, "channelSections", { part: "snippet,contentDetails", channelId: ch.id })).items ?? [];
+    const backupFile = new URL(`./stock/channel-page-backup-${key}.json`, import.meta.url);
+    if (sub === "show") {
+      console.log(`## ${ch.title}
+${c.brandingSettings?.channel?.description ?? ""}
+keywords: ${c.brandingSettings?.channel?.keywords ?? ""}
+sections: ${secs.map((x) => `${x.snippet.type}${x.contentDetails?.playlists ? ` ${x.contentDetails.playlists.join(",")}` : ""}`).join(" | ") || "(none)"}
+`);
+      continue;
+    }
+    if (sub === "restore") {
+      const b = JSON.parse(fs.readFileSync(backupFile, "utf8"));
+      if (!DRY) await ytSend(key, 50, "PUT", "channels", { part: "brandingSettings" }, { id: ch.id, brandingSettings: { ...c.brandingSettings, channel: { ...c.brandingSettings.channel, description: b.description } } });
+      say(`${ch.title}: description restored from the backup (sections added by apply stay; remove them in Studio if wanted)`);
+      continue;
+    }
+    if (sub !== "apply") fail("usage: channel-page show|apply|restore [--channel X] [--dry-run]");
+    const page = CHANNEL_PAGE[key];
+    if (!fs.existsSync(backupFile) && !DRY) fs.writeFileSync(backupFile, `${JSON.stringify({ at: new Date().toISOString(), description: c.brandingSettings?.channel?.description ?? "", keywords: c.brandingSettings?.channel?.keywords ?? "", sections: secs.map((x) => ({ type: x.snippet.type, position: x.snippet.position, playlists: x.contentDetails?.playlists ?? [] })) }, null, 2)}
+`);
+    if ((c.brandingSettings?.channel?.description ?? "") !== page.description) {
+      if (!DRY) await ytSend(key, 50, "PUT", "channels", { part: "brandingSettings" }, { id: ch.id, brandingSettings: { ...c.brandingSettings, channel: { ...c.brandingSettings.channel, description: page.description } } });
+      say(`${ch.title}: description ${DRY ? "would be " : ""}set (${page.description.length} characters)`);
+    } else say(`${ch.title}: description already set`);
+    const ids = pls[key]?.ids ?? {};
+    const want = [{ type: "popularUploads" }, ...page.sections.filter((k) => ids[k]).map((k) => ({ type: "singlePlaylist", playlists: [ids[k]], name: PLAYLISTS[key][k].title }))];
+    for (const w of want) {
+      const has = secs.some((x) => x.snippet.type.toLowerCase() === w.type.toLowerCase() && // the API answers in lower case
+         (!w.playlists || (x.contentDetails?.playlists ?? []).includes(w.playlists[0])));
+      if (has) continue;
+      if (!DRY) {
+        try {
+          await yt(key, 50, "channelSections", { part: "snippet,contentDetails" }, { snippet: { type: w.type, ...(w.playlists ? {} : {}) }, ...(w.playlists ? { contentDetails: { playlists: w.playlists } } : {}) });
+        } catch (e) {
+          say(`${ch.title}: section ${w.type} ${w.name ?? ""} NOT added (${e.message}); add it in Studio > Customisation > Layout`);
+          continue;
+        }
+      }
+      say(`${ch.title}: section ${w.type}${w.name ? ` "${w.name}"` : ""} ${DRY ? "would be " : ""}added`);
+    }
+  }
+}
+// ---------- growth (P-1209-b): channel totals, monetisation progress, subscribers per video ----------
+//   node ci/youtube.mjs growth [--channel X] [--out ci-out/review] [--dry-run]   read-only on YouTube; writes growth.json + growth.md
+else if (cmd === "growth") {
+  const { growthReport } = await import("./growth.mjs");
+  const outDir = opt("out") ?? "ci-out/review";
+  const data = { date: today, channels: {} };
+  for (const key of wanted.filter((k) => k !== "whatif" || opt("channel") === "whatif")) {
+    const ch = await channelOf(key);
+    const st = (await yt(key, 1, "channels", { part: "statistics,snippet", id: ch.id })).items?.[0];
+    const a = (params) => google(key, 0, "https://youtubeanalytics.googleapis.com/v2/reports", { ids: "channel==MINE", ...params });
+    const day = (n) => pacificDate(new Date(now.getTime() - n * 86400000));
+    const rowsOf = (j) => (j.rows ?? []).map((r) => Object.fromEntries((j.columnHeaders ?? []).map((h, i) => [h.name, r[i]])));
+    const byType = async (start, metrics) => rowsOf(await a({ startDate: day(start), endDate: day(0), metrics, dimensions: "creatorContentType" }));
+    const subs = async (from, to) => rowsOf(await a({ startDate: day(from), endDate: day(to), metrics: "subscribersGained,subscribersLost,views" }))[0] ?? {};
+    data.channels[key] = {
+      name: ch.title,
+      handle: st?.snippet?.customUrl ?? "",
+      subscribers: Number(st?.statistics?.subscriberCount ?? 0),
+      totalViews: Number(st?.statistics?.viewCount ?? 0),
+      videos: Number(st?.statistics?.videoCount ?? 0),
+      byType90: await byType(90, "views"),
+      byType365: await byType(365, "views,estimatedMinutesWatched"),
+      week: { start: day(7), end: day(1), ...(await subs(7, 1)) },
+      prevWeek: { start: day(14), end: day(8), ...(await subs(14, 8)) },
+      videos28: rowsOf(await a({ startDate: day(28), endDate: day(0), metrics: "views,subscribersGained,averageViewPercentage", dimensions: "video", sort: "-views", maxResults: "200" })),
+    };
+  }
+  const { json, md } = growthReport(data);
+  if (!DRY) {
+    const fs = await import("node:fs");
+    fs.mkdirSync(outDir, { recursive: true });
+    fs.writeFileSync(`${outDir}/growth.json`, `${JSON.stringify(json, null, 2)}\n`);
+    fs.writeFileSync(`${outDir}/growth.md`, md);
+  }
+  console.log(md);
 } else fail("usage: youtube.mjs snap48 [--dry-run] | whoami | comment [--dry-run] [--channel X] [--date D] | track [--dry-run] [--channel X] [--limit N] | compare | missing [--fix]");
 
 console.log(`YouTube Data API quota used by this run: about ${quota} of 10,000 units`);

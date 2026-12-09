@@ -179,6 +179,12 @@ jobs:
               node -e 'const fs=require("fs");const f="ci-out/context.json";const c=JSON.parse(fs.readFileSync(f,"utf8"));c.cast=true;fs.writeFileSync(f,JSON.stringify(c,null,2))'
             fi
           fi
+          # End CTA A/B (P-1209-b, owner 9 Dec 2026): ci/grow.mjs plan reads the switches in ci/stock/growth.json (all
+          # off until a session switched one on after a test) and, when this episode gets the CTA, adds "cta" to
+          # context.json (CLOUD_RULES.md "End CTA"); ci/verify.mjs checks the episode matches. Live, never a redo.
+          if { [ "$CHANNEL" = countryballs ] || [ "$CHANNEL" = fakta ]; } && [ "$TEST" != true ] && [ -z "$REDO" ]; then
+            node ci/grow.mjs plan --channel "$CHANNEL" --state "$PROJECT/.episode_state.json" > /dev/null || { echo "::warning::growth plan failed: no CTA in this episode"; rm -f ci-out/growth-plan.json; }
+          fi
           # P-1208-a A1: the Fakta voice may fall back to gemini-3.8 when 3.1 is short (decided by ci/stock.mjs plan)
           if [ "$CHANNEL" = fakta ] && [ "$FAKTA_VOICE_FALLBACK" = true ]; then
             node -e 'const fs=require("fs");const f="ci-out/context.json";const c=JSON.parse(fs.readFileSync(f,"utf8"));c.voiceFallback=true;fs.writeFileSync(f,JSON.stringify(c,null,2))'
