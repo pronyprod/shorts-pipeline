@@ -494,11 +494,14 @@ export const compilationPlan = ({ rows = [], channel, from, to, clipSec = {}, in
 // PomProds is paused), keeping FAKTA_NEED free on 3.8 too when 3.1 cannot cover the daily episode. Skip only when every
 // good voice is out. Returns "kokoro", a Gemini model id, or "skip".
 export const COMPILATION_GEMINI_REQUESTS = 4; // one take + re-takes of wrong lines
-export const compilationVoice = ({ channel, stockDays = 0, left31 = 0, left38 = 0, whatifPaused = false, requests = COMPILATION_GEMINI_REQUESTS }) => {
+// dailyCovered (owner 9 Dec 2026): tomorrow's daily Fakta episode is already queued, so no daily run needs 3.8 before the
+// quota resets and the compilation may use voice B's last requests (the door checks the queue for a manual run).
+export const compilationVoice = ({ channel, stockDays = 0, left31 = 0, left38 = 0, whatifPaused = false, dailyCovered = false, requests = COMPILATION_GEMINI_REQUESTS }) => {
   if (channel === "countryballs") return "kokoro";
   if (channel !== "fakta") return "skip";
   if (stockDays >= FAKTA_STOCK_MIN && left31 - FAKTA_NEED >= requests) return FAKTA_MAIN_MODEL;
-  if (whatifPaused && left38 - (left31 >= FAKTA_NEED ? 0 : FAKTA_NEED) >= requests) return FAKTA_FALLBACK_MODEL;
+  const dailyReserve = dailyCovered || left31 >= FAKTA_NEED ? 0 : FAKTA_NEED;
+  if (whatifPaused && left38 - dailyReserve >= requests) return FAKTA_FALLBACK_MODEL;
   return "skip";
 };
 // Music never stops (owner v2): `silences` from ffmpeg silencedetect over the finished video.
@@ -660,4 +663,10 @@ export const resumeGeminiNeed = (state) => {
   if (/quota/i.test(String(state.status ?? ""))) return 2;
   if (!state.redo && Number(state.step) >= 5) return 0;
   return 5;
+};
+
+// Is tomorrow's (WIB) daily Fakta episode already queued? rows = the Fakta queue tab rows [episode, ..., publishAt (E)].
+export const faktaTomorrowCovered = (rows = [], now = new Date()) => {
+  const tomorrow = wibDate(new Date(now.getTime() + 86400000));
+  return rows.some((r) => /^Ep\d{3}$/.test(r?.[0] ?? "") && Date.parse(r?.[4] ?? "") && wibDate(new Date(Date.parse(r[4]))) === tomorrow);
 };

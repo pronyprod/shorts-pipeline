@@ -2557,3 +2557,9 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 10.
   voice (state step 5+, not a redo) needs no Gemini quota (rules.mjs resumeGeminiNeed; before: 5, which blocked the
   resume until 15:00 WIB). Undo: revert this commit; FaktaMantra weekly off: `bash tools/doctor.sh dispatch var
   COMPILATIONS countryballs`.
+- **2026-12-09 ~08:45 WIB, cloud private test of the weekly compilation (owner: "run one private cloud test now, both
+  channels"):** the door gets `dispatch compilation --channel C [--live]` (pre-flight, expectation; a test is private and
+  never counts in the series: `record` runs only live). Owner condition: voice B (3.8) for Fakta only when tomorrow's
+  daily Fakta episode is already covered: the door reads the Fakta queue (rules.mjs faktaTomorrowCovered) and passes
+  the new workflow input daily_covered; compilationVoice then needs no daily reserve (tests first). Undo: revert this
+  commit (the scheduled Saturday run never sets daily_covered, so it keeps the daily reserve as before).

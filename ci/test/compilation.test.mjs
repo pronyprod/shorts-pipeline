@@ -163,3 +163,21 @@ test("2026-12-08 owner K8: a live upload counts the series up once and records i
   const r2 = compilationRecord({ series: r1.series, channel: "countryballs", upload: { ...upload, id: "def" }, plan, script });
   assert.equal(r2.series.countryballs.published[1].n, 2); // next week: #2
 });
+
+test("2026-12-09 owner: a compilation may use voice B's last requests only when tomorrow's daily Fakta episode is already covered", () => {
+  const base = { channel: "fakta", left31: 2, left38: 5, whatifPaused: true };
+  assert.equal(compilationVoice(base), "skip"); // the daily may still need 3.8 today
+  assert.equal(compilationVoice({ ...base, dailyCovered: true }), "gemini-3.8-flash-tts");
+  assert.equal(compilationVoice({ ...base, left38: 3, dailyCovered: true }), "skip"); // not enough for the take
+  assert.equal(compilationVoice({ ...base, whatifPaused: false, dailyCovered: true }), "skip"); // 3.8 belongs to PomProds
+});
+
+test("2026-12-09 door: tomorrow's daily Fakta counts as covered only when a queued row publishes on tomorrow's WIB date", async () => {
+  const { faktaTomorrowCovered } = await import("../rules.mjs");
+  const now = new Date("2026-12-09T08:30:00+07:00");
+  const row = (ep, at) => [ep, "", "", "url", at];
+  assert.equal(faktaTomorrowCovered([row("Ep033", "2026-12-10T18:00:00+07:00")], now), true);
+  assert.equal(faktaTomorrowCovered([row("Ep032", "2026-12-09T18:00:00+07:00")], now), false);
+  assert.equal(faktaTomorrowCovered([row("Ep033", "2026-12-10T00:30:00+07:00")], new Date("2026-12-09T23:50:00+07:00")), true);
+  assert.equal(faktaTomorrowCovered([], now), false);
+});

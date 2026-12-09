@@ -21,6 +21,10 @@ on:
         description: "Publish (scheduled public 18:00 WIB) instead of a private test"
         type: boolean
         default: false
+      daily_covered:
+        description: "Tomorrow's daily Fakta episode is already queued (set by the door; lets voice B use its last requests)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -100,12 +104,13 @@ jobs:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
           SHEET_ID: ${{ secrets.SHEET_ID }}
           GH_TOKEN: ${{ github.token }}
+          DAILY_COVERED: ${{ inputs.daily_covered && 'true' || 'false' }}
         run: |
           node ci/review-data.mjs
           FROM=$(date -d "-9 days" +%F); TO=$(date -d "-3 days" +%F)
           # --stock-days 0: voice A (3.1) stays for the daily episodes; voice B (3.8, idle while PomProds is paused) takes
           # the compilation (P-1208-c); Country Flux uses Kokoro
-          node ci/compilation.mjs plan --channel "$CHANNEL" --from "$FROM" --to "$TO" --stock-days 0 | tee -a "$GITHUB_STEP_SUMMARY"
+          node ci/compilation.mjs plan --channel "$CHANNEL" --from "$FROM" --to "$TO" --stock-days 0 --daily-covered "${DAILY_COVERED:-false}" | tee -a "$GITHUB_STEP_SUMMARY"
           voice=$(node -p "require('./ci-out/compilation/$CHANNEL/plan.json').voice")
           problems=$(node -p "require('./ci-out/compilation/$CHANNEL/plan.json').problems.join('; ')")
           if [ "$voice" = skip ]; then echo "**No compilation this week:** no good voice has quota (K7)." >> "$GITHUB_STEP_SUMMARY"; echo "GO=false" >> "$GITHUB_ENV"

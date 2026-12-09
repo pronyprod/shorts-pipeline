@@ -13,13 +13,17 @@
 //   var NAME VALUE   set a repository variable AND ci/expected-vars.json (commit that file with the next push)
 //   list             the open expectations and scheduled actions
 //   drop --id ID     remove one open expectation or scheduled action (ids: list)
+//   compilation --channel countryballs|fakta [--live]
+//            start the weekly compilation workflow (a private test unless --live; a test never counts in the series).
+//            Pre-flight: no compilation run going. Fakta: reads the Fakta queue; only when tomorrow's daily episode is
+//            already queued may voice B use its last requests (owner 9 Dec 2026). Records an expectation (run succeeds).
 // --dry: print what would happen, change nothing.
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { CHANNELS } from "./sheet.mjs";
+import { CHANNELS, sheetGet } from "./sheet.mjs";
 import { dispatchEpisode, gh, preflightEpisode, readVarJson, writeVarJson } from "./ops.mjs";
-import { repo } from "./rules.mjs";
+import { faktaTomorrowCovered, repo } from "./rules.mjs";
 
 const args = process.argv.slice(2);
 const cmd = args[0];
@@ -103,6 +107,31 @@ if (cmd === "episode") {
   const back = (await gh("GET", `/actions/variables/${name}`)).value;
   if (back !== value) die(`${name} reads back "${back}", not "${value}"`);
   console.log(`${name}="${value}" set and read back; ci/expected-vars.json updated (commit it with the next push)`);
+} else if (cmd === "compilation") {
+  const channel = opt("channel");
+  if (!["countryballs", "fakta"].includes(channel)) die("compilation --channel countryballs|fakta [--live]");
+  const live = flag("live");
+  let busy = 0;
+  for (const s of ["in_progress", "queued", "waiting", "pending", "requested"])
+    busy += (await gh("GET", `/actions/workflows/compilation.yml/runs?status=${s}&per_page=1`)).total_count ?? 0;
+  let dailyCovered = false;
+  if (channel === "fakta") {
+    const rows = await sheetGet(`'${CHANNELS.fakta.queueTab}'!A3:E`);
+    dailyCovered = faktaTomorrowCovered(rows);
+    console.log(`- tomorrow's daily Fakta episode ${dailyCovered ? "is already queued: voice B may use its last requests" : "is NOT queued yet: the plan keeps its quota (voice B only if enough is left over)"}`);
+  }
+  console.log(`- ${live ? "LIVE (scheduled public 18:00 WIB, counts in the series)" : "private test (never counts in the series)"}`);
+  if (busy) console.log(`- note: ${busy} compilation run(s) going or waiting; this one waits in the same queue (concurrency group)`);
+  if (DRY) { console.log("(dry) nothing started"); process.exit(0); }
+  const since = new Date(Date.now() - 5000).toISOString();
+  await gh("POST", "/actions/workflows/compilation.yml/dispatches", { ref: "main", inputs: { channel, live: live ? "true" : "false", daily_covered: dailyCovered ? "true" : "false" } });
+  let run = null;
+  for (let i = 0; i < 12 && !run; i++) {
+    await new Promise((r) => setTimeout(r, 5000));
+    run = ((await gh("GET", "/actions/workflows/compilation.yml/runs?event=workflow_dispatch&per_page=5")).workflow_runs ?? []).find((r) => r.created_at >= since.slice(0, 19));
+  }
+  console.log(run ? `started: ${run.html_url}` : "dispatched, but the run did not show up within a minute: check Actions");
+  await addExpectation({ what: `${live ? "Live" : "Private test"} compilation ${channel}${run ? ` run ${run.id}` : ""} succeeds`, by: new Date(Date.now() + (busy ? 5 : 3) * 3600000).toISOString(), check: { type: "run-ok", workflow: "compilation.yml", after: since } });
 } else if (cmd === "drop") {
   // drop --id ID: remove one open expectation or scheduled action (8 Dec 2026: an expectation recorded for a workflow
   // that was not pushed yet made the doctor's whole expectations check fail with a 404)
@@ -127,5 +156,5 @@ if (cmd === "episode") {
     for (const e of list) console.log(`- ${e.id}  ${e[k]}  ${e.what}  ${JSON.stringify(e.check ?? { channel: e.channel, redo: e.redo })}`);
   }
 } else {
-  die("usage: episode | schedule | expect | var | list | drop  (see the top of ci/dispatch.mjs)");
+  die("usage: episode | schedule | expect | var | list | drop | compilation  (see the top of ci/dispatch.mjs)");
 }

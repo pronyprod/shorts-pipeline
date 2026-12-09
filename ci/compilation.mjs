@@ -4,7 +4,7 @@
 // (scene library visuals, every named flag on screen, a wow fact framed with a contrast), music that never stops,
 // chapters, a thumbnail and a description.
 // Plain code does everything except writing the new words (script.json, see ci/COMPILATION.md).
-//   node ci/compilation.mjs plan  --channel countryballs|fakta --from YYYY-MM-DD --to YYYY-MM-DD [--stock-days N --gemini-left N]
+//   node ci/compilation.mjs plan  --channel countryballs|fakta --from YYYY-MM-DD --to YYYY-MM-DD [--stock-days N --gemini-left N --daily-covered true|false]
 //        needs ci-out/review/episodes.json (node ci/review-data.mjs) and GH_TOKEN (downloads the clips from the releases)
 //   node ci/compilation.mjs check --channel C      only the script checks (title, words, flags, wow); nothing voiced
 //   node ci/compilation.mjs build --channel C      needs plan.json + script.json in ci-out/compilation/<channel>/
@@ -103,9 +103,9 @@ if (cmd === "plan") {
   // P-1208-c: the best-fitting good voice with quota (counters in the .tts-quota.json files; PAUSED_CHANNELS from the
   // repository variable in the cloud, or --whatif-paused true|false)
   const { leftFor } = await import("./fakta-voice.mjs");
-  const v = { channel, stockDays: Number(opt("stock-days", 0)), left31: Number(opt("left31", leftFor(FAKTA_MAIN_MODEL))), left38: Number(opt("left38", leftFor(FAKTA_FALLBACK_MODEL))), whatifPaused: opt("whatif-paused", String(/\bwhatif\b/.test(process.env.PAUSED_CHANNELS ?? ""))) === "true" };
+  const v = { channel, stockDays: Number(opt("stock-days", 0)), left31: Number(opt("left31", leftFor(FAKTA_MAIN_MODEL))), left38: Number(opt("left38", leftFor(FAKTA_FALLBACK_MODEL))), whatifPaused: opt("whatif-paused", String(/\bwhatif\b/.test(process.env.PAUSED_CHANNELS ?? ""))) === "true", dailyCovered: opt("daily-covered", "false") === "true" };
   plan.voice = compilationVoice(v);
-  plan.voiceWhy = `stock ${v.stockDays} day(s), 3.1 left ${v.left31}, 3.8 left ${v.left38}, PomProds ${v.whatifPaused ? "paused" : "active"}`;
+  plan.voiceWhy = `stock ${v.stockDays} day(s), 3.1 left ${v.left31}, 3.8 left ${v.left38}, PomProds ${v.whatifPaused ? "paused" : "active"}, next daily Fakta ${v.dailyCovered ? "already queued" : "not known to be queued (its quota is kept)"}`;
   writeFileSync(path.join(work, "plan.json"), JSON.stringify(plan, null, 2) + "\n");
   console.log(`plan ${channel} ${from}..${to}: ${plan.clips.length} clips (${Math.round(plan.clipTotal)} s), room for ${plan.extras} extras of ${plan.clips[0]?.extraSec ?? 0} s, total ${Math.round(plan.totalSec)} s, voice ${plan.voice}`);
   for (const c of plan.clips) console.log(`  #${c.rank} ${c.episode} ${c.sec} s: ${c.title}`);
