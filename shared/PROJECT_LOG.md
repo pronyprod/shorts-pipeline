@@ -2700,3 +2700,4 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 18.
   changing labels). State: step 5 check-needed, re-render only. Door fix (test first, ci/test/rules.test.mjs
   "2026-12-10 Ep033 redo stopped ONLY on the picture check"): `resumeGeminiNeed` returns 0 for a redo at step 5+
   stopped only by a picture/scene-variety check (it budgeted 5 and refused). Undo: `git revert` this commit.
+- **DOCTOR ALERT (2026-12-10 03:08 WIB):** MISSED: "FaktaMantra daily run tonight succeeds: Ep034 (first daily under the quality gate) in round 1; round 2 builds the first emergency episode with voice B (owner 9 Dec)" was due 12-10 02:30 WIB. Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
