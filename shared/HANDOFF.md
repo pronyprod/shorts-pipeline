@@ -8,6 +8,15 @@ tests) is in STATUS.md.
 Last update: 2026-12-09 ~17:00 WIB (Wed)
 
 ## NOW
+- 2026-12-09 18:00 WIB: **Ep033 redo: two runs, not finished yet; it finishes in tonight's 21:20 run.** Run
+  48281417215 (17:28) rewrote the script (new tebak: the Leang Karampuang picture story, Nature 2024; Lascaux out of
+  the title) and the scenes (cave.tsx); lines 9-11 failed whisper after the 4-request cap. The automatic retry was
+  started at once through the door (run 48283158619, 17:40, so tonight's run would not spend round 1 on it): lines 9-11
+  now pass, but line 8 (reveal) is too slow (1.51 words/s), and the run's 4-request cap was used. Voice A has 2
+  requests left until 15:00 WIB 10 Dec; the door refused a third run now (it budgets ~5), correctly not forced.
+  Tonight 21:20: round 1 re-takes line 8 (1 request), renders, scores the gate and releases fakta-Ep033-v2 if it
+  passes (deadline 16:00 WIB 10 Dec, else the current version airs); round 2 can make the voice B emergency episode.
+  Ep034 (11 Dec) is then made 10 Dec 21:20 with a full voice quota (no buffer day; the emergency episode is the net).
 - 2026-12-09 17:00 WIB: **[P-1209-c] monetization: items 1-3 built and live; first Facebook fact post 19:40 WIB.**
   - **Why Country Flux views fell after 15 Nov** (YouTube Analytics, new read-only `youtube.mjs diagnose`): Ep001-010
     (5-15 Nov, laptop-made, all classic "This kid ..." titles) averaged ~19,000 views and ~43 subs per video. From
@@ -128,12 +137,13 @@ Last update: 2026-12-09 ~17:00 WIB (Wed)
 - (no ID, 2026-12-06) Coordination rule + shared/HANDOFF.md + first summary: done (this file, root CLAUDE.md).
 
 ## NEXT
-- 10 Dec after Ep034's GATE line: switch the FaktaMantra CTA on; pick the first pair topics; comment replies.
+- 11 Dec after Ep034's GATE line: switch the FaktaMantra CTA on; pick the first pair topics; comment replies.
 - 10-11 Dec: first Country Flux episodes with the end CTA (Ep036 and every even number); check the card.
-- 9 Dec 16:40 WIB: Ep033 redo run (door schedule, moved from 15:05); check it against the gate, send the owner the
-  link + 4 key frames.
-- 9 Dec 21:20 WIB: daily Fakta Ep034 for 11 Dec: the first under the gate; check its GATE line. Round 2: the first
-  emergency episode (voice B); report here when it exists (ci/stock/emergency.json).
+- 9 Dec 21:20 WIB: Fakta run round 1 finishes the Ep033 redo (line 8 re-take, render, gate); send the owner the
+  link + 4 key frames (hook, hand stencil, new tebak reveal, ending) with their gate scores. Round 2: the first
+  emergency episode (voice B) if the plan allows; report here when it exists (ci/stock/emergency.json).
+- 9 Dec 19:40 WIB: first FaktaMantra Facebook fact post (Ep014); check it on the Page.
+- 10 Dec 21:20 WIB: daily Fakta Ep034 for 11 Dec, the first daily under the gate; check its GATE line.
 - 10 Dec 18:00 WIB: Ep033 publishes (the redo if it passes in time, else the current version).
 - Compilations: scored key frames (gate items 7) are not yet in the compilation build; machine checks are.
 - Sat 12 Dec 10:30 WIB: first weekly compilations (Flag Family #1, then Kompilasi FaktaMantra #1; Shorts 3-9 Dec),
