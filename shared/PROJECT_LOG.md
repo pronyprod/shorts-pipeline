@@ -2575,3 +2575,6 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 10.
   1 left until 15:00 WIB); (3) the voice files are now kept as a 7-day artifact for diagnosis. The door's `schedule`
   can start a compilation (`--action compilation`), run by the hourly cloud doctor: the Fakta test re-runs after the
   15:00 WIB quota reset to capture the audio of the split problem. Undo: revert this commit.
+- **2026-12-09 ~10:10 WIB, note for auto-fix:** the doctor problem "Weekly compilation run 48204527406 ended failure" is
+  handled by the working session (entry above): change nothing for it; the voice B split is fixed by a session from
+  the audio of the scheduled 15:02 WIB re-run (fakta-video voice code is shared with the daily episodes).

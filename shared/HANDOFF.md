@@ -23,6 +23,8 @@ Last update: 2026-12-09 ~08:30 WIB (Wed)
     WIB); the Fakta voice files are now kept 7 days as an artifact.
   - Next: the Fakta test re-runs by itself after the 15:00 WIB quota reset (door `schedule --action compilation`, run
     by the hourly cloud doctor; tomorrow's daily is covered), to capture the audio; then the split is fixed from it.
+    **Auto-fix: change nothing for run 48204527406** (handled by this session; the voice code is shared with the daily
+    episodes and must not be changed without the captured audio).
     If Saturday's Fakta voice still fails, only that compilation is skipped (the build now stops cleanly; Country
     Flux is not affected).
 - 2026-12-09 08:30 WIB: **owner verdicts (9 Dec)** acted on. (1) Bogor redo Ep030 v2: picture matches -> question
