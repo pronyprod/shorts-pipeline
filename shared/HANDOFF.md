@@ -58,6 +58,11 @@ Last update: 2026-12-10 ~04:00 WIB (Thu)
       add Page settings (published, restrictions) and per-Reel status/privacy to the audit. (3) If the Page is
       clean: one small test, Reels caption in plain Indonesian without the YouTube-style "Voiceover/Music" lines,
       and compare 1 week. Fact photo posts keep going (they also show whether the Page reaches anyone).
+    - Extended audit (run 48402676413, 04:00 WIB): nothing visible to the API explains it. All 3 Pages: published,
+      new Pages experience, not verified; every Reel public (EVERYONE), processed and published, copyright check
+      complete with no matches. Only difference: FaktaMantra Reels get content category OTHER (the Page category is
+      "Education"); PomProds and Country Flux get ENTERTAINMENT. So the owner's "Account status" check is the next
+      step; a cheap test after that: set the Reel content category (API field) to ENTERTAINMENT/EDUCATION.
   - **11 Dec (Ep034):** nothing queued yet. Voice A resets 15:00 WIB; from 15:00 the hourly catch-up
     starts the Fakta run (Ep034 in round 1, voice B fallback per G8 if A runs short, 2 requests per voice line
     budgeted), unless GitHub's late 21:20 cron fires first. The doctor alerts if Ep034 is not queued by 20:00 WIB
