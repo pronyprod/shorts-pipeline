@@ -5,8 +5,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { activeLimit } from "./claude-limit.mjs";
-import { CHANNELS, pausedChannels } from "./sheet.mjs";
-import { GEMINI_CHANNELS, RUN_MINUTES, geminiLeft, geminiResetAt, repo, resumeGeminiNeed } from "./rules.mjs";
+import { CHANNELS, pausedChannels, sheetGet } from "./sheet.mjs";
+import { GEMINI_CHANNELS, RUN_MINUTES, faktaTomorrowCovered, geminiLeft, geminiResetAt, repo, resumeGeminiNeed } from "./rules.mjs";
 
 const env = process.env;
 export const REPO_NAME = () => env.GITHUB_REPOSITORY || "pronyprod/shorts-pipeline";
@@ -102,4 +102,25 @@ export const dispatchEpisode = async ({ channel, test = false, redo = "", redoNo
     if (run) return run;
   }
   return null;
+};
+
+// Weekly compilation workflow (owner 9 Dec 2026: a private cloud test before the first live Saturday). A test is private
+// and never counts in the series. Fakta: voice B may use its last requests only when tomorrow's daily Fakta episode is
+// already queued (owner condition), read from the Fakta queue here and passed as the input daily_covered.
+export const activeCompilationRuns = async () => {
+  let n = 0;
+  for (const s of ["in_progress", "queued", "waiting", "pending", "requested"])
+    n += (await gh("GET", `/actions/workflows/compilation.yml/runs?status=${s}&per_page=1`)).total_count ?? 0;
+  return n;
+};
+export const dispatchCompilation = async ({ channel, live = false, now = new Date() }) => {
+  const dailyCovered = channel === "fakta" ? faktaTomorrowCovered(await sheetGet(`'${CHANNELS.fakta.queueTab}'!A3:E`), now) : false;
+  const since = new Date(Date.now() - 5000).toISOString();
+  await gh("POST", "/actions/workflows/compilation.yml/dispatches", { ref: "main", inputs: { channel, live: live ? "true" : "false", daily_covered: dailyCovered ? "true" : "false" } });
+  let run = null;
+  for (let i = 0; i < 12 && !run; i++) {
+    await new Promise((r) => setTimeout(r, 5000));
+    run = ((await gh("GET", "/actions/workflows/compilation.yml/runs?event=workflow_dispatch&per_page=5")).workflow_runs ?? []).find((r) => r.created_at >= since.slice(0, 19)) ?? null;
+  }
+  return { run, dailyCovered, since };
 };

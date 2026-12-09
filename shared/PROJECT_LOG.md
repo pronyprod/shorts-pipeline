@@ -2563,3 +2563,15 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 10.
   daily Fakta episode is already covered: the door reads the Fakta queue (rules.mjs faktaTomorrowCovered) and passes
   the new workflow input daily_covered; compilationVoice then needs no daily reserve (tests first). Undo: revert this
   commit (the scheduled Saturday run never sets daily_covered, so it keeps the daily reserve as before).
+- **2026-12-09 ~09:00-10:00 WIB, compilation cloud test result + 3 fixes:** Country Flux run 48204496775 passed
+  (Plan, Claude script, build 3:31 with 4 extras 12.2-13.9 s, private upload 3Yx_sSnzyz8 checked on YouTube: private,
+  processed, 3:32; series counter untouched). FaktaMantra run 48204527406 failed: voice B's full take was split into
+  lines at the wrong places (line 4's last word "lift" missing, line 5 starting with it), so 5 of 8 lines failed the
+  join check (ends cut off, clicks); 4 voice B requests used, no video. Found with it and fixed test first:
+  (1) the build step piped into tee without pipefail, so a failed build reported success and the upload ran (and
+  failed on a missing title): `set -o pipefail` in the 3 such steps of all workflows (test over every workflow);
+  (2) the record step's single `git add` of 4 paths failed because COMPILATION_FACTS.md only exists after a live run, so
+  the Gemini counter was never committed: one add per existing file (test); the counter is corrected by hand (+4 voice B,
+  1 left until 15:00 WIB); (3) the voice files are now kept as a 7-day artifact for diagnosis. The door's `schedule`
+  can start a compilation (`--action compilation`), run by the hourly cloud doctor: the Fakta test re-runs after the
+  15:00 WIB quota reset to capture the audio of the split problem. Undo: revert this commit.

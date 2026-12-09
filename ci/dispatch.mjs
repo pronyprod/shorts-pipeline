@@ -6,6 +6,7 @@
 //            it says when it can (use "schedule" for that). After the start it records an expectation the hourly doctor
 //            checks (a redo: its release must be updated before the deadline; else: the run must succeed).
 //   schedule --channel C --at ISO [--until ISO] [--only-if-unfinished EpNNN] [--redo ... --note ...] [--test] [--brief ...] [--deadline ISO] --what "..."
+//            [--action compilation [--live]]: start the weekly compilation workflow instead of an episode run
 //            the hourly cloud doctor starts it when due (same pre-flight): no laptop has to stay on. With
 //            --only-if-unfinished it is dropped once that episode is no longer in the state file (no duplicate runs).
 //   expect   --what "..." --by ISO --type release-updated|run-ok|var|queued [--tag T --after ISO] [--workflow W]
@@ -21,9 +22,9 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { CHANNELS, sheetGet } from "./sheet.mjs";
-import { dispatchEpisode, gh, preflightEpisode, readVarJson, writeVarJson } from "./ops.mjs";
-import { faktaTomorrowCovered, repo } from "./rules.mjs";
+import { CHANNELS } from "./sheet.mjs";
+import { activeCompilationRuns, dispatchCompilation, dispatchEpisode, gh, preflightEpisode, readVarJson, writeVarJson } from "./ops.mjs";
+import { repo } from "./rules.mjs";
 
 const args = process.argv.slice(2);
 const cmd = args[0];
@@ -76,7 +77,9 @@ if (cmd === "episode") {
   const channel = opt("channel");
   if (!CHANNELS[channel]) die("--channel countryballs|fakta|whatif");
   if (!opt("what")) die("--what \"...\" (one line, shown in alerts)");
-  const a = { id: id("sch"), action: "dispatch-episode", channel, what: opt("what"), at: iso(opt("at"), "at") ?? die("--at is needed"), until: iso(opt("until"), "until"), redo: opt("redo") ?? "", redoNote: opt("note") ?? "", test: flag("test"), brief: opt("brief") ?? "", deadline: iso(opt("deadline"), "deadline"), onlyIfUnfinished: opt("only-if-unfinished") ?? "" };
+  const action = opt("action") === "compilation" ? "dispatch-compilation" : "dispatch-episode";
+  if (action === "dispatch-compilation" && !["countryballs", "fakta"].includes(channel)) die("--action compilation needs --channel countryballs|fakta");
+  const a = { id: id("sch"), action, live: flag("live"), channel, what: opt("what"), at: iso(opt("at"), "at") ?? die("--at is needed"), until: iso(opt("until"), "until"), redo: opt("redo") ?? "", redoNote: opt("note") ?? "", test: flag("test"), brief: opt("brief") ?? "", deadline: iso(opt("deadline"), "deadline"), onlyIfUnfinished: opt("only-if-unfinished") ?? "" };
   const list = prune(await readVarJson("SCHEDULED"), "at");
   list.push(a);
   if (DRY) { console.log(`(dry) would schedule: ${JSON.stringify(a)}`); process.exit(0); }
@@ -111,25 +114,12 @@ if (cmd === "episode") {
   const channel = opt("channel");
   if (!["countryballs", "fakta"].includes(channel)) die("compilation --channel countryballs|fakta [--live]");
   const live = flag("live");
-  let busy = 0;
-  for (const s of ["in_progress", "queued", "waiting", "pending", "requested"])
-    busy += (await gh("GET", `/actions/workflows/compilation.yml/runs?status=${s}&per_page=1`)).total_count ?? 0;
-  let dailyCovered = false;
-  if (channel === "fakta") {
-    const rows = await sheetGet(`'${CHANNELS.fakta.queueTab}'!A3:E`);
-    dailyCovered = faktaTomorrowCovered(rows);
-    console.log(`- tomorrow's daily Fakta episode ${dailyCovered ? "is already queued: voice B may use its last requests" : "is NOT queued yet: the plan keeps its quota (voice B only if enough is left over)"}`);
-  }
+  const busy = await activeCompilationRuns();
   console.log(`- ${live ? "LIVE (scheduled public 18:00 WIB, counts in the series)" : "private test (never counts in the series)"}`);
   if (busy) console.log(`- note: ${busy} compilation run(s) going or waiting; this one waits in the same queue (concurrency group)`);
   if (DRY) { console.log("(dry) nothing started"); process.exit(0); }
-  const since = new Date(Date.now() - 5000).toISOString();
-  await gh("POST", "/actions/workflows/compilation.yml/dispatches", { ref: "main", inputs: { channel, live: live ? "true" : "false", daily_covered: dailyCovered ? "true" : "false" } });
-  let run = null;
-  for (let i = 0; i < 12 && !run; i++) {
-    await new Promise((r) => setTimeout(r, 5000));
-    run = ((await gh("GET", "/actions/workflows/compilation.yml/runs?event=workflow_dispatch&per_page=5")).workflow_runs ?? []).find((r) => r.created_at >= since.slice(0, 19));
-  }
+  const { run, dailyCovered, since } = await dispatchCompilation({ channel, live });
+  if (channel === "fakta") console.log(`- tomorrow's daily Fakta episode ${dailyCovered ? "is already queued: voice B may use its last requests" : "is NOT queued yet: the plan keeps its quota (voice B only if enough is left over)"}`);
   console.log(run ? `started: ${run.html_url}` : "dispatched, but the run did not show up within a minute: check Actions");
   await addExpectation({ what: `${live ? "Live" : "Private test"} compilation ${channel}${run ? ` run ${run.id}` : ""} succeeds`, by: new Date(Date.now() + (busy ? 5 : 3) * 3600000).toISOString(), check: { type: "run-ok", workflow: "compilation.yml", after: since } });
 } else if (cmd === "drop") {

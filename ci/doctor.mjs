@@ -18,7 +18,7 @@ import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs
 import path from "node:path";
 import { CHANNELS, activeChannels, sheetGet } from "./sheet.mjs";
 import { AUTOFIX_PER_DAY, autofixPick, autofixWindowOpen, canMakeDeadline, geminiLeft, repo, releaseMatches, resumedRedoEpisode, runOkMet, watchItems, wibDate } from "./rules.mjs";
-import { dispatchEpisode, gh, preflightEpisode, readVarJson } from "./ops.mjs";
+import { activeCompilationRuns, dispatchCompilation, dispatchEpisode, gh, preflightEpisode, readVarJson } from "./ops.mjs";
 
 const env = process.env;
 const LOCAL = process.argv.includes("--local");
@@ -194,6 +194,16 @@ await guard("scheduled", async () => {
         info(`scheduled "${a.what}": not needed any more`);
         continue;
       }
+    }
+    if (a.action === "dispatch-compilation") {
+      const busy = await activeCompilationRuns();
+      if (busy) { info(`scheduled "${a.what}": waits (${busy} compilation run(s) going)`); continue; }
+      if (DRY) { info(`scheduled (dry): would run "${a.what}" now`); continue; }
+      const { run, dailyCovered } = await dispatchCompilation({ channel: a.channel, live: a.live === true, now });
+      state.done[a.id] = { at: now.toISOString(), run: run?.id ?? null };
+      appendFileSync(path.join(repo, "shared", "PROJECT_LOG.md"), `- **DOCTOR (${today} ${fmt(now).slice(6)}):** scheduled action "${a.what}" started compilation run ${run?.id ?? "(id not found)"}${a.channel === "fakta" ? ` (tomorrow's Fakta ${dailyCovered ? "queued" : "not queued"})` : ""}.\n`);
+      info(`scheduled: started "${a.what}" (run ${run?.id ?? "?"})`);
+      continue;
     }
     if (a.action !== "dispatch-episode") { alert(`sched-bad:${a.id}`, `scheduled action "${a.what}" has an unknown action ${a.action}.`); continue; }
     const pf = await preflightEpisode({ channel: a.channel, redo: a.redo, test: a.test, deadline: a.deadline ? new Date(a.deadline) : null, now });

@@ -106,6 +106,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           DAILY_COVERED: ${{ inputs.daily_covered && 'true' || 'false' }}
         run: |
+          set -o pipefail # a failed plan must fail the step (the pipe into tee hid it, 9 Dec 2026)
           node ci/review-data.mjs
           FROM=$(date -d "-9 days" +%F); TO=$(date -d "-3 days" +%F)
           # --stock-days 0: voice A (3.1) stays for the daily episodes; voice B (3.8, idle while PomProds is paused) takes
@@ -146,8 +147,22 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FAKTA_VOICE_FALLBACK: ${{ contains(vars.PAUSED_CHANNELS, 'whatif') && 'true' || 'false' }}
         run: |
+          set -o pipefail # a failed build must fail the step (test run 48204527406 went on to the upload, 9 Dec 2026)
           node ci/compilation.mjs build --channel "$CHANNEL" | tee "$RUNNER_TEMP/build.txt"
           tail -3 "$RUNNER_TEMP/build.txt" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the Fakta voice files (raw takes, lines, timing) for 7 days, to diagnose a voice failure
+        if: always() && env.GO == 'true' && env.CHANNEL == 'fakta'
+        uses: actions/upload-artifact@v4
+        with:
+          name: compilation-voice-${{ github.run_id }}
+          path: |
+            fakta-video/data/tts/comp*/
+            ci-out/compilation/fakta/gvoice/
+            ci-out/compilation/fakta/script.json
+            ci-out/compilation/fakta/plan.json
+          retention-days: 7
+          if-no-files-found: ignore
 
       - name: Upload (live = private until 18:00 WIB today, then public; test = private)
         if: env.GO == 'true'
@@ -174,7 +189,9 @@ jobs:
         run: |
           die() { echo "::error title=Record step::$1"; exit 1; }
           if [ "$LIVE" = true ] && [ -f "ci-out/compilation/$CHANNEL/upload.json" ]; then node ci/compilation.mjs record --channel "$CHANNEL"; fi
-          git add ci/compilation-series.json shared/COMPILATION_FACTS.md fakta-video/voice-models.json fakta-video/.tts-quota.json 2>/dev/null || true
+          # one by one, only the files that exist (a test run has no COMPILATION_FACTS.md; one add of all four then failed and
+          # the Gemini counter was never committed, 9 Dec 2026)
+          for f in ci/compilation-series.json shared/COMPILATION_FACTS.md fakta-video/voice-models.json fakta-video/.tts-quota.json; do [ -e "$f" ] && git add "$f"; done
           git diff --cached --quiet && exit 0
           bash tools/scan.sh > "$RUNNER_TEMP/scan.txt" 2>&1 || { cat "$RUNNER_TEMP/scan.txt"; die "secrets scan failed"; }
           git config user.name "github-actions[bot]"

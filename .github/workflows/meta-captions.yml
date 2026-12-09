@@ -79,6 +79,7 @@ jobs:
       - name: Check the captions (a broken variant is removed; the plain caption is used instead)
         if: always() && steps.todo.outputs.n != '0'
         run: |
+          set -o pipefail # a crash of the check must show (a pipe into tee hides it; 9 Dec 2026)
           node ci/meta.mjs check-captions | tee -a "$GITHUB_STEP_SUMMARY"
           for f in ci-out/trends.md ci-out/caption-notes.md; do [ -f "$f" ] && { echo; echo "### $f"; cat "$f"; } | tee -a "$GITHUB_STEP_SUMMARY"; done
           for f in ci/meta/captions/*.json; do [ -f "$f" ] || continue; echo; echo "### $f"; node -e 'const j=require("./"+process.argv[1]);for(const pf of ["instagram","facebook"])for(const v of ["trend","plain"])if(j[pf]?.[v])console.log(`--- ${pf} ${v}\n${j[pf][v]}`);if(j.trend)console.log(`--- trend: ${j.trend.source} | ${j.trend.sourceUrl} | ${j.trend.why}`)' "$f"; done
