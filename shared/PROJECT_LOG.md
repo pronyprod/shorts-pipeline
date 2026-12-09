@@ -2672,7 +2672,7 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 18.
 - **DOCTOR ALERT (2026-12-10 01:53 WIB):** workflow "Daily episode" run 48351619334 ended "failure" (12-09 23:38 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48351619334 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - **DOCTOR ALERT (2026-12-10 01:53 WIB):** AT RISK: "Fakta Unik episode run 48351619334 succeeds" is due 12-10 03:38 WIB and not met yet. Owner action: none yet.
 
-## 2026-12-09 23:45 WIB: overnight fixes (owner asleep; "don't wait for my answers, note it in HANDOFF")
+## 2026-12-09 23:45 - 2026-12-10 02:15 WIB: overnight fixes (owner asleep; "don't wait for my answers, note it in HANDOFF")
 - **Ep033 redo started through the door with --force** (run 48351619334, 23:38 WIB): GitHub fired none of tonight's
   episode crons (12:20/13:20/14:20 UTC; recent "schedule" runs come 9-12 h late), so the 21:20 run that was to finish
   the redo never ran. The door refused because it budgets ~5 Gemini requests for a "check-needed" resume and voice A
@@ -2694,7 +2694,7 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 18.
   --job audit`): every Page the token manages, followers, 28-day Page metrics, the last Reels (video_reels endpoint)
   with plays/reach, recent post types, Instagram views for the same videos; artifact ci-out/fb-audit.json, changes
   nothing. Undo: `git revert` this commit.
-- **Ep033 redo round 1 (run 48351619334, 10 Dec 00:00-01:52 WIB):** line 8 retaken (voice A 0 left until 15:00),
+- **Ep033 redo round 1 (run 48351619334, 9 Dec 23:38 - 10 Dec 01:52 WIB):** line 8 retaken (voice A 0 left until 15:00),
   voice 12/12, gate 21 key frames all >= 4; NOT released: verify picture check "the same picture for 18.5 s (max 9 s)"
   (the brown cave wall behind most scenes reads as one look to the 18x32 check; ~39-51 s is one figure scene with
   changing labels). State: step 5 check-needed, re-render only. Door fix (test first, ci/test/rules.test.mjs
@@ -2706,3 +2706,9 @@ GATE: Fakta Unik Ep033 pass, 22 frames scored, lowest 4, rebuilds 2, measured 18
 - **Fakta Unik Ep033 cloud delivery (REDO, replaces the earlier version: its queue and Uploads rows are marked REMOVED) (2026-12-10):** queued for 2026-12-10T18:00:00+07:00; Queue Fakta row 39, Uploads row 102; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep033-v2/Fakta_Ep033.mp4
 - **DOCTOR ALERT (2026-12-10 03:50 WIB):** FaktaMantra Qs4MH5ozAws "Lukisan tertua di dunia ada di Indonesia?!" is the OLD version of a redone episode, still scheduled for 12-10 18:00 WIB, and could not be unscheduled (read back: {"uploadStatus":"processed","privacyStatus":"private","publishAt":"2026-12-10T11:00:00Z","license":"youtube","embeddable":true,"publicStatsViewable":true,"madeForKids":false,"selfDeclaredMa). Both versions would publish. Owner action: none yet: the auto-fix run or a session unschedules it before that time.
 - **DOCTOR (2026-12-10 03:50 WIB):** mailed the owner "Watch: FaktaMantra Ep033, new version (publishes 12-10 18:00 WIB)".
+- **Ep033 v2 released (run 48379917677, 10 Dec 01:57-03:49 WIB):** re-render only (cave wall hue per scene), 0 Gemini
+  requests, gate 22 frames all >= 4; queued for 10 Dec 18:00 (old rows marked REMOVED). Round 2 skipped as
+  "first-failed" (a delivered redo does not cover tomorrow); left as is tonight (Claude weekly 90%), proposal in HANDOFF.
+- **Facebook audit (run 48379977866, read-only):** FaktaMantra Page 0 followers, 28 d 40 media views / 5 video views,
+  last 8 Reels 0-17 plays; same videos on Instagram 104-508 views; PomProds Page (3 followers) 235-5,137 plays per
+  Reel; Country Flux Page 467-18,681. Audit extended with Page settings and per-Reel status/privacy (read-only).

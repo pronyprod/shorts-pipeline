@@ -208,7 +208,13 @@ if (cmd === "next") {
   const since = Math.floor(Date.now() / 1000) - 28 * 86400, until = Math.floor(Date.now() / 1000);
   for (const p of pages) {
     const t = p.access_token;
-    const row = { page: p.name, id: p.id, category: p.category, followers: p.followers_count, likes: p.fan_count, insights28: {}, reels: [], videos: [], posts: [], instagram: null };
+    const row = { page: p.name, id: p.id, category: p.category, followers: p.followers_count, likes: p.fan_count, settings: {}, insights28: {}, reels: [], videos: [], posts: [], instagram: null };
+    // Page-level limits the API can show (10 Dec 2026: FaktaMantra Reels get 0-17 plays, PomProds' hundreds); each
+    // field asked alone so one unknown field does not hide the others
+    for (const f of ["is_published", "restrictions", "verification_status", "has_transitioned_to_new_page_experience", "is_community_page", "created_time", "link"]) {
+      const j = await tryGet(p.id, { fields: f }, t);
+      row.settings[f] = j.error ? `n/a (${j.error.slice(0, 60)})` : j[f] ?? null;
+    }
     for (const m of ["page_media_view", "page_total_media_view_unique", "page_views_total", "page_daily_follows_unique", "page_post_engagements", "page_video_views"]) {
       const j = await tryGet(`${p.id}/insights`, { metric: m, period: "day", since, until }, t);
       row.insights28[m] = j.error ? `n/a (${j.error.slice(0, 60)})` : (j.data?.[0]?.values ?? []).reduce((s, v) => s + (typeof v.value === "number" ? v.value : 0), 0);
@@ -220,7 +226,8 @@ if (cmd === "next") {
         const j = await tryGet(`${r.id}/video_insights`, { metric: m }, t);
         ins[m] = j.error ? "n/a" : j.data?.[0]?.values?.[0]?.value ?? null;
       }
-      row.reels.push({ id: r.id, at: r.created_time, link: r.permalink_url, ...ins });
+      const meta = await tryGet(r.id, { fields: "status,privacy,published,content_category" }, t);
+      row.reels.push({ id: r.id, at: r.created_time, link: r.permalink_url, ...ins, status: meta.error ?? meta.status, privacy: meta.privacy?.value ?? meta.privacy, published: meta.published, contentCategory: meta.content_category });
     }
     if (reels.error) row.reels = reels.error;
     const vids = await tryGet(`${p.id}/videos`, { fields: "id,created_time,permalink_url,published,is_crosspost_video", limit: "10" }, t);
@@ -243,7 +250,7 @@ if (cmd === "next") {
     }
     out.push(row);
     const med = (a) => { const v = a.filter((x) => typeof x === "number").sort((x, y) => x - y); return v.length ? v[Math.floor(v.length / 2)] : "-"; };
-    summary(`AUDIT ${p.name}: ${p.followers_count} followers; 28 d ${Object.entries(row.insights28).map(([k, v]) => `${k.replace("page_", "")} ${v}`).join(", ")}; Reels endpoint ${Array.isArray(row.reels) ? row.reels.length : "error"} (median plays ${Array.isArray(row.reels) ? med(row.reels.map((r) => r.blue_reels_play_count)) : "-"}, median reach ${Array.isArray(row.reels) ? med(row.reels.map((r) => r.post_impressions_unique)) : "-"}); published posts ${Array.isArray(row.posts) ? row.posts.map((x) => x.type).join("/") : "error"}${ig ? `; Instagram @${ig.username} ${ig.followers_count} followers, median views ${Array.isArray(row.instagram.recent) ? med(row.instagram.recent.map((r) => r.views)) : "-"}` : "; no Instagram"}`);
+    summary(`AUDIT ${p.name}: ${p.followers_count} followers; settings ${JSON.stringify(row.settings)}; 28 d ${Object.entries(row.insights28).map(([k, v]) => `${k.replace("page_", "")} ${v}`).join(", ")}; Reels endpoint ${Array.isArray(row.reels) ? row.reels.length : "error"} (median plays ${Array.isArray(row.reels) ? med(row.reels.map((r) => r.blue_reels_play_count)) : "-"}, median reach ${Array.isArray(row.reels) ? med(row.reels.map((r) => r.post_impressions_unique)) : "-"}); published posts ${Array.isArray(row.posts) ? row.posts.map((x) => x.type).join("/") : "error"}${ig ? `; Instagram @${ig.username} ${ig.followers_count} followers, median views ${Array.isArray(row.instagram.recent) ? med(row.instagram.recent.map((r) => r.views)) : "-"}` : "; no Instagram"}`);
   }
   mkdirSync(path.join(repo, "ci-out"), { recursive: true });
   writeFileSync(path.join(repo, "ci-out", "fb-audit.json"), `${JSON.stringify(out, null, 2)}\n`);

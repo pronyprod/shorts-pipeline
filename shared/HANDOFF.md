@@ -5,10 +5,18 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-10 ~03:15 WIB (Thu)
+Last update: 2026-12-10 ~04:00 WIB (Thu)
 
 ## NOW
-- 2026-12-09 23:45 WIB: **overnight work (owner asleep: "don't wait for my answers, take the most reasonable
+- 2026-12-10 04:00 WIB: **Ep033 v2 RELEASED and queued for 10 Dec 18:00** (fakta-Ep033-v2, run 48379917677,
+  03:49 WIB): https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep033-v2/Fakta_Ep033.mp4 .
+  All checks pass; gate 22 key frames scored, all >= 4 (lowest 4), 2 rebuilds; picture fix = the cave wall changes
+  colour per scene (brown hand stencil, blue umur, blue->purple->pink Leang Karampuang reveal), longest single look
+  8 s; voice A unchanged; 0 Gemini requests. Old row 38 marked REMOVED. Key frames (hook "REKOR DUNIA?! Tau gak",
+  hand stencil "CETAKAN! di dinding", new tebak reveal "Leang Karampuang, umur terbaru, REKOR DUNIA!", ending
+  "Kamu pernah masuk gua? SUDAH/BELUM") were sent to the owner as a picture; per-frame gate scores are not kept
+  anywhere readable (only "lowest 4"): see NEXT.
+- 2026-12-10 02:15 WIB: **overnight work (owner asleep: "don't wait for my answers, take the most reasonable
   reading, note it here; nothing irreversible or public-facing beyond the normal pipeline").**
   - **Ep033 redo: why it was not released.** Not a failure of the plan: GitHub fired none of tonight's episode
     crons (19:20/20:20/21:20 WIB; the last "schedule" runs came 9-12 h late, e.g. 8 Dec 09:19 and 9 Dec 06:38 WIB),
@@ -16,48 +24,47 @@ Last update: 2026-12-10 ~03:15 WIB (Thu)
     15:00. Decision (mine, reasonable reading of "finish the redo if the quota allows"): started it through the door
     with --force at 23:38 (run 48351619334). The door refused only because it budgets ~5 requests for a
     "check-needed" resume; the state file needs 1 (retake line 8, reword once if it still drags) and voice A has 2.
-    Result: round 1 ran 2 h 13 min (00:00-01:52 WIB, laptop
-    view): line 8 retaken (voice A now 0 left until 15:00), voice 12/12, gate 21 key frames all >= 4, every check
+    Result: round 1 ran 2 h 13 min (23:38-01:52 WIB): line 8 retaken (voice A now 0 left until 15:00), voice 12/12, gate 21 key frames all >= 4, every check
     passed EXCEPT verify's picture check: "the same picture for 18.5 s (max 9 s)". Not released (correct: never a
     failed video). My look at the render: the picture does change every 2-4 s (hand stencil, laser, 67.800, stylus,
     Leang Karampuang figures, pig, labels) but all on the same brown cave wall, which the 18x32-pixel check counts
     as one look; ~39-51 s is the same figure scene with only labels changing, so a re-render with more variety is
     fair. Door fix (test first): a redo stopped ONLY by a picture/scene check needs 0 voice requests (it budgeted
-    5 and refused). Retry (re-render only) started 03:xx WIB through the door. If no fakta-Ep033-v2 by 16:00 WIB,
-    the current Ep033 airs 18:00 as the owner said. Round 2 skipped (round 1 unfinished): no emergency episode yet.
+    5 and refused). Retry (re-render only) started 01:57 WIB through the door (run 48379917677). (Released 03:49, above.) Round 2 skipped (round 1 unfinished): no emergency episode yet.
   - **Missed first Facebook fact post (Ep014, 19:40): cause** = the same GitHub schedule delay (fb-posts.yml's crons
     never fired once). **Fix (test first):** the hourly health job, which does run, now starts the post when one is
-    due (11:00-22:00 WIB, under FB_POSTS_PER_DAY today, 4 h gap, no post run going). Pushed ~03:xx WIB 10 Dec; the first post goes out when due from 11:00 WIB today.
+    due (11:00-22:00 WIB, under FB_POSTS_PER_DAY today, 4 h gap, no post run going). Pushed 01:56 WIB 10 Dec; the first post goes out when due from 11:00 WIB today.
   - **Found on the way (not reported by anyone):** the Reels job has not saved its record (ci/meta/posted.json)
     since 22 Nov: its commit line named a file that doesn't exist, git added nothing, `|| true` hid it. So no Reels
     plays/reach were ever measured after 22 Nov and the Reels safety brake had no data. Posts themselves were fine
     (12 FaktaMantra Reels went out; the Uploads sheet links stop double posts). Fixed in all 4 workflows with that
     pattern + a test.
-  - **Facebook investigation (read-only):** FaktaMantra Facebook videos ARE real Reels (posted through the
-    video_reels endpoint, links facebook.com/reel/...): 12 since 19 Nov (Ep019, 021-024, 026-032). Their plays/reach
-    were never stored (bug above), so a read-only audit job was added (`dispatch fbposts --job audit`: all Pages,
-    followers, 28-day numbers, per-Reel plays/reach, post types, Instagram views); numbers and the likely cause
-    follow here after it runs.
+  - **Facebook investigation (read-only audit, run 48379977866, 02:00 WIB 10 Dec): the FaktaMantra Page gets
+    almost no Facebook distribution, and it is the Page, not the videos, the followers or the method.**
+    - Our FaktaMantra Facebook videos ARE Reels (video_reels endpoint, facebook.com/reel/..., 12 since 19 Nov).
+    - FaktaMantra Page: 0 followers; 28 days: 40 media views, 5 video views, 0 engagements. Last 8 Reels: plays
+      0, 2, 0, 17, 0, 1, 7, 1 (four with ZERO plays).
+    - The SAME videos on Instagram @faktamantra (7 followers): 104-508 views each (median ~175).
+    - PomProds Page (same pipeline, same endpoint, only 3 followers): 235-5,137 plays per Reel; 28 days 7,870
+      media views. Country Flux Page (340 followers): 467-18,681 plays per Reel; 28 days 320,345 media views,
+      +347 follows. So 0 followers is not the cause (PomProds has 3 and gets hundreds per Reel).
+    - Likely cause: a Page-level limit on FaktaMantra (not eligible for recommendations / a restriction on the
+      Page; Reels with 0 plays are typical when Facebook shows them to nobody). The API does not show the
+      recommendation status. Less likely: the Page being new with no activity; the "Education" category.
+    - Proposed fixes (nothing changed yet): (1) OWNER, 2 min, only you can see it: Facebook > FaktaMantra Page >
+      Professional dashboard > "Account status" (or Meta Business Suite > Account status / "Page quality"): any
+      "can't be recommended" / restricted content? Also Settings > Privacy/"Page setup": country or age
+      restrictions should be none; if anything is flagged, request a review there. (2) Me, read-only, next push:
+      add Page settings (published, restrictions) and per-Reel status/privacy to the audit. (3) If the Page is
+      clean: one small test, Reels caption in plain Indonesian without the YouTube-style "Voiceover/Music" lines,
+      and compare 1 week. Fact photo posts keep going (they also show whether the Page reaches anyone).
   - **11 Dec (Ep034):** nothing queued yet. Voice A resets 15:00 WIB; from 15:00 the hourly catch-up
     starts the Fakta run (Ep034 in round 1, voice B fallback per G8 if A runs short, 2 requests per voice line
     budgeted), unless GitHub's late 21:20 cron fires first. The doctor alerts if Ep034 is not queued by 20:00 WIB
     10 Dec (expectation recorded). Emergency episode: still none; round 2 of that run makes it (owner plan).
-- 2026-12-09 18:00 WIB: Ep033 redo runs 48281417215 (new script and scenes; lines 9-11 failed whisper) and
-  48283158619 (lines 9-11 pass, line 8 reveal too slow at 1.51 words/s, 4-request cap used); voice A 2 requests left
-  until 15:00 WIB 10 Dec. Deadline 16:00 WIB 10 Dec, else the current Ep033 airs 18:00.
-- 2026-12-09 17:00 WIB: **[P-1209-c] monetization, items 1-3 built and live.**
-  - **Country Flux views fell after 15 Nov** because of the videos, not a penalty (Shorts feed share 95% before and
-    after): Ep001-010 ~19,000 views / ~43 subs per video; from 16 Nov (cloud pipeline) ~1,000-5,000, first paused
-    formats (Words, Reverse quiz, Size duel), then pairs most viewers don't know (Mali/Ghana 2,437; Honduras/El
-    Salvador 2,227); hits used Western-known flags (Mexico/Italy 26,481; Denmark/Norway 18,489). Titles also showed the
-    answer's flag emoji. Done: round 1 always a Western-known pair (12 new pairs #98-#109), titles get an object emoji
-    (verify warns). Ep034/035 (already built) keep their flag emoji titles.
-  - **Long-form proposal** after 2 weeks of compilation data (~26 Dec, weekly review).
-  - **Facebook fact posts:** one published FaktaMantra episode a day becomes a photo post (frame at its question +
-    a caption from its own script, answer under "Jawabannya:"), oldest first from Ep014, dated episodes skipped.
-    Cloud test passed; on since 17:00 (undo: door `var FB_FACT_POSTS off`). Page numbers to ci/stock/fb-page.json.
-  - **Weekly "money paths"** in the growth report: Country Flux YPP (full and lower tier), FaktaMantra Facebook
-    followers + 500 date, fact posts, running experiments (ci/stock/growth.json).
+- 2026-12-09 17:00 WIB: **[P-1209-c] items 1-3 live** (details in DONE): Country Flux view drop explained (weak
+  formats and little-known pairs since 16 Nov; round 1 now Western-known pairs, no flag emoji in titles); Facebook
+  fact posts on; weekly "money paths"; long-form proposal ~26 Dec.
 
 ## OWNER DECISIONS (newest first)
 - 2026-12-09 ~23:30 WIB (owner, going to sleep): "work through this overnight; don't wait for my answers, take the
@@ -93,8 +100,10 @@ Last update: 2026-12-10 ~03:15 WIB (Thu)
   watch Claude usage (stop at ~70% weekly and say so); PomProds (whatif) stays paused.
 
 ## OPEN QUESTIONS for the owner
-- The Facebook API reports **0 followers** on the FaktaMantra Page (and 8-9 media views a day). Is that what the Page
-  shows you? If it shows more, the token can't read followers and the 500 date will be wrong until it can.
+- **FaktaMantra Facebook (2 min):** please open the Page's Professional dashboard > "Account status" (or Meta
+  Business Suite > Account status) and say whether anything is "not recommended"/restricted, and whether the Page has
+  country or age restrictions. Its Reels get 0-17 plays while the same videos get 100-500 on Instagram and PomProds'
+  Page (3 followers) gets hundreds per Reel (NOW, audit).
 - For you to click (the API cannot): (1) a channel trailer for visitors: Studio > Customisation > Layout > "Channel
   trailer for people who haven't subscribed"; we can make a 30-45 s "best moments" video for it when you want. (2)
   Community posts: 2 ready-to-paste posts per channel per week will come here (polls: "which flag next?") once the
@@ -104,7 +113,8 @@ Last update: 2026-12-10 ~03:15 WIB (Thu)
 
 ## PROMPTS RECEIVED
 - (owner, 9 Dec ~23:30, no ID) overnight list: PARTLY. Done: fact-post miss cause + fix, Reels record bug, Ep033
-  retry path (door fix), 11 Dec expectation. Waiting: Ep033 re-render result, Facebook audit numbers + cause.
+  retry path (door fix), 11 Dec expectation. Ep033 v2 released 03:49; Facebook audit + cause in NOW. Waiting: owner's Page
+  "Account status" check (OPEN QUESTIONS).
 - [P-1209-b] (9 Dec ~14:00) subscribers: PARTLY. Done: cleanup of the misplaced session's edits, items 1 (CTA A/B,
   Country Flux live), 2 (subs per 1,000 + growth report), 4 (playlists, sections, About), 6 (Reels line, playlist in
   descriptions), 7 (weekly review part). Left: FaktaMantra CTA switch-on, cliffhanger pair topics, comment replies
@@ -126,10 +136,15 @@ Last update: 2026-12-10 ~03:15 WIB (Thu)
   Flux cast + take live; left: Community posts, FaktaMantra items 2-4). Coordination rule + HANDOFF: done.
 
 ## NEXT
+- Keep the gate's per-frame scores (checks.gate) with each delivery (PROJECT_LOG or a file) so the owner's
+  "4 key frames with gate scores" can be answered exactly (today only "22 frames, lowest 4" is kept).
+- Round 2 after a DELIVERED redo skips as "first-failed" (run 48379917677: "the first episode did not deliver"):
+  proposal, test first: a delivered redo counts as delivered, so round 2 makes tomorrow's episode / the emergency
+  episode. Not changed tonight (Claude weekly 90% until 16:00 WIB 10 Dec; the live runs come first).
 - 11 Dec after Ep034's GATE line: switch the FaktaMantra CTA on; pick the first pair topics; comment replies.
 - 10-11 Dec: first Country Flux episodes with the end CTA (Ep036 and every even number); check the card.
-- 10 Dec early morning: Ep033 re-render run; if released, the owner gets the link + 4 key frames (hook, hand
-  stencil, new tebak reveal, ending) with gate scores here. Deadline 16:00 WIB, else the current Ep033 airs 18:00.
+- 10 Dec 18:00 WIB: Ep033 v2 publishes; check that only v2 goes public (a scheduled v1 upload is unscheduled by
+  youtube.mjs/doctor oldRedoUploads; the doctor reports any duplicate).
 - 10 Dec 11:00-22:00 WIB: first FaktaMantra Facebook fact post (Ep014) through the health job; check it on the Page.
 - 10 Dec from 15:00 WIB: Fakta Ep034 for 11 Dec (catch-up), the first daily under the gate; check its GATE line.
 - Facebook audit numbers -> NOW (cause + proposed fixes), then the owner decides on any change.
@@ -146,6 +161,10 @@ Last update: 2026-12-10 ~03:15 WIB (Thu)
 - Add a doctor check: an unfinished NON-redo episode vs its publish slot (deadline), like the redo check.
 
 ## DONE (older; full text with undo steps in shared/PROJECT_LOG.md and this file's git history)
+- 9 Dec 2026 17:00 [P-1209-c]: Ep001-010 ~19,000 views/~43 subs per video; from 16 Nov ~1,000-5,000 (paused
+  formats, then pairs like Mali/Ghana 2,437); hits with Western-known flags (Mexico/Italy 26,481, Denmark/Norway
+  18,489); Shorts feed 95% before and after (no penalty). 12 new pairs #98-#109; titles object emoji (verify warns).
+  Fact posts: frame at the episode's question + caption from its script, oldest first from Ep014; FB_FACT_POSTS on.
 - 9 Dec 2026 14:45: [P-1209-b] subscribers part 1 live: playlists (CF "Flag Family", "Flag Twins"; Fakta 4), About
   texts and sections, end-CTA A/B (Country Flux live from Ep036, even numbers; FaktaMantra off until Ep034 passes the
   gate), Uploads column U "Subs per 1,000 views", Reels captions name the handle; real numbers then: Country Flux 371
