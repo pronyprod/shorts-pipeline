@@ -306,6 +306,11 @@ The differences are handled by the workflow (a "Queue Test" tab that Zapier does
   rewrite ONLY that detail (title wording, hook line, round order, a punchline, the track, the cast line, the pinned
   comment) and run it again; it never changes the format (4 rounds, timing, reveal style, length). Add the cast line
   to the log in shared/CF_CAST_BANK.md. Put the guard's final output in the run log.
+- **Country Flux round 1 and titles (P-1209-c, 9 Dec 2026: views fell from ~19,000 to ~3,000 per video after 16 Nov).**
+  Round 1 of every classic episode (the round the title, hook and cast use) is a pair where both flags are well known to
+  US/UK/European viewers (list and ready pairs #98-#109: shared/FLAG_PAIR_BANK.md "Western-known pairs first"). The
+  title never carries a flag emoji (it named the answer: "... 🇧🇬 Guess the flag"); use one object emoji (🦅 ⭐ 🔺 ♟️).
+  ci/verify.mjs reports a flag emoji in a quiz title as a warning (ci/rules.mjs titleSpoiler).
 - **End CTA (P-1209-b, owner 9 Dec 2026: subscribers; A/B test).** Only when `ci-out/context.json` has `"cta"` (the
   workflow sets it from `node ci/grow.mjs plan` for about half the live episodes; switches in ci/stock/growth.json).
   Without it, make the episode exactly as before (no follow moment: the comparison group). Use the plan's exact

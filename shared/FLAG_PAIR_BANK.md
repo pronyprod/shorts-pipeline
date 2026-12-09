@@ -322,3 +322,32 @@ Flags checked against `public/flags/4x3/` SVGs and stills. Auto-added, not yet r
 | 96 | PK Pakistan | DZ Algeria | Green with white crescent becomes green-white halves with a red crescent **(DONE: Ep035)** | "My moon turned red." | ready |
 | 97 | England | GE Georgia | One red cross becomes a big cross plus four small ones **(DONE: Ep035)** | "I added four tiny crosses." | ready |
 
+
+## Western-known pairs first (P-1209-c, 2026-12-09)
+Why (YouTube Analytics, `node tools/yt-local.mjs diagnose --channel countryballs --from 2026-10-25 --split 2026-11-16`):
+Country Flux averaged ~19,000 views and ~43 new subscribers per video for Ep001-010 (5-15 Nov, all classic "This kid ..."
+titles). From 16 Nov (the cloud pipeline's first day) the same feed traffic (95% Shorts feed both before and after) gave
+~1,000-5,000 views: first the tested-and-paused formats (Words 1,100-1,600 at 81-88% viewed; Reverse quiz; Size duel),
+then classic episodes built around pairs most viewers don't know (Mali/Ghana 2,437; Russia/Bulgaria 3,049; Chile/Czechia
+5,746; Honduras/El Salvador 2,227). The two later hits used flags US/European viewers know at a glance: Mexico/Italy
+26,481 and Denmark/Norway 18,489. 38% of views after 16 Nov come from the US (29% before), GB+CA+DE another 9%.
+**Rule:** round 1 of every classic episode (the round the title, hook and cast use) is a pair where BOTH flags are
+well known to US/UK/European viewers: US, GB (incl. England/Scotland), CA, AU, NZ, IE, FR, DE, IT, ES, PT, NL, BE, CH,
+AT, DK, NO, SE, FI, IS, PL, GR, TR, JP, KR, CN, IN, MX, BR, AR, CL, CU, PR, JM, PH, ZA. Rounds 2-4 may use any pair.
+**Titles:** never put the answer's flag emoji in the title (5 Dec "Russia's kid SWAPPED BLUE FOR GREEN 🇧🇬 Guess the flag" names the
+answer); use an object emoji (🦅 ⭐ 🔺) as the best titles did.
+Colours checked in `public/flags/4x3/` SVGs (all files present); check stills before use. Auto-added, not yet reviewed by owner.
+| # | Parents | Child | What changed | Punchline | Parents | Child | Tag |
+|---|---|---|---|---|---|---|---|
+| 98 | US United States | PR Puerto Rico | 13 red-white stripes and 50 stars → 5 stripes and a blue triangle with one star | "I kept five stripes and one star." | shocked | smug | ready, Western-known |
+| 99 | US United States | CL Chile | Stripes become one white and one red band; the blue corner keeps one big star | "I kept one star and two stripes." | disappointed | proud | ready, Western-known |
+| 100 | US United States | GR Greece | Red-white stripes turn blue-white; stars in the corner become a white cross | "My stripes went blue." | confused | defiant | ready, Western-known |
+| 101 | US United States | UY Uruguay | Stripes turn white-blue; the stars in the corner become one golden sun | "I swapped my stars for the sun." | squint | proud | ready, Western-known |
+| 102 | GB United Kingdom | gb-sct Scotland | The Union Jack keeps only the white X on blue | "I kept only the X." | shocked | defiant | ready, Western-known (code gb-sct) |
+| 103 | gb-sct Scotland | JM Jamaica | White X on blue → gold X with green and black triangles | "My X turned gold." | squint | smug | ready, Western-known (code gb-sct) |
+| 104 | IE Ireland | IN India | Green-white-orange stands → lies down as saffron-white-green with a blue wheel | "I lay down and got a wheel." | confused | proud | ready, Western-known |
+| 105 | MX Mexico | IE Ireland | Green-white-red with eagle → green-white-orange, no eagle | "I dropped the eagle and went orange." | shocked | innocent | ready, Western-known |
+| 106 | US United States | TG Togo | Stripes and starred corner stay; stripes turn green-yellow, corner turns red with one star | "I went green and kept one star." | disappointed | smug | ready (Togo less known: rounds 2-4 only) |
+| 107 | DE Germany | BE Belgium | (= #5) Black-red-gold lying down → black-yellow-red standing | "I stood up." | shocked | proud | ready, Western-known, use soon |
+| 108 | FR France | IT Italy | (= #40) Blue stripe turns green | "I went green." | squint | smug | ready, Western-known, use soon |
+| 109 | SE Sweden | FI Finland | (= #36) Blue with yellow cross → white with blue cross | "I swapped my colours." | confused | proud | ready, Western-known, use soon |

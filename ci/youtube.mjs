@@ -715,6 +715,35 @@ else if (cmd === "growth") {
     fs.writeFileSync(`${outDir}/growth.md`, md);
   }
   console.log(md);
+}
+// diagnose (P-1209-c, read-only): why did views move? Daily views by traffic source, per-video retention and
+// subscribers with publish dates, and countries for two periods. Writes ci-out/diagnose-<channel>.json.
+//   youtube.mjs diagnose --channel countryballs --from 2026-11-01 [--split 2026-11-16]
+else if (cmd === "diagnose") {
+  const key = opt("channel") ?? "countryballs";
+  const from = opt("from") ?? pacificDate(new Date(now.getTime() - 40 * 86400000));
+  const split = opt("split") ?? "";
+  const to = pacificDate(new Date(now.getTime() - 86400000));
+  const a = (params) => google(key, 0, "https://youtubeanalytics.googleapis.com/v2/reports", { ids: "channel==MINE", startDate: from, endDate: to, ...params });
+  const rowsOf = (j) => (j.rows ?? []).map((r) => Object.fromEntries((j.columnHeaders ?? []).map((h, i) => [h.name, r[i]])));
+  const safe = async (label, p) => { try { return rowsOf(await a(p)); } catch (e) { console.log(`${label}: ${e.message}`); return []; } };
+  const daily = await safe("daily", { metrics: "views,averageViewPercentage,subscribersGained", dimensions: "day", sort: "day" });
+  const sources = await safe("sources", { metrics: "views", dimensions: "day,insightTrafficSourceType", sort: "day" });
+  const perVideo = await safe("videos", { metrics: "views,averageViewPercentage,averageViewDuration,likes,subscribersGained,shares", dimensions: "video", sort: "-views", maxResults: "200" });
+  const dayBefore = (d) => pacificDate(new Date(new Date(`${d}T12:00:00Z`).getTime() - 86400000));
+  const countries = split
+    ? { before: await safe("countries-before", { endDate: dayBefore(split), metrics: "views", dimensions: "country", sort: "-views", maxResults: "15" }), after: await safe("countries-after", { startDate: split, metrics: "views", dimensions: "country", sort: "-views", maxResults: "15" }) }
+    : { all: await safe("countries", { metrics: "views", dimensions: "country", sort: "-views", maxResults: "15" }) };
+  const vids = Object.fromEntries((await videosOf(key, 4)).map((v) => [v.id, v]));
+  const videos = perVideo.map((r) => ({ ...r, title: vids[r.video]?.title ?? "", published: (vids[r.video]?.publishedAt ?? "").slice(0, 10), sec: vids[r.video]?.durationSec ?? null }))
+    .sort((x, y) => x.published.localeCompare(y.published));
+  const out = { channel: key, from, to, split, daily, sources, videos, countries };
+  if (!DRY) {
+    const fs = await import("node:fs");
+    fs.mkdirSync("ci-out", { recursive: true });
+    fs.writeFileSync(`ci-out/diagnose-${key}.json`, `${JSON.stringify(out, null, 2)}\n`);
+  }
+  console.log(`diagnose ${key} ${from}..${to}: ${daily.length} days, ${videos.length} videos -> ci-out/diagnose-${key}.json`);
 } else fail("usage: youtube.mjs snap48 [--dry-run] | whoami | comment [--dry-run] [--channel X] [--date D] | track [--dry-run] [--channel X] [--limit N] | compare | missing [--fix]");
 
 console.log(`YouTube Data API quota used by this run: about ${quota} of 10,000 units`);

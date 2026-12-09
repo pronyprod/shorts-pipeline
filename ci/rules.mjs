@@ -999,3 +999,13 @@ export const hasEndCta = (channel, text) => {
   if (channel === "fakta") return /part:\s*"cta"/.test(text);
   return null;
 };
+
+// Country Flux title spoiler (P-1209-c, 9 Dec 2026): from 16 Nov titles started carrying the answer's flag emoji
+// ("Russia's kid SWAPPED BLUE FOR GREEN 🇧🇬 Guess the flag"); the best titles (Ep001-010) used an object emoji. A quiz
+// title ("Guess ...", "Spot ...", "Which ...") with a flag emoji gives the answer away. Returns "" or the problem.
+export const titleSpoiler = (title) => {
+  const flags = [...String(title ?? "").matchAll(/([\u{1F1E6}-\u{1F1FF}]{2})/gu)].map((m) =>
+    [...m[1]].map((c) => String.fromCharCode(c.codePointAt(0) - 0x1f1e6 + 65)).join(""));
+  if (!flags.length || !/\b(guess|spot|which|who)\b/i.test(String(title))) return "";
+  return `quiz title carries a flag emoji (${flags.join(", ")}), which often names the answer: use an object emoji instead (shared/FLAG_PAIR_BANK.md)`;
+};

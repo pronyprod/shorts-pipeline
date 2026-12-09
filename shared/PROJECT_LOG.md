@@ -2632,3 +2632,14 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 10.
   shared with the cloud). Undo: set growth.json switches to off; `node tools/yt-local.mjs channel-page restore`
   (About texts; sections/playlists stay, remove in Studio if wanted); revert this commit (playlist sync, captions line,
   description line, CTA wiring).
+
+## 2026-12-09 17:00 WIB: [P-1209-c] item 1, why Country Flux views fell after 15 Nov
+- Read-only `node tools/yt-local.mjs diagnose --channel countryballs --from 2026-10-25 --split 2026-11-16` (new
+  command in ci/youtube.mjs; daily views by traffic source, per-video retention/subs with publish dates, countries
+  before/after). Ep001-010 ~19,000 views and ~43 subs per video; from 16 Nov (cloud pipeline) ~1,000-5,000, first the
+  paused formats, then classic episodes on little-known pairs; hits after 16 Nov used Western-known flags (Mexico/Italy
+  26,481; Denmark/Norway 18,489). Shorts feed share unchanged (95%). US share 29% -> 38%.
+- Changes: shared/FLAG_PAIR_BANK.md "Western-known pairs first" (round-1 rule, pairs #98-#109, title emoji rule);
+  ci/CLOUD_RULES.md bullet; ci/rules.mjs titleSpoiler + test; ci/verify.mjs reports a flag emoji in a Country Flux quiz
+  title as a warning (never a failure).
+- Undo: `git revert` this commit (no YouTube or sheet change was made).

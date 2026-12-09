@@ -5,47 +5,40 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-09 ~14:45 WIB (Wed)
+Last update: 2026-12-09 ~17:00 WIB (Wed)
 
 ## NOW
-- 2026-12-09 14:45 WIB: **[P-1209-b] subscribers: first part built, tested and LIVE; [P-1209-c] not started.**
-  - **Cleanup (0):** the half-finished edits the remotion-studio session left were reviewed. Kept: the CTA rules and
-    A/B decision, the growth report, the Country Flux CTA card, the FaktaMantra FollowCta, the subs-per-1,000 column,
-    7 tests. Fixed: the upload description called a function that did not exist (every delivery would have failed);
-    a growth-check crash would have stopped a delivery. Nothing of it had touched YouTube (only read-only Analytics).
-  - **Live numbers (API, 9 Dec):** Country Flux **371 subscribers** (not ~500), Shorts views 90 d 293,030 (2.9% of
-    10M), long-form watch hours 0 of 4,000; last week +37/-12, 0.8 subs per 1,000 views (week before 2.3).
-    FaktaMantra **78 subscribers**, Shorts 90 d 83,123, 0.5 subs per 1,000 views. Best converters: CF 2.5-3.3 per
-    1,000, Fakta 1.1-2.7. No new OAuth scope needed (the logins already allow playlists, sections, replies).
-  - **Playlists made (item 4)** and the 58 past Shorts sorted into them: Country Flux "Flag Family 🏳️ Guess the Flag"
-    (21), "Flag Twins 👯 Spot the Twin" (4); FaktaMantra "Indonesia vs Dunia" (14), "Sejarah yang Gak Diajarin" (5),
-    "Kenapa? Jawabannya Bikin Kaget" (6), "Fakta Alam & Rekor Indonesia" (8). Made when they get a first video:
-    "Misteri Nusantara (legenda & horor)", "Flag Family Compilations", "Kompilasi FaktaMantra". New videos are added
-    automatically after every comment run (youtube.yml); every new description gets a "▶ All Flag Family episodes:
-    <playlist>" line.
-  - **Channel pages:** new About texts ("A new flag family every day." / "Fakta Indonesia yang bikin kaget, tiap
-    hari.") with the schedule; sections: popular uploads + the series playlists. Old texts saved
-    (ci/stock/channel-page-backup-*.json; undo `node tools/yt-local.mjs channel-page restore`).
-  - **End-CTA A/B test plan (item 1):** even episode numbers get a 1-1.5 s follow moment at the very end (after the
-    last round / the question, before the loop fade), odd numbers none. Country Flux: the kid says "Follow for more!"
-    with "NEW FLAG FAMILY EVERY DAY" + a FOLLOW button (on the "our take" card when there is one: no extra length);
-    rendered and checked on Ep034/Ep035 data (stills in ci-out/cta-test-sheet.png, local). **LIVE for Country Flux
-    from Ep036** (ci/stock/growth.json). FaktaMantra ("Follow biar gak ketinggalan!", last line of the same Gemini
-    take + FollowCta) is built but OFF until Ep034 passed the gate (not two new things in one night). After 14 days
-    and 6+ videos per arm the weekly review keeps the winner automatically: more subs per 1,000 views AND median views
-    not more than 15% lower. A CTA that differs from the plan never stops a delivery (reported only).
-  - **Measuring (item 2):** Uploads column U "Subs per 1,000 views" (filled by the daily track job), the weekly review
-    gets a "Growth to monetization" part (progress bars vs 1,000 subs / 10M Shorts / 4,000 h and the 1 Feb 2027 rules)
-    and orders the banks by views AND subscribers (WEEKLY_REVIEW 2i).
-  - **Reels (item 6):** every IG/FB caption gets "A new flag family every day on YouTube: @countryflux" / "Lanjut tiap
-    hari di YouTube: @faktamantra" (no links). The pinned comment already has a follow line + the next episode.
-  - **Series names (item 3):** Country Flux "Flag Family" + "Flag Twins"; FaktaMantra "Indonesia vs Dunia",
-    "Sejarah yang Gak Diajarin", "Misteri Nusantara". Shown through playlists and description lines now. A "#N" in
-    Shorts titles is built but OFF: the weekly long-form is already "Flag Family #N", so numbered Shorts would clash.
-  - **Cliffhanger pairs:** rule built (one pair a week per channel, never on a timely or old-format slot): first
-    slots Country Flux Ep043/Ep044, FaktaMantra Ep038/Ep039. OFF until the topics are picked from the banks.
-  - **Ep033 redo moved to 16:40 WIB** (door; was 15:05): this session had used 81% of the Claude 5-hour window,
-    which the cloud runs share; it resets 16:30. The deadline (16:00 WIB 10 Dec) is unchanged.
+- 2026-12-09 17:00 WIB: **[P-1209-c] monetization: item 1 (Country Flux views) done and pushed; Facebook posts next.**
+  - **Why Country Flux views fell after 15 Nov** (YouTube Analytics, new read-only `youtube.mjs diagnose`): Ep001-010
+    (5-15 Nov, laptop-made, all classic "This kid ..." titles) averaged ~19,000 views and ~43 subs per video. From
+    16 Nov (the cloud pipeline's first day) videos got ~1,000-5,000: first the formats that are now paused (Words
+    1,100-1,600 views at 81-88% viewed, Reverse quiz, Size duel), then classic episodes built on pairs most viewers
+    don't know (Mali/Ghana 2,437; Russia/Bulgaria 3,049; Honduras/El Salvador 2,227). The two later hits used flags
+    US/European viewers know: Mexico/Italy 26,481 and Denmark/Norway 18,489. Traffic mix did not change (95% Shorts
+    feed before and after), so it is the videos, not a channel penalty (the 16-23 Nov AI-channel sweep may add to it;
+    it can't be separated). US share of views went 29% -> 38%. Also: since 16 Nov titles carry the answer's flag
+    emoji ("Russia's kid SWAPPED BLUE FOR GREEN 🇧🇬 Guess the flag").
+  - **Done:** round 1 of every classic episode (title, hook, cast) now uses a pair both flags of which US/UK/European
+    viewers know; 12 ready pairs added (#98-#109: US->Puerto Rico, US->Chile, US->Greece, US->Uruguay, UK->Scotland,
+    Scotland->Jamaica, Ireland->India, Mexico->Ireland, ...; shared/FLAG_PAIR_BANK.md); titles use an object emoji,
+    never a flag (ci/CLOUD_RULES.md; verify reports a flag emoji in a quiz title, test in ci/test/growth.test.mjs).
+    Ep034/Ep035 (already built) still have flag emoji titles (🇰🇷, 🇲🇹); left as they are.
+  - **Long-form (item 1b):** the proposal for an original Country Flux long format comes after 2 weeks of compilation
+    data (first compilation Sat 12 Dec -> proposal ~26 Dec).
+  - **Next (items 2-3):** FaktaMantra Facebook fact posts (1-2 a day, image + fact + question, test first),
+    Facebook followers/reach/engagement + the 500-follower date in the weekly review, and its "money paths" section.
+- 2026-12-09 14:45 WIB: **[P-1209-b] subscribers part 1 LIVE** (details: PROJECT_LOG 9 Dec 14:45). Real numbers:
+  Country Flux 371 subs, Shorts 90 d 293,030 (2.9% of 10M), watch hours 0; FaktaMantra 78 subs. Playlists made
+  (CF "Flag Family", "Flag Twins"; Fakta "Indonesia vs Dunia", "Sejarah yang Gak Diajarin", "Kenapa? ...", "Fakta Alam
+  & Rekor"), 58 Shorts sorted, new videos added automatically, descriptions link their playlist. About texts and
+  sections set (undo: `node tools/yt-local.mjs channel-page restore`). **End-CTA A/B:** even episode numbers get a
+  1-1.5 s "Follow for more!" + FOLLOW card at the very end, odd none; LIVE for Country Flux from Ep036; FaktaMantra
+  built, OFF until Ep034 passes the gate; after 14 days and 6+ videos per arm the weekly review keeps the winner
+  (more subs per 1,000 views AND median views not >15% lower). Uploads column U "Subs per 1,000 views"; weekly review
+  "Growth to monetization" part; Reels captions name the YouTube handle. Series names: CF "Flag Family", "Flag
+  Twins"; Fakta "Indonesia vs Dunia", "Sejarah yang Gak Diajarin", "Misteri Nusantara" ("#N" in Shorts titles OFF:
+  clashes with the "Flag Family #N" compilations). Cliffhanger pairs built, OFF: first slots CF Ep043/044, Fakta
+  Ep038/039. Ep033 redo moved to after the 16:30 Claude reset.
 ## OWNER DECISIONS (newest first)
 - 2026-12-09 ~14:00 (owner via the planning chat, P-1209-b/c): subscribers "gaspol menuju monetisasi" (end-CTA A/B,
   subs per video, series, playlists/sections/About, comment replies, Reels line, weekly growth part), then the
@@ -88,8 +81,6 @@ Last update: 2026-12-09 ~14:45 WIB (Wed)
   watch Claude usage (stop at ~70% weekly and say so); PomProds (whatif) stays paused.
 
 ## OPEN QUESTIONS for the owner
-- P-1209-c arrived cut off (it ends at "Long-form watch hours are the"): please resend the rest; nothing of P-1209-c
-  is started yet.
 - For you to click (the API cannot): (1) a channel trailer for visitors: Studio > Customisation > Layout > "Channel
   trailer for people who haven't subscribed"; we can make a 30-45 s "best moments" video for it when you want. (2)
   Community posts: 2 ready-to-paste posts per channel per week will come here (polls: "which flag next?") once the
@@ -102,7 +93,9 @@ Last update: 2026-12-09 ~14:45 WIB (Wed)
   Country Flux live), 2 (subs per 1,000 + growth report), 4 (playlists, sections, About), 6 (Reels line, playlist in
   descriptions), 7 (weekly review part). Left: FaktaMantra CTA switch-on, cliffhanger pair topics, comment replies
   (item 5: needs Claude per day; plan: max 10 per channel per day in the comment job), Community posts, trailer.
-- [P-1209-c] (9 Dec ~14:00) monetization strategy: NOT STARTED (the prompt arrived cut off; after P-1209-b).
+- [P-1209-c] (9 Dec ~14:00, rest resent ~16:40) monetization strategy: PARTLY. Done: item 1 Country Flux view drop
+  (cause + Western-known round 1 + title rule). Left: long-form proposal (~26 Dec, after 2 weeks of compilation data),
+  item 2 Facebook fact posts + tracking, item 3 weekly "money paths" section.
 - [P-1208-c] (8 Dec ~22:00) voice policy: DONE (rules.mjs faktaVoiceModel/faktaFallbackAllowed/compilationVoice,
   fakta-voice.mjs logs every video, OWNER_RULES G8; FaktaMantra compilation test used voice B).
 - [P-1208-b] (8 Dec ~17:35, via the owner) productivity: 1 Claude usage per run + move code-able steps out of Claude;

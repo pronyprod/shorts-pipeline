@@ -15,7 +15,7 @@ import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs
 import path from "node:path";
 import { CHANNELS } from "./sheet.mjs";
 import { looksOf, looksProblem } from "./video-looks.mjs";
-import { faktaVoiceProblems, GATE_ITEMS, GATE_MAX_REBUILDS, gateProblems } from "./rules.mjs";
+import { faktaVoiceProblems, GATE_ITEMS, GATE_MAX_REBUILDS, gateProblems, titleSpoiler } from "./rules.mjs";
 import { frameProblems, frameStats, grabGray } from "./frame-gate.mjs";
 
 const repo = path.resolve(import.meta.dirname, "..");
@@ -166,6 +166,10 @@ if (channel === "countryballs") {
   const data = existsSync(df) ? readFileSync(df, "utf8") : "";
   const hasCast = /\bcast\s*:\s*\{/.test(data);
   const hasTake = /\btake\s*:\s*["'`]/.test(data);
+  // P-1209-c (9 Dec 2026): a quiz title must not carry the answer's flag emoji. Reported only, never a failure.
+  const uf = path.join(proj, "uploads", `${ep.replace(/^ep/i, "Ep")}.txt`);
+  const spoil = existsSync(uf) ? titleSpoiler((/^Title:\s*(.*)$/m.exec(readFileSync(uf, "utf8")) ?? [])[1] ?? "") : "";
+  if (spoil) console.log(`::warning::${spoil}`);
   if (castCtx && !(hasCast && hasTake)) console.log(`::warning::cast: context.json says "cast": true but ${ep}.ts has ${hasCast ? "no take" : "no cast beat"}: counted as ${hasCast ? "cast" : "no-cast"} in the weekly comparison`);
   else if (castCtx) ok("cast beat and take present (cast episode)");
   else console.log(`cast: ${hasCast ? "cast beat present" : "no cast beat"} (${hasCast ? "test or" : ""} no-cast episode)`);

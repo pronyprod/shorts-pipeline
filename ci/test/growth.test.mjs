@@ -142,3 +142,12 @@ test("2026-12-09 A/B record: does an episode really have the end CTA? (read from
   assert.equal(hasEndCta("fakta", '{ id: "question", part: "question", say: "Follow?" }'), false);
   assert.equal(hasEndCta("fakta", ""), null, "no file: unknown");
 });
+
+test("2026-12-09 Country Flux quiz titles must not carry the answer's flag emoji", async () => {
+  const { titleSpoiler } = await import("../rules.mjs");
+  assert.match(titleSpoiler("Russia's kid SWAPPED BLUE FOR GREEN 🇧🇬 Guess the flag"), /BG/);
+  assert.match(titleSpoiler("Poland's kid GOT A MEDAL 🇲🇹 Guess the flag"), /MT/);
+  assert.equal(titleSpoiler("Mexico's kid DROPPED THE EAGLE 🦅 Guess the flag"), "");
+  assert.equal(titleSpoiler("This kid learned CHESS ♟️ Guess the flag"), "");
+  assert.equal(titleSpoiler("Flag Family #1 🇺🇸 compilation"), ""); // not a quiz title
+});
