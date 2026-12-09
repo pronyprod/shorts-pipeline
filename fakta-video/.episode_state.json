@@ -1,0 +1,15 @@
+{
+  "episode": "Ep033",
+  "redo": true,
+  "step": 3,
+  "status": "check-needed",
+  "publishAt": "2026-12-10T18:00:00+07:00",
+  "reason": "voice lines 9 (tua), 10 (wah), 11 (question) still fail whisper after the 4-request run cap; 6 Gemini requests left today",
+  "note": "Owner 9 Dec redo under quality gate. DONE: script rewritten (story-check --script ok), Ep033.md not yet updated, Ep033.tsx rewritten for cave.tsx scenes (untested, not linted/rendered), lines 1-8 and 12 pass in data/tts/ep033/lines. TODO: re-take lines 9-11 (tua/wah/question; 'tua' is long and read too fast: consider one auto-reword), make-voice, make-captions, lint, stills, render, update Ep033.md SOURCES (Nature 631:814-818 added in ep033-script.ts), uploads/Ep033.txt (title/hook line no longer mention Lascaux), checks, gate.",
+  "cloudStop": {
+    "fixMark": "a1099fa4b03e8d414818b3e001264f8c81f4783d",
+    "retried": false,
+    "date": "2026-12-09",
+    "reason": "voice lines 9-11 (tua, wah, question) still fail whisper after the 4-request run cap; script and scenes rewritten, resume at the voice re-take"
+  }
+}
