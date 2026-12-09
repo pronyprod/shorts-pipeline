@@ -1,6 +1,6 @@
 # Pipeline status
 
-Last change seen 2026-12-09 20:22 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
+Last change seen 2026-12-09 21:20 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
 
 ## Channels
 - **Country Flux**: tomorrow covered; queued up to 2026-12-11, held 1, 3 day(s) of stock, 0 emergency episode(s)
@@ -24,4 +24,4 @@ Last change seen 2026-12-09 20:22 WIB (written by the hourly health job; nothing
 ## Doctor (hourly self-check)
 - workflow "Daily episode" run 48281417215 ended "failure" (12-09 17:28 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48281417215 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - workflow "Weekly compilation" run 48204527406 ended "failure" (12-09 08:24 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48204527406 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
-- AT RISK: "First FaktaMantra Facebook fact post (Ep014) published by the 19:40 WIB run" is due 12-09 20:30 WIB and not met yet. Owner action: none yet.
+- MISSED: "First FaktaMantra Facebook fact post (Ep014) published by the 19:40 WIB run" was due 12-09 20:30 WIB. Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
