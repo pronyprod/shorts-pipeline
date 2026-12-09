@@ -17,11 +17,11 @@ const rnd = (i: number, k = 1) => {
   return v - Math.floor(v);
 };
 
-export const CaveWall: React.FC<{ tone?: string; torch?: number; seed?: number }> = ({ tone = "#6B4630", torch = 1, seed = 3 }) => {
+export const CaveWall: React.FC<{ tone?: string; torch?: number; seed?: number; hue?: number }> = ({ tone = "#6B4630", torch = 1, seed = 3, hue }) => {
   const { t } = useShot();
   const flick = 0.85 + 0.1 * Math.sin(t * 9.1) + 0.05 * Math.sin(t * 23.7);
   return (
-    <>
+    <div style={{ position: "absolute", inset: 0, filter: hue === undefined ? undefined : `hue-rotate(${hue}deg) brightness(1.15)` }}>
       <div style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse at 46% 40%, ${tone} 0%, #3A2418 55%, #150C08 100%)` }} />
       <Backdrop seed={seed} tint="#FFB36B" accent="#8A4A2A" texture={0.42} />
       <Layer depth={0.8}>
@@ -63,7 +63,7 @@ export const CaveWall: React.FC<{ tone?: string; torch?: number; seed?: number }
           <path d={`M -60 ${H - 220} C 300 ${H - 300}, 700 ${H - 180}, ${W + 60} ${H - 260} L ${W + 60} ${H + 60} L -60 ${H + 60} Z`} fill="#0D0705" opacity={0.75} />
         </svg>
       </Layer>
-    </>
+    </div>
   );
 };
 
@@ -165,11 +165,11 @@ export const HandStencil: React.FC<{ id: string; x: number; y: number; h: number
 };
 
 /** a full-frame hand stencil shot body: rock wall + one big stencil (use inside a <Shot>) */
-export const StencilWall: React.FC<{ spray?: number; pointed?: boolean; extra?: boolean; seed?: number }> = ({ spray = 1, pointed = false, extra = true, seed = 3 }) => {
+export const StencilWall: React.FC<{ spray?: number; pointed?: boolean; extra?: boolean; seed?: number; hue?: number }> = ({ spray = 1, pointed = false, extra = true, seed = 3, hue }) => {
   const { t } = useShot();
   return (
     <>
-      <CaveWall seed={seed} />
+      <CaveWall seed={seed} hue={hue} />
       <Layer depth={1}>
         <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
           {extra && <HandStencil id={`s1-${seed}`} x={190} y={1120} h={360} rot={-24} color="#8E3A1C" age={0.6} />}

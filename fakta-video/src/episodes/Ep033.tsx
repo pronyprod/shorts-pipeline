@@ -119,7 +119,7 @@ const NarrativeInner: React.FC<{ from: number }> = ({ from }) => {
   const kTitle = ramp(t, at("tua", "umurnya"), at("tua", "umurnya") + 0.8);
   return (
     <>
-      <CaveWall seed={7} torch={1.2} />
+      <CaveWall seed={7} torch={1.2} hue={t < at("tua", "tertua") ? 215 : 290} />
       <svg width={W} height={1920} style={{ position: "absolute", inset: 0 }}>
         <defs>
           <filter id="paint" x="-20%" y="-20%" width="140%" height="140%">
@@ -177,7 +177,7 @@ export const Scenes: React.FC = () => (
       <CaveInner />
     </Shot>
     <Shot from={B[2]} to={B[3]} look="split" enter="wipe" move="pull">
-      <StencilWall seed={11} />
+      <StencilWall seed={11} hue={185} />
     </Shot>
     <BeforeAfterScene from={B[3]} to={B[4]} at={at("jari", "runcing")} before={<StencilWall seed={3} extra={false} />} after={<StencilWall seed={4} pointed extra={false} />} beforeText="Tangan biasa" afterText="Gaya khas" enter="slide" move="push" />
     <MapZoomScene from={B[4]} to={B[5]} target={MAROS} startKm={5200} endKm={1500} startAt={[122.7, -4.9]} zoomShare={0.7} enter="zoom" pins={[{ at: MAROS, text: "Gua lain", from: at("tebak", "Coba") + 0.3, dy: -95 }]} />
