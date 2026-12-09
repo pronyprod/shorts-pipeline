@@ -8,6 +8,23 @@ tests) is in STATUS.md.
 Last update: 2026-12-09 ~08:30 WIB (Wed)
 
 ## NOW
+- 2026-12-09 10:00 WIB: **cloud private test of the weekly compilation** (owner: so Saturday is not the first cloud
+  run; private, not counted in the series; Fakta voice B only if tomorrow's daily is covered: it was, Ep033 is queued
+  for 10 Dec). Started through the door (new `dispatch compilation`).
+  - **Country Flux: PASSED.** Run 48204496775, 9 min: plan, Claude's script, build 3:31 (4 extras 12.2-13.9 s), private
+    upload 3Yx_sSnzyz8 (checked on YouTube: private, processed, 3:32, "Flag Family #1: Flag Kids Who Changed One Tiny
+    Detail"); series counter untouched. Saturday's Country Flux compilation is ready.
+  - **FaktaMantra: FAILED at the voice, no video.** Run 48204527406: voice B's full take was split into lines at the
+    wrong places (line 4's last word missing, line 5 starting with it); 5 of 8 lines failed the join check (ends cut
+    off, clicks). 4 voice B requests used. Not yet understood: the raw audio was not kept.
+  - Found and fixed (tests first, pushed): a failed build reported "success" (pipe into tee without pipefail; 3 steps in
+    all workflows fixed) and the upload then ran; the record step never committed the Gemini counter (one `git add` of
+    4 paths failed on a file that only exists after a live run; counter corrected by hand: voice B 1 left until 15:00
+    WIB); the Fakta voice files are now kept 7 days as an artifact.
+  - Next: the Fakta test re-runs by itself after the 15:00 WIB quota reset (door `schedule --action compilation`, run
+    by the hourly cloud doctor; tomorrow's daily is covered), to capture the audio; then the split is fixed from it.
+    If Saturday's Fakta voice still fails, only that compilation is skipped (the build now stops cleanly; Country
+    Flux is not affected).
 - 2026-12-09 08:30 WIB: **owner verdicts (9 Dec)** acted on. (1) Bogor redo Ep030 v2: picture matches -> question
   closed, the scene format stays; "kurang SERU" -> new rule F20 (OWNER_RULES; fakta-video/CLAUDE.md rule 10): every
   WOW line and the reveal get 2+ quick visual changes, a big moment, a camera push + SFX hit on the wow word, reactions
@@ -116,9 +133,9 @@ Last update: 2026-12-09 ~08:30 WIB (Wed)
 
 ## NEXT
 - 10 Dec 18:00 WIB: Ep033 publishes (queued).
+- 9 Dec after 15:00 WIB: the scheduled Fakta compilation test re-run; read its voice artifact, fix the voice B split.
 - Sat 12 Dec 10:30 WIB: first weekly compilations (Flag Family #1, then Kompilasi FaktaMantra #1; Shorts 3-9 Dec),
   public 18:00 WIB; check both runs and videos; the doctor alerts if the run has not succeeded by 16:00.
-- Before Saturday (proposed): one cloud private test run of compilation.yml (needs a workflow dispatch in the door).
 - Planning chat (PLANNING.md): after the Bogor approval, next are FaktaMantra 2/day (gate counting) and P-1206-c
   items 2-4 for Fakta; waiting for a prompt.
 - P-1208-b item 1: after a few episode runs with the "where Claude spent it" table, move the code-able steps out of
