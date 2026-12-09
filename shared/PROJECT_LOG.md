@@ -2669,3 +2669,5 @@ WAITING FOR QUOTA: Fakta Unik Ep033 cloud run: Gemini quota or per-run request c
 AUTO-REWORD: Fakta Ep033 reveal: "Tiga sosok mirip manusia dengan seekor babi hutan!" -> "Tiga sosok mirip manusia dan seekor babi hutan!" (whisper heard "Tiga sosok mirip manusia dan seekor babih hutan"; passed)
 GATE: Fakta Unik Ep033 pass, 21 frames scored, lowest 4, rebuilds 1, measured 18/18 ok (2026-12-10)
 CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 18.5 s (max 9 s) (ci/video-looks.mjs); nothing released, state kept at the checks (2026-12-10, https://github.com/pronyprod/shorts-pipeline/actions/runs/48351619334)
+- **DOCTOR ALERT (2026-12-10 01:53 WIB):** workflow "Daily episode" run 48351619334 ended "failure" (12-09 23:38 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48351619334 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
+- **DOCTOR ALERT (2026-12-10 01:53 WIB):** AT RISK: "Fakta Unik episode run 48351619334 succeeds" is due 12-10 03:38 WIB and not met yet. Owner action: none yet.
