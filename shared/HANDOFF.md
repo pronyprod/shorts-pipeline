@@ -15,12 +15,12 @@ Last update: 2026-12-09 ~08:30 WIB (Wed)
   enforced from Ep035 (Ep034 may already be in progress). (2) Country Flux compilation weekly from Sat 12 Dec as
   planned. (3) FaktaMantra weekly too: COMPILATIONS=countryballs,fakta set via the door; same rules K1-K9 + G8, voice B
   (3.8) only, voice A stays for the daily episodes (compilationVoice keeps the daily need). Saturday's run builds both
-  one after the other; expectation: run succeeds by 16:00 WIB 12 Dec. Nothing is pushed yet (an episode run is active).
-- 2026-12-09 08:15 WIB: **Ep033 (cap tangan Muna) is being resumed right now** by the scheduled Fakta run 48199566908
-  (started 07:50 WIB; its state file sends Claude to the failed picture check "same picture 10.5 s": fix that shot,
-  re-render, all checks). No second run started (it would only queue). Expectation: Ep033 release updated by 12:00
-  WIB today (hourly doctor). Door fix (test first): a resume past the voice (step 5+, not a redo) needs no Gemini quota
-  (rules.mjs resumeGeminiNeed); before, the door would have refused until the 15:00 WIB reset.
+  one after the other; expectation: run succeeds by 16:00 WIB 12 Dec. Pushed 08:10 WIB.
+- 2026-12-09 08:05 WIB: **Ep033 (cap tangan Muna) delivered**, queued for 10 Dec 18:00 WIB (Queue Fakta row 38). The
+  scheduled Fakta run 48199566908 (07:50 WIB) resumed it at the failed picture check: a sandstone panel and two light
+  changes behind the hands (longest same look 10.5 -> 7.5 s), re-rendered, all checks pass; 47.4 s, -14.0 LUFS,
+  -1.5 dBTP; voice unchanged, 0 Gemini requests. Door fix (test first): a resume past the voice (step 5+, not a redo)
+  needs no Gemini quota (rules.mjs resumeGeminiNeed); before, the door would have refused until the 15:00 WIB reset.
 - 2026-12-09 00:25 WIB: **push done.** Everything is on origin/main: P-1208-b items 2-3 (local 1449741, pushed at
   23:31 as 614b7c6 after the rebase, same changes), compilation v3 + P-1208-c (55bcc88), YouTube 5xx retry (11f47dc).
   check.sh passed (scan clean, 75 tests); no episode/Reels run was active (only the hourly Keeper). The Tests run on
@@ -115,8 +115,7 @@ Last update: 2026-12-09 ~08:30 WIB (Wed)
 - (no ID, 2026-12-06) Coordination rule + shared/HANDOFF.md + first summary: done (this file, root CLAUDE.md).
 
 ## NEXT
-- Today: watch run 48199566908 (Ep033 resume, due on the release by 12:00 WIB; the hourly doctor alerts otherwise).
-  After it ends and before 18:30 WIB: push the 9 Dec changes (check.sh, no active run).
+- 10 Dec 18:00 WIB: Ep033 publishes (queued).
 - Sat 12 Dec 10:30 WIB: first weekly compilations (Flag Family #1, then Kompilasi FaktaMantra #1; Shorts 3-9 Dec),
   public 18:00 WIB; check both runs and videos; the doctor alerts if the run has not succeeded by 16:00.
 - Before Saturday (proposed): one cloud private test run of compilation.yml (needs a workflow dispatch in the door).
