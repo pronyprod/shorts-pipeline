@@ -52,7 +52,8 @@
     "run:48547809620": "2026-12-10",
     "run:48550248253": "2026-12-10",
     "exp-risk:exp-mxhj5clk": "2026-12-10",
-    "exp-risk:exp-mxhjnema": "2026-12-10"
+    "exp-risk:exp-mxhjnema": "2026-12-10",
+    "exp-missed:exp-mxhj5clk": "2026-12-10"
   },
   "autofix": {
     "run:47825698379": {
