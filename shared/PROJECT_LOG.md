@@ -573,6 +573,9 @@ AUTO-REWORD: Countryballs Ep020 punch2: "Italy: zucchini's mom." -> "Italy: moth
 - **Countryballs Ep035 (cloud, 2026-12-09, classic, timely slot):** CZ→PH, PL→MT, PK→DZ, England→GE (new pairs, auto-added to the bank as #94-#97), music "Rainy Day Games" by The Green Orbs; timely round PL→MT (Malta Republic Day, 13 Dec 2026); cast beat (Referee) + take; no series (not enabled); ready for 2026-12-12T17:30:00+07:00
   File: countryballs-video/renders/Ep035.mp4, 24.4 s, -14.0 LUFS (ffmpeg -14.01, true peak -1.22 dBTP); whisper 7/7; no silence over 1 s; owner rules G1-G7, C1-C6 checked on final-MP4; sameness guard ok
   Uncertain: nothing uncertain. Bank has no unused ready pairs left: top up next run.
+- **Countryballs Ep036 (cloud, 2026-12-10, classic):** IE→IN, RU→NL, gb-sct→JM, US→GR (bank #104, #86, #103, #100; round 1 Western-known), music "Claudio The Worm" by The Green Orbs; cast beat (Odd One) + take + CTA (arm cta, "Follow for more!"); not a timely slot, no series (not enabled); ready for 2026-12-13T17:30:00+07:00
+  File: countryballs-video/renders/Ep036.mp4, 22.9 s, -14.1 LUFS (ffmpeg -14.03, true peak -1.31 dBTP); whisper 7/7; no silence; sameness ok (title rewritten once: pattern like Ep031); round-1 punchline shortened to 6 words (caption rule C2) before the final render.
+  Uncertain: nothing uncertain. Bank still has unused ready pairs (#98, #99, #101, #102, #105-#109).
 
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
@@ -2730,3 +2733,4 @@ GATE: Fakta Unik Ep033 pass, 22 frames scored, lowest 4, rebuilds 2, measured 18
   `reels` (test runs only). Draft check run 48447882465: ENTERTAINMENT taken, draft deleted. Variable set:
   META_FB_CATEGORY_TEST=fakta:ENTERTAINMENT:5. Baseline: last 8 Reels median 1 play.
 - Undo: `bash tools/doctor.sh dispatch var META_FB_CATEGORY_TEST ""` (stops at once); code: `git revert fe671ed`.
+- **Countryballs Ep036 held as stock (2026-12-10):** made, checked and released, not queued yet (busiest 24 h window from 12-09 23:16 WIB would hold 5 uploads (limit 4; 2 in the last 24 h, 2 nightly episode(s) that must still come)); the queue-later job queues it when the gap and the upload window allow; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep036/Ep036.mp4

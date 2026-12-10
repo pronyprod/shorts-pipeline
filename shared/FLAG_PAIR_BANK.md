@@ -63,7 +63,7 @@ Created 2026-10-29. Every pair below was checked visually against the flag-icons
 | 41 | AT Austria | PL Poland | Red-white-red → white over red (added by weekly review 2026-11-29; verify visually) | "I lost a stripe." | shocked | defiant |
 | 84 | DK Denmark | SE Sweden | White cross on red → yellow cross on blue (added by weekly review 2026-12-06; verify visually) | "I swapped my colours." | shocked | innocent | **(DONE: Ep034)**
 | 85 | JP Japan | KR South Korea | Red disc on white stays, blue half added, four black symbols in the corners (added by weekly review 2026-12-06; verify visually) | "I added four symbols." | confused | proud | **(DONE: Ep034)**
-| 86 | RU Russia | NL Netherlands | White-blue-red → red-white-blue (flipped over) (added by weekly review 2026-12-06; verify visually) | "I flipped over." | squint | smug |
+| 86 | RU Russia | NL Netherlands | White-blue-red → red-white-blue (flipped over) (added by weekly review 2026-12-06; verify visually) | "I flipped over." | squint | smug | **(DONE: Ep036)**
 | 87 | CU Cuba | PR Puerto Rico | Blue and white stripes + red triangle → red and white stripes + blue triangle (added by weekly review 2026-12-06; verify visually) | "I swapped red and blue." | disappointed | defiant | **(DONE: Ep034)**
 | 88 | NZ New Zealand | TV Tuvalu | Union Jack kept, red stars → nine yellow stars on light blue (added by weekly review 2026-12-06; verify visually) | "I moved north and got lighter." | proud | innocent | **(DONE: Ep034)**
 
@@ -341,11 +341,11 @@ Colours checked in `public/flags/4x3/` SVGs (all files present); check stills be
 |---|---|---|---|---|---|---|---|
 | 98 | US United States | PR Puerto Rico | 13 red-white stripes and 50 stars → 5 stripes and a blue triangle with one star | "I kept five stripes and one star." | shocked | smug | ready, Western-known |
 | 99 | US United States | CL Chile | Stripes become one white and one red band; the blue corner keeps one big star | "I kept one star and two stripes." | disappointed | proud | ready, Western-known |
-| 100 | US United States | GR Greece | Red-white stripes turn blue-white; stars in the corner become a white cross | "My stripes went blue." | confused | defiant | ready, Western-known |
+| 100 | US United States | GR Greece **(DONE: Ep036)** | Red-white stripes turn blue-white; stars in the corner become a white cross | "My stripes went blue." | confused | defiant | ready, Western-known |
 | 101 | US United States | UY Uruguay | Stripes turn white-blue; the stars in the corner become one golden sun | "I swapped my stars for the sun." | squint | proud | ready, Western-known |
 | 102 | GB United Kingdom | gb-sct Scotland | The Union Jack keeps only the white X on blue | "I kept only the X." | shocked | defiant | ready, Western-known (code gb-sct) |
-| 103 | gb-sct Scotland | JM Jamaica | White X on blue → gold X with green and black triangles | "My X turned gold." | squint | smug | ready, Western-known (code gb-sct) |
-| 104 | IE Ireland | IN India | Green-white-orange stands → lies down as saffron-white-green with a blue wheel | "I lay down and got a wheel." | confused | proud | ready, Western-known |
+| 103 | gb-sct Scotland | JM Jamaica **(DONE: Ep036)** | White X on blue → gold X with green and black triangles | "My X turned gold." | squint | smug | ready, Western-known (code gb-sct) |
+| 104 | IE Ireland | IN India **(DONE: Ep036)** | Green-white-orange stands → lies down as saffron-white-green with a blue wheel | "I lay down and got a wheel." | confused | proud | ready, Western-known |
 | 105 | MX Mexico | IE Ireland | Green-white-red with eagle → green-white-orange, no eagle | "I dropped the eagle and went orange." | shocked | innocent | ready, Western-known |
 | 106 | US United States | TG Togo | Stripes and starred corner stay; stripes turn green-yellow, corner turns red with one star | "I went green and kept one star." | disappointed | smug | ready (Togo less known: rounds 2-4 only) |
 | 107 | DE Germany | BE Belgium | (= #5) Black-red-gold lying down → black-yellow-red standing | "I stood up." | shocked | proud | ready, Western-known, use soon |
