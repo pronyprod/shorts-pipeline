@@ -249,13 +249,16 @@ export const FAKTA_STOCK_MIN = 2;
 // Fakta stock, so the spare-quota stock round runs up to 3 days now (P-1208-a A3 stopped at 2). FAKTA_STOCK_MIN (2)
 // stays the bar for tests and for the compilation's Gemini voice.
 export const FAKTA_SPARE_STOCK = 3;
-export const faktaFallbackAllowed = ({ whatifPaused }) => whatifPaused === true;
+// voiceB (repository variable FAKTA_VOICE_B, owner 10 Dec 2026): voice B ad-libbed extra words at the start of its
+// takes, whisper failed, Ep034 was parked and 11 Dec had nothing; until a fix is proven it is "off" (callers pass the
+// variable; the default "on" keeps the older rules' tests meaningful).
+export const faktaFallbackAllowed = ({ whatifPaused, voiceB = "on" }) => whatifPaused === true && voiceB === "on";
 // P-1208-a A3: until Fakta has FAKTA_SPARE_STOCK days (queued + held), round 2 makes a second Fakta episode as STOCK
 // (never a second daily video) from spare quota: 3.1 left after the live episode (need + 2 spare), else idle 3.8.
-export const faktaStockRound = ({ level, used, whatifPaused, need = FAKTA_NEED, spare = 2, limit = 10 }) => {
+export const faktaStockRound = ({ level, used, whatifPaused, voiceB = "on", need = FAKTA_NEED, spare = 2, limit = 10 }) => {
   if (level >= FAKTA_SPARE_STOCK) return { make: false, viaFallback: false };
   if ((used[FAKTA_MAIN_MODEL] ?? 0) + need + spare <= limit) return { make: true, viaFallback: false };
-  if (whatifPaused && (used[FAKTA_FALLBACK_MODEL] ?? 0) + need + spare <= limit) return { make: true, viaFallback: true };
+  if (voiceB === "on" && whatifPaused && (used[FAKTA_FALLBACK_MODEL] ?? 0) + need + spare <= limit) return { make: true, viaFallback: true };
   return { make: false, viaFallback: false };
 };
 
@@ -817,13 +820,16 @@ export const compilationClipGate = ({ channel, frames = [] }) => {
 // episode): once voice B's split fix is proven on real audio (ci/stock/voice-b.json), voice B's spare quota builds 1-2
 // evergreen EMERGENCY episodes first (before stock rounds and the weekly compilation). Only while PomProds is paused.
 export const FAKTA_EMERGENCY_TARGET = 2;
-export const faktaEmergencyRound = ({ emergency = 0, voiceBProven = false, left38 = 0, test = false, whatifPaused = false, need = FAKTA_NEED }) => {
+// owner 10 Dec 2026: with voice B off (FAKTA_VOICE_B), or B short, the emergency episode uses voice A when A still has
+// an episode's worth left after the daily (A resets 15:00 WIB, before the next daily run).
+export const faktaEmergencyRound = ({ emergency = 0, voiceBProven = false, left38 = 0, left31 = 0, voiceB = "on", test = false, whatifPaused = false, need = FAKTA_NEED }) => {
   if (test) return { make: false, why: "test run" };
   if (emergency >= FAKTA_EMERGENCY_TARGET) return { make: false, why: `${emergency} emergency episodes (target ${FAKTA_EMERGENCY_TARGET})` };
-  if (!voiceBProven) return { make: false, why: "voice B's split fix is not proven yet (ci/stock/voice-b.json)" };
-  if (!whatifPaused) return { make: false, why: "3.8 belongs to PomProds (not paused)" };
-  if (left38 < need) return { make: false, why: `voice B has only ${left38} requests left (needs ${need})` };
-  return { make: true, why: `${emergency} of ${FAKTA_EMERGENCY_TARGET} emergency episodes; voice B has ${left38} left` };
+  const b = voiceB !== "on" ? "voice B is off (FAKTA_VOICE_B)" : !voiceBProven ? "voice B's split fix is not proven yet (ci/stock/voice-b.json)"
+    : !whatifPaused ? "3.8 belongs to PomProds (not paused)" : left38 < need ? `voice B has only ${left38} requests left (needs ${need})` : "";
+  if (!b) return { make: true, voice: "B", why: `${emergency} of ${FAKTA_EMERGENCY_TARGET} emergency episodes; voice B has ${left38} left` };
+  if (left31 >= need) return { make: true, voice: "A", why: `${emergency} of ${FAKTA_EMERGENCY_TARGET} emergency episodes; ${b}, so voice A (${left31} left)` };
+  return { make: false, why: `${b}; voice A has only ${left31} left (needs ${need})` };
 };
 // P-1209-b (owner 9 Dec 2026, subscribers): Uploads column U "Subs per 1,000 views" = Tracking "Subscribers gained" /
 // "Views at 48h" x 1000 (both from the same 36 h Analytics window). Only empty U cells of live rows are filled; a row
@@ -1151,3 +1157,13 @@ export const fbReelCategory = ({ cfg = "", channel, platform, posts = [] }) => {
   const done = posts.filter((p) => p.channel === channel && p.platform === "facebook" && !p.test && p.category === cat).length;
   return done < Number(n) ? cat : null;
 };
+
+// ---------- FaktaMantra fact post: real outcome (10 Dec 2026) ----------
+// The 10 Dec "MISSED" alert was false: Ep014 was posted at 10:38 WIB, but the expectation only accepted an fb-posts
+// run created after 11:00 WIB (a proxy). These read the record itself (ci/meta/fb-posts.json "posts").
+const wibDay = (ms) => new Date(ms + 7 * 3600000).toISOString().slice(0, 10);
+export const fbPostedOn = ({ posts = [], day }) => posts.some((p) => !p.test && Date.parse(p.at) && wibDay(Date.parse(p.at)) === day);
+// the standing daily check (doctor): posts are on, it is 22:00 WIB or later (the kick's window ends at 22:00), and
+// nothing was posted this WIB day
+export const fbPostMissing = ({ on, nowMs, posts = [] }) =>
+  Boolean(on) && new Date(nowMs + 7 * 3600000).getUTCHours() >= 22 && !fbPostedOn({ posts, day: wibDay(nowMs) });

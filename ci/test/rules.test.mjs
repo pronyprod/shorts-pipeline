@@ -652,3 +652,27 @@ test("2026-12-09 owner: FaktaMantra emergency episodes come first once voice B i
   assert.equal(faktaEmergencyRound({ ...base, test: true }).make, false);
   assert.equal(faktaEmergencyRound({ ...base, whatifPaused: false }).make, false);
 });
+
+test("2026-12-10 voice B suspended (ad-libs at the start of takes parked Ep034, 11 Dec uncovered): no automatic voice B; emergency episode with voice A", async () => {
+  // owner 10 Dec 19:20: "until its ad-lib problem is fixed and proven, don't use it as the automatic fallback for
+  // daily episodes"; "build the first emergency episode with voice A when quota allows". Switch: FAKTA_VOICE_B (off).
+  const { faktaFallbackAllowed, faktaEmergencyRound } = await import("../rules.mjs");
+  const base = { test: false, whatifPaused: true, ahead: 0, round: 1, level: 0 };
+  assert.equal(faktaFallbackAllowed({ ...base, voiceB: "off" }), false);
+  assert.equal(faktaFallbackAllowed({ ...base, voiceB: "on" }), true);
+  const er = { emergency: 0, voiceBProven: true, left38: 6, whatifPaused: true };
+  // voice B off: voice A when it has an episode's worth left, else nothing
+  assert.deepEqual(pick(faktaEmergencyRound({ ...er, voiceB: "off", left31: 6 })), { make: true, voice: "A" });
+  assert.deepEqual(pick(faktaEmergencyRound({ ...er, voiceB: "off", left31: 3 })), { make: false, voice: undefined });
+  // voice B on (after a proven fix): B first, as before; A when B is short
+  assert.deepEqual(pick(faktaEmergencyRound({ ...er, voiceB: "on", left31: 6 })), { make: true, voice: "B" });
+  assert.deepEqual(pick(faktaEmergencyRound({ ...er, voiceB: "on", left38: 2, left31: 6 })), { make: true, voice: "A" });
+  // the stock round never takes voice B's idle quota while B is off
+  const { faktaStockRound, FAKTA_MAIN_MODEL: M, FAKTA_FALLBACK_MODEL: F } = await import("../rules.mjs");
+  assert.equal(faktaStockRound({ level: 0, used: { [M]: 8, [F]: 0 }, whatifPaused: true, voiceB: "off" }).make, false);
+  assert.equal(faktaStockRound({ level: 0, used: { [M]: 8, [F]: 0 }, whatifPaused: true, voiceB: "on" }).viaFallback, true);
+  // unchanged: tests and the target
+  assert.equal(faktaEmergencyRound({ ...er, voiceB: "off", left31: 10, test: true }).make, false);
+  assert.equal(faktaEmergencyRound({ ...er, voiceB: "off", left31: 10, emergency: 2 }).make, false);
+});
+const pick = (r) => ({ make: r.make, voice: r.voice });

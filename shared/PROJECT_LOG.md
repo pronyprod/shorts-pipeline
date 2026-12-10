@@ -2765,3 +2765,20 @@ CHECK NEEDED: Fakta Unik Ep036 workflow check: "ownerRules" check did not pass: 
 - **DOCTOR (2026-12-11 00:25 WIB):** auto-fix run started for: run:48550248253, run:48547809620, run:48545365734, run:48507255394, run:48476989922, exp-missed:exp-mxhj5clk, exp-missed:exp-mxhjnema.
 - **HEALTH ALERT (2026-12-11):** FaktaMantra had NO video on 2026-12-11; FaktaMantra Ep036 stopped twice and waits for a fix: quality gate failed after 2 rebuilds: workflow check: "ownerRules" check did not pass: {"pass":false,"checked":39,"failed":["Q4","Q6"],"detail":"G1-G8, F1-F20, .
 - **DOCTOR (2026-12-11 08:25 WIB):** auto-fix run started for: run:48550248253, run:48547809620, run:48545365734, run:48507255394, exp-missed:exp-mxhj5clk, exp-missed:exp-mxhjnema.
+
+## 2026-12-10 19:40 WIB: 11 Dec FaktaMantra with voice A; voice B off; fact-post check on the real record (owner 19:20)
+- Cause of the empty 11 Dec: daily run 12:06 WIB came before voice A's 15:00 WIB reset, so voice B was chosen; voice B
+  ad-libbed words before lines 1 and 13, whisper failed twice (12:06 and 15:42 runs), Ep034 parked. Gate held.
+- Run 48545365734 dispatched through the door 19:25 WIB (next topic, voice A 10 left). STOCK set "off" for tonight
+  (undo: `bash tools/doctor.sh dispatch var STOCK on`).
+- Voice B switch: repository variable FAKTA_VOICE_B (workflow default "off"); rules faktaFallbackAllowed /
+  faktaStockRound / faktaEmergencyRound take it; emergency episode uses voice A when B is off or short (needs 4 left);
+  fakta-voice.mjs prefers B for emergencies only when context voiceB is true. Test: ci/test/rules.test.mjs
+  "2026-12-10 voice B suspended". Undo: `bash tools/doctor.sh dispatch var FAKTA_VOICE_B on`; code: `git revert`.
+- Voice B ad-lib trim (voice B only, inactive while B is off): fakta-video/scripts/voice-prompt.mjs leadTrimAt +
+  gemini-voice.mts leadTrim (cut 0.1 s before the first two scripted words when extra words come first within 4 s;
+  kept only if the clip then passes). Test: ci/test/voiceprompt.test.mjs "voice B ad-libs". Undo: `git revert`.
+- Fact post: 10 Dec post existed (10:38 WIB, Ep014); the "MISSED" alert came from my expectation's run window. Doctor
+  now reads ci/meta/fb-posts.json: daily alert only if no post for the WIB day by 22:00 (rules fbPostedOn /
+  fbPostMissing), plus door expectation type `fbpost --day`. Test: ci/test/facebook.test.mjs "false alarm".
+  Undo: `git revert`.

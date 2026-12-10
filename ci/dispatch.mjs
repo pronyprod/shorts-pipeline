@@ -9,7 +9,7 @@
 //            [--action compilation [--live]]: start the weekly compilation workflow instead of an episode run
 //            the hourly cloud doctor starts it when due (same pre-flight): no laptop has to stay on. With
 //            --only-if-unfinished it is dropped once that episode is no longer in the state file (no duplicate runs).
-//   expect   --what "..." --by ISO --type release-updated|run-ok|var|queued [--tag T --after ISO] [--workflow W]
+//   expect   --what "..." --by ISO --type release-updated|run-ok|var|queued|fbpost [--tag T --after ISO] [--workflow W] [--day D]
 //            [--name N --value V] [--channel C --episode EpNNN --publish-at ISO] [--owner "..."]
 //   var NAME VALUE   set a repository variable AND ci/expected-vars.json (commit that file with the next push)
 //   list             the open expectations and scheduled actions
@@ -94,8 +94,9 @@ if (cmd === "episode") {
   if (type === "release-updated") Object.assign(check, { tag: opt("tag") ?? die("--tag"), after: iso(opt("after"), "after") ?? new Date().toISOString() });
   else if (type === "run-ok") Object.assign(check, { workflow: opt("workflow") ?? "episode.yml", after: iso(opt("after"), "after") ?? new Date().toISOString() });
   else if (type === "var") Object.assign(check, { name: opt("name") ?? die("--name"), value: opt("value") ?? die("--value") });
+  else if (type === "fbpost") Object.assign(check, { day: opt("day") ?? die("--day YYYY-MM-DD (WIB)") });
   else if (type === "queued") Object.assign(check, { channel: opt("channel") ?? die("--channel"), episode: opt("episode") ?? die("--episode"), publishAt: opt("publish-at") });
-  else die("--type release-updated|run-ok|var|queued");
+  else die("--type release-updated|run-ok|var|queued|fbpost");
   await addExpectation({ what: opt("what") ?? die("--what"), by: iso(opt("by"), "by") ?? die("--by"), check, owner: opt("owner") });
 } else if (cmd === "var") {
   const [name, value] = [args[1], args[2]];

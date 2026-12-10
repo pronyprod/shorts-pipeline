@@ -43,3 +43,17 @@ export const pickCut = ({ sil, lo, hi, prev, fallback, overlap = false }) => {
   const c = [...pool].sort((x, y) => y.len - x.len)[0];
   return c ? c.mid : fallback;
 };
+
+// Voice B ad-libs (10 Dec 2026: Ep034 parked; voice B said extra words BEFORE the hook, whisper failed). When the
+// script's first two words are heard in order (the first within 4 s of the clip start) and something was heard before
+// them, return the time to cut at (0.1 s before the first scripted word); else null. The caller cuts, hears the clip
+// again and keeps it only if it then passes. Voice B only: voice A's behaviour is unchanged.
+const plainWord = (t) => String(t).toLowerCase().replace(/[^\p{L}\d]/gu, "");
+export const leadTrimAt = (say, heard) => {
+  const want = String(say).split(/\s+/).map(plainWord).filter(Boolean).slice(0, 2);
+  const got = (heard ?? []).map((h) => ({ ...h, p: plainWord(h.w) })).filter((h) => h.p);
+  if (want.length < 2) return null;
+  const i = got.findIndex((h, k) => h.p === want[0] && got[k + 1]?.p === want[1]);
+  if (i <= 0 || got[i].start > 4) return null;
+  return Math.max(0, Math.round((got[i].start - 0.1) * 100) / 100);
+};

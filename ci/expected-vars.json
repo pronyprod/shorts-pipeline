@@ -8,10 +8,11 @@
     "META_FB_CHANNELS": "countryballs whatif fakta",
     "META_POSTING": "on",
     "PAUSED_CHANNELS": "whatif fakta@2026-12-05T15:10:00+07:00",
-    "STOCK": "on",
+    "STOCK": "off",
     "CF_CAST": "on",
     "COMPILATIONS": "countryballs,fakta",
     "FB_FACT_POSTS": "on",
-    "META_FB_CATEGORY_TEST": "fakta:ENTERTAINMENT:5"
+    "META_FB_CATEGORY_TEST": "fakta:ENTERTAINMENT:5",
+    "FAKTA_VOICE_B": "off"
   }
 }

@@ -22,6 +22,11 @@ one is possible. Never delete a line; a rule the owner lifts gets "(lifted DATE)
   or go silent while another good voice has quota; wait only when all are out. Every video's voice is logged
   (fakta-video/voice-models.json); the weekly review shows views per voice, information only
   **[machine: rules.mjs faktaVoiceModel / faktaFallbackAllowed / compilationVoice]**.
+- G8b. Voice B suspended (owner 10 Dec 2026: voice B ad-libbed extra words before the line, Ep034 parked, 11 Dec had
+  nothing): voice B is NOT an automatic fallback for any FaktaMantra video (daily, stock, compilation, emergency)
+  until its ad-lib fix is proven on non-urgent work and the owner switches it back on; emergency episodes use voice A
+  **[machine: repository variable FAKTA_VOICE_B "off"; rules.mjs faktaFallbackAllowed / faktaStockRound /
+  faktaEmergencyRound]**.
 
 ## F: FaktaMantra
 - F1. No round icon badges at all (owner 6 Dec 2026: "simbol bulet ... gausah pake itu aja"; `<Icon>` draws nothing).

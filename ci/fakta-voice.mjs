@@ -42,7 +42,8 @@ export const preferB = (env = process.env) => {
   if (env.FAKTA_VOICE_PREFER_B === "true") return true;
   try {
     const c = JSON.parse(readFileSync(path.join(repo, "ci-out", "context.json"), "utf8"));
-    return c.kind === "emergency" && c.channel === "fakta";
+    // voice B first only while FAKTA_VOICE_B is on (context "voiceB", owner 10 Dec 2026); else voice A as usual
+    return c.kind === "emergency" && c.channel === "fakta" && c.voiceB === true;
   } catch {
     return false;
   }

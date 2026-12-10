@@ -71,6 +71,8 @@ jobs:
       CF_CAST: ${{ vars.CF_CAST || 'off' }}
       ROUND: ${{ matrix.round }}
       STOCK: ${{ vars.STOCK || 'off' }}
+      # owner 10 Dec 2026: voice B (gemini-3.8) only while this is "on" (its ad-libs failed whisper and parked Ep034)
+      FAKTA_VOICE_B: ${{ vars.FAKTA_VOICE_B || 'off' }}
       STOCK_FORCE: ${{ (github.event_name == 'workflow_dispatch' && inputs.test && inputs.stock_test) && 'true' || 'false' }}
       MAX_UPLOADS_24H: ${{ vars.MAX_UPLOADS_24H || '4' }}
       HARD_UPLOADS_24H: ${{ vars.HARD_UPLOADS_24H || '4' }}
@@ -186,6 +188,9 @@ jobs:
             node ci/grow.mjs plan --channel "$CHANNEL" --state "$PROJECT/.episode_state.json" > /dev/null || { echo "::warning::growth plan failed: no CTA in this episode"; rm -f ci-out/growth-plan.json; }
           fi
           # P-1208-a A1: the Fakta voice may fall back to gemini-3.8 when 3.1 is short (decided by ci/stock.mjs plan)
+          if [ "$CHANNEL" = fakta ] && [ "$FAKTA_VOICE_B" = on ]; then
+            node -e 'const fs=require("fs");const f="ci-out/context.json";const c=JSON.parse(fs.readFileSync(f,"utf8"));c.voiceB=true;fs.writeFileSync(f,JSON.stringify(c,null,2))'
+          fi
           if [ "$CHANNEL" = fakta ] && [ "$FAKTA_VOICE_FALLBACK" = true ]; then
             node -e 'const fs=require("fs");const f="ci-out/context.json";const c=JSON.parse(fs.readFileSync(f,"utf8"));c.voiceFallback=true;fs.writeFileSync(f,JSON.stringify(c,null,2))'
           fi

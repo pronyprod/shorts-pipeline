@@ -17,7 +17,7 @@
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { CHANNELS, activeChannels, sheetGet } from "./sheet.mjs";
-import { AUTOFIX_PER_DAY, autofixPick, autofixWindowOpen, canMakeDeadline, geminiLeft, repo, releaseMatches, resumedRedoEpisode, runOkMet, watchItems, wibDate } from "./rules.mjs";
+import { AUTOFIX_PER_DAY, autofixPick, autofixWindowOpen, canMakeDeadline, geminiLeft, repo, releaseMatches, resumedRedoEpisode, runOkMet, fbPostedOn, fbPostMissing, watchItems, wibDate } from "./rules.mjs";
 import { activeCompilationRuns, dispatchCompilation, dispatchEpisode, gh, preflightEpisode, readVarJson } from "./ops.mjs";
 
 const env = process.env;
@@ -140,6 +140,16 @@ await guard("failed runs", async () => {
   }
 });
 
+// ---------- 4b. FaktaMantra daily fact post (the real record; owner 10 Dec 2026) ----------
+const fbPosts = () => {
+  try { return JSON.parse(readFileSync(path.join(repo, "ci", "meta", "fb-posts.json"), "utf8")).posts ?? []; } catch { return []; }
+};
+await guard("facebook fact post", async () => {
+  const on = (env.VARS_JSON ? JSON.parse(env.VARS_JSON).FB_FACT_POSTS : (await gh("GET", "/actions/variables/FB_FACT_POSTS").catch(() => ({}))).value) === "on";
+  if (fbPostMissing({ on, nowMs: now.getTime(), posts: fbPosts() })) alert(`fbpost:${wibDate(now)}`, `no FaktaMantra Facebook fact post today (${wibDate(now)}) by 22:00 WIB (ci/meta/fb-posts.json)`, "none: the next health run or the fact-post schedule posts it tomorrow; check the fb-posts runs");
+  else if (on) info(`facebook fact post: ${fbPosts().filter((p) => !p.test).length} posted so far`);
+});
+
 // ---------- 5. expectations ----------
 await guard("expectations", async () => {
   const list = await readVarJson("EXPECTATIONS");
@@ -162,6 +172,9 @@ await guard("expectations", async () => {
       met = v === c.value;
     } else if (c.type === "queued") {
       met = (queues[c.channel] ?? []).some((r) => r[0] === c.episode && (!c.publishAt || r[4] === c.publishAt));
+    } else if (c.type === "fbpost") {
+      // the real record, never a run window (10 Dec 2026: a post at 10:38 WIB was called MISSED)
+      met = fbPostedOn({ posts: fbPosts(), day: c.day });
     }
     const by = Date.parse(e.by);
     if (met) {

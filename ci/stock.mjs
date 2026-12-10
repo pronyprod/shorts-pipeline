@@ -29,7 +29,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { CHANNELS, activeChannels, doubleActive, nextSlot, pausedChannels, sheetGet, slotTimes } from "./sheet.mjs";
-import { FAKTA_FALLBACK_MODEL, FAKTA_SPARE_STOCK, faktaEmergencyRound, faktaFallbackAllowed, faktaStockRound } from "./rules.mjs";
+import { FAKTA_FALLBACK_MODEL, FAKTA_MAIN_MODEL, FAKTA_SPARE_STOCK, faktaEmergencyRound, faktaFallbackAllowed, faktaStockRound } from "./rules.mjs";
 
 const repo = path.resolve(import.meta.dirname, "..");
 const env = process.env;
@@ -230,7 +230,7 @@ if (cmd === "plan") {
   const decide = (make, kind, reason) => {
     // covered = tomorrow already has a video (a parked episode may then get its repair attempt, ci/stop-retry.mjs)
     // P-1208-a A1/A3: may this Fakta episode's voice fall back to gemini-3.8 when 3.1 is short? (gemini-voice.mts decides)
-    const fb = channel === "fakta" && make && faktaFallbackAllowed({ test: env.TEST === "true", whatifPaused: pausedChannels().includes("whatif"), ahead: aheadOf(queues, channel, D), round, level: level(channel) });
+    const fb = channel === "fakta" && make && faktaFallbackAllowed({ test: env.TEST === "true", whatifPaused: pausedChannels().includes("whatif"), voiceB: env.FAKTA_VOICE_B ?? "off", ahead: aheadOf(queues, channel, D), round, level: level(channel) });
     if (fb) lines.push("FaktaMantra voice: gemini-3.8 (voice B) takes over if 3.1 is short (P-1208-c voice policy)");
     if (env.GITHUB_OUTPUT) appendFileSync(env.GITHUB_OUTPUT, `make=${make}\nkind=${kind}\ncovered=${aheadOf(queues, channel, D) >= 1}\nvoice_fallback=${fb}\n`);
     summary(`**Round ${round} plan (${c.sheetName}): ${make ? "MAKE" : "SKIP"}, ${kind}.** ${reason}\n${lines.map((l) => `- ${l}`).join("\n")}`);
@@ -285,9 +285,9 @@ if (cmd === "plan") {
     const vb = path.join(repo, "ci", "stock", "voice-b.json");
     const proven = existsSync(vb) && JSON.parse(readFileSync(vb, "utf8")).proven === true;
     const used = geminiUsed();
-    const er = faktaEmergencyRound({ emergency: emergencyOf(channel), voiceBProven: proven, left38: 10 - (used[FAKTA_FALLBACK_MODEL] ?? 0), test: env.TEST === "true", whatifPaused: pausedChannels().includes("whatif") });
+    const er = faktaEmergencyRound({ emergency: emergencyOf(channel), voiceBProven: proven, left38: 10 - (used[FAKTA_FALLBACK_MODEL] ?? 0), left31: 10 - (used[FAKTA_MAIN_MODEL] ?? 0), voiceB: env.FAKTA_VOICE_B ?? "off", test: env.TEST === "true", whatifPaused: pausedChannels().includes("whatif") });
     lines.push(`FaktaMantra emergency episodes: ${emergencyOf(channel)} (${er.why})`);
-    if (er.make && (await timeOk())) decide(true, "emergency", `FaktaMantra emergency (evergreen) episode with voice B (owner 9 Dec 2026): ${er.why}; released, not queued.`);
+    if (er.make && (await timeOk())) decide(true, "emergency", `FaktaMantra emergency (evergreen) episode with voice ${er.voice} (owner 9/10 Dec 2026): ${er.why}; released, not queued.`);
   }
   // P-1208-a A3: until FaktaMantra has 2 days (queued + held), a second Fakta episode as STOCK (never a second daily
   // video) from spare quota: 3.1 left after the live episode, else the idle 3.8 of paused PomProds. Comes before the
@@ -295,7 +295,7 @@ if (cmd === "plan") {
   if (channel === "fakta" && env.TEST !== "true" && level(channel) < FAKTA_SPARE_STOCK) {
     const used = geminiUsed();
     lines.push(`Gemini today: ${Object.entries(used).map(([m, n]) => `${m} ${n}`).join(", ") || "none used"}; FaktaMantra has ${level(channel)} of ${FAKTA_SPARE_STOCK} days (P-1208-a A3 / P-1208-b)`);
-    const r = faktaStockRound({ level: level(channel), used, whatifPaused: pausedChannels().includes("whatif") });
+    const r = faktaStockRound({ level: level(channel), used, whatifPaused: pausedChannels().includes("whatif"), voiceB: env.FAKTA_VOICE_B ?? "off" });
     if (!r.make) decide(false, "gemini-quota", `FaktaMantra is under ${FAKTA_SPARE_STOCK} days, but neither 3.1 nor 3.8 has spare quota for a stock episode.`);
     if (!(await timeOk())) decide(false, "time", "Not enough time left in this run.");
     decide(true, "stock", `FaktaMantra stock episode (P-1208-a A3 / P-1208-b: ${level(channel)} of ${FAKTA_SPARE_STOCK} days; voice ${r.viaFallback ? "gemini-3.8 fallback" : "3.1"}); queued if the upload window allows, else held.`);

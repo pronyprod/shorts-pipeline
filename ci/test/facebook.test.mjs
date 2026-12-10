@@ -110,3 +110,21 @@ test("2026-12-10 owner test B: the next 5 FaktaMantra Facebook Reels get content
   // test posts (drafts) never count
   assert.equal(fbReelCategory({ cfg: "fakta:ENTERTAINMENT:1", channel: "fakta", platform: "facebook", posts: [post(1, { category: "ENTERTAINMENT", test: true })] }), "ENTERTAINMENT");
 });
+
+test("2026-12-10 fact post 'MISSED' was a false alarm: the check must read the real record, not a run window", async () => {
+  // Ep014 was posted 10:38 WIB by the fb-posts schedule (record ci/meta/fb-posts.json); the expectation only accepted
+  // an fb-posts run created after 11:00 WIB, so the doctor said MISSED at 13:46.
+  const { fbPostedOn, fbPostMissing } = await import("../rules.mjs");
+  const posts = [{ ep: "Ep014", at: "2026-12-10T03:38:53.746Z", id: "x" }];
+  assert.equal(fbPostedOn({ posts, day: "2026-12-10" }), true);
+  assert.equal(fbPostedOn({ posts, day: "2026-12-11" }), false);
+  assert.equal(fbPostedOn({ posts: [{ ...posts[0], test: true }], day: "2026-12-10" }), false);
+  // 23:30 WIB the previous day (16:30 UTC) belongs to that WIB day
+  assert.equal(fbPostedOn({ posts: [{ at: "2026-12-09T16:30:00Z" }], day: "2026-12-09" }), true);
+  // the standing daily check: only when the posts are on, only from 22:00 WIB, only without a post that WIB day
+  const at = (h) => Date.parse(`2026-12-10T${String(h - 7).padStart(2, "0")}:00:00Z`);
+  assert.equal(fbPostMissing({ on: true, nowMs: at(22), posts }), false);
+  assert.equal(fbPostMissing({ on: true, nowMs: at(22), posts: [] }), true);
+  assert.equal(fbPostMissing({ on: true, nowMs: at(21), posts: [] }), false);
+  assert.equal(fbPostMissing({ on: false, nowMs: at(22), posts: [] }), false);
+});

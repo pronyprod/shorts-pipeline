@@ -20,7 +20,7 @@ import { guardGeminiRequest, refundGeminiRequest } from "../../ci/gemini-guard.m
 // @ts-ignore plain JS module shared by the cloud runs (P-1208-a A1: 3.8 fallback voice)
 import { pickFaktaVoice, rememberFaktaVoice } from "../../ci/fakta-voice.mjs";
 // @ts-ignore plain JS module (voice A / voice B prompt formats, ci/test/voiceprompt.test.mjs)
-import { pickCut, voicePrompt, VOICE_B } from "./voice-prompt.mjs";
+import { leadTrimAt, pickCut, voicePrompt, VOICE_B } from "./voice-prompt.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const arg = (n: string) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split("=")[1];
@@ -217,6 +217,20 @@ const checkClip = (say: string, wav: string): Check => {
   return prompted.errors < plain.errors ? prompted : plain;
 };
 
+// Voice B only (10 Dec 2026, Ep034 parked by ad-libs before the hook): a failing clip whose script starts after extra
+// heard words is cut just before the first scripted word and heard again; kept only if it then passes (scripts/
+// voice-prompt.mjs leadTrimAt, ci/test/voiceprompt.test.mjs). Voice A is never touched.
+const leadTrim = (say: string, wav: string, check: Check): { wav: string; check: Check } | null => {
+  if (model !== VOICE_B || check.ok) return null;
+  const at = leadTrimAt(say, transcribe(wav));
+  if (at == null || at <= 0) return null;
+  const out = wav.replace(/\.wav$/i, "-trim.wav");
+  execFileSync("ffmpeg", ["-y", "-v", "error", "-ss", String(at), "-i", wav, "-c:a", "pcm_s16le", out]);
+  const again = checkClip(say, out);
+  console.log(`  voice B extra words before the line: cut at ${at} s -> ${again.ok ? "OK" : `still DIFF (${again.notes.join("; ")})`}`);
+  return again.ok ? { wav: out, check: again } : null;
+};
+
 const silences = (wav: string) => {
   const err = spawnSync("ffmpeg", ["-hide_banner", "-i", wav, "-af", "silencedetect=n=-38dB:d=0.25", "-f", "null", "-"]).stderr.toString();
   const s = [...err.matchAll(/silence_start: ([\d.]+)/g)].map((x) => +x[1]);
@@ -285,7 +299,9 @@ for (let k = 0; k < SEGMENTS.length; k++) {
   const n = String(k + 1).padStart(2, "0");
   const out = path.join(linesDir, `${n}.wav`);
   cut(take, cuts[k], cuts[k + 1], out);
-  const check = checkClip(SEGMENTS[k].say, out);
+  let check = checkClip(SEGMENTS[k].say, out);
+  const trimmed = leadTrim(SEGMENTS[k].say, out, check);
+  if (trimmed) { execFileSync("ffmpeg", ["-y", "-v", "error", "-i", trimmed.wav, "-c:a", "pcm_s16le", out]); check = trimmed.check; }
   const fast = tooFast(SEGMENTS[k].say, out);
   result.push({ n: k + 1, id: SEGMENTS[k].id, source: "episode take", check, fast });
   console.log(`  line ${n} ${SEGMENTS[k].id.padEnd(10)} ${check.ok ? "OK  " : "DIFF"} ${(cuts[k + 1] - cuts[k]).toFixed(2)} s ${check.notes.join("; ")}${fast ? ` TOO FAST (${(wordsOf(SEGMENTS[k].say) / speechLen(out)).toFixed(2)} words/s)` : ""}`);
@@ -311,7 +327,9 @@ for (const slow of [false, true]) {
       stopped = true;
       break;
     }
-    const check = checkClip(seg.say, wav);
+    let check = checkClip(seg.say, wav);
+    const trimmed = leadTrim(seg.say, wav, check);
+    if (trimmed) ({ wav, check } = trimmed);
     const fast = tooFast(seg.say, wav);
     console.log(`  line ${nn} ${slow ? "slower " : ""}retry: ${check.ok ? "OK  " : "DIFF"} ${check.notes.join("; ")}${fast ? " still too fast" : ""}`);
     const better = slow ? check.ok && wordsOf(seg.say) / speechLen(wav) < wordsOf(seg.say) / speechLen(path.join(linesDir, `${nn}.wav`)) : check.errors < r.check.errors;

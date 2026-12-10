@@ -5,9 +5,36 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-10 ~08:25 WIB (Thu)
+Last update: 2026-12-10 ~19:40 WIB (Thu)
 
 ## NOW
+- 2026-12-10 19:40 WIB: **URGENT 11 Dec FaktaMantra (owner 19:20): being made now with voice A.**
+  - Why 11 Dec was empty: the daily run fired 12:06 WIB, BEFORE voice A's reset (15:00 WIB), so the policy took voice
+    B; voice B ad-libbed extra words at the start of lines 1 and 13, whisper failed, the 15:42 retry kept voice B
+    (one voice per video) and failed the same way, so Ep034 was parked (2 stops). Nothing was released (gate held).
+  - Dispatched through the door 19:25 WIB: episode run 48545365734 (expectation recorded, due 23:25 WIB). Ep034 is
+    parked and its voice cache pins B, so this run makes the NEXT topic; voice A has 10 of 10 left (Pacific 10 Dec),
+    so the policy picks voice A. Full gate as always. STOCK set "off" for tonight so round 2 can't spend voice A on
+    a stock episode (undo: `bash tools/doctor.sh dispatch var STOCK on`). If it fails, one more voice A try tonight;
+    if 11 Dec can't be covered I say so here.
+  - **Voice B off as automatic fallback (built, test first; push after 23:30):** new repository variable
+    FAKTA_VOICE_B (default "off"): no voice B fallback for dailies, stock or compilations, and the emergency
+    episode uses voice A (needs 4 voice A requests left after the daily; B only when FAKTA_VOICE_B=on). Test
+    "2026-12-10 voice B suspended". Undo: `bash tools/doctor.sh dispatch var FAKTA_VOICE_B on` (code: revert the commit).
+  - **Voice B ad-lib fix proposed + built, voice B only (not used until proven):** (1) the stricter transcript line
+    stays ("say exactly these Indonesian words and nothing else"); (2) NEW trim: when a voice B line fails and the
+    script's first two words are heard after extra words (within 4 s), the clip is cut 0.1 s before the first
+    scripted word, heard again, and kept only if it then passes (voice-prompt.mjs leadTrimAt, test "voice B ad-libs").
+    Proof plan, non-urgent only: re-check Ep034's cached voice B takes (0 requests) on a test run, then one voice B
+    compilation/test take; FAKTA_VOICE_B goes "on" only after the owner sees both pass.
+  - **Fact post 10 Dec was NOT missed: false alarm from my own check.** The fb-posts schedule fired at 10:38 WIB and
+    posted Ep014 (ci/meta/fb-posts.json, quiz photo); my expectation only accepted a run started after 11:00 WIB, so
+    the doctor said MISSED at 13:46 and the health job correctly said "1 of 1 posted today". Fix (test first, test
+    "2026-12-10 fact post 'MISSED' was a false alarm"): the doctor now reads the real record: a daily check alerts
+    only if no fact post exists for the WIB day by 22:00, and the door has an `fbpost --day` expectation type.
+    Stale expectations dropped.
+  - Then (owner item 4): first emergency episode with voice A when quota allows: the next daily run's round 2
+    (after the daily, needs 4 voice A requests left), once the code is pushed tonight after 23:30.
 - 2026-12-10 08:25 WIB: **Facebook test B LIVE (owner: "Only B first").** The next 5 FaktaMantra Facebook Reels
   are published with content category ENTERTAINMENT (was OTHER); the Page category stays "Education" (one thing at
   a time). Draft check passed first (run 48447882465: test Reel took ENTERTAINMENT, then deleted). Switch:
@@ -18,40 +45,13 @@ Last update: 2026-12-10 ~08:25 WIB (Thu)
   test Reels at 48 h >= 50 plays, or 3 of 5 above 17. Pace ~2 Reels a day (Ep033 fresh tonight, then the backlog),
   so all 5 have 48 h numbers ~14-15 Dec. If not clearly better: tell the owner and run test A (owner posts one
   Reel by hand from Meta Business Suite).
-- 2026-12-10 08:15 WIB: **FaktaMantra Facebook, field-by-field comparison (owner: Page is clean, Recommendations
-  ACTIVE, monetization eligible, no restrictions).** Read-only audit run 48446943864 + the Reels files.
-  - SAME on all three Pages: endpoint (video_reels, one code path, system-user token), Reel published/public
-    (EVERYONE), 1080x1920 30 fps H.264 + AAC 48 kHz, 11 auto thumbnails (one preferred), caption 235-340 chars with
-    2-5 hashtags and "Voiceover: AI", title = YouTube title, posted to Instagram in the same run, crossposting
-    eligible, new Pages experience, not verified, profile picture + cover set, Instagram linked.
-  - DIFFERENT: (1) **Page category "Education"** -> every FaktaMantra Reel gets content category **OTHER**;
-    PomProds and Country Flux ("Arts and entertainment") get **ENTERTAINMENT** (Facebook has no "education" Reel
-    category). (2) Language: Indonesian vs English. (3) Time: FaktaMantra Reels all went out 18:00-22:00 WIB;
-    PomProds/Country Flux mixed (their evening Reels still get 746-19,027 plays, so time alone isn't it).
-    (4) Length 40-46 s (PomProds 45-54 s, so not length). (5) Bitrate 4.9 Mbps vs ~2 Mbps (harmless).
-  - Numbers stay: FaktaMantra last 8 Reels 0, 2, 0, 17, 0, 1, 7, 1 plays (28 d: 40 media views); same videos on
-    Instagram 104-508 views; PomProds (3 followers) 235-5,137; Country Flux 746-19,027.
-  - **Proposed tests (owner chose B first, ~08:20; A only if B doesn't clearly help):**
-    - **Test A (owner, 1 Reel by hand, today):** after Ep033 v2 airs (18:00), post its Reels file from Meta
-      Business Suite as a Reel on the FaktaMantra Page (file:
-      https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep033-v2/Fakta_Ep033-reels.mp4 ; caption
-      in OPEN QUESTIONS). I mark Ep033's Facebook cell in the Uploads sheet first so the pipeline does not post it
-      too (Instagram still goes automatically). Read at 24/48 h: plays >> 17 -> the API path is the problem for
-      this Page; ~0 again -> Page/category/audience.
-    - **Test B (pipeline, small):** the next 5 FaktaMantra Reels are published with content category
-      ENTERTAINMENT (one field on the API call, tried as a draft first); compare plays at 48 h with the last 8
-      (median 1). Undo = remove the field. Alternative the owner can do instead: add "Arts and entertainment" as a
-      second Page category (Page settings) and keep Education.
-  - Daily fact photo post: keeps running (first one due after 11:00 WIB today via the health job; doctor checks).
-- 2026-12-10 04:00 WIB: **overnight list done** (details in DONE and PROJECT_LOG): Ep033 v2 released 03:49 and
-  queued for 10 Dec 18:00 (gate 22 frames all >= 4; link + key frames sent to the owner); fact-post miss fixed (health
-  job starts it; first post due after 11:00 today); Reels record bug fixed; Ep034 for 11 Dec from the 15:00 WIB
-  catch-up (doctor alerts if not queued by 20:00).
-- 2026-12-09 17:00 WIB: **[P-1209-c] items 1-3 live** (details in DONE): Country Flux view drop explained (weak
-  formats and little-known pairs since 16 Nov; round 1 now Western-known pairs, no flag emoji in titles); Facebook
-  fact posts on; weekly "money paths"; long-form proposal ~26 Dec.
 
 ## OWNER DECISIONS (newest first)
+- 2026-12-10 ~19:20 WIB (owner, urgent): "Make tomorrow's FaktaMantra video now with voice A (3.1) ... Dispatch
+  through the door now ... It must still pass the quality gate. If it can't be ready in time for 11 Dec, say so in
+  HANDOFF." Voice B: "until its ad-lib problem is fixed and proven, don't use it as the automatic fallback for daily
+  episodes"; propose a fix, test on non-urgent work only. Fact post "MISSED again": find why, fix, test first. After
+  11 Dec is covered: first emergency episode with voice A when quota allows. No code push 18:30-23:30.
 - 2026-12-10 ~08:20 WIB (owner): "Only B first: publish the next 5 FaktaMantra Reels with content category
   ENTERTAINMENT (draft check first), compare 48 h plays with the last 8 (median 1). Keep the Page category as it is
   for now so we test one thing at a time. If B doesn't clearly help after those 5 Reels, tell me and we run test A."
@@ -68,22 +68,9 @@ Last update: 2026-12-10 ~08:25 WIB (Thu)
 - 2026-12-09 ~14:00 (owner via the planning chat, P-1209-b/c): subscribers "gaspol menuju monetisasi" (end-CTA A/B,
   subs per video, series, playlists/sections/About, comment replies, Reels line, weekly growth part), then the
   monetization strategy. Usage may be spent; guard: keep enough Claude usage for the evening runs.
-- 2026-12-09 morning (owner): "FaktaMantra has no stock and no emergency episode, and the stricter gate makes a
-  rejected video more likely." After the redo and Ep034: (1) once the voice B split is fixed and proven on real audio,
-  use voice B's remaining quota for 1-2 evergreen EMERGENCY Fakta episodes (winner-ordered bank, full gate), before
-  the weekly Fakta compilation; (2) until 1 exists, the Fakta compilation never takes quota an emergency or stock
-  episode could use; (3) add the quality gate to the weekly compilations. Report here when the first one exists.
-- 2026-12-09 ~09:00 WIB (owner, answer + new work): voice B fix: "yes, after the 15:02 re-run fix the voice B split
-  from its real audio, test first; don't change voice A's behaviour; prove both A and B pass on real takes before
-  pushing"; until then a daily that falls back to B and fails its checks is not released. NEW permanent quality gate
-  for all FaktaMantra videos (Q1-Q11). Redo Ep033 under the gate before 10 Dec 18:00 (current version = fallback if
-  the redo isn't ready by 16:00 WIB 10 Dec), voice A if possible, a short "Hah" into "Tau gak sih...", a new verified
-  surprising cave-art tebak instead of "berapa kali lebih tua? 3-4 kali!", a proper hand stencil, a rich cave wall,
-  labels on the grid; send the link + 4 key frames with gate scores.
-- 2026-12-09 ~08:00 WIB (owner verdicts): Bogor redo Ep030 v2 "the picture matches the words well enough" (scene format
-  stays) but "kurang SERU" (rule F20: more energy on the key moments, always matched to the words); Country Flux
-  compilation v3 0bZlzdEOfk0 "good enough", weekly from Sat 12 Dec as planned; FaktaMantra compilation test
-  D-FIGbXvtvg "good enough": "Yes, FaktaMantra weekly too" (K1-K9, G8; daily episodes always get the voice quota first).
+- 2026-12-09 (owner, details in git history): emergency Fakta episodes once voice B is proven (1-2 evergreen, full
+  gate); quality gate Q1-Q11 for every FaktaMantra video; Ep033 redo; Bogor v2 ok but "kurang SERU" (F20); weekly
+  compilations for both channels from 12 Dec (K1-K9, G8; dailies get the voice quota first).
 - 8 Dec 2026 (owner, details in DONE and PROJECT_LOG): voice policy P-1208-c (best good voice with quota, one voice
   per video, never silent); compilations: numbered titles, countdown cards, ~5-6 min, never a still card, weekly from
   12 Dec; Ep032 lesson F19.
@@ -100,6 +87,9 @@ Last update: 2026-12-10 ~08:25 WIB (Thu)
   stops running the health job entirely. Needs the owner's signup.
 
 ## PROMPTS RECEIVED
+- (owner, 10 Dec ~19:20, no ID) urgent 11 Dec: PARTLY. 1 run 48545365734 in progress (voice A); 2 voice B off +
+  trim fix built and tested locally (push after 23:30); 3 cause found (my expectation window; the post happened
+  10:38), real-outcome check built + test; 4 emergency with voice A built, runs after the push.
 - (owner, 9 Dec ~23:30, no ID) overnight list: PARTLY. Done: fact-post miss cause + fix, Reels record bug, Ep033
   retry path (door fix), 11 Dec expectation. Ep033 v2 released 03:49; Facebook audit + cause in NOW. Owner's Page check:
   clean (10 Dec).
@@ -117,13 +107,15 @@ Last update: 2026-12-10 ~08:25 WIB (Thu)
   row, report only). Status: partly. 1 measuring live (moves out of Claude wait for per-activity data); 2 Country Flux
   weekly LIVE from 12 Dec (v3, K1-K9), FaktaMantra weekly LIVE from 12 Dec too (owner 9 Dec); 3 built (gate
   counting + report, never switches on).
-- [P-1208-a] done (8 Dec 15:05 WIB): A1 3.8 fallback, A2 tests wait for 2 days of stock, A3 stock episode from spare
-  quota, B1-B6 rules + machine checks (F11-F16), Ep031 script-only dry run in NOW. Waiting: first real run, owner verdict. (from the planning chat)
-- [P-1206-c/d/e/g] (6 Dec): e DONE (PLANNING.md first, never edited); g DONE (Fakta 75/25 scene vs old format,
-  weekly review 2e); d PARTLY (ci/yt-upload.mjs; left: Zapier fallback, UPLOAD_PATH for Shorts); c PARTLY (Country
-  Flux cast + take live; left: Community posts, FaktaMantra items 2-4). Coordination rule + HANDOFF: done.
+- Older prompts (P-1206-c/d/e/g, P-1208-a): see this file's git history (all done or partly, left items in NEXT).
 
 ## NEXT
+- Tonight: run 48545365734 (11 Dec FaktaMantra, voice A) -> gate, release, queued for 11 Dec 18:00; retry once if
+  it fails. After 23:30: push (check.sh) the voice B switch, trim fix, fact-post check; STOCK back "on" after the
+  run; then the emergency episode with voice A in the next daily run's round 2.
+- Voice B proof (non-urgent): cached Ep034 voice B takes through the new trim (0 requests), then one voice B test
+  take; report to the owner before FAKTA_VOICE_B=on. Ep034 (parked) gets its voice A repair only when tomorrow is
+  covered (one per day, dropped after 3 days).
 - ~14-15 Dec: Facebook test B read-out (5 FaktaMantra Reels with ENTERTAINMENT, 48 h plays vs median 1); report
   here; if not clearly better, ask the owner to run test A.
 - Keep the gate's per-frame scores (checks.gate) with each delivery (PROJECT_LOG or a file) so the owner's
@@ -135,10 +127,6 @@ Last update: 2026-12-10 ~08:25 WIB (Thu)
 - 10-11 Dec: first Country Flux episodes with the end CTA (Ep036 and every even number); check the card.
 - 10 Dec 18:00 WIB: Ep033 v2 publishes; check that only v2 goes public (a scheduled v1 upload is unscheduled by
   youtube.mjs/doctor oldRedoUploads; the doctor reports any duplicate).
-- 10 Dec 11:00-22:00 WIB: first FaktaMantra Facebook fact post (Ep014) through the health job; check it on the Page.
-- 10 Dec from 15:00 WIB: Fakta Ep034 for 11 Dec (catch-up), the first daily under the gate; check its GATE line.
-- Facebook audit numbers -> NOW (cause + proposed fixes), then the owner decides on any change.
-- 10 Dec 18:00 WIB: Ep033 publishes (the redo if it passes in time, else the current version).
 - Compilations: scored key frames (gate items 7) are not yet in the compilation build; machine checks are.
 - Sat 12 Dec 10:30 WIB: first weekly compilations (Flag Family #1, then Kompilasi FaktaMantra #1; Shorts 3-9 Dec),
   public 18:00 WIB; check both runs and videos; the doctor alerts if the run has not succeeded by 16:00.
@@ -151,6 +139,10 @@ Last update: 2026-12-10 ~08:25 WIB (Thu)
 - Add a doctor check: an unfinished NON-redo episode vs its publish slot (deadline), like the redo check.
 
 ## DONE (older; full text with undo steps in shared/PROJECT_LOG.md and this file's git history)
+- 10 Dec 2026 08:15: FaktaMantra Facebook field-by-field comparison (audit run 48446943864): same endpoint, specs,
+  thumbnails, captions, privacy on all Pages; different: Page category Education -> Reel category OTHER (others
+  ENTERTAINMENT), language, posting time 18-22 WIB. Last 8 Reels 0-17 plays (median 1), same videos on Instagram
+  104-508. Tests proposed: A (owner posts one Reel by hand), B (ENTERTAINMENT category); owner chose B.
 - 9-10 Dec 2026 overnight (owner asleep): GitHub fired none of the evening episode/fact-post schedules (9-12 h
   late). Ep033 redo: forced start 23:38; round 1 failed only the "same picture 18.5 s" check (brown cave wall);
   door fix (redo stopped only by a picture check needs 0 voice requests, test); re-render 01:57-03:49 released
@@ -158,17 +150,9 @@ Last update: 2026-12-10 ~08:25 WIB (Thu)
   cave wall colour per scene, 0 Gemini requests. Fact post: hourly health job starts it when due (fbPostDue, test).
   Reels job never committed posted.json after 22 Nov (git add of a missing file hidden by `|| true`): fixed in 4
   workflows + test. Round 2 skipped as "first-failed" after the delivered redo (proposal in NEXT).
-- 9 Dec 2026 17:00 [P-1209-c]: Ep001-010 ~19,000 views/~43 subs per video; from 16 Nov ~1,000-5,000 (paused
-  formats, then pairs like Mali/Ghana 2,437); hits with Western-known flags (Mexico/Italy 26,481, Denmark/Norway
-  18,489); Shorts feed 95% before and after (no penalty). 12 new pairs #98-#109; titles object emoji (verify warns).
-  Fact posts: frame at the episode's question + caption from its script, oldest first from Ep014; FB_FACT_POSTS on.
-- 9 Dec 2026 14:45: [P-1209-b] subscribers part 1 live: playlists (CF "Flag Family", "Flag Twins"; Fakta 4), About
-  texts and sections, end-CTA A/B (Country Flux live from Ep036, even numbers; FaktaMantra off until Ep034 passes the
-  gate), Uploads column U "Subs per 1,000 views", Reels captions name the handle; real numbers then: Country Flux 371
-  subs, 293,030 Shorts views in 90 d; FaktaMantra 78 subs.
-- 9 Dec 2026 11:50: voice B split fixed and proven on a real take (its own prompt without spoken directions, cut in
-  the real pause, burst + noise-floor fixes; voice A unchanged); emergency Fakta episodes in round 2 while fewer than
-  2 exist (voice B first); Fakta compilation takes no voice until 1 exists; machine gate checks in the compilations.
+- 9 Dec 2026: [P-1209-c] Country Flux view drop explained (weak formats/little-known pairs since 16 Nov; Western-known
+  pairs now), fact posts on; [P-1209-b] subscribers part 1 (playlists, About, end-CTA A/B, Subs per 1,000); voice B
+  split fixed and proven (11:50), emergency Fakta episodes in round 2, compilation gate checks.
 - 4-9 Dec 2026 (details in PROJECT_LOG and this file's git history): 9 Dec quality gate Q1-Q11 + Ep033 resume;
   8 Dec P-1208-a/b/c (3.8 fallback, stock gate, F11-F20, compilations v1-v3 + weekly from 12 Dec, voice policy G8,
   Country Flux cast live); 4-7 Dec reliability system (doctor, check.sh, door, auto-fix, OWNER_RULES), Bogor Ep030

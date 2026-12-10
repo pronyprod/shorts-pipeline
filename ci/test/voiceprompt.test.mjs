@@ -42,3 +42,20 @@ test("2026-12-09 voice B split: the cut goes into the real pause even when whisp
   assert.equal(pickCut({ sil: sil2, lo, hi, prev, fallback, overlap: true }), 19.1);
   assert.equal(pickCut({ sil: sil2, lo, hi, prev, fallback, overlap: false }), 19.1);
 });
+
+test("2026-12-10 voice B ad-libs before the line (Ep034 hook parked): trim the take just before the first scripted words", async () => {
+  const { leadTrimAt } = await import("../../fakta-video/scripts/voice-prompt.mjs");
+  const say = "Hah?! Tau gak sih, kitab Majapahit hampir ikut terbakar di sebuah istana?!";
+  const w = (x, start) => ({ w: x, start, end: start + 0.3 });
+  // voice B added "Oke, kita mulai." before the line
+  const heard = [w("Oke,", 0.1), w("kita", 0.5), w("mulai.", 0.8), w("Hah?!", 1.6), w("Tau", 2.1), w("gak", 2.3), w("sih,", 2.5), w("kitab", 2.9)];
+  assert.equal(leadTrimAt(say, heard), 1.5); // 0.1 s before "Hah"
+  // nothing extra at the start: no trim
+  assert.equal(leadTrimAt(say, heard.slice(3)), null);
+  // the script's first words never heard (a different problem): no trim
+  assert.equal(leadTrimAt(say, [w("Oke", 0.1), w("kitab", 0.6)]), null);
+  // the first scripted word misheard but the second and third heard: trim before them is NOT done (could cut the line)
+  assert.equal(leadTrimAt(say, [w("Oke", 0.1), w("Ha", 0.9), w("Tau", 1.3), w("gak", 1.5)]), null);
+  // extras long after the start are not a lead ad-lib (> 4 s): no trim
+  assert.equal(leadTrimAt(say, [w("eh", 0.1), w("Hah", 4.6), w("Tau", 5), w("gak", 5.2)]), null);
+});
