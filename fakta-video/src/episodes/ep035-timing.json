@@ -1,0 +1,74 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 6.28,
+    "words": 15
+  },
+  {
+    "id": "pusaka",
+    "start": 6.58,
+    "end": 11.81,
+    "words": 10
+  },
+  {
+    "id": "jahit",
+    "start": 12.31,
+    "end": 17.58,
+    "words": 15
+  },
+  {
+    "id": "proklamasi",
+    "start": 18.08,
+    "end": 21.41,
+    "words": 7
+  },
+  {
+    "id": "belanda",
+    "start": 21.91,
+    "end": 25.86,
+    "words": 8
+  },
+  {
+    "id": "tebak",
+    "start": 26.66,
+    "end": 28.88,
+    "words": 5
+  },
+  {
+    "id": "reveal",
+    "start": 29.68,
+    "end": 34.11,
+    "words": 11
+  },
+  {
+    "id": "sambung",
+    "start": 34.81,
+    "end": 38.6,
+    "words": 8
+  },
+  {
+    "id": "rapuh",
+    "start": 39.1,
+    "end": 43.85,
+    "words": 11
+  },
+  {
+    "id": "today",
+    "start": 44.45,
+    "end": 47.96,
+    "words": 7
+  },
+  {
+    "id": "question",
+    "start": 48.46,
+    "end": 50.15,
+    "words": 5
+  },
+  {
+    "id": "tulis",
+    "start": 50.55,
+    "end": 51.48,
+    "words": 3
+  }
+]

@@ -54,7 +54,7 @@ export const SHAPE = "history";
 export const VOICE = {
   ...CHANNEL_VOICE,
   styles: {
-    hook: "a short, sharp, surprised 'Hah?!', then straight on like a friend sharing a gripping fact, punch on 'bukan bendera aslinya'",
+    hook: "a short, sharp, surprised 'Hah?!' that flows with no pause into 'Tau gak sih', then on like a friend sharing a gripping fact, punch on 'bukan bendera aslinya'",
     pusaka: "clear and steady, relaxed, a little proud",
     jahit: "storytelling, clear and steady, warm",
     proklamasi: "clear, proud and steady",

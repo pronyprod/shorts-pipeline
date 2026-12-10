@@ -1,0 +1,21 @@
+{
+  "episode": "Ep035",
+  "topic": "Bendera Pusaka asli vs salinan 17 Agustus (V22, Kenapa/flag)",
+  "step": 3,
+  "status": "check-needed",
+  "publishAt": "2026-12-11T19:30:00+07:00",
+  "reason": "voice take line joins: JOIN CHECK lines 7-9 last word cut off after the second take; the per-run cap of 4 Gemini requests is used; next run: one whole-block re-take (4 left today)",
+  "note": "Ep035.tsx, Root/music/package registration are written and scene-check passes. Voice: take 2 had Hah gap fixed? unknown (join failed). Next run: run gemini-voice (one new whole take, no cached episode.wav), then make-voice, make-captions, then fix story-check items: add more visual beats (every <3 s), hide caption pages duplicating labels (Dua tas berbeda, Pernah, Proklamasi, Belanda masuk Yogyakarta), SHOWS contrast text SATU LEMBAR UTUH on screen, export SFX_EXTRA, Hah reaction gap max 0.3 s.",
+  "cloudStop": {
+    "fixMark": "337ba457b756d7475844f3b87e2184d8fc7902f2",
+    "retried": true,
+    "date": "2026-12-10",
+    "reason": "voice line joins failed (lines 7-9 last word cut off) after the whole-block re-take; per-run cap of 4 Gemini requests used; 4 left today; state kept at step 3"
+  },
+  "parked": {
+    "since": "2026-12-10",
+    "attempts": 0,
+    "lastAttempt": "2026-12-10",
+    "reason": "stopped again after its retry: voice line joins failed (lines 7-9 last word cut off) after the whole-block re-take; per-run cap of 4 Gemini requests used; 4 left today; state kept at step 3"
+  }
+}
