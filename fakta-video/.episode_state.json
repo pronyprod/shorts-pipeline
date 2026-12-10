@@ -1,0 +1,16 @@
+{
+  "episode": "Ep034",
+  "topic": "Nagarakretagama: kitab Majapahit diselamatkan dari istana Lombok 1894 (kasus K1)",
+  "step": 3,
+  "status": "check-needed",
+  "reason": "voice lines 1 (hook), 11 (wah), 12 (question) still fail whisper after the allowed re-takes; per-run cap of 4 Gemini requests used; voice B (3.8) take. Script, episodes/Ep034.md and 10 of 13 lines are done and cached in data/tts/ep034.",
+  "publishAt": "2026-12-11T19:30:00+07:00",
+  "voiceAttempts": 4,
+  "note": "Resume at step 3: re-take lines 1, 11, 12 (single-line, then whole block), then the one allowed AUTO-REWORD per failing line (e.g. line 11 'Wah, gila ya!' -> 'Wow, gila banget!'). Voice B 3.8 improvises extra words on short lines; keep the same persona, shorter lines.",
+  "cloudStop": {
+    "fixMark": "337ba457b756d7475844f3b87e2184d8fc7902f2",
+    "retried": false,
+    "date": "2026-12-10",
+    "reason": "voice lines 1, 11, 12 fail whisper after the allowed re-takes (voice B 3.8 added extra words); per-run cap of 4 Gemini requests used; state kept at step 3"
+  }
+}

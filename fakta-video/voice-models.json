@@ -5,5 +5,12 @@
     "voice": "B (3.8)",
     "at": "2026-12-08T14:50:07.609Z",
     "why": "compilation voice (P-1208-c): stock 1 day(s), 3.1 left 2, 3.8 left 10, PomProds paused"
+  },
+  {
+    "episode": "Ep034",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "B (3.8)",
+    "at": "2026-12-10T05:10:16.109Z",
+    "why": "3.1 has only 0 left (needs 4); 3.8 has 10"
   }
 ]
