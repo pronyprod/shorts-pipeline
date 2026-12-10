@@ -5,9 +5,15 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-10 ~19:45 WIB (Thu)
+Last update: 2026-12-10 ~20:00 WIB (Thu)
 
 ## NOW
+- 2026-12-10 20:00 WIB: **Ep035 parked; 3rd try for 11 Dec running.** Retry 48547809620 failed on voice A itself:
+  "voice line joins failed (lines 7-9 last word cut off) after the whole-block re-take; per-run cap of 4 Gemini
+  requests used" (no background problem this time; nothing released). Voice A now has 4 left until 15:00 WIB 11 Dec.
+  The health job's catch-up started run 48550248253 at 19:53 (next topic, voice A, 4 requests). If it stops, the
+  15:00 WIB 11 Dec catch-up retries with voice A's fresh quota, still before the 19:30 slot. If 11 Dec ends up
+  uncovered I write it here.
 - 2026-12-10 19:45 WIB: **11 Dec run 1 stopped; retry 48547809620 running (started 19:40).** Run 48545365734 made
   Ep035 "Bendera Pusaka asli vs salinan" with voice A (2 requests), but the cloud Claude started the voice take in
   the BACKGROUND, waited with Monitor and ended its session, so the take was killed (no result; work in progress
