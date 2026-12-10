@@ -1,0 +1,35 @@
+{
+  "episode": "Ep034",
+  "topic": "Nagarakretagama: kitab Majapahit diselamatkan dari istana Lombok 1894 (kasus K1)",
+  "step": 3,
+  "status": "check-needed",
+  "reason": "voice lines 1 (hook) and 13 (tulis) fail whisper on the fresh voice B take (retry after stop); per-run cap of 4 Gemini requests used (3 line retries/slow retries + 1 new whole take). Lines 1 and 11 were reworded once (AUTO-REWORD); 11 and 12 now pass.",
+  "publishAt": "2026-12-11T19:30:00+07:00",
+  "note": "Resume at step 3 with a fresh per-run cap: raw/episode.wav (new take with reworded text) is cached. Retake line 1 (hook) and line 13 (tulis, heard 'atur list') singly; the hook has the 3.8 ad-lib problem at the start of the take (cut finds 41 s for line 1). Hook reword was already used; line 13 may still be reworded once (e.g. 'Komen di bawah ya!').",
+  "rewords": [
+    {
+      "line": "hook",
+      "old": "Hah?! Tau gak sih, kitab kejayaan Majapahit hampir ikut terbakar di sebuah istana?!",
+      "new": "Hah?! Tau gak sih, kitab Majapahit hampir ikut terbakar di sebuah istana?!",
+      "heard": "whisper heard the 3.8 take add many extra words (cut misaligned, 41 s)"
+    },
+    {
+      "line": "wah",
+      "old": "Wah, gila ya!",
+      "new": "Wow, gila banget!",
+      "heard": "passed on the fresh take"
+    }
+  ],
+  "cloudStop": {
+    "fixMark": "337ba457b756d7475844f3b87e2184d8fc7902f2",
+    "retried": true,
+    "date": "2026-12-10",
+    "reason": "voice lines 1 (hook) and 13 (tulis) still fail whisper on the fresh voice B take; per-run cap of 4 Gemini requests used; rewords: hook (failed), wah (passed)"
+  },
+  "parked": {
+    "since": "2026-12-10",
+    "attempts": 0,
+    "lastAttempt": "2026-12-10",
+    "reason": "stopped again after its retry: voice lines 1 (hook) and 13 (tulis) still fail whisper on the fresh voice B take; per-run cap of 4 Gemini requests used; rewords: hook (failed), wah (passed)"
+  }
+}

@@ -4,7 +4,7 @@
 import { CHANNEL_VOICE } from "../voice.ts";
 
 export const SEGMENTS = [
-  { id: "hook", part: "hook", pause: 0.3, say: "Hah?! Tau gak sih, kitab kejayaan Majapahit hampir ikut terbakar di sebuah istana?!" },
+  { id: "hook", part: "hook", pause: 0.3, say: "Hah?! Tau gak sih, kitab Majapahit hampir ikut terbakar di sebuah istana?!" },
   { id: "nagara", part: "context", pause: 0.5, say: "Namanya Nagarakretagama, puisi kuno tentang Majapahit di zaman raja Hayam Wuruk." },
   { id: "prapanca", part: "context", pause: 0.6, say: "Ditulis tahun seribu tiga ratus enam puluh lima oleh seorang pendeta bernama Prapanca." },
   { id: "jawa", part: "story", pause: 0.5, say: "Majapahit itu kerajaan di Jawa Timur, jadi kitabnya pasti dicari di Jawa." },
@@ -14,7 +14,7 @@ export const SEGMENTS = [
   { id: "reveal", part: "twist", reveal: true, pause: 0.7, say: "LOMBOK, kitab Majapahit itu tersimpan di istana Lombok!" },
   { id: "lontar", part: "twist", pause: 0.6, say: "Naskah daun lontar itu berisi data sejarah yang nggak ada di sumber lain." },
   { id: "pulang", part: "today", pause: 0.5, say: "Sekarang naskah aslinya sudah pulang dan disimpan di Perpustakaan Nasional." },
-  { id: "wah", part: "today", pause: 0.6, say: "Wah, gila ya!" },
+  { id: "wah", part: "today", pause: 0.6, say: "Wow, gila banget!" },
   { id: "question", part: "question", pause: 0.4, say: "Kamu pernah ke Lombok?" },
   { id: "tulis", part: "question", pause: 0.3, say: "Tulis di komentar!" },
 ] as const;
@@ -22,7 +22,7 @@ export type SegmentId = (typeof SEGMENTS)[number]["id"];
 export const VERSIONS: Record<string, readonly { id: SegmentId; say: string }[]> = { ep034: SEGMENTS };
 
 export const KEYS: Partial<Record<SegmentId, string[]>> = {
-  hook: ["kitab kejayaan Majapahit", "terbakar"],
+  hook: ["kitab Majapahit", "terbakar"],
   nagara: ["Nagarakretagama"],
   prapanca: ["Prapanca"],
   jawa: ["Jawa Timur"],
@@ -32,7 +32,7 @@ export const KEYS: Partial<Record<SegmentId, string[]>> = {
   reveal: ["LOMBOK"],
   lontar: ["daun lontar"],
   pulang: ["Perpustakaan Nasional"],
-  wah: ["gila"],
+  wah: ["gila banget"],
   question: ["ke Lombok"],
   tulis: ["Tulis di komentar"],
 };
@@ -47,7 +47,7 @@ export const WOW = [
   },
 ];
 export const PAYOFF = {
-  question: "Kitab kejayaan Majapahit hampir ikut terbakar di mana, dan kenapa nyaris hilang?",
+  question: "Kitab Majapahit hampir ikut terbakar di mana, dan kenapa nyaris hilang?",
   asks: "hook",
   answers: ["masuk", "brandes", "reveal", "lontar"],
 };
