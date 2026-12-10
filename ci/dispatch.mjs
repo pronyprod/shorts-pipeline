@@ -27,13 +27,15 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { CHANNELS } from "./sheet.mjs";
 import { activeCompilationRuns, dispatchCompilation, dispatchEpisode, gh, preflightEpisode, readVarJson, writeVarJson } from "./ops.mjs";
-import { repo } from "./rules.mjs";
+import { dispatchBadOptions, repo } from "./rules.mjs";
 
 const args = process.argv.slice(2);
 const cmd = args[0];
 const opt = (n) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : undefined; };
 const flag = (n) => args.includes(`--${n}`);
 const DRY = flag("dry");
+// 10 Dec 2026: an unknown option (--dry-run) was ignored and a real run started: refuse it before anything happens
+{ const bad = dispatchBadOptions(cmd, args.slice(1)); if (bad.length) { console.error(`dispatch: unknown option(s) for "${cmd}": ${bad.join(" ")} (dry run is --dry)`); process.exit(1); } }
 const die = (m, code = 1) => { console.error(`dispatch: ${m}`); process.exit(code); };
 const iso = (s, name) => { if (s === undefined) return undefined; const t = Date.parse(s); if (!t) die(`--${name} must be a time like 2026-12-07T15:10:00+07:00`); return new Date(t).toISOString(); };
 const id = (p) => `${p}-${Date.now().toString(36)}`;

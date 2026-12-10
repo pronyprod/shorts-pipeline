@@ -2782,3 +2782,8 @@ CHECK NEEDED: Fakta Unik Ep036 workflow check: "ownerRules" check did not pass: 
   now reads ci/meta/fb-posts.json: daily alert only if no post for the WIB day by 22:00 (rules fbPostedOn /
   fbPostMissing), plus door expectation type `fbpost --day`. Test: ci/test/facebook.test.mjs "false alarm".
   Undo: `git revert`.
+- 19:50 WIB: run 48545365734 made Ep035 (Bendera Pusaka asli vs salinan, voice A, 2 requests) but Claude ended its
+  session while the voice take ran in the background (against CLOUD_RULES "Background processes"); stop remembered,
+  work in progress saved. Retry run 48547809620 through the door (resumes Ep035, voice A 8 left). That dispatch was
+  meant as a dry run: the door ignored the unknown `--dry-run` (its flag is --dry). Fix: the door refuses unknown
+  options (rules dispatchBadOptions, test ci/test/dispatch-options.test.mjs). Undo: `git revert`.

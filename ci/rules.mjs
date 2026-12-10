@@ -1167,3 +1167,28 @@ export const fbPostedOn = ({ posts = [], day }) => posts.some((p) => !p.test && 
 // nothing was posted this WIB day
 export const fbPostMissing = ({ on, nowMs, posts = [] }) =>
   Boolean(on) && new Date(nowMs + 7 * 3600000).getUTCHours() >= 22 && !fbPostedOn({ posts, day: wibDay(nowMs) });
+
+// The door's options per command (ci/dispatch.mjs). 10 Dec 2026: `--dry-run` (the flag is --dry) was ignored and a real
+// run started. Options that take a value consume the next argument; flags don't. Returns the unknown options.
+const DOOR_VALUES = {
+  episode: ["channel", "redo", "note", "brief", "deadline"],
+  schedule: ["channel", "at", "until", "only-if-unfinished", "redo", "note", "brief", "deadline", "what", "action"],
+  expect: ["what", "by", "type", "tag", "after", "workflow", "day", "name", "value", "channel", "episode", "publish-at", "owner"],
+  var: [], list: [], drop: ["id"],
+  fbposts: ["job", "episode"],
+  reels: ["channel", "episode", "category-test"],
+  compilation: ["channel"],
+};
+const DOOR_FLAGS = { episode: ["test", "force"], schedule: ["test", "live"], fbposts: ["live"], compilation: ["live"] };
+export const dispatchBadOptions = (cmd, args = []) => {
+  const values = DOOR_VALUES[cmd] ?? [], flags = ["dry", ...(DOOR_FLAGS[cmd] ?? [])];
+  const bad = [];
+  for (let i = 0; i < args.length; i++) {
+    const a = String(args[i]);
+    if (!a.startsWith("--")) continue;
+    const n = a.slice(2);
+    if (values.includes(n)) i++;
+    else if (!flags.includes(n)) bad.push(a);
+  }
+  return bad;
+};
