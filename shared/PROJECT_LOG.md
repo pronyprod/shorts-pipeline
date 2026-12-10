@@ -2712,3 +2712,4 @@ GATE: Fakta Unik Ep033 pass, 22 frames scored, lowest 4, rebuilds 2, measured 18
 - **Facebook audit (run 48379977866, read-only):** FaktaMantra Page 0 followers, 28 d 40 media views / 5 video views,
   last 8 Reels 0-17 plays; same videos on Instagram 104-508 views; PomProds Page (3 followers) 235-5,137 plays per
   Reel; Country Flux Page 467-18,681. Audit extended with Page settings and per-Reel status/privacy (read-only).
+- **DOCTOR (2026-12-10 07:58 WIB):** auto-fix run started for: run:48351619334, run:48281417215.
