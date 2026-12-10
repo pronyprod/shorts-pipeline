@@ -1,15 +1,15 @@
 # Pipeline status
 
-Last change seen 2026-12-10 19:37 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
+Last change seen 2026-12-10 19:53 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
 
 ## Channels
 - **Country Flux**: tomorrow covered; queued up to 2026-12-12, held 1, 3 day(s) of stock, 0 emergency episode(s)
 - **PomProds**: paused (no new episodes)
-- **FaktaMantra**: NOTHING for 2026-12-11 yet (catch-up on it); queued none, held 0, 0 day(s) of stock, 0 emergency episode(s); unfinished Ep035
+- **FaktaMantra**: NOTHING for 2026-12-11 yet (catch-up on it); queued none, held 0, 0 day(s) of stock, 0 emergency episode(s)
 
 ## Gemini voice (free: 10 requests per model per day, resets 15:00 WIB)
 - gemini-3.8-flash-tts: 6 of 10 left
-- gemini-3.1-flash-tts-preview: 8 of 10 left
+- gemini-3.1-flash-tts-preview: 4 of 10 left
 
 ## Test episodes
 - 1. fakta-reliability-gates (FaktaMantra): next when the quota and live episodes allow
@@ -24,6 +24,7 @@ Last change seen 2026-12-10 19:37 WIB (written by the hourly health job; nothing
 
 ## Doctor (hourly self-check)
 - repository variable STOCK is "off" but ci/expected-vars.json says "on". Owner action: none: a session sets it back (or updates ci/expected-vars.json if the change was meant).
+- workflow "Daily episode" run 48547809620 ended "failure" (12-10 19:39 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48547809620 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - workflow "Daily episode" run 48545365734 ended "failure" (12-10 19:25 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48545365734 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - workflow "Daily episode" run 48507255394 ended "failure" (12-10 15:43 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48507255394 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - workflow "Daily episode" run 48476989922 ended "failure" (12-10 12:06 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48476989922 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
