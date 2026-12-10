@@ -211,9 +211,9 @@ if (cmd === "next") {
     const row = { page: p.name, id: p.id, category: p.category, followers: p.followers_count, likes: p.fan_count, settings: {}, insights28: {}, reels: [], videos: [], posts: [], instagram: null };
     // Page-level limits the API can show (10 Dec 2026: FaktaMantra Reels get 0-17 plays, PomProds' hundreds); each
     // field asked alone so one unknown field does not hide the others
-    for (const f of ["is_published", "restrictions", "verification_status", "has_transitioned_to_new_page_experience", "is_community_page", "created_time", "link"]) {
+    for (const f of ["is_published", "verification_status", "has_transitioned_to_new_page_experience", "category_list", "about", "description", "username", "website", "picture{url,is_silhouette,width}", "cover{source,offset_y}", "instagram_business_account{username}", "rating_count", "were_here_count", "link"]) {
       const j = await tryGet(p.id, { fields: f }, t);
-      row.settings[f] = j.error ? `n/a (${j.error.slice(0, 60)})` : j[f] ?? null;
+      row.settings[f.split("{")[0]] = j.error ? `n/a (${j.error.slice(0, 60)})` : j[f.split("{")[0]] ?? null;
     }
     for (const m of ["page_media_view", "page_total_media_view_unique", "page_views_total", "page_daily_follows_unique", "page_post_engagements", "page_video_views"]) {
       const j = await tryGet(`${p.id}/insights`, { metric: m, period: "day", since, until }, t);
@@ -226,8 +226,12 @@ if (cmd === "next") {
         const j = await tryGet(`${r.id}/video_insights`, { metric: m }, t);
         ins[m] = j.error ? "n/a" : j.data?.[0]?.values?.[0]?.value ?? null;
       }
-      const meta = await tryGet(r.id, { fields: "status,privacy,published,content_category" }, t);
-      row.reels.push({ id: r.id, at: r.created_time, link: r.permalink_url, ...ins, status: meta.error ?? meta.status, privacy: meta.privacy?.value ?? meta.privacy, published: meta.published, contentCategory: meta.content_category });
+      const meta = await tryGet(r.id, { fields: "status,privacy,published,content_category,title,description,length,created_time,format{width,height,filter},thumbnails{uri,is_preferred,width,height},is_crossposting_eligible,is_instagram_eligible" }, t);
+      row.reels.push({ id: r.id, at: r.created_time, link: r.permalink_url, ...ins, status: meta.error ?? meta.status, privacy: meta.privacy?.value ?? meta.privacy, published: meta.published, contentCategory: meta.content_category,
+        title: meta.title, caption: meta.description, captionChars: meta.description?.length, hashtags: (meta.description?.match(/#\w+/g) ?? []).length,
+        seconds: meta.length, size: (meta.format ?? []).map((f) => `${f.width}x${f.height}`).at(-1), thumbs: (meta.thumbnails?.data ?? []).length,
+        thumbPreferred: (meta.thumbnails?.data ?? []).find((x) => x.is_preferred)?.uri ? "yes" : "no", crosspostOk: meta.is_crossposting_eligible, igOk: meta.is_instagram_eligible,
+        hourWIB: meta.created_time ? (new Date(meta.created_time).getUTCHours() + 7) % 24 : null });
     }
     if (reels.error) row.reels = reels.error;
     const vids = await tryGet(`${p.id}/videos`, { fields: "id,created_time,permalink_url,published,is_crosspost_video", limit: "10" }, t);
