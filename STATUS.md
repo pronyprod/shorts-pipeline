@@ -1,6 +1,6 @@
 # Pipeline status
 
-Last change seen 2026-12-10 15:59 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
+Last change seen 2026-12-10 17:39 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
 
 ## Channels
 - **Country Flux**: tomorrow covered; queued up to 2026-12-12, held 1, 3 day(s) of stock, 0 emergency episode(s)
@@ -25,5 +25,4 @@ Last change seen 2026-12-10 15:59 WIB (written by the hourly health job; nothing
 - workflow "Daily episode" run 48507255394 ended "failure" (12-10 15:43 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48507255394 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - workflow "Daily episode" run 48476989922 ended "failure" (12-10 12:06 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48476989922 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - workflow "Daily episode" run 48351619334 ended "failure" (12-09 23:38 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48351619334 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
-- workflow "Daily episode" run 48281417215 ended "failure" (12-09 17:28 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48281417215 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - MISSED: "First FaktaMantra Facebook fact post (Ep014) started by the hourly health job after 11:00 WIB (the fb-posts cron never fires)" was due 12-10 13:30 WIB. Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
