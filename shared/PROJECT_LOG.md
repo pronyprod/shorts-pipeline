@@ -2738,3 +2738,4 @@ GATE: Fakta Unik Ep033 pass, 22 frames scored, lowest 4, rebuilds 2, measured 18
 - **DOCTOR ALERT (2026-12-10 12:21 WIB):** workflow "Daily episode" run 48476989922 ended "failure" (12-10 12:06 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48476989922 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - **DOCTOR ALERT (2026-12-10 12:21 WIB):** AT RISK: "First FaktaMantra Facebook fact post (Ep014) started by the hourly health job after 11:00 WIB (the fb-posts cron never fires)" is due 12-10 13:30 WIB and not met yet. Owner action: none yet.
 - **DOCTOR (2026-12-10 12:21 WIB):** auto-fix run started for: run:48476989922.
+- **DOCTOR ALERT (2026-12-10 13:46 WIB):** MISSED: "First FaktaMantra Facebook fact post (Ep014) started by the hourly health job after 11:00 WIB (the fb-posts cron never fires)" was due 12-10 13:30 WIB. Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
