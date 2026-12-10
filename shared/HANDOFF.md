@@ -5,73 +5,47 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-10 ~04:00 WIB (Thu)
+Last update: 2026-12-10 ~08:45 WIB (Thu)
 
 ## NOW
-- 2026-12-10 04:00 WIB: **Ep033 v2 RELEASED and queued for 10 Dec 18:00** (fakta-Ep033-v2, run 48379917677,
-  03:49 WIB): https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep033-v2/Fakta_Ep033.mp4 .
-  All checks pass; gate 22 key frames scored, all >= 4 (lowest 4), 2 rebuilds; picture fix = the cave wall changes
-  colour per scene (brown hand stencil, blue umur, blue->purple->pink Leang Karampuang reveal), longest single look
-  8 s; voice A unchanged; 0 Gemini requests. Old row 38 marked REMOVED. Key frames (hook "REKOR DUNIA?! Tau gak",
-  hand stencil "CETAKAN! di dinding", new tebak reveal "Leang Karampuang, umur terbaru, REKOR DUNIA!", ending
-  "Kamu pernah masuk gua? SUDAH/BELUM") were sent to the owner as a picture; per-frame gate scores are not kept
-  anywhere readable (only "lowest 4"): see NEXT.
-- 2026-12-10 02:15 WIB: **overnight work (owner asleep: "don't wait for my answers, take the most reasonable
-  reading, note it here; nothing irreversible or public-facing beyond the normal pipeline").**
-  - **Ep033 redo: why it was not released.** Not a failure of the plan: GitHub fired none of tonight's episode
-    crons (19:20/20:20/21:20 WIB; the last "schedule" runs came 9-12 h late, e.g. 8 Dec 09:19 and 9 Dec 06:38 WIB),
-    so the 21:20 run that was to finish the redo never ran, and the catch-up skips Gemini channels between 06:00 and
-    15:00. Decision (mine, reasonable reading of "finish the redo if the quota allows"): started it through the door
-    with --force at 23:38 (run 48351619334). The door refused only because it budgets ~5 requests for a
-    "check-needed" resume; the state file needs 1 (retake line 8, reword once if it still drags) and voice A has 2.
-    Result: round 1 ran 2 h 13 min (23:38-01:52 WIB): line 8 retaken (voice A now 0 left until 15:00), voice 12/12, gate 21 key frames all >= 4, every check
-    passed EXCEPT verify's picture check: "the same picture for 18.5 s (max 9 s)". Not released (correct: never a
-    failed video). My look at the render: the picture does change every 2-4 s (hand stencil, laser, 67.800, stylus,
-    Leang Karampuang figures, pig, labels) but all on the same brown cave wall, which the 18x32-pixel check counts
-    as one look; ~39-51 s is the same figure scene with only labels changing, so a re-render with more variety is
-    fair. Door fix (test first): a redo stopped ONLY by a picture/scene check needs 0 voice requests (it budgeted
-    5 and refused). Retry (re-render only) started 01:57 WIB through the door (run 48379917677). (Released 03:49, above.) Round 2 skipped (round 1 unfinished): no emergency episode yet.
-  - **Missed first Facebook fact post (Ep014, 19:40): cause** = the same GitHub schedule delay (fb-posts.yml's crons
-    never fired once). **Fix (test first):** the hourly health job, which does run, now starts the post when one is
-    due (11:00-22:00 WIB, under FB_POSTS_PER_DAY today, 4 h gap, no post run going). Pushed 01:56 WIB 10 Dec; the first post goes out when due from 11:00 WIB today.
-  - **Found on the way (not reported by anyone):** the Reels job has not saved its record (ci/meta/posted.json)
-    since 22 Nov: its commit line named a file that doesn't exist, git added nothing, `|| true` hid it. So no Reels
-    plays/reach were ever measured after 22 Nov and the Reels safety brake had no data. Posts themselves were fine
-    (12 FaktaMantra Reels went out; the Uploads sheet links stop double posts). Fixed in all 4 workflows with that
-    pattern + a test.
-  - **Facebook investigation (read-only audit, run 48379977866, 02:00 WIB 10 Dec): the FaktaMantra Page gets
-    almost no Facebook distribution, and it is the Page, not the videos, the followers or the method.**
-    - Our FaktaMantra Facebook videos ARE Reels (video_reels endpoint, facebook.com/reel/..., 12 since 19 Nov).
-    - FaktaMantra Page: 0 followers; 28 days: 40 media views, 5 video views, 0 engagements. Last 8 Reels: plays
-      0, 2, 0, 17, 0, 1, 7, 1 (four with ZERO plays).
-    - The SAME videos on Instagram @faktamantra (7 followers): 104-508 views each (median ~175).
-    - PomProds Page (same pipeline, same endpoint, only 3 followers): 235-5,137 plays per Reel; 28 days 7,870
-      media views. Country Flux Page (340 followers): 467-18,681 plays per Reel; 28 days 320,345 media views,
-      +347 follows. So 0 followers is not the cause (PomProds has 3 and gets hundreds per Reel).
-    - Likely cause: a Page-level limit on FaktaMantra (not eligible for recommendations / a restriction on the
-      Page; Reels with 0 plays are typical when Facebook shows them to nobody). The API does not show the
-      recommendation status. Less likely: the Page being new with no activity; the "Education" category.
-    - Proposed fixes (nothing changed yet): (1) OWNER, 2 min, only you can see it: Facebook > FaktaMantra Page >
-      Professional dashboard > "Account status" (or Meta Business Suite > Account status / "Page quality"): any
-      "can't be recommended" / restricted content? Also Settings > Privacy/"Page setup": country or age
-      restrictions should be none; if anything is flagged, request a review there. (2) Me, read-only, next push:
-      add Page settings (published, restrictions) and per-Reel status/privacy to the audit. (3) If the Page is
-      clean: one small test, Reels caption in plain Indonesian without the YouTube-style "Voiceover/Music" lines,
-      and compare 1 week. Fact photo posts keep going (they also show whether the Page reaches anyone).
-    - Extended audit (run 48402676413, 04:00 WIB): nothing visible to the API explains it. All 3 Pages: published,
-      new Pages experience, not verified; every Reel public (EVERYONE), processed and published, copyright check
-      complete with no matches. Only difference: FaktaMantra Reels get content category OTHER (the Page category is
-      "Education"); PomProds and Country Flux get ENTERTAINMENT. So the owner's "Account status" check is the next
-      step; a cheap test after that: set the Reel content category (API field) to ENTERTAINMENT/EDUCATION.
-  - **11 Dec (Ep034):** nothing queued yet. Voice A resets 15:00 WIB; from 15:00 the hourly catch-up
-    starts the Fakta run (Ep034 in round 1, voice B fallback per G8 if A runs short, 2 requests per voice line
-    budgeted), unless GitHub's late 21:20 cron fires first. The doctor alerts if Ep034 is not queued by 20:00 WIB
-    10 Dec (expectation recorded). Emergency episode: still none; round 2 of that run makes it (owner plan).
+- 2026-12-10 08:45 WIB: **FaktaMantra Facebook, field-by-field comparison (owner: Page is clean, Recommendations
+  ACTIVE, monetization eligible, no restrictions).** Read-only audit run 48446943864 + the Reels files.
+  - SAME on all three Pages: endpoint (video_reels, one code path, system-user token), Reel published/public
+    (EVERYONE), 1080x1920 30 fps H.264 + AAC 48 kHz, 11 auto thumbnails (one preferred), caption 235-340 chars with
+    2-5 hashtags and "Voiceover: AI", title = YouTube title, posted to Instagram in the same run, crossposting
+    eligible, new Pages experience, not verified, profile picture + cover set, Instagram linked.
+  - DIFFERENT: (1) **Page category "Education"** -> every FaktaMantra Reel gets content category **OTHER**;
+    PomProds and Country Flux ("Arts and entertainment") get **ENTERTAINMENT** (Facebook has no "education" Reel
+    category). (2) Language: Indonesian vs English. (3) Time: FaktaMantra Reels all went out 18:00-22:00 WIB;
+    PomProds/Country Flux mixed (their evening Reels still get 746-19,027 plays, so time alone isn't it).
+    (4) Length 40-46 s (PomProds 45-54 s, so not length). (5) Bitrate 4.9 Mbps vs ~2 Mbps (harmless).
+  - Numbers stay: FaktaMantra last 8 Reels 0, 2, 0, 17, 0, 1, 7, 1 plays (28 d: 40 media views); same videos on
+    Instagram 104-508 views; PomProds (3 followers) 235-5,137; Country Flux 746-19,027.
+  - **Proposed tests (owner's OK needed for both; nothing changed yet):**
+    - **Test A (owner, 1 Reel by hand, today):** after Ep033 v2 airs (18:00), post its Reels file from Meta
+      Business Suite as a Reel on the FaktaMantra Page (file:
+      https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep033-v2/Fakta_Ep033-reels.mp4 ; caption
+      in OPEN QUESTIONS). I mark Ep033's Facebook cell in the Uploads sheet first so the pipeline does not post it
+      too (Instagram still goes automatically). Read at 24/48 h: plays >> 17 -> the API path is the problem for
+      this Page; ~0 again -> Page/category/audience.
+    - **Test B (pipeline, small):** the next 5 FaktaMantra Reels are published with content category
+      ENTERTAINMENT (one field on the API call, tried as a draft first); compare plays at 48 h with the last 8
+      (median 1). Undo = remove the field. Alternative the owner can do instead: add "Arts and entertainment" as a
+      second Page category (Page settings) and keep Education.
+  - Daily fact photo post: keeps running (first one due after 11:00 WIB today via the health job; doctor checks).
+- 2026-12-10 04:00 WIB: **overnight list done** (details in DONE and PROJECT_LOG): Ep033 v2 released 03:49 and
+  queued for 10 Dec 18:00 (gate 22 frames all >= 4; link + key frames sent to the owner); fact-post miss fixed (health
+  job starts it; first post due after 11:00 today); Reels record bug fixed; Ep034 for 11 Dec from the 15:00 WIB
+  catch-up (doctor alerts if not queued by 20:00).
 - 2026-12-09 17:00 WIB: **[P-1209-c] items 1-3 live** (details in DONE): Country Flux view drop explained (weak
   formats and little-known pairs since 16 Nov; round 1 now Western-known pairs, no flag emoji in titles); Facebook
   fact posts on; weekly "money paths"; long-form proposal ~26 Dec.
 
 ## OWNER DECISIONS (newest first)
+- 2026-12-10 morning (owner): FaktaMantra Facebook Page is clean ("no issues", no violations, "no restrictions",
+  Recommendations ACTIVE, monetization eligible, no age/country limits). Next: compare Reels and Page setup with
+  PomProds/Country Flux field by field (read-only), propose 1-2 small tests (owner can post one Reel by hand);
+  keep the daily fact photo post running.
 - 2026-12-09 ~23:30 WIB (owner, going to sleep): "work through this overnight; don't wait for my answers, take the
   most reasonable reading and note it in HANDOFF; nothing irreversible or public-facing beyond the normal pipeline
   without my OK." Tasks: Ep033 redo by 16:00 10 Dec if the quota allows (else the current one airs); why the first
@@ -105,10 +79,10 @@ Last update: 2026-12-10 ~04:00 WIB (Thu)
   watch Claude usage (stop at ~70% weekly and say so); PomProds (whatif) stays paused.
 
 ## OPEN QUESTIONS for the owner
-- **FaktaMantra Facebook (2 min):** please open the Page's Professional dashboard > "Account status" (or Meta
-  Business Suite > Account status) and say whether anything is "not recommended"/restricted, and whether the Page has
-  country or age restrictions. Its Reels get 0-17 plays while the same videos get 100-500 on Instagram and PomProds'
-  Page (3 followers) gets hundreds per Reel (NOW, audit).
+- **FaktaMantra Facebook tests (NOW 08:45):** OK to run Test A (you post Ep033 v2's Reel by hand after 18:00
+  today) and/or Test B (next 5 Reels with content category ENTERTAINMENT)? For Test A, caption to paste:
+  "Cap tangan tertua di dunia ada di Indonesia?! Umurnya minimal 67.800 tahun. Kamu pernah masuk gua?
+  #faktaunik #indonesia"
 - For you to click (the API cannot): (1) a channel trailer for visitors: Studio > Customisation > Layout > "Channel
   trailer for people who haven't subscribed"; we can make a 30-45 s "best moments" video for it when you want. (2)
   Community posts: 2 ready-to-paste posts per channel per week will come here (polls: "which flag next?") once the
@@ -118,8 +92,8 @@ Last update: 2026-12-10 ~04:00 WIB (Thu)
 
 ## PROMPTS RECEIVED
 - (owner, 9 Dec ~23:30, no ID) overnight list: PARTLY. Done: fact-post miss cause + fix, Reels record bug, Ep033
-  retry path (door fix), 11 Dec expectation. Ep033 v2 released 03:49; Facebook audit + cause in NOW. Waiting: owner's Page
-  "Account status" check (OPEN QUESTIONS).
+  retry path (door fix), 11 Dec expectation. Ep033 v2 released 03:49; Facebook audit + cause in NOW. Owner's Page check:
+  clean (10 Dec).
 - [P-1209-b] (9 Dec ~14:00) subscribers: PARTLY. Done: cleanup of the misplaced session's edits, items 1 (CTA A/B,
   Country Flux live), 2 (subs per 1,000 + growth report), 4 (playlists, sections, About), 6 (Reels line, playlist in
   descriptions), 7 (weekly review part). Left: FaktaMantra CTA switch-on, cliffhanger pair topics, comment replies
@@ -166,6 +140,13 @@ Last update: 2026-12-10 ~04:00 WIB (Thu)
 - Add a doctor check: an unfinished NON-redo episode vs its publish slot (deadline), like the redo check.
 
 ## DONE (older; full text with undo steps in shared/PROJECT_LOG.md and this file's git history)
+- 9-10 Dec 2026 overnight (owner asleep): GitHub fired none of the evening episode/fact-post schedules (9-12 h
+  late). Ep033 redo: forced start 23:38; round 1 failed only the "same picture 18.5 s" check (brown cave wall);
+  door fix (redo stopped only by a picture check needs 0 voice requests, test); re-render 01:57-03:49 released
+  fakta-Ep033-v2 (https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep033-v2/Fakta_Ep033.mp4),
+  cave wall colour per scene, 0 Gemini requests. Fact post: hourly health job starts it when due (fbPostDue, test).
+  Reels job never committed posted.json after 22 Nov (git add of a missing file hidden by `|| true`): fixed in 4
+  workflows + test. Round 2 skipped as "first-failed" after the delivered redo (proposal in NEXT).
 - 9 Dec 2026 17:00 [P-1209-c]: Ep001-010 ~19,000 views/~43 subs per video; from 16 Nov ~1,000-5,000 (paused
   formats, then pairs like Mali/Ghana 2,437); hits with Western-known flags (Mexico/Italy 26,481, Denmark/Norway
   18,489); Shorts feed 95% before and after (no penalty). 12 new pairs #98-#109; titles object emoji (verify warns).
