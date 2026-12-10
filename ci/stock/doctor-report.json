@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-10T13:59:39.639Z",
+  "at": "2026-12-10T15:29:27.054Z",
   "problems": [
     "repository variable STOCK is \"off\" but ci/expected-vars.json says \"on\". Owner action: none: a session sets it back (or updates ci/expected-vars.json if the change was meant).",
     "workflow \"Daily episode\" run 48550248253 ended \"failure\" (12-10 19:53 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48550248253 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.",
@@ -7,6 +7,8 @@
     "workflow \"Daily episode\" run 48545365734 ended \"failure\" (12-10 19:25 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48545365734 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.",
     "workflow \"Daily episode\" run 48507255394 ended \"failure\" (12-10 15:43 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48507255394 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.",
     "workflow \"Daily episode\" run 48476989922 ended \"failure\" (12-10 12:06 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48476989922 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.",
-    "workflow \"Daily episode\" run 48351619334 ended \"failure\" (12-09 23:38 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48351619334 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported."
+    "workflow \"Daily episode\" run 48351619334 ended \"failure\" (12-09 23:38 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48351619334 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.",
+    "AT RISK: \"Fakta Unik episode run 48545365734 succeeds\" is due 12-10 23:25 WIB and not met yet. Owner action: none yet.",
+    "AT RISK: \"Fakta Unik episode run 48547809620 succeeds\" is due 12-10 23:39 WIB and not met yet. Owner action: none yet."
   ]
 }
