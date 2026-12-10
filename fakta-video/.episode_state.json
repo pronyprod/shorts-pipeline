@@ -1,0 +1,13 @@
+{
+  "episode": "Ep036",
+  "step": 5,
+  "status": "stopped",
+  "publishAt": "2026-12-11T19:30:00+07:00",
+  "redo": false,
+  "reason": "workflow check: \"ownerRules\" check did not pass: {\"pass\":false,\"checked\":39,\"failed\":[\"Q4\",\"Q6\"],\"detail\":\"G1-G8, F1-F20, Q1-Q11 checked on the stills and files; Q4/Q6: two frames the workflow samples (25.5 s ; owner rules broken: Q4, Q6; \"gate\" check did not pass ()",
+  "cloudStop": {
+    "reason": "quality gate failed after 2 rebuilds: workflow check: \"ownerRules\" check did not pass: {\"pass\":false,\"checked\":39,\"failed\":[\"Q4\",\"Q6\"],\"detail\":\"G1-G8, F1-F20, Q1-Q11 checked on the stills and files; Q4/Q6: two frames the workflow samples (25.5 s ; owner rules broken: Q4, Q6; \"gate\" check did not pa",
+    "retried": true,
+    "date": "2026-12-10"
+  }
+}

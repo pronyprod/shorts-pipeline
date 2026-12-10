@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 4.67,
+    "words": 10
+  },
+  {
+    "id": "huruf",
+    "start": 4.97,
+    "end": 8.38,
+    "words": 9
+  },
+  {
+    "id": "luas",
+    "start": 8.88,
+    "end": 14.99,
+    "words": 14
+  },
+  {
+    "id": "tabrak",
+    "start": 15.49,
+    "end": 20.72,
+    "words": 11
+  },
+  {
+    "id": "tebak",
+    "start": 21.52,
+    "end": 24.59,
+    "words": 7
+  },
+  {
+    "id": "reveal",
+    "start": 25.39,
+    "end": 27.71,
+    "words": 5
+  },
+  {
+    "id": "kamboja",
+    "start": 28.41,
+    "end": 32.97,
+    "words": 10
+  },
+  {
+    "id": "sabang",
+    "start": 33.47,
+    "end": 37.8,
+    "words": 8
+  },
+  {
+    "id": "wah",
+    "start": 38.4,
+    "end": 40.15,
+    "words": 3
+  },
+  {
+    "id": "question",
+    "start": 40.75,
+    "end": 42.4,
+    "words": 4
+  },
+  {
+    "id": "tulis",
+    "start": 42.8,
+    "end": 43.55,
+    "words": 3
+  }
+]
