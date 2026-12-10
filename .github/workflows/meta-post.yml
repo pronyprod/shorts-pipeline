@@ -27,6 +27,10 @@ on:
         description: "Test only: this episode (EpNNN) instead of the next one"
         type: string
         default: ""
+      category_test:
+        description: "Test only: Facebook Reel content category test, e.g. fakta:ENTERTAINMENT:5 (owner 10 Dec 2026)"
+        type: string
+        default: ""
       ref:
         description: "Test only: branch to run from (e.g. a test/captions-... branch)"
         type: string
@@ -54,6 +58,8 @@ jobs:
       MIN_GAP_HOURS: ${{ vars.MIN_GAP_HOURS || '4' }}
       META_ACCOUNTS: ${{ vars.META_ACCOUNTS || '' }}
       META_AUDIO: ${{ vars.META_AUDIO || 'original' }}
+      # owner 10 Dec 2026, test B: the next N Facebook Reels of a channel get this content category (empty = off)
+      META_FB_CATEGORY_TEST: ${{ (github.event_name == 'workflow_dispatch' && inputs.test && inputs.category_test) || vars.META_FB_CATEGORY_TEST || '' }}
       JOB: ${{ inputs.job || 'post' }}
       TEST: ${{ (github.event_name == 'workflow_dispatch' && inputs.test) && 'true' || 'false' }}
       CH: ${{ inputs.channel || '' }}

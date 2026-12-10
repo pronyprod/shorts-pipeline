@@ -89,3 +89,24 @@ test("2026-12-09 the 19:40 fact post was missed (schedule never fired): the hour
   assert.equal(fbPostDue({ on: true, nowMs: at("2026-12-10T12:15:00"), runs: [{ status: "completed", created_at: "2026-12-10T02:40:00Z" }] }).start, true);
   assert.equal(fbPostDue({ on: true, nowMs: at("2026-12-10T12:15:00"), posts: [{ ep: "Ep014", at: "2026-12-10T04:00:00Z", test: true }] }).start, true); // tests don't count
 });
+
+test("2026-12-10 owner test B: the next 5 FaktaMantra Facebook Reels get content category ENTERTAINMENT, then stop", async () => {
+  // audit 10 Dec: Page category "Education" -> every FaktaMantra Reel had content category OTHER (0-17 plays); the
+  // working Pages' Reels have ENTERTAINMENT. One thing at a time: Reels only, the Page category stays.
+  const { fbReelCategory } = await import("../rules.mjs");
+  const cfg = "fakta:ENTERTAINMENT:5";
+  const post = (i, extra = {}) => ({ channel: "fakta", platform: "facebook", ep: `Ep0${30 + i}`, at: `2026-12-1${i}T12:00:00Z`, ...extra });
+  assert.equal(fbReelCategory({ cfg, channel: "fakta", platform: "facebook", posts: [] }), "ENTERTAINMENT");
+  // older posts without a category do not count
+  assert.equal(fbReelCategory({ cfg, channel: "fakta", platform: "facebook", posts: [post(1), post(2)] }), "ENTERTAINMENT");
+  const four = [1, 2, 3, 4].map((i) => post(i, { category: "ENTERTAINMENT" }));
+  assert.equal(fbReelCategory({ cfg, channel: "fakta", platform: "facebook", posts: four }), "ENTERTAINMENT");
+  assert.equal(fbReelCategory({ cfg, channel: "fakta", platform: "facebook", posts: [...four, post(5, { category: "ENTERTAINMENT" })] }), null);
+  // only that channel, only Facebook; off when the variable is empty or malformed
+  assert.equal(fbReelCategory({ cfg, channel: "countryballs", platform: "facebook", posts: [] }), null);
+  assert.equal(fbReelCategory({ cfg, channel: "fakta", platform: "instagram", posts: [] }), null);
+  assert.equal(fbReelCategory({ cfg: "", channel: "fakta", platform: "facebook", posts: [] }), null);
+  assert.equal(fbReelCategory({ cfg: "fakta:SOMETHING:5", channel: "fakta", platform: "facebook", posts: [] }), null);
+  // test posts (drafts) never count
+  assert.equal(fbReelCategory({ cfg: "fakta:ENTERTAINMENT:1", channel: "fakta", platform: "facebook", posts: [post(1, { category: "ENTERTAINMENT", test: true })] }), "ENTERTAINMENT");
+});

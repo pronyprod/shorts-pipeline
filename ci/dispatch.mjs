@@ -15,6 +15,8 @@
 //   list             the open expectations and scheduled actions
 //   drop --id ID     remove one open expectation or scheduled action (ids: list)
 //   fbposts [--job post|stats|next] [--live] [--episode EpNNN]   the FaktaMantra Facebook fact-post workflow (test unless --live)
+//   reels --channel C [--episode EpNNN] [--category-test fakta:ENTERTAINMENT:5]   a Reels TEST run (Facebook: draft, then
+//            deleted; Instagram: container only). Never publishes; live Reels run on their own schedule.
 //   compilation --channel countryballs|fakta [--live]
 //            start the weekly compilation workflow (a private test unless --live; a test never counts in the series).
 //            Pre-flight: no compilation run going. Fakta: reads the Fakta queue; only when tomorrow's daily episode is
@@ -132,6 +134,25 @@ if (cmd === "episode") {
   }
   console.log(run ? `started: ${run.html_url}` : "dispatched, but the run did not show up within a minute: check Actions");
   await addExpectation({ what: `Facebook fact-post ${job}${live ? " (live)" : " (test)"}${run ? ` run ${run.id}` : ""} succeeds`, by: new Date(Date.now() + 2 * 3600000).toISOString(), check: { type: "run-ok", workflow: "fb-posts.yml", after: since } });
+} else if (cmd === "reels") {
+  // a TEST of the Instagram/Facebook Reels job (publishes nothing). Owner 10 Dec 2026, test B: --category-test checks
+  // that a Facebook Reel takes the content category before META_FB_CATEGORY_TEST is switched on for live posts.
+  const channel = opt("channel") ?? die("reels --channel C [--episode EpNNN] [--category-test channel:CATEGORY:n]");
+  let busy = 0;
+  for (const s of ["in_progress", "queued", "waiting", "pending", "requested"])
+    busy += (await gh("GET", `/actions/workflows/meta-post.yml/runs?status=${s}&per_page=1`)).total_count ?? 0;
+  if (busy) die(`${busy} Reels run(s) going or waiting: nothing started`);
+  console.log(`- Reels TEST for ${channel}${opt("episode") ? ` ${opt("episode")}` : ""}${opt("category-test") ? `, category test ${opt("category-test")}` : ""} (publishes nothing)`);
+  if (DRY) { console.log("(dry) nothing started"); process.exit(0); }
+  const since = new Date(Date.now() - 5000).toISOString();
+  await gh("POST", "/actions/workflows/meta-post.yml/dispatches", { ref: "main", inputs: { job: "post", test: "true", channel, episode: opt("episode") ?? "", category_test: opt("category-test") ?? "" } });
+  let run = null;
+  for (let i = 0; i < 12 && !run; i++) {
+    await new Promise((r) => setTimeout(r, 5000));
+    run = ((await gh("GET", "/actions/workflows/meta-post.yml/runs?event=workflow_dispatch&per_page=5")).workflow_runs ?? []).find((r) => r.created_at >= since.slice(0, 19)) ?? null;
+  }
+  console.log(run ? `started: ${run.html_url}` : "dispatched, but the run did not show up within a minute: check Actions");
+  await addExpectation({ what: `Reels test ${channel}${run ? ` run ${run.id}` : ""} succeeds`, by: new Date(Date.now() + 2 * 3600000).toISOString(), check: { type: "run-ok", workflow: "meta-post.yml", after: since } });
 } else if (cmd === "compilation") {
   const channel = opt("channel");
   if (!["countryballs", "fakta"].includes(channel)) die("compilation --channel countryballs|fakta [--live]");

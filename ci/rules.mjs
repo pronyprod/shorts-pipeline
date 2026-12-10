@@ -1139,3 +1139,15 @@ export const fbPostDue = ({ on, nowMs, posts = [], runs = [], perDay = 1 }) => {
   if (recent) return { start: false, why: `an fb-posts run is ${recent.status === "completed" ? "recent" : recent.status}` };
   return { start: true, why: `${today} of ${perDay} posted today, none running` };
 };
+
+// ---------- Facebook Reel content category test (owner 10 Dec 2026, test B) ----------
+// cfg = repository variable META_FB_CATEGORY_TEST "channel:CATEGORY:count" (empty = off). The FaktaMantra Page category
+// "Education" gave every Reel content category OTHER (0-17 plays); the working Pages' Reels have ENTERTAINMENT.
+// Returns the category for this channel's next Facebook Reel while fewer than `count` real posts carry it, else null.
+export const FB_REEL_CATEGORIES = ["BEAUTY_FASHION", "BUSINESS", "CARS_TRUCKS", "COMEDY", "CUTE_ANIMALS", "ENTERTAINMENT", "FAMILY", "FOOD_HEALTH", "HOME", "LIFESTYLE", "MUSIC", "NEWS", "POLITICS", "SCIENCE", "SPORTS", "TECHNOLOGY", "VIDEO_GAMING", "OTHER"];
+export const fbReelCategory = ({ cfg = "", channel, platform, posts = [] }) => {
+  const [ch, cat, n] = String(cfg).trim().split(":");
+  if (platform !== "facebook" || ch !== channel || !FB_REEL_CATEGORIES.includes(cat) || !(Number(n) > 0)) return null;
+  const done = posts.filter((p) => p.channel === channel && p.platform === "facebook" && !p.test && p.category === cat).length;
+  return done < Number(n) ? cat : null;
+};

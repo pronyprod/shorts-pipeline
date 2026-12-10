@@ -46,6 +46,7 @@ import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSyn
 import path from "node:path";
 import { CHANNELS } from "./sheet.mjs";
 import { creditFor, pickTrack } from "./reels-audio.mjs";
+import { fbReelCategory } from "./rules.mjs";
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 
@@ -305,7 +306,7 @@ const postInstagram = async (acct, e, buf) => {
   return { id: m.id, link };
 };
 
-const postFacebook = async (acct, e, buf) => {
+const postFacebook = async (acct, e, buf, category = null) => {
   const token = acct.page.access_token;
   const s = await graph("POST", `${acct.page.id}/video_reels`, { upload_phase: "start" }, token);
   await rupload(`${RUPLOAD_FB}/${s.video_id}`, token, buf);
@@ -315,7 +316,7 @@ const postFacebook = async (acct, e, buf) => {
     if (st.video_status === "error" || st.video_status === "upload_failed") throw new MetaError(`Facebook upload ${st.video_status}`);
     await sleep(5000);
   }
-  await graph("POST", `${acct.page.id}/video_reels`, { video_id: s.video_id, upload_phase: "finish", video_state: TEST ? "DRAFT" : "PUBLISHED", description: e.cap.text, title: e.title.slice(0, 255) }, token);
+  await graph("POST", `${acct.page.id}/video_reels`, { video_id: s.video_id, upload_phase: "finish", video_state: TEST ? "DRAFT" : "PUBLISHED", description: e.cap.text, title: e.title.slice(0, 255), ...(category ? { content_category: category } : {}) }, token);
   let st = {};
   for (let i = 0; i < 40; i++) {
     await sleep(15000);
@@ -323,12 +324,23 @@ const postFacebook = async (acct, e, buf) => {
     if (st.video_status === "error" || st.processing_phase?.status === "error") throw new MetaError(`Facebook processing error: ${JSON.stringify(st).slice(0, 200)}`);
     if (TEST ? st.video_status === "ready" : st.publishing_phase?.publish_status === "published") break;
   }
+  // content category test (owner 10 Dec 2026, test B): read back; if the finish call ignored it, set it on the video
+  let cat = null;
+  if (category) {
+    const read = async () => (await graph("GET", s.video_id, { fields: "content_category" }, token).catch(() => ({}))).content_category ?? null;
+    cat = await read();
+    if (cat !== category) {
+      await graph("POST", s.video_id, { content_category: category }, token).catch((err) => console.log(`content_category update refused: ${err.message.slice(0, 160)}`));
+      cat = await read();
+    }
+    if (cat !== category) console.log(`::warning title=Reel category::${e.ep}: content category is ${cat}, not ${category}`);
+  }
   if (TEST) {
     await graph("DELETE", s.video_id, {}, token).catch(() => {});
-    return { test: `reel ${s.video_id} processed as a draft (${st.video_status}), then deleted` };
+    return { test: `reel ${s.video_id} processed as a draft (${st.video_status})${category ? `, content category ${cat} (wanted ${category})` : ""}, then deleted` };
   }
   if (st.publishing_phase?.publish_status !== "published") throw new MetaError(`Facebook reel ${s.video_id} not published after 10 minutes: ${JSON.stringify(st).slice(0, 200)}`);
-  return { id: s.video_id, link: `https://www.facebook.com/reel/${s.video_id}` };
+  return { id: s.video_id, link: `https://www.facebook.com/reel/${s.video_id}`, ...(cat ? { category: cat } : {}) };
 };
 
 // ---------- insights and the safety brake ----------
@@ -519,12 +531,14 @@ if (cmd === "whoami") {
         next.videoUrl = reelsUrlOf(next);
         const buf = await download(next.videoUrl);
         next.cap = { ...next.cap, text: withCredit(next.cap.text, creditOf(buf, next)) };
-        const r = pf === "instagram" ? await postInstagram(a, next, buf) : await postFacebook(a, next, buf);
+        const category = fbReelCategory({ cfg: process.env.META_FB_CATEGORY_TEST ?? "", channel: ch, platform: pf, posts: posted.posts });
+        if (category) say(`${name} ${pf}: content category test (owner 10 Dec): ${category}`);
+        const r = pf === "instagram" ? await postInstagram(a, next, buf) : await postFacebook(a, next, buf, category);
         if (TEST) {
           say(`TEST ${name} ${pf} ${next.ep} (${(buf.length / 1e6).toFixed(1)} MB, caption ${next.cap.type}): ${r.test}`);
           continue;
         }
-        posted.posts.push({ channel: ch, ep: next.ep, platform: pf, at: new Date().toISOString(), id: r.id, link: r.link, captionType: next.cap.type, ...(next.cap.source ? { trend: next.cap.source } : {}) });
+        posted.posts.push({ channel: ch, ep: next.ep, platform: pf, at: new Date().toISOString(), id: r.id, link: r.link, captionType: next.cap.type, ...(next.cap.source ? { trend: next.cap.source } : {}), ...(r.category ? { category: r.category } : {}) });
         delete posted.failures[key(next)];
         writePosted(posted);
         await putCell(`'Uploads'!${colLetter(col[pf])}${next.row}`, r.link);
