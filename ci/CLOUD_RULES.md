@@ -45,6 +45,9 @@ model in an episode file: gemini-voice.mts picks it. A voice B episode: write "v
 **Background processes.** Anything you start in the background is killed the moment your session ends. Never end
 your session while a process you started is still running, and never rely on being "notified" later
 (run 44103438051, 17 Nov: a PomProds render was started in the background, the session ended, no MP4).
+Background tasks and Monitor are switched off in cloud runs (10 Dec 2026, run 48545365734: the voice take was started
+in the background and the session ended). Run long commands (gemini-voice, renders) in the foreground with a Bash
+timeout of up to 2700000 ms (45 min).
 
 **PomProds full render: hand it to the workflow (render hand-off).** Do NOT run the full
 `npx remotion render ... renders/WhatIf_EpNNN.mp4` yourself, in the foreground or the background.

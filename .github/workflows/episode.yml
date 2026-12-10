@@ -280,6 +280,11 @@ jobs:
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         env:
+          # 10 Dec 2026 (run 48545365734): Claude ended its session with the voice take in the background; a cloud
+          # session is never woken again, so no background tasks (ci/test/workflow-claude-background.test.mjs)
+          CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
+          # long steps (voice take + whisper, renders) run in the foreground: Bash may wait up to 45 min
+          BASH_MAX_TIMEOUT_MS: "2700000"
           GEMINI_API_KEY: ${{ env.CHANNEL != 'countryballs' && secrets.GEMINI_API_KEY || '' }}
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -303,6 +308,7 @@ jobs:
             --permission-mode default
             --allowedTools Bash,Read,Edit,Write,Glob,Grep,WebSearch,WebFetch
             --max-turns 400
+            --disallowedTools Monitor
 
       # PomProds: Claude hands the full render to the workflow (result "render"), because a background render dies
       # when the Claude session ends (run 44103438051, 17 Nov). The render runs here with no session to outlive.
@@ -353,6 +359,11 @@ jobs:
         continue-on-error: true # see claude1: the Deliver step decides the colour
         uses: anthropics/claude-code-action@v1
         env:
+          # 10 Dec 2026 (run 48545365734): Claude ended its session with the voice take in the background; a cloud
+          # session is never woken again, so no background tasks (ci/test/workflow-claude-background.test.mjs)
+          CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
+          # long steps (voice take + whisper, renders) run in the foreground: Bash may wait up to 45 min
+          BASH_MAX_TIMEOUT_MS: "2700000"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -376,6 +387,7 @@ jobs:
             --permission-mode default
             --allowedTools Bash,Read,Edit,Write,Glob,Grep,WebSearch,WebFetch
             --max-turns 300
+            --disallowedTools Monitor
 
       # The Claude action hides its output; when it fails, show only the final error text and sort it (usage limit or
       # not), so the log says why instead of "ended without a result file" (22 Nov 2026, runs 44944551689/44947130130).
