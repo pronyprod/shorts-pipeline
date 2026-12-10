@@ -11,6 +11,7 @@
     "STOCK": "on",
     "CF_CAST": "on",
     "COMPILATIONS": "countryballs,fakta",
-    "FB_FACT_POSTS": "on"
+    "FB_FACT_POSTS": "on",
+    "META_FB_CATEGORY_TEST": "fakta:ENTERTAINMENT:5"
   }
 }

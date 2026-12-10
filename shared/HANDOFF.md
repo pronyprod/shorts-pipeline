@@ -5,10 +5,20 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-10 ~08:45 WIB (Thu)
+Last update: 2026-12-10 ~08:25 WIB (Thu)
 
 ## NOW
-- 2026-12-10 08:45 WIB: **FaktaMantra Facebook, field-by-field comparison (owner: Page is clean, Recommendations
+- 2026-12-10 08:25 WIB: **Facebook test B LIVE (owner: "Only B first").** The next 5 FaktaMantra Facebook Reels
+  are published with content category ENTERTAINMENT (was OTHER); the Page category stays "Education" (one thing at
+  a time). Draft check passed first (run 48447882465: test Reel took ENTERTAINMENT, then deleted). Switch:
+  repository variable META_FB_CATEGORY_TEST=fakta:ENTERTAINMENT:5 (rules fbReelCategory stops by itself after 5;
+  each post records its category in ci/meta/posted.json, the 48 h plays are stored there automatically).
+  **Undo:** `bash tools/doctor.sh dispatch var META_FB_CATEGORY_TEST ""` (code: `git revert fe671ed`).
+  **Read-out:** baseline = last 8 Reels 0, 0, 0, 1, 1, 2, 7, 17 plays (median 1). "Clearly helps" = median of the 5
+  test Reels at 48 h >= 50 plays, or 3 of 5 above 17. Pace ~2 Reels a day (Ep033 fresh tonight, then the backlog),
+  so all 5 have 48 h numbers ~14-15 Dec. If not clearly better: tell the owner and run test A (owner posts one
+  Reel by hand from Meta Business Suite).
+- 2026-12-10 08:15 WIB: **FaktaMantra Facebook, field-by-field comparison (owner: Page is clean, Recommendations
   ACTIVE, monetization eligible, no restrictions).** Read-only audit run 48446943864 + the Reels files.
   - SAME on all three Pages: endpoint (video_reels, one code path, system-user token), Reel published/public
     (EVERYONE), 1080x1920 30 fps H.264 + AAC 48 kHz, 11 auto thumbnails (one preferred), caption 235-340 chars with
@@ -21,7 +31,7 @@ Last update: 2026-12-10 ~08:45 WIB (Thu)
     (4) Length 40-46 s (PomProds 45-54 s, so not length). (5) Bitrate 4.9 Mbps vs ~2 Mbps (harmless).
   - Numbers stay: FaktaMantra last 8 Reels 0, 2, 0, 17, 0, 1, 7, 1 plays (28 d: 40 media views); same videos on
     Instagram 104-508 views; PomProds (3 followers) 235-5,137; Country Flux 746-19,027.
-  - **Proposed tests (owner's OK needed for both; nothing changed yet):**
+  - **Proposed tests (owner chose B first, ~08:20; A only if B doesn't clearly help):**
     - **Test A (owner, 1 Reel by hand, today):** after Ep033 v2 airs (18:00), post its Reels file from Meta
       Business Suite as a Reel on the FaktaMantra Page (file:
       https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep033-v2/Fakta_Ep033-reels.mp4 ; caption
@@ -42,6 +52,9 @@ Last update: 2026-12-10 ~08:45 WIB (Thu)
   fact posts on; weekly "money paths"; long-form proposal ~26 Dec.
 
 ## OWNER DECISIONS (newest first)
+- 2026-12-10 ~08:20 WIB (owner): "Only B first: publish the next 5 FaktaMantra Reels with content category
+  ENTERTAINMENT (draft check first), compare 48 h plays with the last 8 (median 1). Keep the Page category as it is
+  for now so we test one thing at a time. If B doesn't clearly help after those 5 Reels, tell me and we run test A."
 - 2026-12-10 morning (owner): FaktaMantra Facebook Page is clean ("no issues", no violations, "no restrictions",
   Recommendations ACTIVE, monetization eligible, no age/country limits). Next: compare Reels and Page setup with
   PomProds/Country Flux field by field (read-only), propose 1-2 small tests (owner can post one Reel by hand);
@@ -79,10 +92,6 @@ Last update: 2026-12-10 ~08:45 WIB (Thu)
   watch Claude usage (stop at ~70% weekly and say so); PomProds (whatif) stays paused.
 
 ## OPEN QUESTIONS for the owner
-- **FaktaMantra Facebook tests (NOW 08:45):** OK to run Test A (you post Ep033 v2's Reel by hand after 18:00
-  today) and/or Test B (next 5 Reels with content category ENTERTAINMENT)? For Test A, caption to paste:
-  "Cap tangan tertua di dunia ada di Indonesia?! Umurnya minimal 67.800 tahun. Kamu pernah masuk gua?
-  #faktaunik #indonesia"
 - For you to click (the API cannot): (1) a channel trailer for visitors: Studio > Customisation > Layout > "Channel
   trailer for people who haven't subscribed"; we can make a 30-45 s "best moments" video for it when you want. (2)
   Community posts: 2 ready-to-paste posts per channel per week will come here (polls: "which flag next?") once the
@@ -115,6 +124,8 @@ Last update: 2026-12-10 ~08:45 WIB (Thu)
   Flux cast + take live; left: Community posts, FaktaMantra items 2-4). Coordination rule + HANDOFF: done.
 
 ## NEXT
+- ~14-15 Dec: Facebook test B read-out (5 FaktaMantra Reels with ENTERTAINMENT, 48 h plays vs median 1); report
+  here; if not clearly better, ask the owner to run test A.
 - Keep the gate's per-frame scores (checks.gate) with each delivery (PROJECT_LOG or a file) so the owner's
   "4 key frames with gate scores" can be answered exactly (today only "22 frames, lowest 4" is kept).
 - Round 2 after a DELIVERED redo skips as "first-failed" (run 48379917677: "the first episode did not deliver"):

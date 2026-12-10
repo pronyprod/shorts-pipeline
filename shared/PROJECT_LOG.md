@@ -2714,10 +2714,19 @@ GATE: Fakta Unik Ep033 pass, 22 frames scored, lowest 4, rebuilds 2, measured 18
   Reel; Country Flux Page 467-18,681. Audit extended with Page settings and per-Reel status/privacy (read-only).
 - **DOCTOR (2026-12-10 07:58 WIB):** auto-fix run started for: run:48351619334, run:48281417215.
 
-## 2026-12-10 08:45 WIB: FaktaMantra Facebook, field-by-field comparison (owner: Page clean, Recommendations active)
+## 2026-12-10 08:15 WIB: FaktaMantra Facebook, field-by-field comparison (owner: Page clean, Recommendations active)
 - Read-only: `fb-posts.mjs audit` extended with Page setup (category, About, username, picture, cover, linked
   Instagram) and per-Reel caption, title, length, size, thumbnails, crossposting, hour (run 48446943864); ffprobe of
   the Reels files. Only differences found: Page category Education -> Reel content category OTHER (the other Pages:
   ENTERTAINMENT); Indonesian; all FaktaMantra Reels posted 18-22 WIB. Proposed tests A (owner posts Ep033 v2's Reel
   by hand) and B (content category ENTERTAINMENT on the next 5 Reels) wait for the owner's OK. Nothing changed on
   Facebook. Undo: `git revert` the audit commit (read-only code).
+
+## 2026-12-10 08:25 WIB: Facebook test B (owner: "Only B first")
+- The next 5 FaktaMantra Facebook Reels get content category ENTERTAINMENT (was OTHER, from the Page category
+  "Education", which stays). ci/rules.mjs fbReelCategory (test: ci/test/facebook.test.mjs "owner test B"), ci/meta.mjs
+  sets content_category on the video_reels finish call, reads it back (falls back to updating the video), records
+  `category` per post; meta-post.yml input category_test (test runs only) + variable META_FB_CATEGORY_TEST; door
+  `reels` (test runs only). Draft check run 48447882465: ENTERTAINMENT taken, draft deleted. Variable set:
+  META_FB_CATEGORY_TEST=fakta:ENTERTAINMENT:5. Baseline: last 8 Reels median 1 play.
+- Undo: `bash tools/doctor.sh dispatch var META_FB_CATEGORY_TEST ""` (stops at once); code: `git revert fe671ed`.
