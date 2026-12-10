@@ -5,9 +5,19 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-10 ~19:40 WIB (Thu)
+Last update: 2026-12-10 ~19:45 WIB (Thu)
 
 ## NOW
+- 2026-12-10 19:45 WIB: **11 Dec run 1 stopped; retry 48547809620 running (started 19:40).** Run 48545365734 made
+  Ep035 "Bendera Pusaka asli vs salinan" with voice A (2 requests), but the cloud Claude started the voice take in
+  the BACKGROUND, waited with Monitor and ended its session, so the take was killed (no result; work in progress
+  saved). The retry resumes Ep035 (voice A, 8 left). Risk: it still runs on the old workflow; a second stop parks
+  Ep035, then after the 23:30 push a new run makes the next topic with voice A.
+  - Fix (test first, committed locally, push after 23:30): every cloud Claude step runs with background tasks off
+    (CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1), Monitor disallowed, Bash up to 45 min; CLOUD_RULES updated. Test
+    ci/test/workflow-claude-background.test.mjs. Undo: `git revert` the commit.
+  - Also found: the door ignored an unknown `--dry-run` (its flag is `--dry`) and STARTED the retry I meant to
+    dry-run (the start was wanted anyway). Fix: the door refuses unknown options (test dispatch-options).
 - 2026-12-10 19:40 WIB: **URGENT 11 Dec FaktaMantra (owner 19:20): being made now with voice A.**
   - Why 11 Dec was empty: the daily run fired 12:06 WIB, BEFORE voice A's reset (15:00 WIB), so the policy took voice
     B; voice B ad-libbed extra words at the start of lines 1 and 13, whisper failed, the 15:42 retry kept voice B
@@ -87,7 +97,8 @@ Last update: 2026-12-10 ~19:40 WIB (Thu)
   stops running the health job entirely. Needs the owner's signup.
 
 ## PROMPTS RECEIVED
-- (owner, 10 Dec ~19:20, no ID) urgent 11 Dec: PARTLY. 1 run 48545365734 in progress (voice A); 2 voice B off +
+- (owner, 10 Dec ~19:20, no ID) urgent 11 Dec: PARTLY. 1 run 48545365734 stopped (Claude ended with the voice take in
+  the background), retry 48547809620 running (voice A); 2 voice B off +
   trim fix built and tested locally (push after 23:30); 3 cause found (my expectation window; the post happened
   10:38), real-outcome check built + test; 4 emergency with voice A built, runs after the push.
 - (owner, 9 Dec ~23:30, no ID) overnight list: PARTLY. Done: fact-post miss cause + fix, Reels record bug, Ep033
