@@ -5,9 +5,17 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-11 ~09:25 WIB (Fri)
+Last update: 2026-12-11 ~10:05 WIB (Fri)
 
 ## NOW
+- 2026-12-11 10:05 WIB: **Ep036 rescue try 1 passed every check but was parked on a scoring gap; try 2 started.**
+  Run 48696519364: voice, loudness (-13.9 LUFS / -1.9 dBTP), facts, owner rules Q1-Q11, story/scene checks and every
+  frame the workflow measured PASSED (the picture fix worked). The only failure: cloud Claude's scored key frames
+  had a 4.1 s gap (0.4-4.5 s; max 3.6 s), and with its rebuild count at 2 verify parked it. Nothing was released.
+  - Fix (test first, gate-selfcheck): `node ci/gate-check.mjs` runs verify's own scoring rules on result.json; CLOUD_RULES
+    makes cloud Claude run it before finishing, so a missing frame is scored instead of parking a good video.
+  - Try 2 (door, 0 Gemini requests, no rebuild): the note tells Claude to reuse or re-render the same video, score one
+    more frame at ~2.5 s and run the self-check. Ready ~11:00 WIB, for today's 19:30 slot.
 - 2026-12-11 09:25 WIB: **Items 2-4 of the 11 Dec prompt built (tests first, committed; pushed after the rescue run).**
   - Item 2, gate tuning: story-check now writes each scene's start time (data/epNNN-cuts.json); a frame the
     workflow samples inside a 0.5 s transition (cut +/- 0.25 s) that fails ONLY on contrast is judged by the settled
