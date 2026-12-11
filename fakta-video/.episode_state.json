@@ -1,0 +1,15 @@
+{
+  "episode": "Ep037",
+  "topic": "Roro Jonggrang: seribu candi vs Candi Sewu 249 (mitos M4)",
+  "step": 3,
+  "status": "check-needed",
+  "reason": "voice: first whole take passed whisper but the join check failed (line 2 noise floor -59 dB vs -77 dB); the whole-block re-take hit SAFETY then HTTP 503; per-run cap of 4 Gemini requests used",
+  "publishAt": "2026-12-12T18:00:00+07:00",
+  "note": "Script ep037-script.ts passes story-check --script. Resume at step 3 with a fresh per-run cap: run gemini-voice (no cached take; raw/ is empty), then make-voice. Gemini SAFETY blocked the whole take twice on harmless text; if it repeats, soften line 'tipu' (menumbuk padi, membakar jerami) or 'bangun' (makhluk gaib) once.",
+  "cloudStop": {
+    "fixMark": "aade22decf05488c89a4e5e4e0e23dfca1ec342c",
+    "retried": false,
+    "date": "2026-12-11",
+    "reason": "voice join check failed on first take; whole-block re-take got SAFETY then HTTP 503; per-run cap of 4 Gemini requests used"
+  }
+}
