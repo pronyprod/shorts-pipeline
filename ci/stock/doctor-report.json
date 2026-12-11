@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-11T03:08:52.941Z",
+  "at": "2026-12-11T06:00:12.808Z",
   "problems": [
     "workflow \"Tests\" run 48701956710 ended \"failure\" (12-11 09:55 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48701956710 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).",
     "workflow \"Daily episode\" run 48696519364 ended \"failure\" (12-11 09:14 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48696519364 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.",
@@ -7,7 +7,6 @@
     "workflow \"Daily episode\" run 48550248253 ended \"failure\" (12-10 19:53 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48550248253 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.",
     "workflow \"Daily episode\" run 48547809620 ended \"failure\" (12-10 19:39 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48547809620 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.",
     "workflow \"Daily episode\" run 48545365734 ended \"failure\" (12-10 19:25 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48545365734 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.",
-    "workflow \"Daily episode\" run 48507255394 ended \"failure\" (12-10 15:43 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48507255394 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.",
-    "workflow \"Daily episode\" run 48476989922 ended \"failure\" (12-10 12:06 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48476989922 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported."
+    "workflow \"Daily episode\" run 48507255394 ended \"failure\" (12-10 15:43 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48507255394 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported."
   ]
 }
