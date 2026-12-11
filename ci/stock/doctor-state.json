@@ -54,7 +54,10 @@
     "exp-risk:exp-mxhj5clk": "2026-12-10",
     "exp-risk:exp-mxhjnema": "2026-12-10",
     "exp-missed:exp-mxhj5clk": "2026-12-10",
-    "exp-missed:exp-mxhjnema": "2026-12-11"
+    "exp-missed:exp-mxhjnema": "2026-12-11",
+    "var:STOCK:on": "2026-12-11",
+    "run:48696519364": "2026-12-11",
+    "run:48696487140": "2026-12-11"
   },
   "autofix": {
     "run:47825698379": {
