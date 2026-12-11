@@ -142,10 +142,7 @@ Last update: 2026-12-11 ~09:25 WIB (Fri)
 - Round 2 after a DELIVERED redo skips as "first-failed" (run 48379917677: "the first episode did not deliver"):
   proposal, test first: a delivered redo counts as delivered, so round 2 makes tomorrow's episode / the emergency
   episode. Not changed tonight (Claude weekly 90% until 16:00 WIB 10 Dec; the live runs come first).
-- 11 Dec after Ep034's GATE line: switch the FaktaMantra CTA on; pick the first pair topics; comment replies.
 - 10-11 Dec: first Country Flux episodes with the end CTA (Ep036 and every even number); check the card.
-- 10 Dec 18:00 WIB: Ep033 v2 publishes; check that only v2 goes public (a scheduled v1 upload is unscheduled by
-  youtube.mjs/doctor oldRedoUploads; the doctor reports any duplicate).
 - Compilations: scored key frames (gate items 7) are not yet in the compilation build; machine checks are.
 - Sat 12 Dec 10:30 WIB: first weekly compilations (Flag Family #1, then Kompilasi FaktaMantra #1; Shorts 3-9 Dec),
   public 18:00 WIB; check both runs and videos; the doctor alerts if the run has not succeeded by 16:00.
@@ -158,21 +155,9 @@ Last update: 2026-12-11 ~09:25 WIB (Fri)
 - Add a doctor check: an unfinished NON-redo episode vs its publish slot (deadline), like the redo check.
 
 ## DONE (older; full text with undo steps in shared/PROJECT_LOG.md and this file's git history)
-- 10 Dec 2026 08:15: FaktaMantra Facebook field-by-field comparison (audit run 48446943864): same endpoint, specs,
-  thumbnails, captions, privacy on all Pages; different: Page category Education -> Reel category OTHER (others
-  ENTERTAINMENT), language, posting time 18-22 WIB. Last 8 Reels 0-17 plays (median 1), same videos on Instagram
-  104-508. Tests proposed: A (owner posts one Reel by hand), B (ENTERTAINMENT category); owner chose B.
-- 9-10 Dec 2026 overnight (owner asleep): GitHub fired none of the evening episode/fact-post schedules (9-12 h
-  late). Ep033 redo: forced start 23:38; round 1 failed only the "same picture 18.5 s" check (brown cave wall);
-  door fix (redo stopped only by a picture check needs 0 voice requests, test); re-render 01:57-03:49 released
-  fakta-Ep033-v2 (https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep033-v2/Fakta_Ep033.mp4),
-  cave wall colour per scene, 0 Gemini requests. Fact post: hourly health job starts it when due (fbPostDue, test).
-  Reels job never committed posted.json after 22 Nov (git add of a missing file hidden by `|| true`): fixed in 4
-  workflows + test. Round 2 skipped as "first-failed" after the delivered redo (proposal in NEXT).
-- 9 Dec 2026: [P-1209-c] Country Flux view drop explained (weak formats/little-known pairs since 16 Nov; Western-known
-  pairs now), fact posts on; [P-1209-b] subscribers part 1 (playlists, About, end-CTA A/B, Subs per 1,000); voice B
-  split fixed and proven (11:50), emergency Fakta episodes in round 2, compilation gate checks.
-- 4-9 Dec 2026 (details in PROJECT_LOG and this file's git history): 9 Dec quality gate Q1-Q11 + Ep033 resume;
-  8 Dec P-1208-a/b/c (3.8 fallback, stock gate, F11-F20, compilations v1-v3 + weekly from 12 Dec, voice policy G8,
-  Country Flux cast live); 4-7 Dec reliability system (doctor, check.sh, door, auto-fix, OWNER_RULES), Bogor Ep030
-  redo, FAKTA_SCENES live, voice A kept.
+- 10 Dec: Facebook field-by-field comparison (Reel category OTHER vs ENTERTAINMENT elsewhere; last 8 Reels median 1
+  play); owner chose test B.
+- 9-10 Dec overnight: GitHub skipped the evening schedules; Ep033 v2 released 03:49 (cave wall fix, 0 Gemini);
+  fact posts started by the hourly health job; Reels posted.json commit fixed.
+- 9 Dec: Country Flux view-drop cause + title rule; subscribers part 1; voice B split fix; emergency episodes in
+  round 2; compilation gate checks. 4-9 Dec: quality gate Q1-Q11, P-1208-a/b/c, reliability system, Bogor redo.
