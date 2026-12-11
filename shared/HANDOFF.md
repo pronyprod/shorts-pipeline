@@ -5,10 +5,26 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-11 ~09:50 WIB (Fri)
+Last update: 2026-12-11 ~09:25 WIB (Fri)
 
 ## NOW
-- 2026-12-11 09:50 WIB: **Ep036 same-day rescue for TODAY 19:30 (owner 11 Dec prompt, item 1).**
+- 2026-12-11 09:25 WIB: **Items 2-4 of the 11 Dec prompt built (tests first, committed; pushed after the rescue run).**
+  - Item 2, gate tuning: story-check now writes each scene's start time (data/epNNN-cuts.json); a frame the
+    workflow samples inside a 0.5 s transition (cut +/- 0.25 s) that fails ONLY on contrast is judged by the settled
+    frames 0.2 s before and after the transition instead. A flat background still fails, and so does a frame outside the
+    window: Ep036's 25.5 s frame (0.41 s after its cut) would still have failed, correctly. CLOUD_RULES: Claude scores
+    settled frames. Test gate-transition. Undo: `git revert` the commit.
+  - Item 3, spare voice A: compilations already never take voice A below 2 days of stock (the workflow passes
+    --stock-days 0); now they also take no voice B while FAKTA_VOICE_B is off. The door refuses a FaktaMantra TEST run
+    while fewer than 2 days are queued ahead (--force overrides). Round 2 with STOCK on already gives spare voice A to
+    a stock episode after the daily (4 + 4 + 2 reserve). Door bug found and fixed: for FaktaMantra it counted voice B's
+    quota ("6 of 10 left" while voice A had 0); it now counts voice A while voice B is off. Tests
+    fakta-spare-voice, door-fakta-quota.
+  - 12 Dec: after the 15:00 WIB reset the hourly catch-up starts the next episode (Ep037) with voice A; expectation
+    recorded (queued by 12 Dec 15:00 WIB), so the hourly doctor alerts early.
+  - Item 4: STOCK is "on" again (door, read back).
+- 2026-12-11 09:15 WIB: **Ep036 same-day rescue for TODAY 19:30 (owner 11 Dec prompt, item 1).** Run 48696519364
+  (door, 09:13; resumes Ep036, 0 Gemini requests; expectation: queued for 19:30 by 17:30 WIB).
   - What failed on 10 Dec: NOT the cross-fades. The two sampled frames (25.5 s, 28.5 s) sit 0.16 s AFTER the 0.5 s
     transitions, in the first second of the next scene, which was still almost empty: a dimmed dark map with only
     the outline (reveal scene, the coast line had not started unrolling) and a dark backdrop with no bar yet
@@ -22,7 +38,7 @@ Last update: 2026-12-11 ~09:50 WIB (Fri)
     If it fails again it is parked and 12 Dec comes from the 15:00 WIB voice A reset (item 3).
   - **My miss last night:** the 23:30 push and this rescue were planned for 23:30-00:00, but my watcher ended
     and I did not act until the owner's prompt this morning. So nothing ran overnight, and the waiting fixes
-    (voice B off, door options, no background tasks in cloud Claude, fact-post check) are only pushed now (09:50).
+    (voice B off, door options, no background tasks in cloud Claude, fact-post check) were only pushed at 09:10.
 - 2026-12-10 (summary; details in git history of this file and PROJECT_LOG): 11 Dec was missed. Ep034 was parked
   after two voice B ad-lib failures (the daily fired 12:06, before voice A's reset). Ep035 (voice A) stopped once
   because cloud Claude put the voice take in the background (fixed: background tasks and Monitor off in every cloud
@@ -87,8 +103,8 @@ Last update: 2026-12-11 ~09:50 WIB (Fri)
   stops running the health job entirely. Needs the owner's signup.
 
 ## PROMPTS RECEIVED
-- (owner, 11 Dec ~09:00, no ID) Ep036 rescue / gate tuning / 12 Dec / STOCK on: PARTLY. 1 picture fixed and
-  measured, pushed, run dispatched (see NOW); 2-4 in progress (NEXT).
+- (owner, 11 Dec ~09:00, no ID) Ep036 rescue / gate tuning / 12 Dec / STOCK on: PARTLY. 1 fixed, measured, run
+  48696519364 going; 2 and 3 built + tested (push after the run); 4 done. Left: Ep036 result, 12 Dec run at 15:00.
 - (owner, 10 Dec ~19:20, no ID) urgent 11 Dec: PARTLY. 1 run 48545365734 stopped (Claude ended with the voice take in
   the background), retry 48547809620 running (voice A); 2 voice B off +
   trim fix built and tested locally (push after 23:30); 3 cause found (my expectation window; the post happened
