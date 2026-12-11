@@ -1,6 +1,6 @@
 # Pipeline status
 
-Last change seen 2026-12-11 13:02 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
+Last change seen 2026-12-11 15:54 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
 
 ## Channels
 - **Country Flux**: tomorrow covered; queued up to 2026-12-13, held 0, 2 day(s) of stock, 0 emergency episode(s); unfinished Ep037
@@ -8,8 +8,7 @@ Last change seen 2026-12-11 13:02 WIB (written by the hourly health job; nothing
 - **FaktaMantra**: NOTHING for 2026-12-12 yet (catch-up on it); queued none, held 0, 0 day(s) of stock, 0 emergency episode(s)
 
 ## Gemini voice (free: 10 requests per model per day, resets 15:00 WIB)
-- gemini-3.8-flash-tts: 6 of 10 left
-- gemini-3.1-flash-tts-preview: 0 of 10 left
+- nothing used yet today
 
 ## Test episodes
 - 1. fakta-reliability-gates (FaktaMantra): next when the quota and live episodes allow
@@ -29,4 +28,3 @@ Last change seen 2026-12-11 13:02 WIB (written by the hourly health job; nothing
 - workflow "Daily episode" run 48550248253 ended "failure" (12-10 19:53 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48550248253 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - workflow "Daily episode" run 48547809620 ended "failure" (12-10 19:39 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48547809620 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - workflow "Daily episode" run 48545365734 ended "failure" (12-10 19:25 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48545365734 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
-- workflow "Daily episode" run 48507255394 ended "failure" (12-10 15:43 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48507255394 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.

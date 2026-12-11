@@ -2809,3 +2809,4 @@ GATE: Fakta Unik Ep036 pass, 18 frames scored, lowest 4, rebuilds 0, measured 15
 - **DOCTOR (2026-12-11 13:00 WIB):** auto-fix run started for: run:48701956710, run:48696519364, run:48696487140.
 CLAUDE LIMIT: Countryballs cloud run stopped before making the episode: Claude usage/rate limit ("You've hit your 5-hour limit · resets 1:20pm (Asia/Jakarta)"). Not an episode problem, nothing to fix; the next run makes it (2026-12-11, https://github.com/pronyprod/shorts-pipeline/actions/runs/48724714102)
 WAITING-QUOTA: Fakta Ep037 not started: voice A has 0 of 10 requests left, voice B off; resets 15:00 WIB 2026-12-11. Nothing made, nothing marked (2026-12-11, cloud run)
+- **CATCH-UP (2026-12-11 15:54 WIB):** FaktaMantra had nothing queued for 2026-12-12 (latest 2026-12-11, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
