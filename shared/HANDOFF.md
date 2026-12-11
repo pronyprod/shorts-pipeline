@@ -5,52 +5,31 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-10 ~20:00 WIB (Thu)
+Last update: 2026-12-11 ~09:50 WIB (Fri)
 
 ## NOW
-- 2026-12-10 20:00 WIB: **Ep035 parked; 3rd try for 11 Dec running.** Retry 48547809620 failed on voice A itself:
-  "voice line joins failed (lines 7-9 last word cut off) after the whole-block re-take; per-run cap of 4 Gemini
-  requests used" (no background problem this time; nothing released). Voice A now has 4 left until 15:00 WIB 11 Dec.
-  The health job's catch-up started run 48550248253 at 19:53 (next topic, voice A, 4 requests). If it stops, the
-  15:00 WIB 11 Dec catch-up retries with voice A's fresh quota, still before the 19:30 slot. If 11 Dec ends up
-  uncovered I write it here.
-- 2026-12-10 19:45 WIB: **11 Dec run 1 stopped; retry 48547809620 running (started 19:40).** Run 48545365734 made
-  Ep035 "Bendera Pusaka asli vs salinan" with voice A (2 requests), but the cloud Claude started the voice take in
-  the BACKGROUND, waited with Monitor and ended its session, so the take was killed (no result; work in progress
-  saved). The retry resumes Ep035 (voice A, 8 left). Risk: it still runs on the old workflow; a second stop parks
-  Ep035, then after the 23:30 push a new run makes the next topic with voice A.
-  - Fix (test first, committed locally, push after 23:30): every cloud Claude step runs with background tasks off
-    (CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1), Monitor disallowed, Bash up to 45 min; CLOUD_RULES updated. Test
-    ci/test/workflow-claude-background.test.mjs. Undo: `git revert` the commit.
-  - Also found: the door ignored an unknown `--dry-run` (its flag is `--dry`) and STARTED the retry I meant to
-    dry-run (the start was wanted anyway). Fix: the door refuses unknown options (test dispatch-options).
-- 2026-12-10 19:40 WIB: **URGENT 11 Dec FaktaMantra (owner 19:20): being made now with voice A.**
-  - Why 11 Dec was empty: the daily run fired 12:06 WIB, BEFORE voice A's reset (15:00 WIB), so the policy took voice
-    B; voice B ad-libbed extra words at the start of lines 1 and 13, whisper failed, the 15:42 retry kept voice B
-    (one voice per video) and failed the same way, so Ep034 was parked (2 stops). Nothing was released (gate held).
-  - Dispatched through the door 19:25 WIB: episode run 48545365734 (expectation recorded, due 23:25 WIB). Ep034 is
-    parked and its voice cache pins B, so this run makes the NEXT topic; voice A has 10 of 10 left (Pacific 10 Dec),
-    so the policy picks voice A. Full gate as always. STOCK set "off" for tonight so round 2 can't spend voice A on
-    a stock episode (undo: `bash tools/doctor.sh dispatch var STOCK on`). If it fails, one more voice A try tonight;
-    if 11 Dec can't be covered I say so here.
-  - **Voice B off as automatic fallback (built, test first; push after 23:30):** new repository variable
-    FAKTA_VOICE_B (default "off"): no voice B fallback for dailies, stock or compilations, and the emergency
-    episode uses voice A (needs 4 voice A requests left after the daily; B only when FAKTA_VOICE_B=on). Test
-    "2026-12-10 voice B suspended". Undo: `bash tools/doctor.sh dispatch var FAKTA_VOICE_B on` (code: revert the commit).
-  - **Voice B ad-lib fix proposed + built, voice B only (not used until proven):** (1) the stricter transcript line
-    stays ("say exactly these Indonesian words and nothing else"); (2) NEW trim: when a voice B line fails and the
-    script's first two words are heard after extra words (within 4 s), the clip is cut 0.1 s before the first
-    scripted word, heard again, and kept only if it then passes (voice-prompt.mjs leadTrimAt, test "voice B ad-libs").
-    Proof plan, non-urgent only: re-check Ep034's cached voice B takes (0 requests) on a test run, then one voice B
-    compilation/test take; FAKTA_VOICE_B goes "on" only after the owner sees both pass.
-  - **Fact post 10 Dec was NOT missed: false alarm from my own check.** The fb-posts schedule fired at 10:38 WIB and
-    posted Ep014 (ci/meta/fb-posts.json, quiz photo); my expectation only accepted a run started after 11:00 WIB, so
-    the doctor said MISSED at 13:46 and the health job correctly said "1 of 1 posted today". Fix (test first, test
-    "2026-12-10 fact post 'MISSED' was a false alarm"): the doctor now reads the real record: a daily check alerts
-    only if no fact post exists for the WIB day by 22:00, and the door has an `fbpost --day` expectation type.
-    Stale expectations dropped.
-  - Then (owner item 4): first emergency episode with voice A when quota allows: the next daily run's round 2
-    (after the daily, needs 4 voice A requests left), once the code is pushed tonight after 23:30.
+- 2026-12-11 09:50 WIB: **Ep036 same-day rescue for TODAY 19:30 (owner 11 Dec prompt, item 1).**
+  - What failed on 10 Dec: NOT the cross-fades. The two sampled frames (25.5 s, 28.5 s) sit 0.16 s AFTER the 0.5 s
+    transitions, in the first second of the next scene, which was still almost empty: a dimmed dark map with only
+    the outline (reveal scene, the coast line had not started unrolling) and a dark backdrop with no bar yet
+    (numbers scene). I reproduced the cloud numbers locally with the gate's own formula (24.4 and 18.8 vs 25/19).
+  - Fix (src/episodes/Ep036.tsx, picture only): the unroll line and its ticks start with the scene, no dim layer,
+    an extra contrast overlay, the Sulawesi shape filled gold; the Sulawesi bar is a third grown from the first frame,
+    brighter backdrop, light contrast overlay, Cambodia outline with its pill. Measured locally on 13 frames 25.2-32.5 s:
+    lowest 32.3 (min 28), the two failing frames now 34.6 and 37.7; scene-check and story-check pass.
+  - The state file gives Ep036 one fresh try (maintainer note: resume at the render, 0 Gemini requests, full gate
+    fresh). Dispatched through the door after the push; if it passes it is queued for today 19:30 WIB (its slot).
+    If it fails again it is parked and 12 Dec comes from the 15:00 WIB voice A reset (item 3).
+  - **My miss last night:** the 23:30 push and this rescue were planned for 23:30-00:00, but my watcher ended
+    and I did not act until the owner's prompt this morning. So nothing ran overnight, and the waiting fixes
+    (voice B off, door options, no background tasks in cloud Claude, fact-post check) are only pushed now (09:50).
+- 2026-12-10 (summary; details in git history of this file and PROJECT_LOG): 11 Dec was missed. Ep034 was parked
+  after two voice B ad-lib failures (the daily fired 12:06, before voice A's reset). Ep035 (voice A) stopped once
+  because cloud Claude put the voice take in the background (fixed: background tasks and Monitor off in every cloud
+  Claude step), then parked after voice A cut off words at the line joins. Ep036 (voice A, 4 requests) failed the
+  gate on 2 frames (above). Voice B is off as the automatic fallback (FAKTA_VOICE_B=off; trim fix built, proof on
+  non-urgent work only). The "fact post MISSED" was my own false alarm (posted 10:38); the doctor now checks the
+  real record. The door now refuses unknown options (`--dry-run` had started a real run).
 - 2026-12-10 08:25 WIB: **Facebook test B LIVE (owner: "Only B first").** The next 5 FaktaMantra Facebook Reels
   are published with content category ENTERTAINMENT (was OTHER); the Page category stays "Education" (one thing at
   a time). Draft check passed first (run 48447882465: test Reel took ENTERTAINMENT, then deleted). Switch:
@@ -63,6 +42,11 @@ Last update: 2026-12-10 ~20:00 WIB (Thu)
   Reel by hand from Meta Business Suite).
 
 ## OWNER DECISIONS (newest first)
+- 2026-12-11 ~09:00 WIB (owner, via planning chat): "Rescue Ep036 (Sulawesi) TODAY ... Fix those transitions
+  (brighter cross-fade or a cut instead of a dark dip), re-render (0 Gemini requests), re-check ... queue it for
+  TODAY's slot via the same-day rescue (or 12 Dec ...). Dispatch through the door now." 2: gate tuning, frames in the
+  middle of a transition do not fail on contrast by themselves (test first). 3: 12 Dec after the 15:00 reset; until
+  2 days of stock, every spare voice A request goes to stock/emergency before compilations or tests. 4: STOCK "on".
 - 2026-12-10 ~19:20 WIB (owner, urgent): "Make tomorrow's FaktaMantra video now with voice A (3.1) ... Dispatch
   through the door now ... It must still pass the quality gate. If it can't be ready in time for 11 Dec, say so in
   HANDOFF." Voice B: "until its ad-lib problem is fixed and proven, don't use it as the automatic fallback for daily
@@ -103,6 +87,8 @@ Last update: 2026-12-10 ~20:00 WIB (Thu)
   stops running the health job entirely. Needs the owner's signup.
 
 ## PROMPTS RECEIVED
+- (owner, 11 Dec ~09:00, no ID) Ep036 rescue / gate tuning / 12 Dec / STOCK on: PARTLY. 1 picture fixed and
+  measured, pushed, run dispatched (see NOW); 2-4 in progress (NEXT).
 - (owner, 10 Dec ~19:20, no ID) urgent 11 Dec: PARTLY. 1 run 48545365734 stopped (Claude ended with the voice take in
   the background), retry 48547809620 running (voice A); 2 voice B off +
   trim fix built and tested locally (push after 23:30); 3 cause found (my expectation window; the post happened
@@ -127,9 +113,9 @@ Last update: 2026-12-10 ~20:00 WIB (Thu)
 - Older prompts (P-1206-c/d/e/g, P-1208-a): see this file's git history (all done or partly, left items in NEXT).
 
 ## NEXT
-- Tonight: run 48545365734 (11 Dec FaktaMantra, voice A) -> gate, release, queued for 11 Dec 18:00; retry once if
-  it fails. After 23:30: push (check.sh) the voice B switch, trim fix, fact-post check; STOCK back "on" after the
-  run; then the emergency episode with voice A in the next daily run's round 2.
+- Today: Ep036 rescue run -> gate, release, queued 11 Dec 19:30. Then (no push while it runs): gate tuning for
+  transition frames (test first), STOCK back "on", spare voice A to stock/emergency before compilations/tests.
+- 15:00 WIB reset: the 12 Dec episode with voice A (daily/catch-up), then stock/emergency with the spare requests.
 - Voice B proof (non-urgent): cached Ep034 voice B takes through the new trim (0 requests), then one voice B test
   take; report to the owner before FAKTA_VOICE_B=on. Ep034 (parked) gets its voice A repair only when tomorrow is
   covered (one per day, dropped after 3 days).

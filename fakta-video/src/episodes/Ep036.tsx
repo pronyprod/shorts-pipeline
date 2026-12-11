@@ -128,17 +128,18 @@ const Unroll: React.FC = () => {
   const { t } = useShot();
   const d = useMemo(() => FIT(330, 640, 750, 1000), []);
   const shrink = ramp(t, B[4] + 0.2, B[4] + 1.2);
-  const line = ramp(t, at("reveal", "Lebih"), at("reveal", "kilometer") + 0.2);
+  // 11 Dec rescue: the line starts as the scene opens (the first second was a dim, almost empty map: gate spread 24 < 28)
+  const line = 0.15 + 0.85 * ramp(t, B[4] - 0.1, at("reveal", "kilometer") + 0.2);
   return (
     <>
       <svg width={W} height={1920} style={{ position: "absolute", inset: 0 }}>
         <g transform={`translate(${lerp(540, 800, shrink)},${lerp(820, 740, shrink)}) scale(${1 - 0.55 * shrink}) translate(-540,-820)`} opacity={1 - 0.2 * shrink}>
-          <path d={d} fill="rgba(255,244,224,0.15)" stroke={C.kunyit} strokeWidth={8} />
+          <path d={d} fill={`${C.kunyit}55`} stroke={C.kunyit} strokeWidth={10} style={{ filter: `drop-shadow(0 0 10px ${C.kunyit})` }} />
         </g>
         <line x1={100} y1={900} x2={100 + 850 * line} y2={900} stroke={C.tinta} strokeWidth={34} strokeLinecap="round" />
         <line x1={100} y1={900} x2={100 + 850 * line} y2={900} stroke={C.kunyit} strokeWidth={22} strokeLinecap="round" style={{ filter: `drop-shadow(0 0 14px ${C.kunyit})` }} />
         {Array.from({ length: 6 }, (_, i) => (
-          <g key={i} opacity={ramp(t, B[4] + 0.6 + i * 0.25, B[4] + 0.9 + i * 0.25)}>
+          <g key={i} opacity={ramp(t, B[4] + 0.1 + i * 0.15, B[4] + 0.35 + i * 0.15)}>
             <line x1={100 + i * 170} y1={850} x2={100 + i * 170} y2={950} stroke={C.krim} strokeWidth={6} />
             <text x={100 + i * 170} y={1020} textAnchor="middle" style={{ fontSize: 54, fontWeight: 800, fill: C.krim, stroke: C.tinta, strokeWidth: 4, paintOrder: "stroke", fontFamily: FONT }}>{i % 2 === 0 ? (i === 0 ? "0" : `${i}.000`) : ""}</text>
           </g>
@@ -161,7 +162,8 @@ const Outro: React.FC = () => {
 // scene 6: two coastline bars to scale, with the shapes as icons; the short bar's value sits beside it
 const Bars: React.FC<{ from: number }> = ({ from }) => {
   const { t } = useShot();
-  const kS = ramp(t, from + 0.3, from + 1.6);
+  // 11 Dec rescue: the Sulawesi bar is visible from the first frame (the scene opened as an empty dark backdrop: spread 19 < 28)
+  const kS = 0.35 + 0.65 * ramp(t, from - 0.25, from + 1.0);
   const kK = ramp(t, at("kamboja", "Padahal"), at("kamboja", "Padahal") + 0.7);
   const dS = useMemo(() => geoPath(geoAzimuthalEqualArea().rotate([-SUL_C[0], -SUL_C[1]]).fitExtent([[80, 600], [280, 800]], SUL))(SUL) ?? "", []);
   const dK = useMemo(() => geoPath(geoAzimuthalEqualArea().rotate([-KHM_C[0], -KHM_C[1]]).fitExtent([[80, 880], [280, 1060]], KHM))(KHM) ?? "", []);
@@ -173,10 +175,10 @@ const Bars: React.FC<{ from: number }> = ({ from }) => {
       </Layer>
       <svg width={W} height={1920} style={{ position: "absolute", inset: 0 }}>
         <path d={dS} fill={`${C.toska}55`} stroke={C.toska} strokeWidth={5} strokeLinejoin="round" opacity={kS} />
-        <path d={dK} fill={`${C.koral}55`} stroke={C.koral} strokeWidth={5} strokeLinejoin="round" opacity={kK} />
+        <path d={dK} fill={`${C.koral}55`} stroke={C.koral} strokeWidth={5} strokeLinejoin="round" opacity={Math.max(kK, 0.6 * ramp(t, from + 0.2, from + 0.6))} />
       </svg>
       <div style={{ position: "absolute", left: 300, top: 680, width: full * kS, height: 90, background: C.toska, border: `6px solid ${C.tinta}`, borderRadius: 16, boxSizing: "border-box", boxShadow: "0 8px 20px rgba(0,0,0,0.5)", display: "flex", alignItems: "center", justifyContent: "flex-end", paddingRight: 16 }}>
-        <span style={{ fontFamily: FONT, fontWeight: 800, fontSize: 54, color: C.tinta, whiteSpace: "nowrap" }}>{kS > 0.8 ? "5.478 KM" : ""}</span>
+        <span style={{ fontFamily: FONT, fontWeight: 800, fontSize: 54, color: C.tinta, whiteSpace: "nowrap" }}>{kS > 0.6 ? "5.478 KM" : ""}</span>
       </div>
       <div style={{ position: "absolute", left: 300, top: 930, width: Math.max(2, (full * 443 / 5478) * kK), height: 90, background: C.koral, border: `6px solid ${C.tinta}`, borderRadius: 12, boxSizing: "border-box", boxShadow: "0 8px 20px rgba(0,0,0,0.5)" }} />
     </>
@@ -226,13 +228,14 @@ export const Scenes: React.FC = () => (
     </Shot>
     <Shot from={B[4]} to={B[5]} look="route" enter="wipe" move="pull" amount={0.5}>
       <SulMapInner cam={() => ({ lon: SUL_C[0], lat: SUL_C[1], widthKm: 2300 })} />
-      <Dim a={0.3} />
       <Pop />
+      <Pop a={0.5} />
       <Unroll />
       <Grade tint="rgba(255,176,0,0.14)" />
     </Shot>
-    <Shot from={B[5]} to={B[6]} look="numbers" enter="slide" move="push" bg="linear-gradient(180deg, #102A43 0%, #0B0A16 100%)">
+    <Shot from={B[5]} to={B[6]} look="numbers" enter="slide" move="push" bg="linear-gradient(180deg, #2B6A94 0%, #1A2C4E 100%)">
       <Bars from={B[5]} />
+      <Pop a={0.4} />
       <Grade />
     </Shot>
     <Shot from={B[6]} to={B[7]} look="map" enter="zoom" move="drift" amount={0.5}>
