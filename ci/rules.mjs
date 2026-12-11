@@ -44,7 +44,13 @@ export const projectModel = (project, now = new Date(), root = repo) => {
   }
   return "";
 };
-export const geminiLeft = (project, now = new Date(), root = repo) => {
+// 11 Dec 2026 (test door-fakta-quota): for FaktaMantra pass the FAKTA_VOICE_B switch: "off" = voice A is the only voice
+// (the first model of the day may be voice B's), "on" = the better of the two voices
+export const geminiLeft = (project, now = new Date(), root = repo, { voiceB } = {}) => {
+  if (project === "fakta-video" && voiceB !== undefined) {
+    const a = Math.max(0, GEMINI_LIMIT - geminiUsed(FAKTA_MAIN_MODEL, now, root));
+    return voiceB === "on" ? Math.max(a, GEMINI_LIMIT - geminiUsed(FAKTA_FALLBACK_MODEL, now, root)) : a;
+  }
   const model = projectModel(project, now, root);
   return model ? Math.max(0, GEMINI_LIMIT - geminiUsed(model, now, root)) : GEMINI_LIMIT;
 };
@@ -503,13 +509,14 @@ export const COMPILATION_GEMINI_REQUESTS = 4; // one take + re-takes of wrong li
 // quota resets and the compilation may use voice B's last requests (the door checks the queue for a manual run).
 // owner 9 Dec 2026: until FaktaMantra has at least 1 emergency (evergreen) episode, its compilation never takes voice
 // quota an emergency or stock episode could use (faktaEmergency = episodes in ci/stock/emergency.json; unknown = 0).
-export const compilationVoice = ({ channel, stockDays = 0, left31 = 0, left38 = 0, whatifPaused = false, dailyCovered = false, faktaEmergency = 0, requests = COMPILATION_GEMINI_REQUESTS }) => {
+export const compilationVoice = ({ channel, stockDays = 0, left31 = 0, left38 = 0, whatifPaused = false, dailyCovered = false, faktaEmergency = 0, requests = COMPILATION_GEMINI_REQUESTS, voiceB = "on" }) => {
   if (channel === "countryballs") return "kokoro";
   if (channel !== "fakta") return "skip";
   if (!(faktaEmergency >= 1)) return "skip";
   if (stockDays >= FAKTA_STOCK_MIN && left31 - FAKTA_NEED >= requests) return FAKTA_MAIN_MODEL;
   const dailyReserve = dailyCovered || left31 >= FAKTA_NEED ? 0 : FAKTA_NEED;
-  if (whatifPaused && left38 - dailyReserve >= requests) return FAKTA_FALLBACK_MODEL;
+  // voice B only while FAKTA_VOICE_B is on (owner 10 Dec 2026; test fakta-spare-voice)
+  if (voiceB === "on" && whatifPaused && left38 - dailyReserve >= requests) return FAKTA_FALLBACK_MODEL;
   return "skip";
 };
 // Music never stops (owner v2): `silences` from ffmpeg silencedetect over the finished video.
@@ -677,6 +684,19 @@ export const resumeGeminiNeed = (state) => {
 };
 
 // Is tomorrow's (WIB) daily Fakta episode already queued? rows = the Fakta queue tab rows [episode, ..., publishAt (E)].
+// Owner 11 Dec 2026 (test fakta-spare-voice): until FaktaMantra has FAKTA_STOCK_MIN days of stock, spare voice A goes to
+// stock/emergency episodes before compilations or tests. Days ahead = consecutive queued days from tomorrow (Queue rows
+// [episode, ..., publishAt in column E]).
+export const faktaDaysAhead = (rows = [], now = new Date()) => {
+  const days = new Set(rows.filter((r) => /^Ep\d{3}$/.test(r?.[0] ?? "") && Date.parse(r?.[4] ?? "")).map((r) => wibDate(new Date(Date.parse(r[4])))));
+  let n = 0;
+  while (days.has(wibDate(new Date(now.getTime() + (n + 1) * 86400000)))) n++;
+  return n;
+};
+export const faktaTestVoiceProblem = ({ channel, test, daysAhead }) =>
+  channel === "fakta" && test && daysAhead < FAKTA_STOCK_MIN
+    ? `FaktaMantra has ${daysAhead} day(s) of stock queued; until it has ${FAKTA_STOCK_MIN} days, voice A goes to stock/emergency episodes before tests (owner 11 Dec)`
+    : "";
 export const faktaTomorrowCovered = (rows = [], now = new Date()) => {
   const tomorrow = wibDate(new Date(now.getTime() + 86400000));
   return rows.some((r) => /^Ep\d{3}$/.test(r?.[0] ?? "") && Date.parse(r?.[4] ?? "") && wibDate(new Date(Date.parse(r[4]))) === tomorrow);

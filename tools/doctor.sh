@@ -16,6 +16,9 @@ GOOGLE_SA_JSON="$(cat "$SA")"; SHEET_ID="$(tr -d '\r\n' < "$S/SHEET_ID.txt")"; e
 # the cloud's PAUSED_CHANNELS, so paused channels are skipped the same way
 PAUSED_CHANNELS="$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/variables/PAUSED_CHANNELS" | node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{try{console.log(JSON.parse(d).value??"")}catch{console.log("")}})')"
 export PAUSED_CHANNELS
+# FAKTA_VOICE_B (owner 10 Dec 2026): the door counts voice A only while voice B is off (ci/rules.mjs geminiLeft)
+FAKTA_VOICE_B="$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/variables/FAKTA_VOICE_B" | node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{try{console.log(JSON.parse(d).value??"off")}catch{console.log("off")}})')"
+export FAKTA_VOICE_B
 git fetch -q origin main 2>/dev/null
 if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
   echo "doctor: note: this checkout is not at origin/main (state files may be old); git pull first for exact results"

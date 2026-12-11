@@ -105,6 +105,8 @@ jobs:
           SHEET_ID: ${{ secrets.SHEET_ID }}
           GH_TOKEN: ${{ github.token }}
           DAILY_COVERED: ${{ inputs.daily_covered && 'true' || 'false' }}
+          # owner 10 Dec 2026: voice B only while FAKTA_VOICE_B is on (ci/rules.mjs compilationVoice)
+          FAKTA_VOICE_B: ${{ vars.FAKTA_VOICE_B || 'off' }}
         run: |
           set -o pipefail # a failed plan must fail the step (the pipe into tee hid it, 9 Dec 2026)
           node ci/review-data.mjs

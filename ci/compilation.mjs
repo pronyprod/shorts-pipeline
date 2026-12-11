@@ -112,7 +112,7 @@ if (cmd === "plan") {
   // P-1208-c: the best-fitting good voice with quota (counters in the .tts-quota.json files; PAUSED_CHANNELS from the
   // repository variable in the cloud, or --whatif-paused true|false)
   const { leftFor } = await import("./fakta-voice.mjs");
-  const v = { channel, stockDays: Number(opt("stock-days", 0)), left31: Number(opt("left31", leftFor(FAKTA_MAIN_MODEL))), left38: Number(opt("left38", leftFor(FAKTA_FALLBACK_MODEL))), whatifPaused: opt("whatif-paused", String(/\bwhatif\b/.test(process.env.PAUSED_CHANNELS ?? ""))) === "true", dailyCovered: opt("daily-covered", "false") === "true", faktaEmergency: emergencyCount("fakta") };
+  const v = { channel, stockDays: Number(opt("stock-days", 0)), left31: Number(opt("left31", leftFor(FAKTA_MAIN_MODEL))), left38: Number(opt("left38", leftFor(FAKTA_FALLBACK_MODEL))), whatifPaused: opt("whatif-paused", String(/\bwhatif\b/.test(process.env.PAUSED_CHANNELS ?? ""))) === "true", dailyCovered: opt("daily-covered", "false") === "true", faktaEmergency: emergencyCount("fakta"), voiceB: process.env.FAKTA_VOICE_B ?? "off" };
   plan.voice = compilationVoice(v);
   plan.voiceWhy = `stock ${v.stockDays} day(s), 3.1 left ${v.left31}, 3.8 left ${v.left38}, PomProds ${v.whatifPaused ? "paused" : "active"}, next daily Fakta ${v.dailyCovered ? "already queued" : "not known to be queued (its quota is kept)"}, FaktaMantra emergency episodes ${v.faktaEmergency}${v.faktaEmergency < 1 ? " (none yet: no voice quota for the compilation, owner 9 Dec)" : ""}`;
   writeFileSync(path.join(work, "plan.json"), JSON.stringify(plan, null, 2) + "\n");
