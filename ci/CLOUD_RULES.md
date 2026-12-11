@@ -142,7 +142,9 @@ required for FaktaMantra: score key frames of the FINAL MP4 (hook, every WOW lin
 no gap over 3.6 s) 1-5 on prop, background, layout, polish, words, after LOOKING at each one
 (`node ../ci/frame-gate.mjs renders/EpNNN.mp4 --times ... --out $RUNNER_TEMP/gate` saves them and prints the machine
 numbers). Any score below 4 or a machine FAIL = rebuild that shot and score again; `rebuilds` = how many times. The
-workflow measures its own frame every 3 s too. Still failing after 2 rebuilds: write the honest scores and stop; verify
+workflow measures its own frame every 3 s too; a frame of its own that lands inside a 0.5 s scene transition and fails
+only on contrast is judged by the settled frames 0.2 s before and after the transition (owner 11 Dec 2026; the cuts come
+from story-check). Score settled frames, not frames in the middle of a transition. Still failing after 2 rebuilds: write the honest scores and stop; verify
 parks the video (never released; stock/emergency covers the slot).
 
 **Owner rules check (every channel, owner 7 Dec 2026: problems must never again be found by the owner first).** On the

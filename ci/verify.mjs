@@ -16,7 +16,7 @@ import path from "node:path";
 import { CHANNELS } from "./sheet.mjs";
 import { looksOf, looksProblem } from "./video-looks.mjs";
 import { faktaVoiceProblems, GATE_ITEMS, GATE_MAX_REBUILDS, gateProblems, titleSpoiler } from "./rules.mjs";
-import { frameProblems, frameStats, grabGray } from "./frame-gate.mjs";
+import { frameProblems, frameStats, grabGray, judgeSampled } from "./frame-gate.mjs";
 
 const repo = path.resolve(import.meta.dirname, "..");
 const env = process.env;
@@ -187,9 +187,17 @@ let gateParked = false;
 if (channel === "fakta" && Number(ep.slice(2)) >= 33) {
   const durG = Number(run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp4]).stdout);
   const machine = [];
+  // scene cuts written by story-check (owner 11 Dec 2026): a frame sampled inside a transition is judged by the settled
+  // frames next to it (ci/frame-gate.mjs judgeSampled); no file (old format) = every frame judged as it is
+  let cuts = [];
+  try { cuts = JSON.parse(readFileSync(path.join(proj, "data", `${ep}-cuts.json`), "utf8")); } catch {}
   if (existsSync(mp4) && durG > 0) {
     for (let t = 1.5; t < durG - 0.3; t += 3) {
-      try { machine.push({ t, problems: frameProblems(frameStats(grabGray(mp4, t))) }); } catch (e) { console.log(`gate: frame ${t} s not measured (${e.message})`); }
+      try {
+        const m = judgeSampled({ t, problems: frameProblems(frameStats(grabGray(mp4, t))) }, cuts, (s) => frameProblems(frameStats(grabGray(mp4, s))));
+        if (m.note) console.log(`gate: ${m.note} (${m.problems.length ? "still failing" : "ok"})`);
+        machine.push(m);
+      } catch (e) { console.log(`gate: frame ${t} s not measured (${e.message})`); }
     }
   }
   const gp = gateProblems(checks.gate, durG || 0, machine);

@@ -58,6 +58,27 @@ export const frameProblems = (st) => {
   return p;
 };
 
+// Transitions (owner 11 Dec 2026, after Ep036): a frame sampled in the MIDDLE of a scene transition (the 0.5 s eased
+// cross-over of fakta-video/src/scenes/shot.tsx, centred on each scene's `from`) does not fail on contrast by itself:
+// the settled frames just before and after the transition are measured instead. A flat background still fails, and a
+// frame outside the transition window is judged as it is. `cuts` = scene start times in seconds (story-check writes
+// them to fakta-video/data/<ep>-cuts.json); `measure(t)` returns the machine problems of the frame at t.
+export const TRANS_HALF = 0.25; // half of TRANS in shot.tsx
+export const SETTLE = 0.2; // the settled frame is this far outside the transition
+export const transitionAt = (t, cuts = []) => cuts.find((c) => Math.abs(t - c) <= TRANS_HALF + 1e-9);
+export const settledTimes = (cut) => [cut - TRANS_HALF - SETTLE, cut + TRANS_HALF + SETTLE];
+export const judgeSampled = ({ t, problems }, cuts, measure) => {
+  const cut = transitionAt(t, cuts);
+  if (cut === undefined || !problems.length || !problems.every((p) => p.startsWith("low contrast"))) return { t, problems };
+  const settled = settledTimes(cut).map((s) => ({ s, problems: measure(s) }));
+  const failed = settled.filter((x) => x.problems.length);
+  return {
+    t,
+    problems: failed.map((x) => `settled frame ${x.s.toFixed(2)} s next to the transition at ${cut.toFixed(2)} s: ${x.problems.join("; ")}`),
+    note: `${t} s is in the transition at ${cut.toFixed(2)} s: judged by the settled frames ${settled.map((x) => x.s.toFixed(2)).join(" s and ")} s`,
+  };
+};
+
 // pre = an ffmpeg filter run first (e.g. a centre crop of a 16:9 compilation extra: "crop=ih*9/16:ih")
 export const grabGray = (mp4, t, ffmpeg = process.env.FFMPEG_BIN || "ffmpeg", pre = "") => {
   const r = spawnSync(ffmpeg, ["-v", "error", "-ss", String(t), "-i", mp4, "-frames:v", "1", "-vf", `${pre ? `${pre},` : ""}scale=${GATE_W}:${GATE_H},format=gray`, "-f", "rawvideo", "-"], { maxBuffer: 1e8 });

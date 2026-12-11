@@ -17,7 +17,7 @@
 // The episode file must export `Scenes`, `Overlays` (plain components without hooks: they are called here to read
 // their props) and `PLAN` (the caption plan the episode renders, after hideCaptions).
 import { build } from "esbuild";
-import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { ctaLineProblems, faktaContrastOnScreen, faktaContrastProblems, faktaEnergyProblems, faktaLayoutProblems, faktaOpeningProblems, faktaOpeningTiming, faktaTebakComputable, faktaShapeProblems, faktaVoiceProblems, faktaWowProblems, faktaWowRepeats, faktaYearProblems } from "../../ci/rules.mjs";
@@ -159,6 +159,11 @@ try {
   console.error(`story-check: Scenes/Overlays must be plain components without hooks (${e.message})`);
   process.exit(1);
 }
+// the scene cuts (start of every scene after the first), for the quality gate's transition rule (owner 11 Dec 2026,
+// ci/frame-gate.mjs judgeSampled): a frame sampled inside a transition is judged by the settled frames next to it
+const SCENE_NAMES = new Set(["MapZoomScene", "SplitScene", "TimelineScene", "FaceScene", "NumbersScene", "BeforeAfterScene", "PaperScene", "ReliefScene", "RouteScene", "CalendarScene", "Shot"]);
+const cuts = scenes.filter((s) => SCENE_NAMES.has(s.name) && !s.props.first && typeof s.props.from === "number" && s.props.from > 0).map((s) => Number(s.props.from.toFixed(3)));
+writeFileSync(path.join(root, "data", `ep${ep.slice(2)}-cuts.json`), `${JSON.stringify(cuts)}\n`);
 
 // ---------------------------------------------------------------- 1. story structure + one sentence per line
 const segs = script.SEGMENTS ?? [];

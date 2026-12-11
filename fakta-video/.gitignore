@@ -10,3 +10,5 @@ out
 whisper
 data/*-16k.wav
 renders/_*
+# scene cut times written by story-check for the gate (regenerated every check)
+data/*-cuts.json
