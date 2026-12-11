@@ -4,11 +4,10 @@
   "status": "stopped",
   "publishAt": "2026-12-11T19:30:00+07:00",
   "redo": false,
-  "reason": "workflow check: \"ownerRules\" check did not pass: {\"pass\":false,\"checked\":39,\"failed\":[\"Q4\",\"Q6\"],\"detail\":\"G1-G8, F1-F20, Q1-Q11 checked on the stills and files; Q4/Q6: two frames the workflow samples (25.5 s ; owner rules broken: Q4, Q6; \"gate\" check did not pass ()",
+  "reason": "workflow check: gate: a 4.1 s gap without a scored frame (0.4-4.5 s; one every ~3 s)",
   "cloudStop": {
-    "reason": "quality gate (10 Dec): frames 25.5 s and 28.5 s low contrast (spread 25/19 < 28), scores 2-3; picture fix landed 11 Dec",
-    "retried": false,
-    "date": "2026-12-10"
-  },
-  "note": "Same-day rescue (owner 11 Dec): the voice, captions, timing, facts and every other check passed on 10 Dec; do NOT make a new voice (0 Gemini requests). A maintainer fix in src/episodes/Ep036.tsx brightened the openings of the route scene (unroll line and ticks start with the scene, no dim, extra contrast overlay) and the numbers scene (Sulawesi bar visible from the first frame, brighter backdrop, contrast overlay); measured locally 35 and 38 (min 28). Resume at the render: render, run every mandatory check and the full quality gate fresh (all key frames scored, the workflow measures again); rebuild only a shot that still fails. publishAt stays 2026-12-11 19:30 WIB."
+    "reason": "quality gate failed after 2 rebuilds: workflow check: gate: a 4.1 s gap without a scored frame (0.4-4.5 s; one every ~3 s)",
+    "retried": true,
+    "date": "2026-12-11"
+  }
 }

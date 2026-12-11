@@ -214,7 +214,7 @@ export const Scenes: React.FC = () => (
     <Shot from={B[2]} to={B[3]} look="relief" enter="slide" move="drift" amount={0.5}>
       <SulMapInner cam={(t) => ({ lon: SUL_C[0], lat: SUL_C[1], widthKm: expo(2700, 1900, ramp(t, B[2], B[3])) })}>
       <SulGlow from={0} />
-      {PEN.map((p, i) => <MapPin key={i} at={p.at} text={p.text} from={at("tabrak", "empat") + i * 0.2} dy={[-130, 130, 130, 230][i]} />)}
+      {PEN.map((p, i) => <MapPin key={i} at={p.at} text={p.text} from={at("tabrak", "empat") + i * 0.2} dy={[-130, 130, 55, 175][i]} />)}
     </SulMapInner>
       <Plates />
       <Grade tint="rgba(61,219,217,0.10)" />
@@ -223,7 +223,8 @@ export const Scenes: React.FC = () => (
       <SulMapInner cam={(t) => ({ lon: SUL_C[0], lat: SUL_C[1], widthKm: expo(2300, 1900, ramp(t, B[3], B[4])) })}>
         <Trace />
       </SulMapInner>
-      <Dim a={0.3} />
+      <Dim a={0.12} />
+      <Pop />
       <Grade tint="rgba(61,219,217,0.12)" />
     </Shot>
     <Shot from={B[4]} to={B[5]} look="route" enter="wipe" move="pull" amount={0.5}>
