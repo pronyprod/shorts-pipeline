@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-08 (Tuesday), Fakta Ep033
+Last updated: 2026-12-11 (Friday), Fakta Ep037
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -2813,3 +2813,8 @@ WAITING-QUOTA: Fakta Ep037 not started: voice A has 0 of 10 requests left, voice
 CHECK NEEDED: Fakta Ep037 voice: join check failed on the first take (line 2 noise floor), re-take got SAFETY then HTTP 503; 4 of 4 Gemini requests used this run, script (Roro Jonggrang vs Candi Sewu, mitos M4) kept, state at step 3 (2026-12-11, cloud run)
 - **DOCTOR ALERT (2026-12-11 16:01 WIB):** workflow "Daily episode" run 48749085286 ended "failure" (12-11 15:54 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48749085286 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - **CATCH-UP (2026-12-11 20:44 WIB):** FaktaMantra had nothing queued for 2026-12-12 (latest 2026-12-11, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
+- **Fakta Ep037 (2026-12-11):** Roro Jonggrang: seribu candi vs Candi Sewu yang aslinya 249 (mitos, bank M4), voice A (3.1), 47.3 s, -14.0 LUFS, true peak -2.0 dBTP, 1 Gemini request in this run (retry after stop), music "Brain Trust" by Wayne Jones, ready for 2026-12-12T18:00:00+07:00 (may be held as stock: no, Round 1).
+  File: fakta-video/renders/Fakta_Ep037.mp4, uploads/Ep037.txt.
+  Uncertain: the ring layout on screen is a schematic of the 4 rows of 240 perwara; legend framed "konon" throughout; hook pause after "Hah?!" trimmed (silence only).
+GATE: Fakta Unik Ep037 pass, 23 frames scored, lowest 4, rebuilds 1, measured 16/16 ok (2026-12-11)
+- **Fakta Unik Ep037 cloud delivery (2026-12-11):** queued for 2026-12-12T18:00:00+07:00; Queue Fakta row 41, Uploads row 105; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep037/Fakta_Ep037.mp4

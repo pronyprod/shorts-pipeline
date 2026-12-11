@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 5.25,
+    "words": 12
+  },
+  {
+    "id": "legenda",
+    "start": 5.55,
+    "end": 10.67,
+    "words": 11
+  },
+  {
+    "id": "bangun",
+    "start": 11.17,
+    "end": 16.93,
+    "words": 13
+  },
+  {
+    "id": "tipu",
+    "start": 17.43,
+    "end": 22.88,
+    "words": 13
+  },
+  {
+    "id": "sewu",
+    "start": 23.48,
+    "end": 28.64,
+    "words": 11
+  },
+  {
+    "id": "tebak",
+    "start": 29.44,
+    "end": 32.34,
+    "words": 7
+  },
+  {
+    "id": "reveal",
+    "start": 33.14,
+    "end": 35.44,
+    "words": 5
+  },
+  {
+    "id": "kecil",
+    "start": 36.14,
+    "end": 37.82,
+    "words": 4
+  },
+  {
+    "id": "durga",
+    "start": 38.32,
+    "end": 43.1,
+    "words": 12
+  },
+  {
+    "id": "question",
+    "start": 43.7,
+    "end": 45.1,
+    "words": 4
+  },
+  {
+    "id": "tulis",
+    "start": 45.5,
+    "end": 46.34,
+    "words": 3
+  }
+]

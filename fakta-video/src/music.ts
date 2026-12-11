@@ -72,6 +72,7 @@ export const USED: Record<number, string> = {
   33: "brain-trust", // Ep033 cap tangan Muna (56 s): least recently used (Ep025)
   35: "mr-sunny-face", // Ep035 Bendera Pusaka (52 s): least recently used (Ep030)
   36: "cooper-ave", // Ep036 Sulawesi vs Kamboja (45 s): least recently used (Ep026)
+  37: "brain-trust", // Ep037 Roro Jonggrang vs Candi Sewu: least recently used (Ep033)
 };
 
 // Rotation: an episode that already has a track keeps it. A new episode takes the eligible track that was

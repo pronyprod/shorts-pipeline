@@ -47,7 +47,7 @@ export const PAYOFF = {
   asks: "hook",
   answers: ["legenda", "bangun", "tipu", "sewu", "reveal", "kecil"],
 };
-export const SHAPE = "story";
+export const SHAPE = "legend";
 
 export const VOICE = {
   ...CHANNEL_VOICE,
