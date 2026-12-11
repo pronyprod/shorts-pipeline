@@ -1,7 +1,7 @@
 {
-  "at": "2026-12-11T02:52:50.162Z",
+  "at": "2026-12-11T03:08:52.941Z",
   "problems": [
-    "repository variable STOCK is \"on\" but ci/expected-vars.json says \"off\". Owner action: none: a session sets it back (or updates ci/expected-vars.json if the change was meant).",
+    "workflow \"Tests\" run 48701956710 ended \"failure\" (12-11 09:55 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48701956710 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).",
     "workflow \"Daily episode\" run 48696519364 ended \"failure\" (12-11 09:14 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48696519364 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.",
     "workflow \"Tests\" run 48696487140 ended \"failure\" (12-11 09:13 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48696487140 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).",
     "workflow \"Daily episode\" run 48550248253 ended \"failure\" (12-10 19:53 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48550248253 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.",

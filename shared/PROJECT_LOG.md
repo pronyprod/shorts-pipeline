@@ -2804,3 +2804,4 @@ CHECK NEEDED: Fakta Unik Ep036 workflow check: gate: a 4.1 s gap without a score
   Uncertain: nothing; 18 key frames scored (a frame every 2.5-3 s, rebuilds 0), gate-check ok; whisper mishears Kamboja as Kambuja only.
 GATE: Fakta Unik Ep036 pass, 18 frames scored, lowest 4, rebuilds 0, measured 15/15 ok (2026-12-11)
 - **Fakta Unik Ep036 cloud delivery (2026-12-11):** queued for 2026-12-11T19:30:00+07:00; Queue Fakta row 40, Uploads row 104; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep036/Fakta_Ep036.mp4
+- **DOCTOR ALERT (2026-12-11 10:08 WIB):** workflow "Tests" run 48701956710 ended "failure" (12-11 09:55 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48701956710 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).

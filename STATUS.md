@@ -1,11 +1,11 @@
 # Pipeline status
 
-Last change seen 2026-12-11 09:52 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
+Last change seen 2026-12-11 10:09 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
 
 ## Channels
 - **Country Flux**: tomorrow covered; queued up to 2026-12-13, held 0, 2 day(s) of stock, 0 emergency episode(s)
 - **PomProds**: paused (no new episodes)
-- **FaktaMantra**: NOTHING for 2026-12-12 yet (catch-up on it); queued none, held 0, 0 day(s) of stock, 0 emergency episode(s); unfinished Ep036
+- **FaktaMantra**: NOTHING for 2026-12-12 yet (catch-up on it); queued none, held 0, 0 day(s) of stock, 0 emergency episode(s)
 
 ## Gemini voice (free: 10 requests per model per day, resets 15:00 WIB)
 - gemini-3.8-flash-tts: 6 of 10 left
@@ -23,7 +23,7 @@ Last change seen 2026-12-11 09:52 WIB (written by the hourly health job; nothing
 - Health alert: FaktaMantra had NO video on 2026-12-11: https://github.com/pronyprod/shorts-pipeline/issues/13
 
 ## Doctor (hourly self-check)
-- repository variable STOCK is "on" but ci/expected-vars.json says "off". Owner action: none: a session sets it back (or updates ci/expected-vars.json if the change was meant).
+- workflow "Tests" run 48701956710 ended "failure" (12-11 09:55 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48701956710 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
 - workflow "Daily episode" run 48696519364 ended "failure" (12-11 09:14 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48696519364 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - workflow "Tests" run 48696487140 ended "failure" (12-11 09:13 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48696487140 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
 - workflow "Daily episode" run 48550248253 ended "failure" (12-10 19:53 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48550248253 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
