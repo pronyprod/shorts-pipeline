@@ -5,9 +5,14 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-11 ~10:05 WIB (Fri)
+Last update: 2026-12-11 ~10:20 WIB (Fri)
 
 ## NOW
+- 2026-12-11 10:10 WIB: **Ep036 RELEASED and queued for TODAY 19:30 WIB (11 Dec covered).** Try 2, run 48701965710
+  (resume, 0 Gemini requests, no rebuild): quality gate 18 key frames all >= 4, 15 measured frames ok, rebuilds 0;
+  release fakta-Ep036 downloads without login; Queue Fakta row 40, Uploads row 104. Round 2 made nothing (voice A
+  0 left until 15:00). Next: 12 Dec (Ep037) after the 15:00 WIB reset by the hourly catch-up, then a stock
+  episode from the spare voice A (STOCK on); expectation set for 12 Dec 15:00 WIB.
 - 2026-12-11 10:05 WIB: **Ep036 rescue try 1 passed every check but was parked on a scoring gap; try 2 started.**
   Run 48696519364: voice, loudness (-13.9 LUFS / -1.9 dBTP), facts, owner rules Q1-Q11, story/scene checks and every
   frame the workflow measured PASSED (the picture fix worked). The only failure: cloud Claude's scored key frames
@@ -111,8 +116,8 @@ Last update: 2026-12-11 ~10:05 WIB (Fri)
   stops running the health job entirely. Needs the owner's signup.
 
 ## PROMPTS RECEIVED
-- (owner, 11 Dec ~09:00, no ID) Ep036 rescue / gate tuning / 12 Dec / STOCK on: PARTLY. 1 fixed, measured, run
-  48696519364 going; 2 and 3 built + tested (push after the run); 4 done. Left: Ep036 result, 12 Dec run at 15:00.
+- (owner, 11 Dec ~09:00, no ID) Ep036 rescue / gate tuning / 12 Dec / STOCK on: PARTLY. 1 DONE (Ep036 queued for
+  11 Dec 19:30, run 48701965710); 2 DONE (pushed); 3 rules pushed, the 12 Dec episode comes after 15:00; 4 DONE.
 - (owner, 10 Dec ~19:20, no ID) urgent 11 Dec: PARTLY. 1 run 48545365734 stopped (Claude ended with the voice take in
   the background), retry 48547809620 running (voice A); 2 voice B off +
   trim fix built and tested locally (push after 23:30); 3 cause found (my expectation window; the post happened
@@ -137,8 +142,8 @@ Last update: 2026-12-11 ~10:05 WIB (Fri)
 - Older prompts (P-1206-c/d/e/g, P-1208-a): see this file's git history (all done or partly, left items in NEXT).
 
 ## NEXT
-- Today: Ep036 rescue run -> gate, release, queued 11 Dec 19:30. Then (no push while it runs): gate tuning for
-  transition frames (test first), STOCK back "on", spare voice A to stock/emergency before compilations/tests.
+- Today 19:30 WIB: Ep036 publishes (check YouTube + Reels). 15:00 WIB+: the catch-up makes Ep037 (12 Dec) with voice A,
+  round 2 a stock episode; I check both runs.
 - 15:00 WIB reset: the 12 Dec episode with voice A (daily/catch-up), then stock/emergency with the spare requests.
 - Voice B proof (non-urgent): cached Ep034 voice B takes through the new trim (0 requests), then one voice B test
   take; report to the owner before FAKTA_VOICE_B=on. Ep034 (parked) gets its voice A repair only when tomorrow is
