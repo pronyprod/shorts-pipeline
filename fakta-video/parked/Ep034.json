@@ -3,9 +3,9 @@
   "topic": "Nagarakretagama: kitab Majapahit diselamatkan dari istana Lombok 1894 (kasus K1)",
   "step": 3,
   "status": "check-needed",
-  "reason": "voice lines 1 (hook) and 13 (tulis) fail whisper on the fresh voice B take (retry after stop); per-run cap of 4 Gemini requests used (3 line retries/slow retries + 1 new whole take). Lines 1 and 11 were reworded once (AUTO-REWORD); 11 and 12 now pass.",
+  "reason": "voice lines 1 (hook) and 13 (tulis) still fail whisper on voice B take (retry after stop); 4/4 requests used; slow retries of lines 4 and 7 leaked direction text",
   "publishAt": "2026-12-11T19:30:00+07:00",
-  "note": "Resume at step 3 with a fresh per-run cap: raw/episode.wav (new take with reworded text) is cached. Retake line 1 (hook) and line 13 (tulis, heard 'atur list') singly; the hook has the 3.8 ad-lib problem at the start of the take (cut finds 41 s for line 1). Hook reword was already used; line 13 may still be reworded once (e.g. 'Komen di bawah ya!').",
+  "note": "Resume at step 3 with a fresh cap: retake line 13 (tulis; may be reworded once, e.g. Komen di bawah ya!) and hook; do not use slow retries on lines 4/7 (3.8 reads the direction aloud).",
   "rewords": [
     {
       "line": "hook",
@@ -20,16 +20,22 @@
       "heard": "passed on the fresh take"
     }
   ],
-  "cloudStop": {
-    "fixMark": "337ba457b756d7475844f3b87e2184d8fc7902f2",
-    "retried": true,
-    "date": "2026-12-10",
-    "reason": "voice lines 1 (hook) and 13 (tulis) still fail whisper on the fresh voice B take; per-run cap of 4 Gemini requests used; rewords: hook (failed), wah (passed)"
-  },
-  "parked": {
+  "repairOf": {
     "since": "2026-12-10",
     "attempts": 0,
     "lastAttempt": "2026-12-10",
     "reason": "stopped again after its retry: voice lines 1 (hook) and 13 (tulis) still fail whisper on the fresh voice B take; per-run cap of 4 Gemini requests used; rewords: hook (failed), wah (passed)"
+  },
+  "cloudStop": {
+    "fixMark": "aade22decf05488c89a4e5e4e0e23dfca1ec342c",
+    "retried": true,
+    "date": "2026-12-11",
+    "reason": "voice lines 1 (hook) and 13 (tulis) still fail whisper on the voice B take after retry; 4/4 Gemini requests used this run; state kept at step 3 (retry after stop)"
+  },
+  "parked": {
+    "since": "2026-12-10",
+    "attempts": 1,
+    "lastAttempt": "2026-12-11",
+    "reason": "stopped again after its retry: voice lines 1 (hook) and 13 (tulis) still fail whisper on the voice B take after retry; 4/4 Gemini requests used this run; state kept at step 3 (retry after stop)"
   }
 }
