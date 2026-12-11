@@ -1,9 +1,9 @@
 # Pipeline status
 
-Last change seen 2026-12-11 13:00 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
+Last change seen 2026-12-11 13:02 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
 
 ## Channels
-- **Country Flux**: tomorrow covered; queued up to 2026-12-13, held 0, 2 day(s) of stock, 0 emergency episode(s)
+- **Country Flux**: tomorrow covered; queued up to 2026-12-13, held 0, 2 day(s) of stock, 0 emergency episode(s); unfinished Ep037
 - **PomProds**: paused (no new episodes)
 - **FaktaMantra**: NOTHING for 2026-12-12 yet (catch-up on it); queued none, held 0, 0 day(s) of stock, 0 emergency episode(s)
 
