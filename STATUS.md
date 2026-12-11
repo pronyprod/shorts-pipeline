@@ -1,6 +1,6 @@
 # Pipeline status
 
-Last change seen 2026-12-11 06:14 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
+Last change seen 2026-12-11 07:46 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
 
 ## Channels
 - **Country Flux**: tomorrow covered; queued up to 2026-12-13, held 0, 2 day(s) of stock, 0 emergency episode(s)
@@ -20,7 +20,7 @@ Last change seen 2026-12-11 06:14 WIB (written by the hourly health job; nothing
 - video test-countryballs-Ep032-r47713726039: https://github.com/pronyprod/shorts-pipeline/releases/download/test-countryballs-Ep032-r47713726039/Ep032.mp4
 
 ## Needs you
-- nothing
+- Health alert: FaktaMantra had NO video on 2026-12-11: https://github.com/pronyprod/shorts-pipeline/issues/13
 
 ## Doctor (hourly self-check)
 - repository variable STOCK is "off" but ci/expected-vars.json says "on". Owner action: none: a session sets it back (or updates ci/expected-vars.json if the change was meant).
