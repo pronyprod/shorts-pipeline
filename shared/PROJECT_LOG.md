@@ -2763,3 +2763,4 @@ CHECK NEEDED: Fakta Unik Ep036 workflow check: "ownerRules" check did not pass: 
 - **DOCTOR ALERT (2026-12-10 23:27 WIB):** MISSED: "Fakta Unik episode run 48545365734 succeeds" was due 12-10 23:25 WIB. Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
 - **DOCTOR ALERT (2026-12-11 00:25 WIB):** MISSED: "Fakta Unik episode run 48547809620 succeeds" was due 12-10 23:39 WIB. Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
 - **DOCTOR (2026-12-11 00:25 WIB):** auto-fix run started for: run:48550248253, run:48547809620, run:48545365734, run:48507255394, run:48476989922, exp-missed:exp-mxhj5clk, exp-missed:exp-mxhjnema.
+- **HEALTH ALERT (2026-12-11):** FaktaMantra had NO video on 2026-12-11; FaktaMantra Ep036 stopped twice and waits for a fix: quality gate failed after 2 rebuilds: workflow check: "ownerRules" check did not pass: {"pass":false,"checked":39,"failed":["Q4","Q6"],"detail":"G1-G8, F1-F20, .
