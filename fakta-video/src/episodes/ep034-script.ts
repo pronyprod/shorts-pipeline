@@ -16,7 +16,7 @@ export const SEGMENTS = [
   { id: "pulang", part: "today", pause: 0.5, say: "Sekarang naskah aslinya sudah pulang dan disimpan di Perpustakaan Nasional." },
   { id: "wah", part: "today", pause: 0.6, say: "Wow, gila banget!" },
   { id: "question", part: "question", pause: 0.4, say: "Kamu pernah ke Lombok?" },
-  { id: "tulis", part: "question", pause: 0.3, say: "Tulis di komentar!" },
+  { id: "tulis", part: "question", pause: 0.3, say: "Komen di bawah ya!" },
 ] as const;
 export type SegmentId = (typeof SEGMENTS)[number]["id"];
 export const VERSIONS: Record<string, readonly { id: SegmentId; say: string }[]> = { ep034: SEGMENTS };
@@ -34,7 +34,7 @@ export const KEYS: Partial<Record<SegmentId, string[]>> = {
   pulang: ["Perpustakaan Nasional"],
   wah: ["gila banget"],
   question: ["ke Lombok"],
-  tulis: ["Tulis di komentar"],
+  tulis: ["Komen di bawah"],
 };
 
 export const WOW = [
