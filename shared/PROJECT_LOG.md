@@ -1835,6 +1835,10 @@ AUTO-REWORD: Countryballs Ep020 punch2: "Italy: zucchini's mom." -> "Italy: moth
   Uncertain: nothing uncertain (childEyes "up" for South Korea and Tuvalu so the emblem and stars show). Bank now has few unused ready pairs left (#86 RU→NL only): top up next run.
   AUTO-REWORD: Countryballs Ep034 punch2: "I swapped my colours." -> "I swapped my colors." (whisper heard "I swapped my colors."; passed)
 
+- **Countryballs Ep037 (cloud, 2026-12-12, classic):** DE→BE, US→CL, MX→IE, GB→gb-sct, music "Bubble Bath" by The Green Orbs; no timely slot (37), no series (not enabled), no cast, no CTA. Ready for 2026-12-14T07:30:00+07:00
+  File: countryballs-video/renders/Ep037.mp4, 19.6 s, -14.1 LUFS (ffmpeg -14.06, true peak -1.42 dBTP); whisper 7/7 (all 100%); no silence over 1 s; owner rules G1-G7, C1-C6 checked on final-MP4 stills.
+  Uncertain: nothing uncertain.
+
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
 - Formats #2 and #3: pending the ID scan.
@@ -2823,3 +2827,4 @@ CHECK NEEDED: Fakta Ep034 voice: lines 1 (hook) and 13 (tulis) still fail whispe
 - **DOCTOR ALERT (2026-12-11 21:19 WIB):** workflow "Daily episode" run 48795043040 ended "failure" (12-11 20:44 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48795043040 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - **DOCTOR (2026-12-12 00:36 WIB):** auto-fix run started for: run:48795043040, run:48749085286, run:48701956710, run:48696519364, run:48696487140.
 - **DOCTOR (2026-12-12 09:19 WIB):** auto-fix run started for: run:48795043040, run:48749085286.
+- **Countryballs Ep037 cloud delivery (2026-12-12):** queued for 2026-12-14T07:30:00+07:00; Queue Countryballs row 40, Uploads row 106; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep037/Ep037.mp4

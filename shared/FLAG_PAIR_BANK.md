@@ -189,7 +189,7 @@ Order Ep028-Ep045 (rewritten by weekly review 2026-12-06 for Ep032-Ep045; Twins 
 - Ep034: Classic Flag Family **(DONE: Ep034)**
 - Ep035: Classic Flag Family (timely round)
 - Ep036: Classic Flag Family
-- Ep037: Classic Flag Family
+- Ep037: Classic Flag Family **(DONE: Ep037)**
 - Ep038: Twins
 - Ep039: Classic Flag Family
 - Ep040: Classic Flag Family (timely round)
