@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 6.47,
+    "words": 16
+  },
+  {
+    "id": "nama",
+    "start": 6.77,
+    "end": 13.82,
+    "words": 12
+  },
+  {
+    "id": "daendels",
+    "start": 14.32,
+    "end": 18.43,
+    "words": 9
+  },
+  {
+    "id": "sekarang",
+    "start": 18.93,
+    "end": 22.96,
+    "words": 8
+  },
+  {
+    "id": "tebak",
+    "start": 23.76,
+    "end": 26.11,
+    "words": 6
+  },
+  {
+    "id": "reveal",
+    "start": 26.91,
+    "end": 28.31,
+    "words": 3
+  },
+  {
+    "id": "pos",
+    "start": 29.01,
+    "end": 32.62,
+    "words": 9
+  },
+  {
+    "id": "pantura",
+    "start": 33.12,
+    "end": 37.68,
+    "words": 10
+  },
+  {
+    "id": "wah",
+    "start": 38.28,
+    "end": 39.71,
+    "words": 3
+  },
+  {
+    "id": "question",
+    "start": 40.31,
+    "end": 42.36,
+    "words": 4
+  },
+  {
+    "id": "tulis",
+    "start": 42.76,
+    "end": 43.93,
+    "words": 3
+  }
+]

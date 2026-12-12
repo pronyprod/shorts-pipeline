@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-11 (Friday), Fakta Ep037
+Last updated: 2026-12-12 (Saturday), Fakta Ep038
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -2833,3 +2833,8 @@ CHECK NEEDED: Fakta Ep034 voice: lines 1 (hook) and 13 (tulis) still fail whispe
 - **DOCTOR (2026-12-12 09:19 WIB):** auto-fix run started for: run:48795043040, run:48749085286.
 - **Countryballs Ep037 cloud delivery (2026-12-12):** queued for 2026-12-14T07:30:00+07:00; Queue Countryballs row 40, Uploads row 106; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep037/Ep037.mp4
 - **Countryballs Ep038 held as stock (2026-12-12):** made, checked and released, not queued yet (last queue row added 12-12 13:01 WIB; the next may go from 12-12 15:01 WIB (at least 2 h between any two rows)); the queue-later job queues it when the gap and the upload window allow; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep038/Ep038.mp4
+- **Fakta Ep038 (2026-12-12):** Jalan Raya Pos Daendels: Batavia ke Surabaya 40 hari jadi sekitar seminggu, jalan mudik Pantura (sejarah, bank S13), voice A (3.1), 44.9 s, -14.4 LUFS, true peak -1.8 dBTP, 3 Gemini requests (first take SAFETY, one slow re-take of the question line), music "Dog Park" by Silent Partner, ready for 2026-12-13T19:30:00+07:00.
+  File: fakta-video/renders/Fakta_Ep038.mp4, uploads/Ep038.txt.
+  Uncertain: the 40 days / about a week figures come from Republika and Viva (secondary, wiki pages do not give them); forced-labour deaths left out on purpose; hook "Hah?!" pause cut by removing silence (Whisper hears "tahunnya sih" for "Tau gak sih"); one gate rebuild (overlapping stamps); added "cart" and "car" vehicles to RouteScene (existing looks unchanged).
+GATE: Fakta Unik Ep038 pass, 18 frames scored, lowest 4, rebuilds 1, measured 15/15 ok (2026-12-12)
+CHECK NEEDED: Fakta Unik Ep038 workflow check: picture: the same picture for 11 s (max 9 s) (ci/video-looks.mjs); nothing released, state kept at the checks (2026-12-12, https://github.com/pronyprod/shorts-pipeline/actions/runs/48945299607)

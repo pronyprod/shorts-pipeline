@@ -117,7 +117,7 @@ export const RouteScene: React.FC<Common & {
   stops?: Stop[]; // labelled points; each pops in when the tip passes it (or at the start for the first one)
   center?: LonLat;
   widthKm?: number;
-  vehicle?: "ship" | "plane";
+  vehicle?: "ship" | "plane" | "cart" | "car";
   color?: string;
 }> = ({ from, to, enter = "wipe", move = "drift", first, path, draw, stops = [], center, widthKm = 14000, vehicle = "ship", color = C.kunyit }) => (
   <Shot from={from} to={to} look="route" enter={enter} move={move} first={first} amount={0.4}>
@@ -125,7 +125,7 @@ export const RouteScene: React.FC<Common & {
     <Grade tint="rgba(61,219,217,0.10)" />
   </Shot>
 );
-const RouteInner: React.FC<{ path: LonLat[]; draw: [number, number]; stops: Stop[]; center?: LonLat; widthKm: number; vehicle: "ship" | "plane"; color: string }> = (p) => {
+const RouteInner: React.FC<{ path: LonLat[]; draw: [number, number]; stops: Stop[]; center?: LonLat; widthKm: number; vehicle: "ship" | "plane" | "cart" | "car"; color: string }> = (p) => {
   const { t, p: prog } = useShot();
   const c: LonLat = p.center ?? [p.path.reduce((a, x) => a + x[0], 0) / p.path.length, p.path.reduce((a, x) => a + x[1], 0) / p.path.length];
   const cam: Camera = { lon: c[0], lat: c[1], widthKm: p.widthKm * (1 - 0.08 * prog) };
@@ -135,7 +135,7 @@ const RouteInner: React.FC<{ path: LonLat[]; draw: [number, number]; stops: Stop
     </MapView>
   );
 };
-const RouteLine: React.FC<{ path: LonLat[]; draw: [number, number]; stops: Stop[]; vehicle: "ship" | "plane"; color: string; t: number }> = ({ path, draw, stops, vehicle, color, t }) => {
+const RouteLine: React.FC<{ path: LonLat[]; draw: [number, number]; stops: Stop[]; vehicle: "ship" | "plane" | "cart" | "car"; color: string; t: number }> = ({ path, draw, stops, vehicle, color, t }) => {
   const proj = useProjection();
   // dense great-circle points, then projected
   const geo = useMemo(() => {
@@ -193,6 +193,26 @@ const RouteLine: React.FC<{ path: LonLat[]; draw: [number, number]; stops: Stop[
               <path d="M -150 0 L 150 0 Q 130 50 90 60 L -100 60 Q -140 40 -150 0 Z" fill="#8B4A2B" stroke={EDGE} strokeWidth={8} />
               <path d="M -16 -200 L -16 -10 L -120 -10 Z M -16 -200 L -16 -40 L 50 -40 Z M 64 -160 L 64 -10 L 150 -10 Z" fill={C.krim} stroke={EDGE} strokeWidth={6} />
               <path d="M -20 -210 l 50 10 l -50 14 z" fill={C.koral} />
+            </g>
+          ) : vehicle === "cart" ? (
+            <g transform="scale(0.5) translate(0,-60)">
+              {[1, 2, 3].map((w) => <circle key={w} cx={-170 - w * 40} cy={70} r={11 - w * 2} fill={EDGE} opacity={0.6 - w * 0.15} />)}
+              <path d="M -150 -40 L 40 -40 L 40 40 L -150 40 Z" fill="#8B4A2B" stroke={EDGE} strokeWidth={8} />
+              <path d="M -150 -40 Q -95 -110 40 -40 Z" fill={C.krim} stroke={EDGE} strokeWidth={7} />
+              <path d="M 40 10 L 100 10" stroke={EDGE} strokeWidth={8} />
+              <path d="M 95 -10 Q 120 -50 160 -45 L 190 -75 L 200 -45 L 230 -40 Q 240 -10 215 5 L 215 70 L 195 70 L 185 20 L 130 20 L 120 70 L 100 70 L 100 20 Z" fill="#5A3A2A" stroke={EDGE} strokeWidth={7} strokeLinejoin="round" />
+              <circle cx={-110} cy={50} r={36} fill="#C9A15B" stroke={EDGE} strokeWidth={8} />
+              <circle cx={-110} cy={50} r={10} fill={EDGE} />
+              <circle cx={0} cy={50} r={36} fill="#C9A15B" stroke={EDGE} strokeWidth={8} />
+              <circle cx={0} cy={50} r={10} fill={EDGE} />
+            </g>
+          ) : vehicle === "car" ? (
+            <g transform="scale(0.5) translate(0,-40)">
+              {[1, 2, 3].map((w) => <circle key={w} cx={-170 - w * 40} cy={40} r={11 - w * 2} fill={EDGE} opacity={0.6 - w * 0.15} />)}
+              <path d="M -150 30 L -140 -20 Q -120 -35 -80 -35 L -50 -85 Q -40 -95 -20 -95 L 60 -95 Q 80 -95 90 -80 L 120 -35 Q 150 -30 155 0 L 155 30 Z" fill={C.koral} stroke={EDGE} strokeWidth={8} strokeLinejoin="round" />
+              <path d="M -40 -75 L 55 -75 L 85 -38 L -65 -38 Z" fill="#BEE6F2" stroke={EDGE} strokeWidth={6} />
+              <circle cx={-90} cy={35} r={32} fill="#2A2438" stroke={EDGE} strokeWidth={8} />
+              <circle cx={90} cy={35} r={32} fill="#2A2438" stroke={EDGE} strokeWidth={8} />
             </g>
           ) : (
             <g transform="scale(0.6)">
