@@ -169,6 +169,26 @@
       "link": "https://www.facebook.com/reel/1480839894261207",
       "captionType": "plain-built",
       "category": "ENTERTAINMENT"
+    },
+    {
+      "channel": "countryballs",
+      "ep": "Ep035",
+      "platform": "instagram",
+      "at": "2026-12-12T11:02:47.767Z",
+      "id": "18111296852459048",
+      "link": "https://www.instagram.com/reel/Dg2JlTSg5Xo/",
+      "captionType": "trend",
+      "trend": "Malta Republic Day, Sunday 13 December 2026"
+    },
+    {
+      "channel": "countryballs",
+      "ep": "Ep035",
+      "platform": "facebook",
+      "at": "2026-12-12T11:03:28.340Z",
+      "id": "919587547883508",
+      "link": "https://www.facebook.com/reel/919587547883508",
+      "captionType": "trend",
+      "trend": "Malta Republic Day, Sunday 13 December 2026"
     }
   ],
   "failures": {}
