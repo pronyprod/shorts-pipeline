@@ -27,11 +27,20 @@
       "page_daily_follows_unique": 0,
       "page_media_view": 1,
       "page_total_media_view_unique": 1
+    },
+    {
+      "date": "2026-12-13",
+      "followers": 0,
+      "likes": 0,
+      "page_post_engagements": 0,
+      "page_daily_follows_unique": 0,
+      "page_media_view": 2,
+      "page_total_media_view_unique": 2
     }
   ],
   "eta500": {
     "followers": 0,
-    "perDay": null,
+    "perDay": 0,
     "eta": null
   }
 }
