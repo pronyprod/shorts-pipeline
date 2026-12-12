@@ -1,0 +1,3 @@
+# Facts told in published compilations (ci/compilation.mjs record; never repeat them)
+- countryballs Flag Family #1 (2_GQRdAjJKI), after Ep029: From 1823 to 1841, they were one country. [keys: 1823; federal republic]
+- countryballs Flag Family #1 (2_GQRdAjJKI), after Ep030: Only one other country does that: Vatican City. [keys: Vatican City]
