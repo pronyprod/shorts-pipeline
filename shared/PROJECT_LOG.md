@@ -2856,3 +2856,4 @@ AUTO-REWORD: Fakta Ep034 tulis: "Tulis di komentar!" -> "Komen di bawah ya!" (wh
 - **DOCTOR (2026-12-12 21:34 WIB):** mailed the owner "Watch: FaktaMantra Ep038, new version (publishes 12-13 19:30 WIB)".
 - **DOCTOR ALERT (2026-12-12 22:51 WIB):** workflow "YouTube comment and tracking" run 48988917070 ended "failure" (12-12 22:01 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48988917070 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
 - **DOCTOR (2026-12-13 00:48 WIB):** auto-fix run started for: run:48988917070, run:48982445712, run:48955793142, run:48945299607, exp-missed:exp-mxffdalp.
+- **DOCTOR ALERT (2026-12-13 02:44 WIB):** workflow "Weekly compilation" run 49011866557 ended "failure" (12-13 01:45 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/49011866557 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
