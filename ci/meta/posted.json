@@ -189,6 +189,25 @@
       "link": "https://www.facebook.com/reel/919587547883508",
       "captionType": "trend",
       "trend": "Malta Republic Day, Sunday 13 December 2026"
+    },
+    {
+      "channel": "fakta",
+      "ep": "Ep037",
+      "platform": "instagram",
+      "at": "2026-12-12T12:20:12.620Z",
+      "id": "18148815295518234",
+      "link": "https://www.instagram.com/reel/Dg2SdiOh0Dk/",
+      "captionType": "plain"
+    },
+    {
+      "channel": "fakta",
+      "ep": "Ep037",
+      "platform": "facebook",
+      "at": "2026-12-12T12:20:55.613Z",
+      "id": "1172928845233660",
+      "link": "https://www.facebook.com/reel/1172928845233660",
+      "captionType": "plain",
+      "category": "ENTERTAINMENT"
     }
   ],
   "failures": {}
