@@ -103,7 +103,17 @@
       "at": "2026-12-10T12:36:26.635Z",
       "id": "18471720592191823",
       "link": "https://www.instagram.com/reel/DgxKtfjhEKH/",
-      "captionType": "plain"
+      "captionType": "plain",
+      "insights": {
+        "at": "2026-12-12T13:56:24.891Z",
+        "ageH": 49,
+        "reach": 3108,
+        "views": 4794,
+        "ig_reels_avg_watch_time": 13989,
+        "total_interactions": 26,
+        "plays": 4794,
+        "avgWatchMs": 13989
+      }
     },
     {
       "channel": "countryballs",
@@ -112,7 +122,18 @@
       "at": "2026-12-10T12:36:52.161Z",
       "id": "1488313743501565",
       "link": "https://www.facebook.com/reel/1488313743501565",
-      "captionType": "plain"
+      "captionType": "plain",
+      "insights": {
+        "at": "2026-12-12T13:56:26.103Z",
+        "ageH": 49,
+        "blue_reels_play_count": 303,
+        "fb_reels_total_plays": 391,
+        "post_video_avg_time_watched": 10147,
+        "post_video_followers": -1,
+        "reach": 303,
+        "plays": 303,
+        "avgWatchMs": 10147
+      }
     },
     {
       "channel": "fakta",
@@ -121,7 +142,17 @@
       "at": "2026-12-10T12:37:54.071Z",
       "id": "18158657689532947",
       "link": "https://www.instagram.com/reel/DgxK2zphwSJ/",
-      "captionType": "plain"
+      "captionType": "plain",
+      "insights": {
+        "at": "2026-12-12T13:56:26.939Z",
+        "ageH": 49,
+        "reach": 141,
+        "views": 161,
+        "ig_reels_avg_watch_time": 18166,
+        "total_interactions": 1,
+        "plays": 161,
+        "avgWatchMs": 18166
+      }
     },
     {
       "channel": "fakta",
@@ -131,7 +162,18 @@
       "id": "2401068207377284",
       "link": "https://www.facebook.com/reel/2401068207377284",
       "captionType": "plain",
-      "category": "ENTERTAINMENT"
+      "category": "ENTERTAINMENT",
+      "insights": {
+        "at": "2026-12-12T13:56:28.628Z",
+        "ageH": 49,
+        "blue_reels_play_count": 1,
+        "fb_reels_total_plays": 1,
+        "post_video_avg_time_watched": 188,
+        "post_video_followers": 0,
+        "reach": 1,
+        "plays": 1,
+        "avgWatchMs": 188
+      }
     },
     {
       "channel": "countryballs",
