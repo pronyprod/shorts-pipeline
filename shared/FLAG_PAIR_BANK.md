@@ -190,7 +190,7 @@ Order Ep028-Ep045 (rewritten by weekly review 2026-12-06 for Ep032-Ep045; Twins 
 - Ep035: Classic Flag Family (timely round)
 - Ep036: Classic Flag Family
 - Ep037: Classic Flag Family **(DONE: Ep037)**
-- Ep038: Twins
+- Ep038: Twins **(DONE: Ep038)**
 - Ep039: Classic Flag Family
 - Ep040: Classic Flag Family (timely round)
 - Ep041: Classic Flag Family
@@ -306,10 +306,10 @@ Colours checked in `public/flags/4x3/` SVG fills and stills. Auto-added, not yet
 | 84 | FM Micronesia | SO Somalia | Light blue with four stars becomes blue with one big star | "Four stars, now just one." | ready **(DONE: Ep033)** |
 | 85 | IS Iceland | FO Faroe Islands | Blue field, red cross edged white becomes white field, red cross edged blue | "I painted my sky white." | ready **(DONE: Ep033)** |
 | 86 | TR Turkey | AZ Azerbaijan | Red crescent flag becomes blue-red-green stripes with an eight-point star | "I grew stripes and points." | ready **(DONE: Ep033)** |
-| 87 | SG Singapore | MC Monaco | Red over white plus crescent and stars vs plain red over white (verify) | "I lost my moon and stars." | needs verification |
-| 88 | GB United Kingdom | NZ New Zealand | Union Jack canton on blue with four red stars (verify) | "I went south, got four stars." | needs verification |
-| 89 | PY Paraguay | HR Croatia | Red-white-blue, round seal becomes crowned shield (verify) | "My seal became a shield." | needs verification |
-| 90 | MG Madagascar | BG Bulgaria | Red, green and white arranged differently (verify) | n/a | needs verification |
+| 87 | SG Singapore | MC Monaco | Red over white plus crescent and stars vs plain red over white (verify) | "I lost my moon and stars." | ready **(DONE: Ep038)** |
+| 88 | GB United Kingdom | NZ New Zealand | Union Jack canton on blue with four red stars (verify) | "I went south, got four stars." | ready **(DONE: Ep038)** |
+| 89 | PY Paraguay | HR Croatia | Red-white-blue, round seal becomes crowned shield (verify) | "My seal became a shield." | ready **(DONE: Ep038)** |
+| 90 | MG Madagascar | BG Bulgaria | Red, green and white arranged differently (verify) | n/a | ready **(DONE: Ep038)** |
 | 92 | Grandparents variant | n/a | Idea only | n/a | needs template (idea only) |
 | 93 | "My cousin" variant | n/a | Idea only | n/a | needs template (idea only) |
 

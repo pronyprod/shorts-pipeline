@@ -1839,6 +1839,10 @@ AUTO-REWORD: Countryballs Ep020 punch2: "Italy: zucchini's mom." -> "Italy: moth
   File: countryballs-video/renders/Ep037.mp4, 19.6 s, -14.1 LUFS (ffmpeg -14.06, true peak -1.42 dBTP); whisper 7/7 (all 100%); no silence over 1 s; owner rules G1-G7, C1-C6 checked on final-MP4 stills.
   Uncertain: nothing uncertain.
 
+- **Countryballs Ep038 (cloud, 2026-12-12, twins, stock):** GB→NZ, SG→MC, PY→HR, MG→BG, music "Ukulele Beach" by Doug Maxwell; no timely slot (38), no series, no cast, CTA "Follow for more!" (arm cta). Ready for 2026-12-15T17:30:00+07:00.
+  File: countryballs-video/renders/Ep038.mp4, 21.2 s, -14.1 LUFS (ffmpeg -14.11, true peak -1.57 dBTP); whisper 7/7 (all 100%); no silence over 1 s; owner rules G1-G7, C1-C6 checked on final-MP4 stills; sameness guard: hook line reworded once, then ok.
+  Uncertain: nothing uncertain (bank #87-#90 were "needs verification": verified on the SVGs and Wikipedia flag pages, now marked DONE).
+
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
 - Formats #2 and #3: pending the ID scan.
@@ -2828,3 +2832,4 @@ CHECK NEEDED: Fakta Ep034 voice: lines 1 (hook) and 13 (tulis) still fail whispe
 - **DOCTOR (2026-12-12 00:36 WIB):** auto-fix run started for: run:48795043040, run:48749085286, run:48701956710, run:48696519364, run:48696487140.
 - **DOCTOR (2026-12-12 09:19 WIB):** auto-fix run started for: run:48795043040, run:48749085286.
 - **Countryballs Ep037 cloud delivery (2026-12-12):** queued for 2026-12-14T07:30:00+07:00; Queue Countryballs row 40, Uploads row 106; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep037/Ep037.mp4
+- **Countryballs Ep038 held as stock (2026-12-12):** made, checked and released, not queued yet (last queue row added 12-12 13:01 WIB; the next may go from 12-12 15:01 WIB (at least 2 h between any two rows)); the queue-later job queues it when the gap and the upload window allow; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep038/Ep038.mp4
