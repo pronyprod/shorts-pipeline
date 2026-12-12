@@ -2841,3 +2841,5 @@ CHECK NEEDED: Fakta Unik Ep038 workflow check: picture: the same picture for 11 
 - **DOCTOR ALERT (2026-12-12 14:39 WIB):** workflow "Daily episode" run 48945299607 ended "failure" (12-12 14:08 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48945299607 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - **DOCTOR ALERT (2026-12-12 14:39 WIB):** AT RISK: "Weekly compilations Sat 12 Dec: Flag Family #1 (Country Flux) and Kompilasi FaktaMantra #1 build and upload (public 18:00 WIB)" is due 12-12 16:00 WIB and not met yet. Owner action: none yet.
 - **DOCTOR (2026-12-12 14:39 WIB):** auto-fix run started for: run:48945299607.
+- **CATCH-UP (2026-12-12 16:05 WIB):** FaktaMantra had nothing queued for 2026-12-13 (latest 2026-12-12, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
+- **DOCTOR ALERT (2026-12-12 16:05 WIB):** MISSED: "Weekly compilations Sat 12 Dec: Flag Family #1 (Country Flux) and Kompilasi FaktaMantra #1 build and upload (public 18:00 WIB)" was due 12-12 16:00 WIB. Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
