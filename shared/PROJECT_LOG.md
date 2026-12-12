@@ -2822,3 +2822,4 @@ CHECK NEEDED: Fakta Ep034 voice: lines 1 (hook) and 13 (tulis) still fail whispe
 - **PARKED (2026-12-11):** fakta-video Ep034: stopped again after its retry: voice lines 1 (hook) and 13 (tulis) still fail whisper on the voice B take after retry; 4/4 Gemini requests used this run; state kept at step 3 (retry after stop). The next run makes the next topic; one repair attempt per day while tomorrow is covered, dropped after 3 days.
 - **DOCTOR ALERT (2026-12-11 21:19 WIB):** workflow "Daily episode" run 48795043040 ended "failure" (12-11 20:44 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48795043040 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - **DOCTOR (2026-12-12 00:36 WIB):** auto-fix run started for: run:48795043040, run:48749085286, run:48701956710, run:48696519364, run:48696487140.
+- **DOCTOR (2026-12-12 09:19 WIB):** auto-fix run started for: run:48795043040, run:48749085286.
