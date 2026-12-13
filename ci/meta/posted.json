@@ -289,6 +289,25 @@
       "id": "2653483935080343",
       "link": "https://www.facebook.com/reel/2653483935080343",
       "captionType": "plain"
+    },
+    {
+      "channel": "fakta",
+      "ep": "Ep038",
+      "platform": "instagram",
+      "at": "2026-12-13T14:08:50.628Z",
+      "id": "18205087747384050",
+      "link": "https://www.instagram.com/reel/Dg5Dp2Bh7J6/",
+      "captionType": "plain"
+    },
+    {
+      "channel": "fakta",
+      "ep": "Ep038",
+      "platform": "facebook",
+      "at": "2026-12-13T14:09:38.502Z",
+      "id": "1201599615643273",
+      "link": "https://www.facebook.com/reel/1201599615643273",
+      "captionType": "plain",
+      "category": "ENTERTAINMENT"
     }
   ],
   "failures": {}
