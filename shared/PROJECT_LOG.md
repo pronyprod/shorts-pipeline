@@ -2880,3 +2880,4 @@ GATE: Fakta Unik Ep039 pass, 17 frames scored, lowest 4, rebuilds 1, measured 15
 AUTO-REWORD: Fakta Ep040 panas: "Padahal Papua itu deket khatulistiwa, tempat yang panas banget!" -> "Padahal Papua itu daerah tropis, tempat yang panas banget!" (whisper heard "kat tulis tiba" / ad-lib laughter; passed on the re-take)
 GATE: Fakta Unik Ep040 pass, 22 frames scored, lowest 4, rebuilds 1, measured 17/17 ok (2026-12-13)
 - **Fakta Unik Ep040 kept as EMERGENCY episode (2026-12-13):** evergreen, made, checked and released, not queued; the health job queues it only if a day would otherwise be empty; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep040/Fakta_Ep040.mp4
+- **DOCTOR ALERT (2026-12-13 21:07 WIB):** workflow "YouTube comment and tracking" run 49117410151 ended "failure" (12-13 20:47 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/49117410151 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
