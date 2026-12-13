@@ -179,7 +179,7 @@ and 2-part series get no slot until the owner says otherwise. The timely slot (n
 classic style (a timely round inside a classic Flag Family episode). Country Flux now makes two a day, so the bank
 empties twice as fast: top it up (10 new pairs) whenever fewer than 8 ready pairs are left.
 
-Order Ep028-Ep045 (rewritten by weekly review 2026-12-06 for Ep032-Ep045; Twins about 1 in 4, never twice in a row):
+Order Ep028-Ep053 (rewritten by weekly review 2026-12-13 for Ep040-Ep053; Twins about 1 in 5, never twice in a row; earlier lines unchanged):
 - Ep028: Classic Flag Family **(DONE: Ep028)**
 - Ep029: Twins **(DONE: Ep029)**
 - Ep030: Classic Flag Family (timely round) **(DONE: Ep030)**
@@ -198,7 +198,15 @@ Order Ep028-Ep045 (rewritten by weekly review 2026-12-06 for Ep032-Ep045; Twins 
 - Ep043: Twins
 - Ep044: Classic Flag Family
 - Ep045: Classic Flag Family (timely round)
-Evidence (`shared/WHAT_WORKS.md`, 2026-12-06): classic median 16,427 views (10 episodes), Twins 3,775 (4 episodes); same average % viewed. Classic is bimodal lately (Ep021 18,079 and Ep026 exact 16,374 vs Ep023 2,353 and Ep025 exact 2,941), so it stays the base and Twins drop from 4 to 3 of 14. Reverse quiz, Size duel and Words stay paused (since 17 Nov: 1,596 / 2,881 / 1,161); Reverse quiz Ep024 reached 3,515 exact views, reported to the owner, no slot (3 Dec rule).
+- Ep046: Classic Flag Family
+- Ep047: Classic Flag Family
+- Ep048: Twins
+- Ep049: Classic Flag Family
+- Ep050: Classic Flag Family (timely round)
+- Ep051: Classic Flag Family
+- Ep052: Classic Flag Family
+- Ep053: Twins
+Evidence (`shared/WHAT_WORKS.md`, 2026-12-13): classic median 11,107 views (15 episodes with numbers) but 3,041 since 17 Nov (Ep021, 023, 025-028, 030: one hit, Ep026 15,385, plus Ep021 18,079); Twins median 2,966 (5 episodes; since 17 Nov 2,846); subs per 1,000 views: classic median 1.6, Twins 1.5. Since 8 Dec no episode has passed 3,701 (exact views Ep031 3,701, Ep032 1,249, Ep033 Twins 1,578, Ep034 2,541), and average % viewed on Ep028-Ep030 fell to 85-88 (was 94-102). Classic stays the base, Twins stay about 1 in 5 (was 1 in 4: Twins have no hit since Ep010). Reverse quiz (since 17 Nov mean 2,238: Ep013, Ep017, Ep024), Size duel (2,881) and Words (1,161) stay paused, and under the 3 Dec rule no other format enters the order.
 (The 1 Dec order with series slots is replaced; Ep026 and Ep027 were classic.)
 Titles: "[This/Their kid] + a concrete visual verb + CAPS word + one emoji + Guess the flag/parents" is still the best
 pattern (Ep002, Ep007, Ep008); a title opening with a country can work too (Ep021 "Denmark's kid ADDED A BLUE STRIPE",
@@ -361,3 +369,12 @@ Flags checked against `public/flags/4x3/` SVGs. **Auto-added, not yet reviewed b
 | 112 | FR France | PY Paraguay | Blue-white-red standing → red-white-blue lying down, round seal in the white band (py.svg: #d52b1e/#fff/#0038a8) | "I lay down, got a seal." | shocked | smug | ready, Western-known parent |
 | 113 | NL Netherlands | ID Indonesia | Red-white-blue → red over white (id.svg: #e70011/#fff), blue stripe gone | "I lost my blue stripe." | disappointed | defiant | ready, Western-known parent |
 | 114 | GB United Kingdom | FJ Fiji | Union Jack stays as canton; rest light blue (#68bfe5) with a crested shield | "I went sky blue, got shield." | proud | smug | ready, Western-known parent |
+
+## Added by weekly review 2026-12-13
+Colours checked in the `public/flags/4x3/` SVG files (fill codes: it #009246/#fff/#ce2b37; hu #388d00/#fff/#d43516; us #192f5d/#bd3d44/#fff; lr #006/#c00/#fff; ar #74acdf/#fff; uy #0038a8/#fcd116/#fff; co #00148e/#da0010/#ffe800; ve #00247d/#cf142b/#fc0). Check stills before use. Not yet reviewed by owner.
+| # | Parents | Child | What changed | Punchline | Parents | Child | Tag |
+|---|---|---|---|---|---|---|---|
+| 115 | IT Italy | HU Hungary | Green-white-red standing → red-white-green lying down | "I lay down and flipped." | confused | smug | ready (added by weekly review 2026-12-13); Italy Western-known, Hungary rounds 2-4 only |
+| 116 | US United States | LR Liberia | 13 stripes and 50 stars → 11 stripes and one white star on a blue square | "I kept the stripes, lost the stars." | shocked | proud | ready (added by weekly review 2026-12-13); US Western-known, Liberia rounds 2-4 only |
+| 117 | AR Argentina | UY Uruguay | Three light-blue/white bands with a central sun → nine white-blue stripes with the sun in the corner | "I moved my sun to the corner." | squint | defiant | ready, Western-known both (added by weekly review 2026-12-13) |
+| 118 | CO Colombia | VE Venezuela | Yellow-blue-red in 2:1:1 → equal thirds, plus an arc of white stars on the blue | "I evened out and added stars." | disappointed | proud | ready (added by weekly review 2026-12-13); Colombia less known to US/UK viewers, rounds 2-4 only; flag look only |
