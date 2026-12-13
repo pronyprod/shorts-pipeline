@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-12 (Saturday), Fakta Ep038
+Last updated: 2026-12-13 (Sunday), Fakta Ep039
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -2869,3 +2869,8 @@ CHECK NEEDED: Fakta Ep039 voice pace: reveal line 1.57 words/s (rule 1.6-3.0) af
 - **DOCTOR ALERT (2026-12-13 12:50 WIB):** workflow "Daily episode" run 49072714369 ended "failure" (12-13 12:39 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/49072714369 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - **CATCH-UP (2026-12-13 15:18 WIB):** FaktaMantra had nothing queued for 2026-12-14 (latest 2026-12-13, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
 - **DOCTOR (2026-12-13 15:18 WIB):** auto-fix run started for: run:49072714369.
+- **Fakta Ep039 (2026-12-13, resumed after CHECK NEEDED retry):** Lawang Sewu "seribu pintu" tapi 928 (horor, bank H1), voice A (3.1), 44.2 s, -13.9 LUFS, true peak -1.9 dBTP, 1 Gemini request this run (reveal line re-take, reworded to "Sembilan ratus dua puluh delapan pintu!"), music "Dog and Pony Show" by Silent Partner, ready for 2026-12-14T18:00:00+07:00.
+  File: fakta-video/renders/Fakta_Ep039.mp4, uploads/Ep039.txt. Gate: 17 scored frames, 1 rebuild (headline wrap, one extra pill); whisper 11/11, no silence over 1 s.
+  Uncertain: the 928 door count is cited by media and Wikipedia id, not by an official source (never called official on screen or in the voice); ghost story always "konon".
+GATE: Fakta Unik Ep039 pass, 17 frames scored, lowest 4, rebuilds 1, measured 15/15 ok (2026-12-13)
+- **Fakta Unik Ep039 cloud delivery (2026-12-13):** queued for 2026-12-14T18:00:00+07:00; Queue Fakta row 43, Uploads row 110; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep039/Fakta_Ep039.mp4

@@ -26,43 +26,43 @@
   {
     "id": "reveal",
     "start": 21.39,
-    "end": 24.58,
-    "words": 5
+    "end": 24.84,
+    "words": 6
   },
   {
     "id": "kurang",
-    "start": 25.28,
-    "end": 27.36,
+    "start": 25.54,
+    "end": 27.62,
     "words": 4
   },
   {
     "id": "tahun",
-    "start": 27.96,
-    "end": 31.08,
+    "start": 28.22,
+    "end": 31.34,
     "words": 8
   },
   {
     "id": "hantu",
-    "start": 31.68,
-    "end": 35.85,
+    "start": 31.94,
+    "end": 36.11,
     "words": 9
   },
   {
     "id": "museum",
-    "start": 36.45,
-    "end": 39.02,
+    "start": 36.71,
+    "end": 39.28,
     "words": 7
   },
   {
     "id": "question",
-    "start": 39.62,
-    "end": 41.84,
+    "start": 39.88,
+    "end": 42.1,
     "words": 5
   },
   {
     "id": "tulis",
-    "start": 42.24,
-    "end": 43.06,
+    "start": 42.5,
+    "end": 43.32,
     "words": 3
   }
 ]

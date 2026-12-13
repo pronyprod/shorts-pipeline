@@ -200,7 +200,7 @@ export const Overlays: React.FC = () => (
 
     {/* KANTOR */}
     <Pill x={W / 2} y={190} from={S.kantor + 0.1} to={B[2]} size={TXT} bg={C.krim}>Markas NIS</Pill>
-    <Headline x={W / 2} y={340} from={at("kantor", "Padahal")} to={at("kantor", "penuh")} size={96} color={C.kunyit}>Bukan rumah hantu</Headline>
+    <Headline x={W / 2} y={330} from={at("kantor", "Padahal")} to={at("kantor", "penuh")} size={96} color={C.kunyit}>Bukan hantu</Headline>
     <Pill x={W / 2} y={500} from={at("kantor", "zaman")} to={at("kantor", "penuh")} size={TXT} bg={C.toska}>Zaman Belanda</Pill>
     <Pill x={W / 2} y={500} from={at("kantor", "jendela")} to={B[2]} size={TXT} bg={C.kunyit}>Kayak pintu semua</Pill>
     <Stamp x={W / 2} y={1230} from={at("kantor", "mirip")} to={B[2]} color={C.kunyit} size={64}>Jendela besar</Stamp>
@@ -215,6 +215,7 @@ export const Overlays: React.FC = () => (
     <Headline x={W / 2} y={380} from={at("reveal", "Sembilan")} to={B[3]} size={190} color={C.kunyit}>928</Headline>
     <Pill x={W / 2} y={540} from={at("reveal", "dua")} to={S.kurang} size={TXT} bg={C.krim}>Bukan 1000!</Pill>
     <Stamp x={W / 2} y={1230} from={at("reveal", "Sembilan")} to={S.kurang} color={C.kunyit} size={80}>WOW!</Stamp>
+    <Pill x={W / 2} y={1130} from={at("reveal", "delapan")} to={S.kurang} size={TXT} bg={C.krim}>Hitungan daun pintu</Pill>
     <Stamp x={W / 2} y={1230} from={at("kurang", "Kurang")} to={B[3]} color={C.koral} size={64}>Cuma 72 lagi</Stamp>
 
     {/* TAHUN */}
@@ -223,7 +224,7 @@ export const Overlays: React.FC = () => (
 
     {/* HANTU */}
     <Pill x={W / 2} y={190} from={S.hantu + 0.1} to={B[5]} size={TXT} bg={C.kunyit}>Cerita rakyat</Pill>
-    <Headline x={W / 2} y={340} from={at("hantu", "ramai")} to={B[5]} size={96} color={C.koral}>Lama kosong</Headline>
+    <Headline x={W / 2} y={310} from={at("hantu", "ramai")} to={B[5]} size={96} color={C.koral}>Lama kosong</Headline>
     <Stamp x={W / 2} y={1230} from={at("hantu", "terbengkalai")} to={B[5]} color={C.koral} size={64}>Konon!</Stamp>
 
     {/* MUSEUM + QUESTION */}
@@ -237,7 +238,7 @@ export const Overlays: React.FC = () => (
 );
 
 export const Ep039: React.FC = () => {
-  const icons = [at("hook", "nggak"), S.nama + 0.1, S.kantor + 0.1, at("tebak", "Coba"), at("reveal", "Sembilan"), at("kurang", "Kurang"), S.tahun + 0.1, S.hantu + 0.1, S.museum + 0.1, S.question + 0.25];
+  const icons = [at("hook", "nggak"), S.nama + 0.1, S.kantor + 0.1, at("tebak", "Coba"), at("reveal", "Sembilan"), at("reveal", "delapan"), at("kurang", "Kurang"), S.tahun + 0.1, S.hantu + 0.1, S.museum + 0.1, S.question + 0.25];
   const counts: [number, number][] = [];
   const lands = [at("reveal", "Sembilan"), at("kurang", "Kurang")];
   const zooms = B.slice(0, 6);

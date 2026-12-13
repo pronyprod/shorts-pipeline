@@ -176,7 +176,7 @@ While FAKTA_SCENES is off (old style), live episodes take the next topic in this
 ### Horor: ghost stories and urban legends (H1-H10), ALWAYS "legenda / konon / menurut cerita"
 | # | Hook | Real facts + the legend | Sources |
 |---|---|---|---|
-| H1 | "Gedung seribu pintu di Semarang" | Lawang Sewu built 1904-1907 for the NIS rail company; konon haunted; real door count (check, often cited ~400+) | Wikipedia "Lawang Sewu"; KAI heritage |
+| H1 **(DONE: Ep039)** | "Gedung seribu pintu di Semarang" | Lawang Sewu built 1904-1907 for the NIS rail company; konon haunted; real door count (check, often cited ~400+) | Wikipedia "Lawang Sewu"; KAI heritage |
 | H2 | "Kuntilanak: kenapa nama kota Pontianak?" | legend says the sultan chased off kuntilanak when founding the city 1771; real founding date | Wikipedia "Pontianak", "Kuntilanak" |
 | H3 | "Kenapa pocong melompat? (menurut cerita)" | the folk explanation (tied shroud); burial custom described respectfully, no corpse imagery | Wikipedia "Pocong"; folklore studies |
 | H4 | "Tuyul: tuyul 'pencuri uang' dalam cerita rakyat" | the legend; what it says about old village economies (sourced folklore study) | Wikipedia "Tuyul" |
