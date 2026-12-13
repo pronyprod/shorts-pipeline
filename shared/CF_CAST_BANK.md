@@ -42,5 +42,6 @@ videos even when held stock shifts episodes between slots. The 2-week review fal
 below; ci/cf-cast.mjs then marks no more episodes (no session needed). Undo/stop by hand: CF_CAST=off.
 
 ## Log of cast beats used (newest first)
+- Ep039 (2026-12-13): minimalist, "Cuba. Still too busy." after round 2; take "Puerto Rico kept one star, nailed it."
 - Ep036 (2026-12-10): oddone, "Rectangles. How boring." after round 2; take "Lying down suits flags surprisingly well."
 - Ep035 (2026-12-09): referee, "Malta. Eight out of ten." after round 2; take "Malta's medal beats every crest."

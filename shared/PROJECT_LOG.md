@@ -1843,6 +1843,10 @@ AUTO-REWORD: Countryballs Ep020 punch2: "Italy: zucchini's mom." -> "Italy: moth
   File: countryballs-video/renders/Ep038.mp4, 21.2 s, -14.1 LUFS (ffmpeg -14.11, true peak -1.57 dBTP); whisper 7/7 (all 100%); no silence over 1 s; owner rules G1-G7, C1-C6 checked on final-MP4 stills; sameness guard: hook line reworded once, then ok.
   Uncertain: nothing uncertain (bank #87-#90 were "needs verification": verified on the SVGs and Wikipedia flag pages, now marked DONE).
 
+- **Countryballs Ep039 (cloud, 2026-12-13, classic):** US→PR, PH→CU, CA→LB, US→TG, music "Sand Castle" by Quincas Moreira; no timely slot (39), no series (not enabled), cast beat (minimalist, "Cuba. Still too busy.") + take "Puerto Rico kept one star, nailed it.", no CTA (arm none). Ready for 2026-12-16T17:30:00+07:00.
+  File: countryballs-video/renders/Ep039.mp4, 23.8 s, -14.1 LUFS (ffmpeg -14.10, true peak -1.19 dBTP); whisper 7/7 (all 100%); no silence over 1 s; owner rules G1-G7, C1-C6 checked on final-MP4 stills; sameness guard ok first time.
+  Uncertain: bank had only 3 unused ready pairs (#98, #101, #106, all US parents), so PH→CU and CA→LB are new pairs I added and marked DONE, plus 3 more ready items (#112-#114) as a partial top-up (5 instead of 10, only what was verified on the SVGs). Bank is low again: only #101, #112-#114 unused; the next run needs a real top-up. Round 1 US→PR is Western-known as required.
+
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
 - Formats #2 and #3: pending the ID scan.
@@ -2858,3 +2862,4 @@ AUTO-REWORD: Fakta Ep034 tulis: "Tulis di komentar!" -> "Komen di bawah ya!" (wh
 - **DOCTOR (2026-12-13 00:48 WIB):** auto-fix run started for: run:48988917070, run:48982445712, run:48955793142, run:48945299607, exp-missed:exp-mxffdalp.
 - **DOCTOR ALERT (2026-12-13 02:44 WIB):** workflow "Weekly compilation" run 49011866557 ended "failure" (12-13 01:45 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/49011866557 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
 - **DOCTOR (2026-12-13 09:30 WIB):** auto-fix run started for: run:49011866557, run:48988917070, run:48982445712, run:48955793142, exp-missed:exp-mxffdalp.
+- **Countryballs Ep039 cloud delivery (2026-12-13):** queued for 2026-12-16T17:30:00+07:00; Queue Countryballs row 42, Uploads row 109; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep039/Ep039.mp4
