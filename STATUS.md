@@ -1,6 +1,6 @@
 # Pipeline status
 
-Last change seen 2026-12-13 12:50 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
+Last change seen 2026-12-13 14:20 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
 
 ## Channels
 - **Country Flux**: tomorrow covered; queued up to 2026-12-16, held 0, 3 day(s) of stock, 0 emergency episode(s)
@@ -28,5 +28,4 @@ Last change seen 2026-12-13 12:50 WIB (written by the hourly health job; nothing
 - workflow "YouTube comment and tracking" run 48988917070 ended "failure" (12-12 22:01 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48988917070 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
 - workflow "Daily episode" run 48982445712 ended "failure" (12-12 20:56 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48982445712 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - workflow "Daily episode" run 48955793142 ended "failure" (12-12 16:05 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48955793142 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
-- workflow "Daily episode" run 48945299607 ended "failure" (12-12 14:08 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/48945299607 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - MISSED: "Weekly compilations Sat 12 Dec: Flag Family #1 (Country Flux) and Kompilasi FaktaMantra #1 build and upload (public 18:00 WIB)" was due 12-12 16:00 WIB. Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
