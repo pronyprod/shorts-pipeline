@@ -231,3 +231,4 @@ last line to the comment it posts at publish time: "Besok: <title of the next ep
 (the next episode's title from its Uploads row; "Berikutnya:" when it is not the next day). So: write the pinned-comment
 question so it reads well with that line after it, and write titles that also work as a teaser for yesterday's
 viewers. Two more ideas, not yet in use: the 2-part series (already 1 in 5) and a recurring character or running gag.
+- **E1 (emergency, DONE: Ep040, 13 Dec 2026):** Jan Carstensz 1623 saw snow near the equator and was laughed at; Puncak Jaya is the highest mountain on any island (sejarah/geografi, evergreen).

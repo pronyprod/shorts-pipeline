@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-13 (Sunday), Fakta Ep039
+Last updated: 2026-12-13 (Sunday), Fakta Ep040
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -2874,3 +2874,9 @@ CHECK NEEDED: Fakta Ep039 voice pace: reveal line 1.57 words/s (rule 1.6-3.0) af
   Uncertain: the 928 door count is cited by media and Wikipedia id, not by an official source (never called official on screen or in the voice); ghost story always "konon".
 GATE: Fakta Unik Ep039 pass, 17 frames scored, lowest 4, rebuilds 1, measured 15/15 ok (2026-12-13)
 - **Fakta Unik Ep039 cloud delivery (2026-12-13):** queued for 2026-12-14T18:00:00+07:00; Queue Fakta row 43, Uploads row 110; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep039/Fakta_Ep039.mp4
+- **Fakta Ep040 (2026-12-13, emergency episode):** Jan Carstensz 1623 melihat salju dekat khatulistiwa dan ditertawakan; Puncak Jaya gunung tertinggi di dunia yang berdiri di sebuah pulau (sejarah/geografi, evergreen), voice A (3.1), 51.7 s, -13.9 LUFS, true peak -1.9 dBTP, 4 Gemini requests (line 4 re-take after reword), music "The Curious Kitten" by Aaron Kenny, ready for 2026-12-15T19:30:00+07:00 (emergency: released, not queued).
+  File: fakta-video/renders/Fakta_Ep040.mp4, uploads/Ep040.txt. Gate: 22 frames scored, lowest 4, 1 rebuild (one flat background frame fixed before the final render); whisper 12/12, no silence over 1 s, 15 looks.
+  Uncertain: Mont Blanc 4.806 m is the rounded 2021 figure; the coast of the 1623 sighting is not stated in the sources so it is not claimed; the hook pause after "Hah?!" was trimmed from the take (no re-record).
+AUTO-REWORD: Fakta Ep040 panas: "Padahal Papua itu deket khatulistiwa, tempat yang panas banget!" -> "Padahal Papua itu daerah tropis, tempat yang panas banget!" (whisper heard "kat tulis tiba" / ad-lib laughter; passed on the re-take)
+GATE: Fakta Unik Ep040 pass, 22 frames scored, lowest 4, rebuilds 1, measured 17/17 ok (2026-12-13)
+- **Fakta Unik Ep040 kept as EMERGENCY episode (2026-12-13):** evergreen, made, checked and released, not queued; the health job queues it only if a day would otherwise be empty; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep040/Fakta_Ep040.mp4

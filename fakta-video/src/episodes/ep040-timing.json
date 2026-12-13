@@ -1,0 +1,74 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 5,
+    "words": 13
+  },
+  {
+    "id": "nama",
+    "start": 5.3,
+    "end": 10.2,
+    "words": 10
+  },
+  {
+    "id": "tahun",
+    "start": 10.7,
+    "end": 15.72,
+    "words": 14
+  },
+  {
+    "id": "panas",
+    "start": 16.12,
+    "end": 20.93,
+    "words": 9
+  },
+  {
+    "id": "tawa",
+    "start": 21.33,
+    "end": 25.25,
+    "words": 11
+  },
+  {
+    "id": "jaya",
+    "start": 25.85,
+    "end": 28.72,
+    "words": 6
+  },
+  {
+    "id": "alpen",
+    "start": 29.22,
+    "end": 32.65,
+    "words": 9
+  },
+  {
+    "id": "tebak",
+    "start": 33.45,
+    "end": 35.95,
+    "words": 7
+  },
+  {
+    "id": "reveal",
+    "start": 36.75,
+    "end": 40.34,
+    "words": 9
+  },
+  {
+    "id": "tinggi",
+    "start": 41.04,
+    "end": 46.23,
+    "words": 13
+  },
+  {
+    "id": "question",
+    "start": 46.83,
+    "end": 49.29,
+    "words": 4
+  },
+  {
+    "id": "tulis",
+    "start": 49.69,
+    "end": 50.79,
+    "words": 3
+  }
+]

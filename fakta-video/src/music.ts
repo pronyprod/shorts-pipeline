@@ -75,6 +75,7 @@ export const USED: Record<number, string> = {
   37: "brain-trust", // Ep037 Roro Jonggrang vs Candi Sewu: least recently used (Ep033)
   38: "dog-park", // Ep038 Jalan Raya Pos Daendels: least recently used (Ep027)
   39: "dog-and-pony-show", // Ep039 Lawang Sewu: least recently used (Ep028)
+  40: "the-curious-kitten", // Ep040 Carstensz Puncak Jaya: least recently used (Ep032)
 };
 
 // Rotation: an episode that already has a track keeps it. A new episode takes the eligible track that was
