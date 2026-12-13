@@ -1,6 +1,6 @@
 # Pipeline status
 
-Last change seen 2026-12-14 01:57 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
+Last change seen 2026-12-14 02:55 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
 
 ## Channels
 - **Country Flux**: tomorrow covered; queued up to 2026-12-16, held 0, 2 day(s) of stock, 0 emergency episode(s)
@@ -14,8 +14,6 @@ Last change seen 2026-12-14 01:57 WIB (written by the hourly health job; nothing
 - 1. fakta-reliability-gates (FaktaMantra): next when the quota and live episodes allow
 - video test-countryballs-Ep033-r47886230958: https://github.com/pronyprod/shorts-pipeline/releases/download/test-countryballs-Ep033-r47886230958/Ep033.mp4
 - video test-countryballs-Ep032-r47886230958: https://github.com/pronyprod/shorts-pipeline/releases/download/test-countryballs-Ep032-r47886230958/Ep032.mp4
-- video test-countryballs-Ep033-r47713726039: https://github.com/pronyprod/shorts-pipeline/releases/download/test-countryballs-Ep033-r47713726039/Ep033.mp4
-- video test-countryballs-Ep032-r47713726039: https://github.com/pronyprod/shorts-pipeline/releases/download/test-countryballs-Ep032-r47713726039/Ep032.mp4
 
 ## Needs you
 - nothing
