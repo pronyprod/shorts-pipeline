@@ -221,7 +221,17 @@
       "at": "2026-12-11T14:21:07.527Z",
       "id": "18026788343957512",
       "link": "https://www.instagram.com/reel/Dgz7gHXhbn2/",
-      "captionType": "plain-built"
+      "captionType": "plain-built",
+      "insights": {
+        "at": "2026-12-13T16:03:17.423Z",
+        "ageH": 50,
+        "reach": 503,
+        "views": 599,
+        "ig_reels_avg_watch_time": 18111,
+        "total_interactions": 7,
+        "plays": 599,
+        "avgWatchMs": 18111
+      }
     },
     {
       "channel": "fakta",
@@ -231,7 +241,18 @@
       "id": "1480839894261207",
       "link": "https://www.facebook.com/reel/1480839894261207",
       "captionType": "plain-built",
-      "category": "ENTERTAINMENT"
+      "category": "ENTERTAINMENT",
+      "insights": {
+        "at": "2026-12-13T16:03:18.701Z",
+        "ageH": 50,
+        "blue_reels_play_count": 6,
+        "fb_reels_total_plays": 6,
+        "post_video_avg_time_watched": 15712,
+        "post_video_followers": 0,
+        "reach": 6,
+        "plays": 6,
+        "avgWatchMs": 15712
+      }
     },
     {
       "channel": "countryballs",
