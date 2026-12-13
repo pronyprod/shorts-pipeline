@@ -22,7 +22,7 @@
 // Quota (YouTube Data API, 10,000 units a day for free): a comment costs 50, every read 1.
 // A normal day is about 3 comments + 20 reads = under 200 units. Analytics queries have their own quota.
 import { createSign } from "node:crypto";
-import { googleRetryWait } from "./rules.mjs";
+import { googleRetryWait, playlistAddAlreadyDone } from "./rules.mjs";
 
 const CHANNELS = {
   countryballs: { sheetName: "Countryballs", yt: "Country Flux", time: "07:30", env: "YT_REFRESH_COUNTRYBALLS" },
@@ -610,6 +610,7 @@ else if (cmd === "playlists") {
             await yt(key, 50, "playlistItems", { part: "snippet" }, { snippet: { playlistId: ids[k], resourceId: { kind: "youtube#video", videoId: v.id } } });
             break;
           } catch (e) {
+            if (playlistAddAlreadyDone(e.status, e.reason)) break; // already in the playlist
             if (e.status !== 404 || attempt >= 5) throw e; // a new playlist takes a few seconds to appear
             await new Promise((res) => setTimeout(res, 10000));
           }

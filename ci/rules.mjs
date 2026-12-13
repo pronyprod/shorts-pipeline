@@ -1212,3 +1212,7 @@ export const dispatchBadOptions = (cmd, args = []) => {
   }
   return bad;
 };
+
+// 13 Dec 2026: adding a video to a playlist answered HTTP 409 alreadyExists (an earlier try had gone through) and the
+// whole tracking run stopped. The video is in the playlist: that is the goal, so it counts as added.
+export const playlistAddAlreadyDone = (status, reason) => status === 409 && /alreadyExists|duplicate/i.test(String(reason ?? ""));

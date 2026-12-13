@@ -676,3 +676,10 @@ test("2026-12-10 voice B suspended (ad-libs at the start of takes parked Ep034, 
   assert.equal(faktaEmergencyRound({ ...er, voiceB: "off", left31: 10, emergency: 2 }).make, false);
 });
 const pick = (r) => ({ make: r.make, voice: r.voice });
+
+import { playlistAddAlreadyDone } from "../rules.mjs";
+test("13 Dec 2026: playlist add answering 409 alreadyExists counts as added (run 49117410151 stopped on it)", () => {
+  assert.equal(playlistAddAlreadyDone(409, "alreadyExists"), true);
+  assert.equal(playlistAddAlreadyDone(404, "playlistNotFound"), false);
+  assert.equal(playlistAddAlreadyDone(500, ""), false);
+});
