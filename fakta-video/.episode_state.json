@@ -1,0 +1,16 @@
+{
+  "episode": "Ep039",
+  "topic": "Lawang Sewu: seribu pintu tapi 928 (horor, bank H1)",
+  "step": 3,
+  "status": "check-needed",
+  "reason": "voice line 5 (reveal) pace 1.57 words/s < 1.6; run's 4-request cap used",
+  "publishAt": "2026-12-14T18:00:00+07:00",
+  "voiceAttempts": 1,
+  "note": "Script line reveal changed to 'Sembilan ratus dua puluh delapan pintu!' (6 words) so the pace passes. Re-run gemini-voice (re-takes only line 5, 1 request), then make-voice, make-captions, story-check, render, all checks. Ep039.tsx, uploads, CREDITS, music (dog-and-pony-show) are ready; voiceLufs -16.1 may need re-measuring; scenes use at() so they follow the new timing.",
+  "cloudStop": {
+    "fixMark": "aade22decf05488c89a4e5e4e0e23dfca1ec342c",
+    "retried": false,
+    "date": "2026-12-13",
+    "reason": "voice pace: reveal line 1.57 words/s (rule 1.6-3.0) after the run's 4 of 4 Gemini requests; re-take of that one line needed next run, everything else prepared"
+  }
+}

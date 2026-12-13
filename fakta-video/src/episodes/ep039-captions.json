@@ -1,0 +1,597 @@
+[
+ {
+  "text": "Hah?!",
+  "startMs": 0,
+  "endMs": 520,
+  "timestampMs": 0,
+  "confidence": 1
+ },
+ {
+  "text": " Tau",
+  "startMs": 520,
+  "endMs": 860,
+  "timestampMs": 520,
+  "confidence": 1
+ },
+ {
+  "text": " gak",
+  "startMs": 860,
+  "endMs": 1040,
+  "timestampMs": 860,
+  "confidence": 1
+ },
+ {
+  "text": " sih,",
+  "startMs": 1040,
+  "endMs": 1600,
+  "timestampMs": 1040,
+  "confidence": 1
+ },
+ {
+  "text": " gedung",
+  "startMs": 1600,
+  "endMs": 2020,
+  "timestampMs": 1600,
+  "confidence": 1
+ },
+ {
+  "text": " seribu",
+  "startMs": 2020,
+  "endMs": 2440,
+  "timestampMs": 2020,
+  "confidence": 1
+ },
+ {
+  "text": " pintu",
+  "startMs": 2440,
+  "endMs": 2673,
+  "timestampMs": 2440,
+  "confidence": 1
+ },
+ {
+  "text": " di",
+  "startMs": 2673,
+  "endMs": 2790,
+  "timestampMs": 2673,
+  "confidence": 0.5
+ },
+ {
+  "text": " Semarang",
+  "startMs": 2790,
+  "endMs": 3660,
+  "timestampMs": 2790,
+  "confidence": 1
+ },
+ {
+  "text": " ternyata",
+  "startMs": 3660,
+  "endMs": 4220,
+  "timestampMs": 3660,
+  "confidence": 1
+ },
+ {
+  "text": " pintunya",
+  "startMs": 4220,
+  "endMs": 4694,
+  "timestampMs": 4220,
+  "confidence": 1
+ },
+ {
+  "text": " nggak",
+  "startMs": 4694,
+  "endMs": 5010,
+  "timestampMs": 4694,
+  "confidence": 0.5
+ },
+ {
+  "text": " sampai",
+  "startMs": 5010,
+  "endMs": 5290,
+  "timestampMs": 5010,
+  "confidence": 1
+ },
+ {
+  "text": " seribu?!",
+  "startMs": 5290,
+  "endMs": 5700,
+  "timestampMs": 5290,
+  "confidence": 1
+ },
+ {
+  "text": " Namanya",
+  "startMs": 6000,
+  "endMs": 6560,
+  "timestampMs": 6000,
+  "confidence": 0.5
+ },
+ {
+  "text": " Lawang",
+  "startMs": 6560,
+  "endMs": 7180,
+  "timestampMs": 6560,
+  "confidence": 1
+ },
+ {
+  "text": " Sewu,",
+  "startMs": 7180,
+  "endMs": 7980,
+  "timestampMs": 7180,
+  "confidence": 1
+ },
+ {
+  "text": " artinya",
+  "startMs": 7980,
+  "endMs": 8370,
+  "timestampMs": 7980,
+  "confidence": 1
+ },
+ {
+  "text": " seribu",
+  "startMs": 8370,
+  "endMs": 8830,
+  "timestampMs": 8370,
+  "confidence": 1
+ },
+ {
+  "text": " pintu,",
+  "startMs": 8830,
+  "endMs": 9400,
+  "timestampMs": 8830,
+  "confidence": 1
+ },
+ {
+  "text": " dan",
+  "startMs": 9400,
+  "endMs": 9640,
+  "timestampMs": 9400,
+  "confidence": 1
+ },
+ {
+  "text": " konon",
+  "startMs": 9640,
+  "endMs": 9980,
+  "timestampMs": 9640,
+  "confidence": 1
+ },
+ {
+  "text": " gedungnya",
+  "startMs": 9980,
+  "endMs": 10640,
+  "timestampMs": 9980,
+  "confidence": 1
+ },
+ {
+  "text": " berhantu.",
+  "startMs": 10640,
+  "endMs": 11430,
+  "timestampMs": 10640,
+  "confidence": 1
+ },
+ {
+  "text": " Padahal",
+  "startMs": 11930,
+  "endMs": 12070,
+  "timestampMs": 11930,
+  "confidence": 0.5
+ },
+ {
+  "text": " aslinya",
+  "startMs": 12070,
+  "endMs": 12640,
+  "timestampMs": 12070,
+  "confidence": 1
+ },
+ {
+  "text": " cuma",
+  "startMs": 12640,
+  "endMs": 13050,
+  "timestampMs": 12640,
+  "confidence": 1
+ },
+ {
+  "text": " kantor",
+  "startMs": 13050,
+  "endMs": 13460,
+  "timestampMs": 13050,
+  "confidence": 1
+ },
+ {
+  "text": " kereta",
+  "startMs": 13460,
+  "endMs": 14010,
+  "timestampMs": 13460,
+  "confidence": 1
+ },
+ {
+  "text": " api",
+  "startMs": 14010,
+  "endMs": 14250,
+  "timestampMs": 14010,
+  "confidence": 1
+ },
+ {
+  "text": " zaman",
+  "startMs": 14250,
+  "endMs": 14610,
+  "timestampMs": 14250,
+  "confidence": 1
+ },
+ {
+  "text": " Belanda,",
+  "startMs": 14610,
+  "endMs": 15300,
+  "timestampMs": 14610,
+  "confidence": 1
+ },
+ {
+  "text": " penuh",
+  "startMs": 15300,
+  "endMs": 15650,
+  "timestampMs": 15300,
+  "confidence": 1
+ },
+ {
+  "text": " jendela",
+  "startMs": 15650,
+  "endMs": 16140,
+  "timestampMs": 15650,
+  "confidence": 1
+ },
+ {
+  "text": " besar",
+  "startMs": 16140,
+  "endMs": 16490,
+  "timestampMs": 16140,
+  "confidence": 1
+ },
+ {
+  "text": " yang",
+  "startMs": 16490,
+  "endMs": 16770,
+  "timestampMs": 16490,
+  "confidence": 1
+ },
+ {
+  "text": " mirip",
+  "startMs": 16770,
+  "endMs": 17150,
+  "timestampMs": 16770,
+  "confidence": 1
+ },
+ {
+  "text": " pintu.",
+  "startMs": 17150,
+  "endMs": 17540,
+  "timestampMs": 17150,
+  "confidence": 1
+ },
+ {
+  "text": " Coba",
+  "startMs": 18040,
+  "endMs": 18070,
+  "timestampMs": 18040,
+  "confidence": 0.5
+ },
+ {
+  "text": " tebak,",
+  "startMs": 18070,
+  "endMs": 18500,
+  "timestampMs": 18070,
+  "confidence": 1
+ },
+ {
+  "text": " pintunya",
+  "startMs": 18500,
+  "endMs": 19110,
+  "timestampMs": 18500,
+  "confidence": 1
+ },
+ {
+  "text": " sebenarnya",
+  "startMs": 19110,
+  "endMs": 19850,
+  "timestampMs": 19110,
+  "confidence": 1
+ },
+ {
+  "text": " ada",
+  "startMs": 19850,
+  "endMs": 20070,
+  "timestampMs": 19850,
+  "confidence": 1
+ },
+ {
+  "text": " berapa?",
+  "startMs": 20070,
+  "endMs": 20590,
+  "timestampMs": 20070,
+  "confidence": 1
+ },
+ {
+  "text": " Sembilan",
+  "startMs": 21390,
+  "endMs": 22234,
+  "timestampMs": 21390,
+  "confidence": 0.5
+ },
+ {
+  "text": " ratus",
+  "startMs": 22234,
+  "endMs": 22797,
+  "timestampMs": 22234,
+  "confidence": 0.5
+ },
+ {
+  "text": " dua",
+  "startMs": 22797,
+  "endMs": 23173,
+  "timestampMs": 22797,
+  "confidence": 0.5
+ },
+ {
+  "text": " puluh",
+  "startMs": 23173,
+  "endMs": 23736,
+  "timestampMs": 23173,
+  "confidence": 0.5
+ },
+ {
+  "text": " delapan!",
+  "startMs": 23736,
+  "endMs": 24580,
+  "timestampMs": 23736,
+  "confidence": 0.5
+ },
+ {
+  "text": " Kurang",
+  "startMs": 25280,
+  "endMs": 25460,
+  "timestampMs": 25280,
+  "confidence": 0.5
+ },
+ {
+  "text": " dikit",
+  "startMs": 25460,
+  "endMs": 26010,
+  "timestampMs": 25460,
+  "confidence": 1
+ },
+ {
+  "text": " dari",
+  "startMs": 26010,
+  "endMs": 26560,
+  "timestampMs": 26010,
+  "confidence": 1
+ },
+ {
+  "text": " seribu.",
+  "startMs": 26560,
+  "endMs": 27360,
+  "timestampMs": 26560,
+  "confidence": 1
+ },
+ {
+  "text": " Gedungnya",
+  "startMs": 27960,
+  "endMs": 28250,
+  "timestampMs": 27960,
+  "confidence": 0.5
+ },
+ {
+  "text": " mulai",
+  "startMs": 28250,
+  "endMs": 28670,
+  "timestampMs": 28250,
+  "confidence": 1
+ },
+ {
+  "text": " dibangun",
+  "startMs": 28670,
+  "endMs": 29370,
+  "timestampMs": 28670,
+  "confidence": 1
+ },
+ {
+  "text": " tahun",
+  "startMs": 29370,
+  "endMs": 29663,
+  "timestampMs": 29370,
+  "confidence": 1
+ },
+ {
+  "text": " seribu",
+  "startMs": 29663,
+  "endMs": 30005,
+  "timestampMs": 29663,
+  "confidence": 0.5
+ },
+ {
+  "text": " sembilan",
+  "startMs": 30005,
+  "endMs": 30445,
+  "timestampMs": 30005,
+  "confidence": 0.5
+ },
+ {
+  "text": " ratus",
+  "startMs": 30445,
+  "endMs": 30738,
+  "timestampMs": 30445,
+  "confidence": 0.5
+ },
+ {
+  "text": " empat.",
+  "startMs": 30738,
+  "endMs": 31080,
+  "timestampMs": 30738,
+  "confidence": 0.5
+ },
+ {
+  "text": " Cerita",
+  "startMs": 31680,
+  "endMs": 31740,
+  "timestampMs": 31680,
+  "confidence": 0.5
+ },
+ {
+  "text": " hantunya",
+  "startMs": 31740,
+  "endMs": 32940,
+  "timestampMs": 31740,
+  "confidence": 1
+ },
+ {
+  "text": " konon",
+  "startMs": 32940,
+  "endMs": 33140,
+  "timestampMs": 32940,
+  "confidence": 1
+ },
+ {
+  "text": " baru",
+  "startMs": 33140,
+  "endMs": 33400,
+  "timestampMs": 33140,
+  "confidence": 1
+ },
+ {
+  "text": " ramai",
+  "startMs": 33400,
+  "endMs": 33650,
+  "timestampMs": 33400,
+  "confidence": 1
+ },
+ {
+  "text": " setelah",
+  "startMs": 33650,
+  "endMs": 34090,
+  "timestampMs": 33650,
+  "confidence": 1
+ },
+ {
+  "text": " gedungnya",
+  "startMs": 34090,
+  "endMs": 34670,
+  "timestampMs": 34090,
+  "confidence": 1
+ },
+ {
+  "text": " lama",
+  "startMs": 34670,
+  "endMs": 34930,
+  "timestampMs": 34670,
+  "confidence": 1
+ },
+ {
+  "text": " terbengkalai.",
+  "startMs": 34930,
+  "endMs": 35850,
+  "timestampMs": 34930,
+  "confidence": 1
+ },
+ {
+  "text": " Sekarang",
+  "startMs": 36450,
+  "endMs": 36500,
+  "timestampMs": 36450,
+  "confidence": 0.5
+ },
+ {
+  "text": " gedungnya",
+  "startMs": 36500,
+  "endMs": 37020,
+  "timestampMs": 36500,
+  "confidence": 1
+ },
+ {
+  "text": " jadi",
+  "startMs": 37020,
+  "endMs": 37270,
+  "timestampMs": 37020,
+  "confidence": 1
+ },
+ {
+  "text": " museum",
+  "startMs": 37270,
+  "endMs": 37640,
+  "timestampMs": 37270,
+  "confidence": 1
+ },
+ {
+  "text": " yang",
+  "startMs": 37640,
+  "endMs": 37890,
+  "timestampMs": 37640,
+  "confidence": 1
+ },
+ {
+  "text": " bisa",
+  "startMs": 37890,
+  "endMs": 38140,
+  "timestampMs": 37890,
+  "confidence": 1
+ },
+ {
+  "text": " dikunjungi.",
+  "startMs": 38140,
+  "endMs": 39020,
+  "timestampMs": 38140,
+  "confidence": 1
+ },
+ {
+  "text": " Kamu",
+  "startMs": 39620,
+  "endMs": 39650,
+  "timestampMs": 39620,
+  "confidence": 0.5
+ },
+ {
+  "text": " berani",
+  "startMs": 39650,
+  "endMs": 40230,
+  "timestampMs": 39650,
+  "confidence": 1
+ },
+ {
+  "text": " masuk",
+  "startMs": 40230,
+  "endMs": 40850,
+  "timestampMs": 40230,
+  "confidence": 1
+ },
+ {
+  "text": " ke",
+  "startMs": 40850,
+  "endMs": 41100,
+  "timestampMs": 40850,
+  "confidence": 1
+ },
+ {
+  "text": " sana?",
+  "startMs": 41100,
+  "endMs": 41840,
+  "timestampMs": 41100,
+  "confidence": 1
+ },
+ {
+  "text": " Tulis",
+  "startMs": 42240,
+  "endMs": 42330,
+  "timestampMs": 42240,
+  "confidence": 0.5
+ },
+ {
+  "text": " di",
+  "startMs": 42330,
+  "endMs": 42480,
+  "timestampMs": 42330,
+  "confidence": 1
+ },
+ {
+  "text": " komentar!",
+  "startMs": 42480,
+  "endMs": 43060,
+  "timestampMs": 42480,
+  "confidence": 1
+ }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 5.7,
+    "words": 14
+  },
+  {
+    "id": "nama",
+    "start": 6,
+    "end": 11.43,
+    "words": 10
+  },
+  {
+    "id": "kantor",
+    "start": 11.93,
+    "end": 17.54,
+    "words": 14
+  },
+  {
+    "id": "tebak",
+    "start": 18.04,
+    "end": 20.59,
+    "words": 6
+  },
+  {
+    "id": "reveal",
+    "start": 21.39,
+    "end": 24.58,
+    "words": 5
+  },
+  {
+    "id": "kurang",
+    "start": 25.28,
+    "end": 27.36,
+    "words": 4
+  },
+  {
+    "id": "tahun",
+    "start": 27.96,
+    "end": 31.08,
+    "words": 8
+  },
+  {
+    "id": "hantu",
+    "start": 31.68,
+    "end": 35.85,
+    "words": 9
+  },
+  {
+    "id": "museum",
+    "start": 36.45,
+    "end": 39.02,
+    "words": 7
+  },
+  {
+    "id": "question",
+    "start": 39.62,
+    "end": 41.84,
+    "words": 5
+  },
+  {
+    "id": "tulis",
+    "start": 42.24,
+    "end": 43.06,
+    "words": 3
+  }
+]
