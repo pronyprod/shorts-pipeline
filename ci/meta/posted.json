@@ -262,7 +262,17 @@
       "id": "18111296852459048",
       "link": "https://www.instagram.com/reel/Dg2JlTSg5Xo/",
       "captionType": "trend",
-      "trend": "Malta Republic Day, Sunday 13 December 2026"
+      "trend": "Malta Republic Day, Sunday 13 December 2026",
+      "insights": {
+        "at": "2026-12-14T12:22:29.926Z",
+        "ageH": 49,
+        "reach": 1211,
+        "views": 1649,
+        "ig_reels_avg_watch_time": 15569,
+        "total_interactions": 8,
+        "plays": 1649,
+        "avgWatchMs": 15569
+      }
     },
     {
       "channel": "countryballs",
@@ -272,7 +282,18 @@
       "id": "919587547883508",
       "link": "https://www.facebook.com/reel/919587547883508",
       "captionType": "trend",
-      "trend": "Malta Republic Day, Sunday 13 December 2026"
+      "trend": "Malta Republic Day, Sunday 13 December 2026",
+      "insights": {
+        "at": "2026-12-14T12:22:31.120Z",
+        "ageH": 49,
+        "blue_reels_play_count": 25427,
+        "fb_reels_total_plays": 36238,
+        "post_video_avg_time_watched": 17589,
+        "post_video_followers": 37,
+        "reach": 25427,
+        "plays": 25427,
+        "avgWatchMs": 17589
+      }
     },
     {
       "channel": "fakta",
@@ -281,7 +302,17 @@
       "at": "2026-12-12T12:20:12.620Z",
       "id": "18148815295518234",
       "link": "https://www.instagram.com/reel/Dg2SdiOh0Dk/",
-      "captionType": "plain"
+      "captionType": "plain",
+      "insights": {
+        "at": "2026-12-14T12:22:32.195Z",
+        "ageH": 48,
+        "reach": 123,
+        "views": 138,
+        "ig_reels_avg_watch_time": 10544,
+        "total_interactions": 1,
+        "plays": 138,
+        "avgWatchMs": 10544
+      }
     },
     {
       "channel": "fakta",
@@ -291,7 +322,18 @@
       "id": "1172928845233660",
       "link": "https://www.facebook.com/reel/1172928845233660",
       "captionType": "plain",
-      "category": "ENTERTAINMENT"
+      "category": "ENTERTAINMENT",
+      "insights": {
+        "at": "2026-12-14T12:22:33.612Z",
+        "ageH": 48,
+        "blue_reels_play_count": 0,
+        "fb_reels_total_plays": 0,
+        "post_video_avg_time_watched": 0,
+        "post_video_followers": 0,
+        "reach": 0,
+        "plays": 0,
+        "avgWatchMs": 0
+      }
     },
     {
       "channel": "countryballs",
@@ -347,6 +389,25 @@
       "id": "1560289259327770",
       "link": "https://www.facebook.com/reel/1560289259327770",
       "captionType": "plain"
+    },
+    {
+      "channel": "fakta",
+      "ep": "Ep039",
+      "platform": "instagram",
+      "at": "2026-12-14T12:24:10.946Z",
+      "id": "17871812115695682",
+      "link": "https://www.instagram.com/reel/Dg7ceRvBg7F/",
+      "captionType": "plain"
+    },
+    {
+      "channel": "fakta",
+      "ep": "Ep039",
+      "platform": "facebook",
+      "at": "2026-12-14T12:24:54.733Z",
+      "id": "1832152668038277",
+      "link": "https://www.facebook.com/reel/1832152668038277",
+      "captionType": "plain",
+      "category": "ENTERTAINMENT"
     }
   ],
   "failures": {}
