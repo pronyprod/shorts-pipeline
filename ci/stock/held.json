@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "channel": "fakta",
+    "episode": "Ep040",
+    "url": "https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep040/Fakta_Ep040.mp4",
+    "topic": "Carstensz 1623: salju dekat khatulistiwa, Puncak Jaya gunung tertinggi di pulau (sejarah, emergency)",
+    "made": "2026-12-13",
+    "run": "49086361815",
+    "evergreen": true,
+    "note": "emergency episode used 2026-12-14"
+  }
+]
