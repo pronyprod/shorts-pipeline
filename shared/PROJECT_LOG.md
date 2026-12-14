@@ -2885,3 +2885,7 @@ GATE: Fakta Unik Ep040 pass, 22 frames scored, lowest 4, rebuilds 1, measured 17
 - **DOCTOR (2026-12-14 00:59 WIB):** auto-fix run started for: run:49117410151, run:49072714369, run:49011866557.
 - **AUTO-FIX (2026-12-14 01:00 WIB, cloud run autofix):** YouTube comment and tracking run 49117410151 stopped on HTTP 409 alreadyExists when adding a video to a playlist; root cause: the 409 was treated as fatal though the video is already in the list; fix: playlistAddAlreadyDone in ci/rules.mjs, used in ci/youtube.mjs; test ci/test/rules.test.mjs. Daily episode 49072714369 (Ep039 voice pace stop) and Weekly compilation 49011866557 (fewer than 3 Shorts with 48 h views) need no change: resumed/retry by the pipeline. Undo: revert the commit.
 - **DOCTOR (2026-12-14 09:41 WIB):** auto-fix run started for: run:49117410151.
+- **Countryballs Ep040 (2026-12-14, cloud):** FR→IT, NL→ID, GB→FJ, BH→QA (timely round 4: Qatar National Day 18 Dec), music "At The Fair" by The Green Orbs; cast beat (hypefan) and end CTA ("Follow for more!") on.
+  File: countryballs-video/renders/Ep040.mp4, 23.0 s, -14.1 LUFS, true peak -1.4 dBTP; whisper 7/7, no silence over 1 s; ready for 2026-12-17T07:30:00+07:00. Sameness guard: hook line reworded once, then ok.
+  Nothing uncertain (Qatar 9 points vs Bahrain 5 checked on the SVGs).
+- **Countryballs Ep040 cloud delivery (2026-12-14):** queued for 2026-12-17T07:30:00+07:00; Queue Countryballs row 43, Uploads row 111; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep040/Ep040.mp4

@@ -357,7 +357,7 @@ Colours checked in `public/flags/4x3/` SVGs (all files present); check stills be
 | 105 | MX Mexico | IE Ireland | Green-white-red with eagle → green-white-orange, no eagle | "I dropped the eagle and went orange." | shocked | innocent | ready, Western-known **(DONE: Ep037)** |
 | 106 | US United States | TG Togo | Stripes and starred corner stay; stripes turn green-yellow, corner turns red with one star | "I went green and kept one star." | disappointed | smug | ready (Togo less known: rounds 2-4 only) **(DONE: Ep039)** |
 | 107 | DE Germany | BE Belgium | (= #5) Black-red-gold lying down → black-yellow-red standing | "I stood up." | shocked | proud | ready, Western-known, use soon **(DONE: Ep037)** |
-| 108 | FR France | IT Italy | (= #40) Blue stripe turns green | "I went green." | squint | smug | ready, Western-known, use soon |
+| 108 | FR France | IT Italy | (= #40) Blue stripe turns green | "I went green." | squint | smug | ready, Western-known, use soon **(DONE: Ep040)** |
 | 109 | SE Sweden | FI Finland | (= #36) Blue with yellow cross → white with blue cross | "I swapped my colours." | confused | proud | ready, Western-known, use soon |
 
 ## Auto-added 2026-12-13 (partial top-up, Ep039 run)
@@ -367,8 +367,8 @@ Flags checked against `public/flags/4x3/` SVGs. **Auto-added, not yet reviewed b
 | 110 | PH Philippines | CU Cuba **(DONE: Ep039)** | Blue-over-red with white triangle and sun → five blue-white stripes, red triangle, one star | "Stripes in, sun out." | confused | proud | ready |
 | 111 | CA Canada | LB Lebanon **(DONE: Ep039)** | Red-white-red vertical bars and maple leaf → red-white-red horizontal bands and green cedar | "I lay down, grew a tree." | squint | innocent | ready (Canada Western-known) |
 | 112 | FR France | PY Paraguay | Blue-white-red standing → red-white-blue lying down, round seal in the white band (py.svg: #d52b1e/#fff/#0038a8) | "I lay down, got a seal." | shocked | smug | ready, Western-known parent |
-| 113 | NL Netherlands | ID Indonesia | Red-white-blue → red over white (id.svg: #e70011/#fff), blue stripe gone | "I lost my blue stripe." | disappointed | defiant | ready, Western-known parent |
-| 114 | GB United Kingdom | FJ Fiji | Union Jack stays as canton; rest light blue (#68bfe5) with a crested shield | "I went sky blue, got shield." | proud | smug | ready, Western-known parent |
+| 113 | NL Netherlands | ID Indonesia | Red-white-blue → red over white (id.svg: #e70011/#fff), blue stripe gone | "I lost my blue stripe." | disappointed | defiant | ready, Western-known parent **(DONE: Ep040)** |
+| 114 | GB United Kingdom | FJ Fiji | Union Jack stays as canton; rest light blue (#68bfe5) with a crested shield | "I went sky blue, got shield." | proud | smug | ready, Western-known parent **(DONE: Ep040)** |
 
 ## Added by weekly review 2026-12-13
 Colours checked in the `public/flags/4x3/` SVG files (fill codes: it #009246/#fff/#ce2b37; hu #388d00/#fff/#d43516; us #192f5d/#bd3d44/#fff; lr #006/#c00/#fff; ar #74acdf/#fff; uy #0038a8/#fcd116/#fff; co #00148e/#da0010/#ffe800; ve #00247d/#cf142b/#fc0). Check stills before use. Not yet reviewed by owner.
