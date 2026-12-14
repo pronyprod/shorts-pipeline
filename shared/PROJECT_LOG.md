@@ -2890,3 +2890,4 @@ GATE: Fakta Unik Ep040 pass, 22 frames scored, lowest 4, rebuilds 1, measured 17
   Nothing uncertain (Qatar 9 points vs Bahrain 5 checked on the SVGs).
 - **Countryballs Ep040 cloud delivery (2026-12-14):** queued for 2026-12-17T07:30:00+07:00; Queue Countryballs row 43, Uploads row 111; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep040/Ep040.mp4
 - **EMERGENCY USED (2026-12-14):** FaktaMantra had nothing for 2026-12-15 by 12:00 WIB: evergreen episode Ep040 moved to held stock and queued by the queue step; 0 emergency episode(s) left (the next runs refill to 2).
+- **DOCTOR ALERT (2026-12-14 12:42 WIB):** workflow "Daily episode" run 49217224360 ended "failure" (12-14 12:09 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/49217224360 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
