@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-13 (Sunday), Fakta Ep040
+Last updated: 2026-12-14 (Monday), Fakta Ep041 test
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -1264,7 +1264,7 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 10.
   13-15 s, -14.2 LUFS, no music gap). 10 tests (old 8-10 min tests replaced: the owner dropped that target). Undo:
   revert this commit (the v1 builder is in 64b689f).
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-08 (Tuesday), Fakta Ep033
+Last updated: 2026-12-14 (Monday), Fakta Ep041 test
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -2892,3 +2892,8 @@ GATE: Fakta Unik Ep040 pass, 22 frames scored, lowest 4, rebuilds 1, measured 17
 - **EMERGENCY USED (2026-12-14):** FaktaMantra had nothing for 2026-12-15 by 12:00 WIB: evergreen episode Ep040 moved to held stock and queued by the queue step; 0 emergency episode(s) left (the next runs refill to 2).
 - **DOCTOR ALERT (2026-12-14 12:42 WIB):** workflow "Daily episode" run 49217224360 ended "failure" (12-14 12:09 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/49217224360 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - **Fakta Unik Ep040 queued from held stock (2026-12-14):** queued for 2026-12-15T19:30:00+07:00; Queue Fakta row 44, Uploads row 112; nothing was queued for tomorrow; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep040/Fakta_Ep040.mp4
+- **Fakta Ep041 (2026-12-14):** TEST RUN (cloud): Bendera Pusaka, kainnya pemberian Jepang (1944), dipisah di dua tas 1948, yang berkibar tiap 17 Agustus salinan (Kenapa/flag, bank V22; test run, bank not marked), voice A (3.1), 48.9 s, -14.0 LUFS, true peak -1.6 dBTP, 2 Gemini requests, music "Good Starts" by Jingle Punks, ready for 2026-12-16T18:00:00+07:00.
+  File: fakta-video/renders/Fakta_Ep041.mp4, uploads/Ep041.txt. Gate: 18 frames scored, lowest 4, 1 rebuild (halves hidden while returning from the bags, fixed); whisper 12/12, no silence over 1 s.
+  Uncertain: sources differ on how the flag was divided and the re-sewing year (only "dipisah jadi dua" said); replica start year and where the original is kept not said. Topic was drafted as dropped Ep035 (never released); new WOW (cloth from Jepang).
+GATE: Fakta Unik Ep041 pass, 18 frames scored, lowest 4, rebuilds 1, measured 16/16 ok (2026-12-14)
+- **Fakta Unik Ep041 cloud delivery (TEST, not for upload) (2026-12-14):** queued for 2026-12-16T18:00:00+07:00; Queue Test row 19, Uploads Test row 19; video https://github.com/pronyprod/shorts-pipeline/releases/download/test-fakta-Ep041-r49231153240/Fakta_Ep041.mp4

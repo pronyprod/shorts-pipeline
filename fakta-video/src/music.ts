@@ -76,6 +76,7 @@ export const USED: Record<number, string> = {
   38: "dog-park", // Ep038 Jalan Raya Pos Daendels: least recently used (Ep027)
   39: "dog-and-pony-show", // Ep039 Lawang Sewu: least recently used (Ep028)
   40: "the-curious-kitten", // Ep040 Carstensz Puncak Jaya: least recently used (Ep032)
+  41: "good-starts", // Ep041 Bendera Pusaka (48.8 s, under the 58 s limit): least recently used (Ep029)
 };
 
 // Rotation: an episode that already has a track keeps it. A new episode takes the eligible track that was

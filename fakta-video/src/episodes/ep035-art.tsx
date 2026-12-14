@@ -191,7 +191,8 @@ export const SplitBagsScene: React.FC<{ tebakAt: number; splitAt: number; backAt
   const hideBags = into > 0.7 ? 1 - back : 0;
   const mid = 540 - fw / 2;
   const rX = lerp(redX, mid, back), wX = lerp(whiteX, mid, back);
-  const rY = lerp(hy, 700, back), wY = lerp(hy, 700 + fh / 2, back);
+  const hyW = hy + (fh / 2) * (1 - split); // before the split the white half sits under the red one (a whole flag)
+  const rY = lerp(hy, 700, back), wY = lerp(hyW, 700 + fh / 2, back);
   const wobble = Math.sin(t * 3) * 6;
   return (
     <>
@@ -210,7 +211,7 @@ export const SplitBagsScene: React.FC<{ tebakAt: number; splitAt: number; backAt
             <Satchel x={810} y={1010 - wobble} s={1.05} flip open={1 - into} />
           </g>
           {/* the cloth halves */}
-          <g opacity={hideBags > 0 ? 0 : 1}>
+          <g opacity={into > 0.7 && back < 0.05 ? 0 : 1}>
             <svg x={rX} y={rY} overflow="visible"><rect x={0} y={0} width={fw} height={fh / 2} fill={RED} stroke={INK} strokeWidth={6} rx={4} /></svg>
             <svg x={wX} y={wY} overflow="visible"><rect x={0} y={0} width={fw} height={fh / 2} fill={WHITE} stroke={INK} strokeWidth={6} rx={4} /></svg>
           </g>

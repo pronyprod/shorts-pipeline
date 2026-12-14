@@ -1,0 +1,597 @@
+[
+  {
+    "text": "Hah?",
+    "startMs": 30,
+    "endMs": 500,
+    "timestampMs": 160,
+    "confidence": 0.665982
+  },
+  {
+    "text": " Tahu",
+    "startMs": 500,
+    "endMs": 990,
+    "timestampMs": 1000,
+    "confidence": 0.390977
+  },
+  {
+    "text": " nggak",
+    "startMs": 990,
+    "endMs": 1460,
+    "timestampMs": 1440,
+    "confidence": 0.461338
+  },
+  {
+    "text": " sih?",
+    "startMs": 1460,
+    "endMs": 2030,
+    "timestampMs": 1640,
+    "confidence": 0.994658
+  },
+  {
+    "text": " Benderah",
+    "startMs": 2030,
+    "endMs": 2470,
+    "timestampMs": 2140,
+    "confidence": 0.438982
+  },
+  {
+    "text": " yang",
+    "startMs": 2470,
+    "endMs": 2720,
+    "timestampMs": 2700,
+    "confidence": 0.990208
+  },
+  {
+    "text": " berkibar",
+    "startMs": 2720,
+    "endMs": 3240,
+    "timestampMs": 2840,
+    "confidence": 0.994936
+  },
+  {
+    "text": " tiap",
+    "startMs": 3240,
+    "endMs": 3500,
+    "timestampMs": 3260,
+    "confidence": 0.694307
+  },
+  {
+    "text": " 17",
+    "startMs": 3500,
+    "endMs": 3890,
+    "timestampMs": 3600,
+    "confidence": 0.392213
+  },
+  {
+    "text": " Agustus",
+    "startMs": 3890,
+    "endMs": 4350,
+    "timestampMs": 3940,
+    "confidence": 0.87829
+  },
+  {
+    "text": " itu",
+    "startMs": 4350,
+    "endMs": 4680,
+    "timestampMs": 4380,
+    "confidence": 0.98399
+  },
+  {
+    "text": " bukan",
+    "startMs": 4680,
+    "endMs": 5000,
+    "timestampMs": 4960,
+    "confidence": 0.606211
+  },
+  {
+    "text": " benderah",
+    "startMs": 5000,
+    "endMs": 5660,
+    "timestampMs": 5180,
+    "confidence": 0.574353
+  },
+  {
+    "text": " aslinya.",
+    "startMs": 5660,
+    "endMs": 6480,
+    "timestampMs": 5640,
+    "confidence": 0.97741
+  },
+  {
+    "text": " Benderah",
+    "startMs": 6480,
+    "endMs": 7210,
+    "timestampMs": 6620,
+    "confidence": 0.985656
+  },
+  {
+    "text": " aslinya",
+    "startMs": 7210,
+    "endMs": 7860,
+    "timestampMs": 7120,
+    "confidence": 0.99744
+  },
+  {
+    "text": " namanya",
+    "startMs": 7860,
+    "endMs": 8470,
+    "timestampMs": 8020,
+    "confidence": 0.975542
+  },
+  {
+    "text": " Benderapusaka,",
+    "startMs": 8470,
+    "endMs": 9810,
+    "timestampMs": 8440,
+    "confidence": 0.451943
+  },
+  {
+    "text": " dijahit",
+    "startMs": 9810,
+    "endMs": 10350,
+    "timestampMs": 9940,
+    "confidence": 0.496661
+  },
+  {
+    "text": " tangan",
+    "startMs": 10350,
+    "endMs": 10870,
+    "timestampMs": 10520,
+    "confidence": 0.896199
+  },
+  {
+    "text": " oleh",
+    "startMs": 10870,
+    "endMs": 11220,
+    "timestampMs": 11000,
+    "confidence": 0.988076
+  },
+  {
+    "text": " Ibu",
+    "startMs": 11220,
+    "endMs": 11460,
+    "timestampMs": 11340,
+    "confidence": 0.596749
+  },
+  {
+    "text": " Fatmawati.",
+    "startMs": 11460,
+    "endMs": 12580,
+    "timestampMs": 11580,
+    "confidence": 0.860107
+  },
+  {
+    "text": " Benderah",
+    "startMs": 12580,
+    "endMs": 13220,
+    "timestampMs": 12700,
+    "confidence": 0.995207
+  },
+  {
+    "text": " ini",
+    "startMs": 13220,
+    "endMs": 13460,
+    "timestampMs": 13220,
+    "confidence": 0.993153
+  },
+  {
+    "text": " simbol",
+    "startMs": 13460,
+    "endMs": 13960,
+    "timestampMs": 13480,
+    "confidence": 0.957908
+  },
+  {
+    "text": " bangsa",
+    "startMs": 13960,
+    "endMs": 14510,
+    "timestampMs": 13740,
+    "confidence": 0.87938
+  },
+  {
+    "text": " kita",
+    "startMs": 14510,
+    "endMs": 14750,
+    "timestampMs": 14080,
+    "confidence": 0.995712
+  },
+  {
+    "text": " lepas",
+    "startMs": 14750,
+    "endMs": 15140,
+    "timestampMs": 14340,
+    "confidence": 0.929009
+  },
+  {
+    "text": " dari",
+    "startMs": 15140,
+    "endMs": 15460,
+    "timestampMs": 14940,
+    "confidence": 0.981133
+  },
+  {
+    "text": " penjajahan.",
+    "startMs": 15460,
+    "endMs": 16520,
+    "timestampMs": 15080,
+    "confidence": 0.978945
+  },
+  {
+    "text": " Coba",
+    "startMs": 16520,
+    "endMs": 16890,
+    "timestampMs": 16680,
+    "confidence": 0.680462
+  },
+  {
+    "text": " tebak,",
+    "startMs": 16890,
+    "endMs": 17830,
+    "timestampMs": 17140,
+    "confidence": 0.885616
+  },
+  {
+    "text": " kayanya",
+    "startMs": 17830,
+    "endMs": 18210,
+    "timestampMs": 17980,
+    "confidence": 0.73052
+  },
+  {
+    "text": " dikasih",
+    "startMs": 18210,
+    "endMs": 19060,
+    "timestampMs": 18240,
+    "confidence": 0.983257
+  },
+  {
+    "text": " siapa?",
+    "startMs": 19060,
+    "endMs": 19680,
+    "timestampMs": 18520,
+    "confidence": 0.941082
+  },
+  {
+    "text": " Orang",
+    "startMs": 19680,
+    "endMs": 20480,
+    "timestampMs": 19920,
+    "confidence": 0.980064
+  },
+  {
+    "text": " Jepang",
+    "startMs": 20480,
+    "endMs": 21190,
+    "timestampMs": 20300,
+    "confidence": 0.891475
+  },
+  {
+    "text": " tahun",
+    "startMs": 21190,
+    "endMs": 21810,
+    "timestampMs": 21380,
+    "confidence": 0.501225
+  },
+  {
+    "text": " 1944.",
+    "startMs": 21810,
+    "endMs": 23860,
+    "timestampMs": 22380,
+    "confidence": 0.910061
+  },
+  {
+    "text": " Waktu",
+    "startMs": 23860,
+    "endMs": 24230,
+    "timestampMs": 23980,
+    "confidence": 0.954245
+  },
+  {
+    "text": " itu,",
+    "startMs": 24230,
+    "endMs": 24610,
+    "timestampMs": 24480,
+    "confidence": 0.998753
+  },
+  {
+    "text": " Jepang",
+    "startMs": 24610,
+    "endMs": 25060,
+    "timestampMs": 24920,
+    "confidence": 0.969433
+  },
+  {
+    "text": " baru",
+    "startMs": 25060,
+    "endMs": 25360,
+    "timestampMs": 25340,
+    "confidence": 0.998799
+  },
+  {
+    "text": " berjanji",
+    "startMs": 25360,
+    "endMs": 26020,
+    "timestampMs": 25480,
+    "confidence": 0.975078
+  },
+  {
+    "text": " mau",
+    "startMs": 26020,
+    "endMs": 26200,
+    "timestampMs": 26220,
+    "confidence": 0.95349
+  },
+  {
+    "text": " memberi",
+    "startMs": 26200,
+    "endMs": 26730,
+    "timestampMs": 26480,
+    "confidence": 0.991748
+  },
+  {
+    "text": " kemerdekaan.",
+    "startMs": 26730,
+    "endMs": 27860,
+    "timestampMs": 26620,
+    "confidence": 0.97196
+  },
+  {
+    "text": " Setahun",
+    "startMs": 27890,
+    "endMs": 28350,
+    "timestampMs": 28040,
+    "confidence": 0.930525
+  },
+  {
+    "text": " kemudian,",
+    "startMs": 28350,
+    "endMs": 29120,
+    "timestampMs": 28400,
+    "confidence": 0.998129
+  },
+  {
+    "text": " benderah",
+    "startMs": 29120,
+    "endMs": 29650,
+    "timestampMs": 29320,
+    "confidence": 0.537022
+  },
+  {
+    "text": " itu",
+    "startMs": 29650,
+    "endMs": 29820,
+    "timestampMs": 29680,
+    "confidence": 0.979355
+  },
+  {
+    "text": " berkibar",
+    "startMs": 29820,
+    "endMs": 30370,
+    "timestampMs": 29840,
+    "confidence": 0.998114
+  },
+  {
+    "text": " saat",
+    "startMs": 30370,
+    "endMs": 30660,
+    "timestampMs": 30500,
+    "confidence": 0.993616
+  },
+  {
+    "text": " proklamasi.",
+    "startMs": 30660,
+    "endMs": 31680,
+    "timestampMs": 30700,
+    "confidence": 0.986315
+  },
+  {
+    "text": " Tahun",
+    "startMs": 31680,
+    "endMs": 32080,
+    "timestampMs": 31960,
+    "confidence": 0.989366
+  },
+  {
+    "text": " 1948,",
+    "startMs": 32080,
+    "endMs": 33270,
+    "timestampMs": 32840,
+    "confidence": 0.984981
+  },
+  {
+    "text": " benderahnya",
+    "startMs": 33270,
+    "endMs": 34120,
+    "timestampMs": 33900,
+    "confidence": 0.935417
+  },
+  {
+    "text": " dipisah",
+    "startMs": 34120,
+    "endMs": 34690,
+    "timestampMs": 34420,
+    "confidence": 0.954227
+  },
+  {
+    "text": " jadi",
+    "startMs": 34690,
+    "endMs": 35010,
+    "timestampMs": 34840,
+    "confidence": 0.952855
+  },
+  {
+    "text": " dua,",
+    "startMs": 35010,
+    "endMs": 35560,
+    "timestampMs": 35140,
+    "confidence": 0.892305
+  },
+  {
+    "text": " dibawa",
+    "startMs": 35560,
+    "endMs": 36170,
+    "timestampMs": 35760,
+    "confidence": 0.737664
+  },
+  {
+    "text": " di",
+    "startMs": 36170,
+    "endMs": 36410,
+    "timestampMs": 36120,
+    "confidence": 0.837486
+  },
+  {
+    "text": " dua",
+    "startMs": 36410,
+    "endMs": 36760,
+    "timestampMs": 36460,
+    "confidence": 0.841429
+  },
+  {
+    "text": " tas.",
+    "startMs": 36760,
+    "endMs": 37480,
+    "timestampMs": 36740,
+    "confidence": 0.905433
+  },
+  {
+    "text": " Setelah",
+    "startMs": 37480,
+    "endMs": 38080,
+    "timestampMs": 37660,
+    "confidence": 0.98652
+  },
+  {
+    "text": " aman,",
+    "startMs": 38080,
+    "endMs": 38690,
+    "timestampMs": 38320,
+    "confidence": 0.99282
+  },
+  {
+    "text": " benderahnya",
+    "startMs": 38690,
+    "endMs": 39560,
+    "timestampMs": 38840,
+    "confidence": 0.962234
+  },
+  {
+    "text": " dijahit",
+    "startMs": 39560,
+    "endMs": 40620,
+    "timestampMs": 39320,
+    "confidence": 0.8605
+  },
+  {
+    "text": " lagi.",
+    "startMs": 40620,
+    "endMs": 40640,
+    "timestampMs": 39820,
+    "confidence": 0.998544
+  },
+  {
+    "text": " Karena",
+    "startMs": 40640,
+    "endMs": 41100,
+    "timestampMs": 40980,
+    "confidence": 0.949916
+  },
+  {
+    "text": " rapuh",
+    "startMs": 41100,
+    "endMs": 41480,
+    "timestampMs": 41420,
+    "confidence": 0.926626
+  },
+  {
+    "text": " yang",
+    "startMs": 41480,
+    "endMs": 41910,
+    "timestampMs": 42020,
+    "confidence": 0.883526
+  },
+  {
+    "text": " dikibarkan",
+    "startMs": 41910,
+    "endMs": 42530,
+    "timestampMs": 42140,
+    "confidence": 0.966143
+  },
+  {
+    "text": " sekarang",
+    "startMs": 42530,
+    "endMs": 43140,
+    "timestampMs": 42880,
+    "confidence": 0.988286
+  },
+  {
+    "text": " cuma",
+    "startMs": 43140,
+    "endMs": 43440,
+    "timestampMs": 43080,
+    "confidence": 0.939815
+  },
+  {
+    "text": " salinannya.",
+    "startMs": 43440,
+    "endMs": 44500,
+    "timestampMs": 43340,
+    "confidence": 0.964279
+  },
+  {
+    "text": " Kamu",
+    "startMs": 44500,
+    "endMs": 44820,
+    "timestampMs": 44840,
+    "confidence": 0.903409
+  },
+  {
+    "text": " pernah",
+    "startMs": 44820,
+    "endMs": 45300,
+    "timestampMs": 45440,
+    "confidence": 0.977767
+  },
+  {
+    "text": " ikut",
+    "startMs": 45300,
+    "endMs": 45610,
+    "timestampMs": 45720,
+    "confidence": 0.990937
+  },
+  {
+    "text": " upacara",
+    "startMs": 45610,
+    "endMs": 46180,
+    "timestampMs": 45940,
+    "confidence": 0.851346
+  },
+  {
+    "text": " benderah?",
+    "startMs": 46180,
+    "endMs": 47080,
+    "timestampMs": 46320,
+    "confidence": 0.919909
+  },
+  {
+    "text": " Tulis",
+    "startMs": 47080,
+    "endMs": 47430,
+    "timestampMs": 47280,
+    "confidence": 0.90112
+  },
+  {
+    "text": " di",
+    "startMs": 47430,
+    "endMs": 47540,
+    "timestampMs": 47500,
+    "confidence": 0.989851
+  },
+  {
+    "text": " komentar.",
+    "startMs": 47540,
+    "endMs": 48080,
+    "timestampMs": 47620,
+    "confidence": 0.952195
+  }
+]
