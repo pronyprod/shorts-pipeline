@@ -258,7 +258,7 @@ export const Ep041: React.FC = () => {
         <Overlays />
       </PunchIn>
       <LiveCaptions2 plan={PLAN} />
-      <Soundtrack voice="voice/ep041.wav" voiceLufs={-16.1} words={captions} track={EP041_TRACK} seconds={EP041_SECONDS} mix="v2" />
+      <Soundtrack voice="voice/ep041.wav" voiceLufs={-16.6} words={captions} track={EP041_TRACK} seconds={EP041_SECONDS} mix="v2" />
       <SfxLayer2 captions={captions} segments={segments} seconds={EP041_SECONDS} extra={SFX_EXTRA} actions={{ moments: captionMoments2(PLAN), zooms, icons, counts, lands }} />
     </AbsoluteFill>
   );

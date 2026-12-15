@@ -159,7 +159,7 @@ While FAKTA_SCENES is off (old style), live episodes take the next topic in this
 | # | Hook | Comparison / scene | Sources |
 |---|---|---|---|
 | D1 | "Pulau Papua hampir sebesar Turki!" **(DONE: Ep029)** | New Guinea ~785.750 km² vs Turki ~783.560 km²; split overlay to scale | Wikipedia "New Guinea", "Turkey" (areas) |
-| D2 | "Sumatra lebih luas dari Swedia" | Sumatra ~473.000 km² vs Swedia ~450.000 km²; split overlay | Wikipedia "Sumatra", "Sweden" |
+| D2 | **(DONE: Ep041)** "Sumatra lebih luas dari Swedia" | Sumatra ~473.000 km² vs Swedia ~450.000 km²; split overlay | Wikipedia "Sumatra", "Sweden" |
 | D3 | "Penduduk Pulau Jawa lebih banyak dari Rusia" | Jawa ~150+ juta vs Rusia ~146 juta (check years); numbers bars | BPS; UN World Population Prospects |
 | D4 | "Jabodetabek vs seluruh Australia" | metro population ~30+ juta vs Australia ~27 juta (check definitions); dot grid | BPS; ABS |
 | D5 | "Borobudur 300 tahun lebih tua dari Angkor Wat" | 9th c. vs 12th c.; timeline both | UNESCO pages for both |

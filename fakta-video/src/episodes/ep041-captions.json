@@ -51,36 +51,36 @@
  {
   "text": " lebih",
   "startMs": 3720,
-  "endMs": 4050,
+  "endMs": 4060,
   "timestampMs": 3720,
   "confidence": 1
  },
  {
   "text": " luas",
-  "startMs": 4050,
-  "endMs": 4310,
-  "timestampMs": 4050,
+  "startMs": 4060,
+  "endMs": 4360,
+  "timestampMs": 4060,
   "confidence": 1
  },
  {
   "text": " dari",
-  "startMs": 4310,
-  "endMs": 4580,
-  "timestampMs": 4310,
+  "startMs": 4360,
+  "endMs": 4620,
+  "timestampMs": 4360,
   "confidence": 1
  },
  {
   "text": " negara",
-  "startMs": 4580,
-  "endMs": 5010,
-  "timestampMs": 4580,
+  "startMs": 4620,
+  "endMs": 5020,
+  "timestampMs": 4620,
   "confidence": 1
  },
  {
   "text": " Swedia?!",
-  "startMs": 5010,
+  "startMs": 5020,
   "endMs": 5600,
-  "timestampMs": 5010,
+  "timestampMs": 5020,
   "confidence": 1
  },
  {
@@ -373,148 +373,155 @@
  {
   "text": " lebih",
   "startMs": 27900,
-  "endMs": 28340,
+  "endMs": 28220,
   "timestampMs": 27900,
   "confidence": 1
  },
  {
   "text": " dari",
-  "startMs": 28340,
-  "endMs": 28610,
-  "timestampMs": 28340,
+  "startMs": 28220,
+  "endMs": 28510,
+  "timestampMs": 28220,
   "confidence": 1
  },
  {
   "text": " lima",
-  "startMs": 28610,
-  "endMs": 28950,
-  "timestampMs": 28610,
-  "confidence": 1
+  "startMs": 28510,
+  "endMs": 28800,
+  "timestampMs": 28510,
+  "confidence": 0.5
  },
  {
   "text": " kali",
-  "startMs": 28950,
-  "endMs": 29300,
-  "timestampMs": 28950,
+  "startMs": 28800,
+  "endMs": 29170,
+  "timestampMs": 28800,
   "confidence": 1
  },
  {
   "text": " penduduk",
-  "startMs": 29300,
-  "endMs": 29990,
-  "timestampMs": 29300,
+  "startMs": 29170,
+  "endMs": 29780,
+  "timestampMs": 29170,
   "confidence": 1
  },
  {
   "text": " Swedia!",
-  "startMs": 29990,
+  "startMs": 29780,
   "endMs": 30610,
-  "timestampMs": 29990,
+  "timestampMs": 29780,
   "confidence": 1
  },
  {
   "text": " Dari",
   "startMs": 31210,
-  "endMs": 31240,
+  "endMs": 31219,
   "timestampMs": 31210,
-  "confidence": 1
+  "confidence": 0.5
+ },
+ {
+  "text": " ujung",
+  "startMs": 31219,
+  "endMs": 31230,
+  "timestampMs": 31219,
+  "confidence": 0.5
  },
  {
   "text": " Aceh",
-  "startMs": 31240,
-  "endMs": 31740,
-  "timestampMs": 31240,
+  "startMs": 31230,
+  "endMs": 31490,
+  "timestampMs": 31230,
   "confidence": 1
  },
  {
   "text": " sampai",
-  "startMs": 31740,
-  "endMs": 32580,
-  "timestampMs": 31740,
+  "startMs": 31490,
+  "endMs": 32290,
+  "timestampMs": 31490,
   "confidence": 1
  },
  {
   "text": " Lampung,",
-  "startMs": 32580,
-  "endMs": 33890,
-  "timestampMs": 32580,
+  "startMs": 32290,
+  "endMs": 33470,
+  "timestampMs": 32290,
   "confidence": 1
  },
  {
   "text": " pulaunya",
-  "startMs": 33890,
-  "endMs": 34500,
-  "timestampMs": 33890,
+  "startMs": 33470,
+  "endMs": 33900,
+  "timestampMs": 33470,
   "confidence": 1
  },
  {
   "text": " ramai",
-  "startMs": 34500,
-  "endMs": 35000,
-  "timestampMs": 34500,
+  "startMs": 33900,
+  "endMs": 34230,
+  "timestampMs": 33900,
   "confidence": 1
  },
  {
   "text": " banget.",
-  "startMs": 35000,
-  "endMs": 35920,
-  "timestampMs": 35000,
+  "startMs": 34230,
+  "endMs": 34900,
+  "timestampMs": 34230,
   "confidence": 1
  },
  {
   "text": " Kamu",
-  "startMs": 36520,
-  "endMs": 36560,
-  "timestampMs": 36520,
+  "startMs": 35500,
+  "endMs": 36200,
+  "timestampMs": 35500,
   "confidence": 0.5
  },
  {
   "text": " tinggal",
-  "startMs": 36560,
-  "endMs": 36910,
-  "timestampMs": 36560,
+  "startMs": 36200,
+  "endMs": 36830,
+  "timestampMs": 36200,
   "confidence": 1
  },
  {
   "text": " di",
-  "startMs": 36910,
-  "endMs": 37090,
-  "timestampMs": 36910,
+  "startMs": 36830,
+  "endMs": 37010,
+  "timestampMs": 36830,
   "confidence": 1
  },
  {
   "text": " pulau",
-  "startMs": 37090,
-  "endMs": 37510,
-  "timestampMs": 37090,
+  "startMs": 37010,
+  "endMs": 37460,
+  "timestampMs": 37010,
   "confidence": 1
  },
  {
   "text": " mana?",
-  "startMs": 37510,
-  "endMs": 38090,
-  "timestampMs": 37510,
+  "startMs": 37460,
+  "endMs": 38120,
+  "timestampMs": 37460,
   "confidence": 1
  },
  {
   "text": " Tulis",
-  "startMs": 38490,
-  "endMs": 38520,
-  "timestampMs": 38490,
-  "confidence": 1
+  "startMs": 38520,
+  "endMs": 38550,
+  "timestampMs": 38520,
+  "confidence": 0.5
  },
  {
   "text": " di",
-  "startMs": 38520,
-  "endMs": 38610,
-  "timestampMs": 38520,
+  "startMs": 38550,
+  "endMs": 38640,
+  "timestampMs": 38550,
   "confidence": 1
  },
  {
   "text": " komentar!",
-  "startMs": 38610,
-  "endMs": 39250,
-  "timestampMs": 38610,
+  "startMs": 38640,
+  "endMs": 39280,
+  "timestampMs": 38640,
   "confidence": 1
  }
 ]

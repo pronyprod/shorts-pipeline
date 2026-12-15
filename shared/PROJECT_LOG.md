@@ -2904,3 +2904,10 @@ CHECK NEEDED: Fakta Ep041 voice pace: line 8 (today) 1.49 words/s and line 9 (qu
 - **DOCTOR ALERT (2026-12-15 15:55 WIB):** workflow "Daily episode" run 49499806426 ended "failure" (12-15 15:41 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/49499806426 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - **DOCTOR (2026-12-15 15:55 WIB):** auto-fix run started for: run:49499806426.
 - **Countryballs Ep041 cloud delivery (2026-12-15):** queued for 2026-12-18T17:30:00+07:00; Queue Countryballs row 44, Uploads row 113; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep041/Ep041.mp4
+- **Fakta Ep041 (2026-12-15, cloud, retry after stop):** Sumatra lebih luas dari Swedia, penduduk 5x (vs dunia, bank D2), 40.2 s, -13.9 LUFS, true peak -1.6 dBTP, 1 Gemini request this run (line 9 slower re-take; voice A), ready for 2026-12-16T18:00:00+07:00.
+  File: fakta-video/renders/Fakta_Ep041.mp4, uploads/Ep041.txt. Gate: 18 key frames all >= 4, rebuilds 0; no series (newFormats off), not timely.
+  Uncertain: nothing (Sumatra area "hampir 500 ribu" = 473-482 thousand depending on small islands, noted in Ep041.md).
+AUTO-REWORD: Fakta Ep041 today: "Dari Aceh sampai Lampung, pulaunya ramai banget." -> "Dari ujung Aceh sampai Lampung, pulaunya ramai banget." (pace 1.49 w/s, not a whisper miss; passed)
+GATE: Fakta Unik Ep041 pass, 18 frames scored, lowest 4, rebuilds 0, measured 13/13 ok (2026-12-15)
+CHECK NEEDED: Fakta Unik Ep041 workflow check: picture: the same picture for 10.5 s (max 9 s) (ci/video-looks.mjs); nothing released, state kept at the checks (2026-12-15, https://github.com/pronyprod/shorts-pipeline/actions/runs/49530386682)
+- **PARKED (2026-12-15):** fakta-video Ep041: stopped again after its retry: workflow check: picture: the same picture for 10.5 s (max 9 s) (ci/video-looks.mjs). The next run makes the next topic; one repair attempt per day while tomorrow is covered, dropped after 3 days.
