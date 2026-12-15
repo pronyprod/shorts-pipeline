@@ -1,0 +1,16 @@
+{
+  "episode": "Ep042",
+  "topic": "Pontianak horor H2 (konon nama dari kuntilanak)",
+  "step": 3,
+  "status": "check-needed",
+  "reason": "voice join check: line 9 (masjid) cut off after the block re-take; 4-request cap used",
+  "publishAt": "2026-12-16T18:00:00+07:00",
+  "voiceAttempts": 4,
+  "note": "Next run: re-take line 9 only (1 Gemini request left today at 15:00 WIB reset more); text 'Sekarang, lebih dari enam ratus ribu orang tinggal di sana.' (may reword once: 'Sekarang kotanya dihuni lebih dari enam ratus ribu orang.' but then the take must be redone), then make-voice, make-captions, build Ep042.tsx, render, checks.",
+  "cloudStop": {
+    "fixMark": "8941f261772578cfa2eed4d802fe4ad8e68425a2",
+    "retried": false,
+    "date": "2026-12-15",
+    "reason": "voice line joins: line 9 (masjid) last word cut off after the block re-take; the run's 4 Gemini requests are used up"
+  }
+}
