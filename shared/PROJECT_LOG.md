@@ -1847,6 +1847,11 @@ AUTO-REWORD: Countryballs Ep020 punch2: "Italy: zucchini's mom." -> "Italy: moth
   File: countryballs-video/renders/Ep039.mp4, 23.8 s, -14.1 LUFS (ffmpeg -14.10, true peak -1.19 dBTP); whisper 7/7 (all 100%); no silence over 1 s; owner rules G1-G7, C1-C6 checked on final-MP4 stills; sameness guard ok first time.
   Uncertain: bank had only 3 unused ready pairs (#98, #101, #106, all US parents), so PH→CU and CA→LB are new pairs I added and marked DONE, plus 3 more ready items (#112-#114) as a partial top-up (5 instead of 10, only what was verified on the SVGs). Bank is low again: only #101, #112-#114 unused; the next run needs a real top-up. Round 1 US→PR is Western-known as required.
 
+- **Countryballs Ep041 (2026-12-15, cloud):** SE→FI, FR→PY, AR→UY, IT→HU (all classic, Western-known round 1), music "Rainy Day Games" by The Green Orbs; no cast, no CTA (not in context); no timely slot.
+  File: countryballs-video/renders/Ep041.mp4, 19.7 s, -14.0 LUFS, true peak -1.46 dBTP; whisper 7/7, no silence over 1 s; ready for 2026-12-18T17:30:00+07:00. Sameness guard: hook line reworded once, then ok.
+  Round 1 punchline reworded once (whisper heard "colors" for "colours" 3 times). Uruguay child eyes set to "down" so they do not cover the sun. Nothing else uncertain.
+AUTO-REWORD: Countryballs Ep041 punch1: "I swapped my colours." -> "I made my cross blue." (whisper heard "I swapped my colors."; passed)
+
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
 - Formats #2 and #3: pending the ID scan.
@@ -2898,3 +2903,4 @@ GATE: Fakta Unik Ep040 pass, 22 frames scored, lowest 4, rebuilds 1, measured 17
 CHECK NEEDED: Fakta Ep041 voice pace: line 8 (today) 1.49 words/s and line 9 (question) 3.18 words/s (rule 1.6-3.0) after 4 of 4 Gemini requests this run; Sumatra vs Swedia (vs dunia, bank D2; V22 skipped because Ep035 already told Bendera Pusaka), script, Ep041.tsx, uploads kept, line 8 reworded once ("Dari ujung Aceh sampai Lampung, pulaunya ramai banget.") for the next take, state at step 3 (2026-12-15, cloud run)
 - **DOCTOR ALERT (2026-12-15 15:55 WIB):** workflow "Daily episode" run 49499806426 ended "failure" (12-15 15:41 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/49499806426 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - **DOCTOR (2026-12-15 15:55 WIB):** auto-fix run started for: run:49499806426.
+- **Countryballs Ep041 cloud delivery (2026-12-15):** queued for 2026-12-18T17:30:00+07:00; Queue Countryballs row 44, Uploads row 113; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep041/Ep041.mp4
