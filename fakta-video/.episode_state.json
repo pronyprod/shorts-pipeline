@@ -2,15 +2,8 @@
   "episode": "Ep042",
   "topic": "Pontianak horor H2 (konon nama dari kuntilanak)",
   "step": 3,
-  "status": "check-needed",
-  "reason": "voice join check: line 9 (masjid) cut off after the block re-take; 4-request cap used",
+  "status": "waiting-quota",
+  "reason": "voice: 0 Gemini requests left today; join check failed on line 9 (question, tone change) of the new 10-line take",
   "publishAt": "2026-12-16T18:00:00+07:00",
-  "voiceAttempts": 4,
-  "note": "Next run: re-take line 9 only (1 Gemini request left today at 15:00 WIB reset more); text 'Sekarang, lebih dari enam ratus ribu orang tinggal di sana.' (may reword once: 'Sekarang kotanya dihuni lebih dari enam ratus ribu orang.' but then the take must be redone), then make-voice, make-captions, build Ep042.tsx, render, checks.",
-  "cloudStop": {
-    "fixMark": "8941f261772578cfa2eed4d802fe4ad8e68425a2",
-    "retried": false,
-    "date": "2026-12-15",
-    "reason": "voice line joins: line 9 (masjid) last word cut off after the block re-take; the run's 4 Gemini requests are used up"
-  }
+  "note": "Script shortened to 10 lines / 69 words (tahun line dropped; old 88 words was too long for 45 s). New take is cached in data/tts/ep042/raw/episode.wav (40.0 s, whisper all lines OK) but make-voice JOIN CHECK failed on line 9 (noise floor tone change). After the 15:00 WIB reset: re-take line 9 (question) or the whole block (1 request), then make-voice, make-captions, build Ep042.tsx, render, checks."
 }
