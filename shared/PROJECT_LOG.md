@@ -2916,3 +2916,4 @@ CHECK NEEDED: Fakta Unik Ep041 workflow check: picture: the same picture for 10.
 CHECK NEEDED: Fakta Ep042 voice line joins: line 9 (masjid) last word cut off (0.01 s decay), click and tone change after the whole-block re-take; the run's 4-request cap is used up (Pontianak horor H2; script, Ep042.md, uploads kept)
 - **DOCTOR ALERT (2026-12-15 20:45 WIB):** workflow "Daily episode" run 49551738072 ended "failure" (12-15 20:31 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/49551738072 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - **DOCTOR (2026-12-15 23:44 WIB):** auto-fix run started for: run:49551738072, run:49530386682, run:49499806426.
+- **CATCH-UP (2026-12-16 01:21 WIB):** FaktaMantra had nothing queued for 2026-12-16 (latest 2026-12-15, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
