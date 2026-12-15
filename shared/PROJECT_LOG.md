@@ -2896,3 +2896,5 @@ GATE: Fakta Unik Ep040 pass, 22 frames scored, lowest 4, rebuilds 1, measured 17
 - **DOCTOR (2026-12-15 01:10 WIB):** auto-fix run started for: run:49217224360.
 - **CATCH-UP (2026-12-15 15:41 WIB):** FaktaMantra had nothing queued for 2026-12-16 (latest 2026-12-15, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
 CHECK NEEDED: Fakta Ep041 voice pace: line 8 (today) 1.49 words/s and line 9 (question) 3.18 words/s (rule 1.6-3.0) after 4 of 4 Gemini requests this run; Sumatra vs Swedia (vs dunia, bank D2; V22 skipped because Ep035 already told Bendera Pusaka), script, Ep041.tsx, uploads kept, line 8 reworded once ("Dari ujung Aceh sampai Lampung, pulaunya ramai banget.") for the next take, state at step 3 (2026-12-15, cloud run)
+- **DOCTOR ALERT (2026-12-15 15:55 WIB):** workflow "Daily episode" run 49499806426 ended "failure" (12-15 15:41 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/49499806426 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
+- **DOCTOR (2026-12-15 15:55 WIB):** auto-fix run started for: run:49499806426.
