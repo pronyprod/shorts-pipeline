@@ -58,6 +58,7 @@ Tracks from the **YouTube Audio Library**, downloaded on 30 Oct 2026 (320 kbps) 
 | Ep037 (`renders/Fakta_Ep037.mp4`, Roro Jonggrang vs Candi Sewu) | Brain Trust | Wayne Jones | Music: "Brain Trust" by Wayne Jones (YouTube Audio Library) |
 | Ep038 (`renders/Fakta_Ep038.mp4`, Jalan Raya Pos Daendels) | Dog Park | Silent Partner | Music: "Dog Park" by Silent Partner (YouTube Audio Library) |
 | Ep039 (`renders/Fakta_Ep039.mp4`, Lawang Sewu seribu pintu) | Dog and Pony Show | Silent Partner | Music: "Dog and Pony Show" by Silent Partner (YouTube Audio Library) |
+| Ep041 (`renders/Fakta_Ep041.mp4`, Sumatra vs Swedia) | Good Starts | Jingle Punks | Music: "Good Starts" by Jingle Punks (YouTube Audio Library) |
 | Ep040 (`renders/Fakta_Ep040.mp4`, Carstensz / Puncak Jaya) | The Curious Kitten | Aaron Kenny | Music: "The Curious Kitten" by Aaron Kenny (YouTube Audio Library) |
 | Ep036 (`renders/Fakta_Ep036.mp4`, Sulawesi seluas Kamboja) | Cooper Ave | The Westerlies | Music: "Cooper Ave" by The Westerlies (YouTube Audio Library) |
 | Ep001 V1 / V2 (published files) | "Peta Pulse" (generated, retired) | channel | none needed |

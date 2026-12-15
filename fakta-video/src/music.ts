@@ -75,6 +75,7 @@ export const USED: Record<number, string> = {
   37: "brain-trust", // Ep037 Roro Jonggrang vs Candi Sewu: least recently used (Ep033)
   38: "dog-park", // Ep038 Jalan Raya Pos Daendels: least recently used (Ep027)
   39: "dog-and-pony-show", // Ep039 Lawang Sewu: least recently used (Ep028)
+  41: "good-starts", // Ep041 Sumatra vs Swedia (40 s): least recently used
   40: "the-curious-kitten", // Ep040 Carstensz Puncak Jaya: least recently used (Ep032)
 };
 
