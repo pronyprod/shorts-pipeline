@@ -2944,3 +2944,4 @@ GATE: Fakta Unik Ep042 pass, 17 frames scored, lowest 4, rebuilds 3, measured 11
   Uncertain: whisper spelling quirks only (listed in Ep041.md).
 GATE: Fakta Unik Ep041 pass, 21 frames scored, lowest 4, rebuilds 1, measured 13/13 ok (2026-12-16)
 - **Fakta Unik Ep041 kept as EMERGENCY episode (2026-12-16):** evergreen, made, checked and released, not queued; the health job queues it only if a day would otherwise be empty; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep041/Fakta_Ep041.mp4
+- **DOCTOR (2026-12-16 21:14 WIB):** mailed the owner "Watch: FaktaMantra Ep041, new version (publishes 12-15 19:30 WIB)".
