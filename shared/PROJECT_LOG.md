@@ -2919,3 +2919,4 @@ CHECK NEEDED: Fakta Ep042 voice line joins: line 9 (masjid) last word cut off (0
 - **CATCH-UP (2026-12-16 01:21 WIB):** FaktaMantra had nothing queued for 2026-12-16 (latest 2026-12-15, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
 - **Fakta Ep042 waiting-quota (2026-12-16, cloud):** script cut to 10 lines/69 words (was 88, too long for 45 s); new voice take passed whisper but line 9 failed the join check (tone change) and 0 Gemini requests are left; state kept at step 3, resumes after the 15:00 WIB reset.
 - **DOCTOR (2026-12-16 06:12 WIB):** auto-fix run started for: run:49551738072, run:49530386682.
+- **HEALTH ALERT (2026-12-16):** FaktaMantra had NO video on 2026-12-16.

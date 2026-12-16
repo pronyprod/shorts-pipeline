@@ -1,16 +1,17 @@
 {
   "cfDouble": {
     "streak": 0,
-    "date": "2026-12-15"
+    "date": "2026-12-16"
   },
-  "lastCheck": "2026-12-15",
+  "lastCheck": "2026-12-16",
   "stillOpenNote": "2026-12-02",
   "faktaDouble": {
     "streak": 0,
-    "date": "2026-12-15"
+    "date": "2026-12-16"
   },
   "reported": {
     "missed:fakta:2026-12-11": "2026-12-11",
-    "fix:fakta:Ep036": "2026-12-11"
+    "fix:fakta:Ep036": "2026-12-11",
+    "missed:fakta:2026-12-16": "2026-12-16"
   }
 }
