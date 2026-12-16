@@ -5,3 +5,4 @@ export { BeforeAfterScene, FaceScene, MapZoomScene, NumbersScene, SplitScene, Ti
 export { PaperScene, type CrewMood, type PaperKind, type TimeOfDay } from "./paper";
 export { CalendarScene, Icon, ReliefScene, RouteScene, type IconKind } from "./story";
 export { CaveWall, HandShape, HandStencil, OCHRE, OCHRE_LIGHT, StencilWall } from "./cave";
+export { ReefWall } from "./reef";

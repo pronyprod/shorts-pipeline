@@ -62,6 +62,7 @@ Tracks from the **YouTube Audio Library**, downloaded on 30 Oct 2026 (320 kbps) 
 | Ep040 (`renders/Fakta_Ep040.mp4`, Carstensz / Puncak Jaya) | The Curious Kitten | Aaron Kenny | Music: "The Curious Kitten" by Aaron Kenny (YouTube Audio Library) |
 | Ep042 (`renders/Fakta_Ep042.mp4`, Pontianak / kuntilanak) | Sneaky Business | Biz Baz Studio | Music: "Sneaky Business" by Biz Baz Studio (YouTube Audio Library) |
 | Ep043 (`renders/Fakta_Ep043.mp4`, bendera Singapura) | Mr. Sunny Face | Wayne Jones | Music: "Mr. Sunny Face" by Wayne Jones (YouTube Audio Library) |
+| Ep044 (`renders/Fakta_Ep044.mp4`, Raja Ampat vs Great Barrier Reef) | Cooper Ave | The Westerlies | Music: "Cooper Ave" by The Westerlies (YouTube Audio Library) |
 | Ep036 (`renders/Fakta_Ep036.mp4`, Sulawesi seluas Kamboja) | Cooper Ave | The Westerlies | Music: "Cooper Ave" by The Westerlies (YouTube Audio Library) |
 | Ep001 V1 / V2 (published files) | "Peta Pulse" (generated, retired) | channel | none needed |
 

@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-16 (Wednesday), Fakta Ep042
+Last updated: 2026-12-17 (Thursday), Fakta Ep044
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -1267,7 +1267,7 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 10.
   13-15 s, -14.2 LUFS, no music gap). 10 tests (old 8-10 min tests replaced: the owner dropped that target). Undo:
   revert this commit (the v1 builder is in 64b689f).
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-16 (Wednesday), Fakta Ep042
+Last updated: 2026-12-17 (Thursday), Fakta Ep044
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -2956,3 +2956,8 @@ GATE: Fakta Unik Ep043 pass, 16 frames scored, lowest 4, rebuilds 3, measured 12
 - **Fakta Unik Ep043 cloud delivery (2026-12-17):** queued for 2026-12-17T19:30:00+07:00; Queue Fakta row 46, Uploads row 116; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep043/Fakta_Ep043.mp4
 - **UPLOAD MISSING (17 Dec):** FaktaMantra Ep043 "Bendera Singapura hampir beda, gara-gara bendera kita?!" was queued 2026-12-17 02:02 (Claude) for 2026-12-17T19:30:00+07:00 but is not on YouTube 3 h later: treated as THROTTLED by Zapier. Queue row 46 taken out (NOT UPLOADED), episode put back in held stock, re-queued not before 2026-12-17T19:02 UTC (24 h after its row, never at once), within the cap and the 2-hour gap. In Zapier: delete that held run, never replay it (duplicate).
 - **CATCH-UP (2026-12-17 05:45 WIB):** FaktaMantra had nothing queued for 2026-12-17 (latest 2026-12-15, 2 held) and no episode run was going: its episode run was started by ci/health.mjs.
+- **Fakta Ep044 (2026-12-17, cloud):** Raja Ampat punya sekitar 75% jenis karang dunia, lebih banyak jenis dari Great Barrier Reef (vs dunia / alam, bank D18), 41.3 s, -13.9 LUFS, true peak -2.2 dBTP, 3 Gemini requests (voice A, 3.1; one whole-block re-take after a join-check cut-off, one slow re-take of the question line), ready for 2026-12-17T19:30:00+07:00.
+  File: fakta-video/renders/Fakta_Ep044.mp4, uploads/Ep044.txt. New reef scene (src/scenes/reef.tsx, ReefWall); gate 19 frames, rebuilds 1.
+  Uncertain: coral species counts differ by survey (Raja Ampat 537-600+, GBR 405-450); script says "lebih dari lima ratus" and "sekitar empat ratus lima puluh". Bank D4 (Jabodetabek vs Australia) was dropped: story-check F17 flagged it as a repeat of Ep041's population WOW.
+GATE: Fakta Unik Ep044 FAIL, 19 frames scored, lowest 4, rebuilds 1, measured 13/14 ok (2026-12-17)
+CHECK NEEDED: Fakta Unik Ep044 workflow check: gate (measured): frame at 16.5 s: low contrast: luminance spread 22 (min 28); nothing released, state kept at the checks (2026-12-17, https://github.com/pronyprod/shorts-pipeline/actions/runs/49924232144)

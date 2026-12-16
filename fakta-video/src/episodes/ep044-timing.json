@@ -1,0 +1,62 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 6.24,
+    "words": 16
+  },
+  {
+    "id": "nama",
+    "start": 6.54,
+    "end": 10.98,
+    "words": 9
+  },
+  {
+    "id": "gbr",
+    "start": 11.48,
+    "end": 15.44,
+    "words": 11
+  },
+  {
+    "id": "isi",
+    "start": 15.94,
+    "end": 19.01,
+    "words": 8
+  },
+  {
+    "id": "ampat",
+    "start": 19.61,
+    "end": 25.33,
+    "words": 12
+  },
+  {
+    "id": "tebak",
+    "start": 26.13,
+    "end": 28.63,
+    "words": 7
+  },
+  {
+    "id": "reveal",
+    "start": 29.43,
+    "end": 32.15,
+    "words": 8
+  },
+  {
+    "id": "today",
+    "start": 32.85,
+    "end": 35.92,
+    "words": 8
+  },
+  {
+    "id": "question",
+    "start": 36.52,
+    "end": 39.21,
+    "words": 5
+  },
+  {
+    "id": "tulis",
+    "start": 39.61,
+    "end": 40.41,
+    "words": 3
+  }
+]
