@@ -2939,3 +2939,8 @@ CHECK NEEDED: Fakta Unik Ep042 workflow check: picture: the same picture for 14.
   Uncertain: whisper spelling quirks only (listed in Ep042.md); the legend is told as "konon", never as fact.
 GATE: Fakta Unik Ep042 pass, 17 frames scored, lowest 4, rebuilds 3, measured 11/11 ok (2026-12-16)
 - **Fakta Unik Ep042 cloud delivery (2026-12-16):** queued for 2026-12-17T19:30:00+07:00; Queue Fakta row 45, Uploads row 115; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep042/Fakta_Ep042.mp4
+- **Fakta Ep041 (2026-12-16):** Sumatra lebih luas dari Swedia, penduduknya lebih dari 5x (vs dunia, bank D2), 40.2 s, -13.9 LUFS / -1.6 dBTP, 0 Gemini requests this run (repair of a parked episode, voice from earlier take), ready for 2026-12-18T18:00:00+07:00.
+  File: fakta-video\renders\Fakta_Ep041.mp4, uploads\Ep041.txt. Fix this run: the people-dots scene and the Sweden overlay scene each held one picture for 10 s (looks check); split into 2 looks each, 13 looks, longest 6.5 s; removed a "Data BPS" pill hidden behind the WOW stamp; re-rendered, all checks re-run.
+  Uncertain: whisper spelling quirks only (listed in Ep041.md).
+GATE: Fakta Unik Ep041 pass, 21 frames scored, lowest 4, rebuilds 1, measured 13/13 ok (2026-12-16)
+- **Fakta Unik Ep041 kept as EMERGENCY episode (2026-12-16):** evergreen, made, checked and released, not queued; the health job queues it only if a day would otherwise be empty; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep041/Fakta_Ep041.mp4

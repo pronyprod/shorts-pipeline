@@ -152,18 +152,30 @@ export const Scenes: React.FC = () => (
   <>
     <MapZoomScene from={B[0]} to={B[1]} first target={SUM_C} startKm={22000} endKm={2700} zoomShare={0.85} pins={[{ at: SUM_C, text: "Di sini!", from: at("hook", "Sumatra"), dy: -110 }]} />
     <FaceScene from={B[1]} to={B[2]} shape="SWE" color={C.kunyit} enter="iris" move="push" moods={[{ at: B[1] + 0.2, mood: "smug" }, { at: at("nama", "besar"), mood: "happy" }]} says={[{ at: at("nama", "Swedia"), text: "Hai!", to: at("nama", "besar") }]} />
-    <Shot from={B[2]} to={B[3]} look="split" enter="wipe" move="drift" amount={0.5}>
+    <Shot from={B[2]} to={S.swedia - 0.3} look="split" enter="wipe" move="drift" amount={0.5}>
       <MapInner cam={(t) => ({ lon: SUM_C[0] - 0.4 * ramp(t, B[2], B[3]), lat: SUM_C[1] + 0.3, widthKm: lerp(2700, 2200, ramp(t, B[2], B[3])) })}>
         <SumGlow from={0} />
-        <SweLayer slideFrom={at("swedia", "Swedia")} />
       </MapInner>
       <Grade tint="rgba(61,219,217,0.10)" />
       <Pop a={0.45} />
     </Shot>
-    <Shot from={B[3]} to={B[4]} look="numbers" enter="iris" move="push" amount={0.4} bg="linear-gradient(180deg, #2B4A6E 0%, #1A1E3E 100%)">
+    <Shot from={S.swedia - 0.3} to={B[3]} look="beforeAfter" enter="iris" move="push" amount={0.6} bg="linear-gradient(180deg, #5A2A3E 0%, #1A1030 100%)">
+      <MapInner cam={(t) => ({ lon: SUM_C[0] - 0.4 * ramp(t, B[2], B[3]), lat: SUM_C[1] + 0.3, widthKm: lerp(2700, 2200, ramp(t, B[2], B[3])) })}>
+        <SumGlow from={0} />
+        <SweLayer slideFrom={at("swedia", "Swedia")} />
+      </MapInner>
+      <Grade tint="rgba(255,120,80,0.35)" />
+      <Pop a={0.6} />
+    </Shot>
+    <Shot from={B[3]} to={S.kali - 0.3} look="numbers" enter="iris" move="push" amount={0.4} bg="linear-gradient(180deg, #2B4A6E 0%, #1A1E3E 100%)">
       <People />
       <Pop a={0.4} />
       <Grade />
+    </Shot>
+    <Shot from={S.kali - 0.3} to={B[4]} look="split" enter="wipe" move="pull" amount={0.5} bg="linear-gradient(180deg, #6B2D4F 0%, #2A0F2E 100%)">
+      <People />
+      <Pop a={0.4} />
+      <Grade tint="rgba(255,120,80,0.25)" />
     </Shot>
     <RouteScene from={B[4]} to={B[5]} path={ROUTE} draw={[S.today + 0.2, E.today - 0.3]} center={[100.6, 0.2]} widthKm={2300} vehicle="car" color={C.kunyit} enter="slide" move="push"
       stops={[{ at: ACEH, text: "Aceh", dy: -100 }, { at: [105.26, -5.43], text: "Lampung", dy: 100 }]} />
@@ -175,8 +187,10 @@ export const Scenes: React.FC = () => (
 export const SHOWS = [
   { line: ["hook"], shows: "peta zoom dari angkasa ke Pulau Sumatra, pin Sumatra, lebih luas dari negara Swedia" },
   { line: ["nama"], shows: "peta negara Swedia berwajah, negara besar di Eropa utara, tempat asal IKEA" },
-  { line: ["luas", "swedia"], shows: "peta Sumatra menyala, luasnya hampir lima ratus ribu kilometer persegi, bentuk Swedia empat ratus lima puluh ribu menimpanya, sepuluh juta orang" },
-  { line: ["tebak", "reveal", "kali"], shows: "ikon orang, tebak penduduk Sumatra berapa juta, lima puluh delapan juta orang terisi, lebih dari lima kali Swedia sepuluh juta" },
+  { line: ["luas"], shows: "peta Sumatra menyala, luasnya hampir lima ratus ribu kilometer persegi" },
+  { line: ["swedia"], shows: "bentuk Swedia empat ratus lima puluh ribu menimpa Sumatra, sepuluh juta orang" },
+  { line: ["tebak", "reveal"], shows: "ikon orang, tebak penduduk Sumatra berapa juta, lima puluh delapan juta orang terisi" },
+  { line: ["kali"], shows: "ikon orang berkelompok, lebih dari lima kali Swedia sepuluh juta" },
   { line: ["today"], shows: "peta rute jalan dari Aceh sampai Lampung, pulaunya ramai banget" },
   { line: ["question", "tulis"], shows: "desa kertas senja, pertanyaan kamu tinggal di pulau mana, tulis di komentar" },
 ];
@@ -225,7 +239,6 @@ export const Overlays: React.FC = () => (
 
     {/* REVEAL + KALI */}
     <Pill x={W / 2} y={540} from={at("reveal", "delapan")} to={S.kali} size={TXT} bg={C.krim}>Sensus 2020</Pill>
-    <Pill x={W / 2} y={1130} from={at("reveal", "orang")} to={S.kali} size={TXT} bg={C.toska}>Data BPS</Pill>
     <Pill x={W / 2} y={190} from={S.reveal} to={S.kali} size={TXT} bg={C.toska}>Penduduk Sumatra</Pill>
     <Headline x={W / 2} y={380} from={at("reveal", "Lima")} to={S.kali} size={170} color={C.kunyit}>58 JUTA</Headline>
     <Stamp x={W / 2} y={1230} from={at("reveal", "Lima")} to={S.kali} color={C.kunyit} size={80}>WOW!</Stamp>
