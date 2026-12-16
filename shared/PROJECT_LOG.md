@@ -2948,3 +2948,9 @@ GATE: Fakta Unik Ep041 pass, 21 frames scored, lowest 4, rebuilds 1, measured 13
 - **UPLOAD MISSING (17 Dec):** FaktaMantra Ep042 "Kota di Indonesia ini konon dinamai dari hantu!" was queued 2026-12-16 20:54 (Claude) for 2026-12-17T19:30:00+07:00 but is not on YouTube 3 h later: treated as THROTTLED by Zapier. Queue row 45 taken out (NOT UPLOADED), episode put back in held stock, re-queued not before 2026-12-17T13:54 UTC (24 h after its row, never at once), within the cap and the 2-hour gap. In Zapier: delete that held run, never replay it (duplicate).
 - **DOCTOR (2026-12-17 00:34 WIB):** auto-fix run started for: run:49757704480.
 - **CATCH-UP (2026-12-17 01:27 WIB):** FaktaMantra had nothing queued for 2026-12-17 (latest 2026-12-15, 1 held) and no episode run was going: its episode run was started by ci/health.mjs.
+- **Fakta Ep043 (2026-12-17, cloud):** Bendera Singapura: desainer menolak merah putih polos karena mirip bendera Indonesia dan Polandia (Kenapa/flag, bank V23), 37.6 s, -14.0 LUFS, true peak -2.03 dBTP, 1 Gemini request (voice A 3.1; the 0.43 s pause after "Hah?!" cut locally), ready for 2026-12-17T19:30:00+07:00.
+  File: fakta-video\renders\Fakta_Ep043.mp4, uploads\Ep043.txt. Gate: 16 frames scored, all >= 4, rebuilds 3 (flat map/flag-close-up backgrounds textured; overlaps moved). Bank V22 (Bendera Pusaka) was already Ep035: marked DONE.
+  Uncertain: the "too similar to Indonesia and Poland" reason is Toh Chin Chye's own 1989 account (NHB, Wikipedia); the script does not claim the crescent/stars were added because of it; legend-free.
+
+GATE: Fakta Unik Ep043 pass, 16 frames scored, lowest 4, rebuilds 3, measured 12/12 ok (2026-12-17)
+- **Fakta Unik Ep043 cloud delivery (2026-12-17):** queued for 2026-12-17T19:30:00+07:00; Queue Fakta row 46, Uploads row 116; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep043/Fakta_Ep043.mp4
