@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-13 (Sunday), Fakta Ep040
+Last updated: 2026-12-16 (Wednesday), Fakta Ep042
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -1267,7 +1267,7 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 10.
   13-15 s, -14.2 LUFS, no music gap). 10 tests (old 8-10 min tests replaced: the owner dropped that target). Undo:
   revert this commit (the v1 builder is in 64b689f).
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-08 (Tuesday), Fakta Ep033
+Last updated: 2026-12-16 (Wednesday), Fakta Ep042
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -2925,3 +2925,8 @@ CHECK NEEDED: Fakta Ep042 voice line joins: line 9 (masjid) last word cut off (0
 - **HEALTH ALERT (2026-12-16):** FaktaMantra had NO video on 2026-12-16.
 - **Countryballs Ep042 cloud delivery (2026-12-16):** queued for 2026-12-19T17:30:00+07:00; Queue Countryballs row 45, Uploads row 114; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep042/Ep042.mp4
 - **CATCH-UP (2026-12-16 15:52 WIB):** FaktaMantra had nothing queued for 2026-12-17 (latest 2026-12-15, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
+- **Fakta Ep042 (2026-12-16, cloud):** Pontianak, konon dinamai dari kuntilanak, peluru meriam jatuh di pertemuan dua sungai (horor, bank H2), 33.8 s, -14.0 LUFS, true peak -1.7 dBTP, 1 Gemini request this run (whole-block re-take, voice A 3.1), ready for 2026-12-16 18:00 WIB.
+  File: fakta-video\renders\Fakta_Ep042.mp4, uploads\Ep042.txt. Gate: 18 frames scored, 2 rebuilds (flat map scenes rebuilt with Backdrop and a drawn Kapuas/Landak fork; confluence contrast raised).
+  Uncertain: legend only ("konon"); rivers are drawn simply from river towns, not a surveyed map; caption count-up shows 600.000 beside the 658.685 headline (both true); Dutch 1779 date and the Ramadan bamboo-cannon tradition dropped.
+GATE: Fakta Unik Ep042 pass, 18 frames scored, lowest 4, rebuilds 2, measured 11/11 ok (2026-12-16)
+CHECK NEEDED: Fakta Unik Ep042 workflow check: picture: the same picture for 14.5 s (max 9 s) (ci/video-looks.mjs); nothing released, state kept at the checks (2026-12-16, https://github.com/pronyprod/shorts-pipeline/actions/runs/49757704480)

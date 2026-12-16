@@ -37,7 +37,7 @@ export const WOW = [
     fact: "Menurut legenda, peluru meriam sang pendiri jatuh di pertemuan Sungai Kapuas dan Sungai Landak (sekarang Kampung Beting), dan di situlah istana serta kota Pontianak dibangun",
     guessable: false,
     why: "lokasi jatuhnya peluru dan bahwa letak istana ditentukan olehnya tidak bisa ditebak dari yang sudah disebut",
-    contrast: { line: "biasa", known: "kota biasanya dinamai dari sungai atau tokoh", screen: "Biasanya: sungai / tokoh" },
+    contrast: { line: "biasa", known: "kota biasanya dinamai dari sungai atau tokoh", screen: "Alam / Tokoh" },
   },
 ];
 export const PAYOFF = {

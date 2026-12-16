@@ -1,0 +1,62 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 4.74,
+    "words": 12
+  },
+  {
+    "id": "biasa",
+    "start": 5.04,
+    "end": 7.99,
+    "words": 7
+  },
+  {
+    "id": "nama",
+    "start": 8.39,
+    "end": 11.67,
+    "words": 6
+  },
+  {
+    "id": "cerita",
+    "start": 12.17,
+    "end": 15.6,
+    "words": 8
+  },
+  {
+    "id": "meriam",
+    "start": 16.1,
+    "end": 18.13,
+    "words": 5
+  },
+  {
+    "id": "tebak",
+    "start": 18.93,
+    "end": 21.17,
+    "words": 6
+  },
+  {
+    "id": "reveal",
+    "start": 21.97,
+    "end": 25.79,
+    "words": 9
+  },
+  {
+    "id": "masjid",
+    "start": 26.49,
+    "end": 29.24,
+    "words": 8
+  },
+  {
+    "id": "question",
+    "start": 29.84,
+    "end": 31.71,
+    "words": 5
+  },
+  {
+    "id": "tulis",
+    "start": 32.11,
+    "end": 32.87,
+    "words": 3
+  }
+]

@@ -1,9 +1,15 @@
 {
   "episode": "Ep042",
-  "topic": "Pontianak horor H2 (konon nama dari kuntilanak)",
-  "step": 3,
-  "status": "waiting-quota",
-  "reason": "voice: 0 Gemini requests left today; join check failed on line 9 (question, tone change) of the new 10-line take",
+  "step": 5,
+  "status": "check-needed",
   "publishAt": "2026-12-16T18:00:00+07:00",
-  "note": "Script shortened to 10 lines / 69 words (tahun line dropped; old 88 words was too long for 45 s). New take is cached in data/tts/ep042/raw/episode.wav (40.0 s, whisper all lines OK) but make-voice JOIN CHECK failed on line 9 (noise floor tone change). After the 15:00 WIB reset: re-take line 9 (question) or the whole block (1 request), then make-voice, make-captions, build Ep042.tsx, render, checks."
+  "redo": false,
+  "reason": "workflow check: picture: the same picture for 14.5 s (max 9 s) (ci/video-looks.mjs)",
+  "note": "The workflow's verification of the mandatory checks failed (2026-12-16). The render is kept in renders/ (work-in-progress cache). Resume at the mandatory checks: run every one yourself, write all of them with their numbers into result.json; fix (and re-render) only what fails.",
+  "cloudStop": {
+    "fixMark": "8941f261772578cfa2eed4d802fe4ad8e68425a2",
+    "retried": false,
+    "date": "2026-12-16",
+    "reason": "workflow check: picture: the same picture for 14.5 s (max 9 s) (ci/video-looks.mjs)"
+  }
 }
