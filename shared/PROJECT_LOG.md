@@ -2924,3 +2924,4 @@ CHECK NEEDED: Fakta Ep042 voice line joins: line 9 (masjid) last word cut off (0
 - **DOCTOR (2026-12-16 06:12 WIB):** auto-fix run started for: run:49551738072, run:49530386682.
 - **HEALTH ALERT (2026-12-16):** FaktaMantra had NO video on 2026-12-16.
 - **Countryballs Ep042 cloud delivery (2026-12-16):** queued for 2026-12-19T17:30:00+07:00; Queue Countryballs row 45, Uploads row 114; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep042/Ep042.mp4
+- **CATCH-UP (2026-12-16 15:52 WIB):** FaktaMantra had nothing queued for 2026-12-17 (latest 2026-12-15, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
