@@ -2947,3 +2947,4 @@ GATE: Fakta Unik Ep041 pass, 21 frames scored, lowest 4, rebuilds 1, measured 13
 - **DOCTOR (2026-12-16 21:14 WIB):** mailed the owner "Watch: FaktaMantra Ep041, new version (publishes 12-15 19:30 WIB)".
 - **UPLOAD MISSING (17 Dec):** FaktaMantra Ep042 "Kota di Indonesia ini konon dinamai dari hantu!" was queued 2026-12-16 20:54 (Claude) for 2026-12-17T19:30:00+07:00 but is not on YouTube 3 h later: treated as THROTTLED by Zapier. Queue row 45 taken out (NOT UPLOADED), episode put back in held stock, re-queued not before 2026-12-17T13:54 UTC (24 h after its row, never at once), within the cap and the 2-hour gap. In Zapier: delete that held run, never replay it (duplicate).
 - **DOCTOR (2026-12-17 00:34 WIB):** auto-fix run started for: run:49757704480.
+- **CATCH-UP (2026-12-17 01:27 WIB):** FaktaMantra had nothing queued for 2026-12-17 (latest 2026-12-15, 1 held) and no episode run was going: its episode run was started by ci/health.mjs.
