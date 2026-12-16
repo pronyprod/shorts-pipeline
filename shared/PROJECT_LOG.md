@@ -576,6 +576,9 @@ AUTO-REWORD: Countryballs Ep020 punch2: "Italy: zucchini's mom." -> "Italy: moth
 - **Countryballs Ep036 (cloud, 2026-12-10, classic):** IE→IN, RU→NL, gb-sct→JM, US→GR (bank #104, #86, #103, #100; round 1 Western-known), music "Claudio The Worm" by The Green Orbs; cast beat (Odd One) + take + CTA (arm cta, "Follow for more!"); not a timely slot, no series (not enabled); ready for 2026-12-13T17:30:00+07:00
   File: countryballs-video/renders/Ep036.mp4, 22.9 s, -14.1 LUFS (ffmpeg -14.03, true peak -1.31 dBTP); whisper 7/7; no silence; sameness ok (title rewritten once: pattern like Ep031); round-1 punchline shortened to 6 words (caption rule C2) before the final render.
   Uncertain: nothing uncertain. Bank still has unused ready pairs (#98, #99, #101, #102, #105-#109).
+- **Countryballs Ep042 (2026-12-16, cloud, classic):** CA→AT, CO→VE, US→LR, DK→IS (Western-known round 1), music "Claudio The Worm" by The Green Orbs; no timely slot (42), no series, no cast (not in context), CTA "Follow for more!" (arm cta). Bank topped up (#119-#128, 4 ready) because only 3 unused pairs were left.
+  File: countryballs-video/renders/Ep042.mp4, 21.2 s, -14.0 LUFS, true peak -1.31 dBTP; whisper 7/7, no silence over 1 s; ready for 2026-12-19T17:30:00+07:00. Sameness guard: hook line reworded once, then ok.
+  Liberia child eyes set to "down" so they do not cover the star. Nothing else uncertain.
 
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
@@ -2920,3 +2923,4 @@ CHECK NEEDED: Fakta Ep042 voice line joins: line 9 (masjid) last word cut off (0
 - **Fakta Ep042 waiting-quota (2026-12-16, cloud):** script cut to 10 lines/69 words (was 88, too long for 45 s); new voice take passed whisper but line 9 failed the join check (tone change) and 0 Gemini requests are left; state kept at step 3, resumes after the 15:00 WIB reset.
 - **DOCTOR (2026-12-16 06:12 WIB):** auto-fix run started for: run:49551738072, run:49530386682.
 - **HEALTH ALERT (2026-12-16):** FaktaMantra had NO video on 2026-12-16.
+- **Countryballs Ep042 cloud delivery (2026-12-16):** queued for 2026-12-19T17:30:00+07:00; Queue Countryballs row 45, Uploads row 114; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep042/Ep042.mp4

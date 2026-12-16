@@ -375,6 +375,21 @@ Colours checked in the `public/flags/4x3/` SVG files (fill codes: it #009246/#ff
 | # | Parents | Child | What changed | Punchline | Parents | Child | Tag |
 |---|---|---|---|---|---|---|---|
 | 115 | IT Italy | HU Hungary | Green-white-red standing → red-white-green lying down | "I lay down and flipped." | confused | smug | ready (added by weekly review 2026-12-13); Italy Western-known, Hungary rounds 2-4 only  **(DONE: Ep041)** |
-| 116 | US United States | LR Liberia | 13 stripes and 50 stars → 11 stripes and one white star on a blue square | "I kept the stripes, lost the stars." | shocked | proud | ready (added by weekly review 2026-12-13); US Western-known, Liberia rounds 2-4 only |
+| 116 | US United States | LR Liberia **(DONE: Ep042)** | 13 stripes and 50 stars → 11 stripes and one white star on a blue square | "I kept the stripes, lost the stars." | shocked | proud | ready (added by weekly review 2026-12-13); US Western-known, Liberia rounds 2-4 only |
 | 117 | AR Argentina | UY Uruguay | Three light-blue/white bands with a central sun → nine white-blue stripes with the sun in the corner | "I moved my sun to the corner." | squint | defiant | ready, Western-known both (added by weekly review 2026-12-13)  **(DONE: Ep041)** |
-| 118 | CO Colombia | VE Venezuela | Yellow-blue-red in 2:1:1 → equal thirds, plus an arc of white stars on the blue | "I evened out and added stars." | disappointed | proud | ready (added by weekly review 2026-12-13); Colombia less known to US/UK viewers, rounds 2-4 only; flag look only |
+| 118 | CO Colombia | VE Venezuela **(DONE: Ep042)** | Yellow-blue-red in 2:1:1 → equal thirds, plus an arc of white stars on the blue | "I evened out and added stars." | disappointed | proud | ready (added by weekly review 2026-12-13); Colombia less known to US/UK viewers, rounds 2-4 only; flag look only |
+
+## Auto-added 2026-12-16 (top-up, Ep042 run)
+Colours checked in `public/flags/4x3/` SVG fills (ca #d52b1e/#fff; at #c8102e/#fff; dk #c8102e/#fff; is #003897/#d72828/#fff; no #002664/#ed2939/#fff; cz #11457e/#d7141a/#fff; cu #002a8f/#cb1515/#fff). **Auto-added, not yet reviewed by owner.**
+| # | Parents | Child | What changed | Punchline | Parents | Child | Tag |
+|---|---|---|---|---|---|---|---|
+| 119 | CA Canada | AT Austria **(DONE: Ep042)** | Vertical red-white-red with maple leaf lies down as horizontal red-white-red, leaf gone | "I lay down, lost my leaf." | shocked | innocent | ready, Western-known both |
+| 120 | DK Denmark | IS Iceland **(DONE: Ep042)** | White cross on red becomes red white-edged cross on blue | "I went blue, added red." | squint | defiant | ready, Western-known both |
+| 121 | NO Norway | DK Denmark | Red with blue white-edged cross becomes red with plain white cross | "I lost my blue." | disappointed | smug | ready, Western-known both |
+| 122 | CU Cuba | CZ Czechia | Five blue-white stripes and red triangle with star becomes white over red with blue triangle | "My triangle turned blue." | confused | proud | ready (Cuba Western-known; Czechia rounds 2-4 only) |
+| 123 | ES Spain | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 124 | BR Brazil | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 125 | PT Portugal | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 126 | ZA South Africa | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 127 | Grandparents variant | n/a | Idea only | n/a | n/a | n/a | needs template (idea only) |
+| 128 | "My cousin" variant | n/a | Idea only | n/a | n/a | n/a | needs template (idea only) |
