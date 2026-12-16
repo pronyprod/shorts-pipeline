@@ -507,6 +507,24 @@
       "id": "1014845421694654",
       "link": "https://www.facebook.com/reel/1014845421694654",
       "captionType": "plain"
+    },
+    {
+      "channel": "countryballs",
+      "ep": "Ep039",
+      "platform": "instagram",
+      "at": "2026-12-16T11:47:40.787Z",
+      "id": "17906786460379131",
+      "link": "https://www.instagram.com/reel/DhAh5I_Ojb9/",
+      "captionType": "plain"
+    },
+    {
+      "channel": "countryballs",
+      "ep": "Ep039",
+      "platform": "facebook",
+      "at": "2026-12-16T11:48:22.233Z",
+      "id": "1152910220847360",
+      "link": "https://www.facebook.com/reel/1152910220847360",
+      "captionType": "plain"
     }
   ],
   "failures": {}
