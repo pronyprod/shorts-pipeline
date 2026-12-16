@@ -2961,3 +2961,5 @@ GATE: Fakta Unik Ep043 pass, 16 frames scored, lowest 4, rebuilds 3, measured 12
   Uncertain: coral species counts differ by survey (Raja Ampat 537-600+, GBR 405-450); script says "lebih dari lima ratus" and "sekitar empat ratus lima puluh". Bank D4 (Jabodetabek vs Australia) was dropped: story-check F17 flagged it as a repeat of Ep041's population WOW.
 GATE: Fakta Unik Ep044 FAIL, 19 frames scored, lowest 4, rebuilds 1, measured 13/14 ok (2026-12-17)
 CHECK NEEDED: Fakta Unik Ep044 workflow check: gate (measured): frame at 16.5 s: low contrast: luminance spread 22 (min 28); nothing released, state kept at the checks (2026-12-17, https://github.com/pronyprod/shorts-pipeline/actions/runs/49924232144)
+- **DOCTOR ALERT (2026-12-17 06:12 WIB):** workflow "Daily episode" run 49924232144 ended "failure" (12-17 05:45 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/49924232144 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
+- **DOCTOR (2026-12-17 06:12 WIB):** auto-fix run started for: run:49924232144.
