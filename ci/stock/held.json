@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "channel": "countryballs",
+    "episode": "Ep042",
+    "url": "https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep042/Ep042.mp4",
+    "topic": "Canada's maple leaf VANISHED 🍁 Guess the flag",
+    "made": "2026-12-16",
+    "run": "watchdog-49762377726",
+    "note": "queued 2026-12-16 13:05 (Claude) but Zapier throttled it",
+    "notBefore": "2026-12-17T06:05:00.000Z"
+  }
+]
