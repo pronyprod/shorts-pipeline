@@ -80,9 +80,11 @@ const Confluence: React.FC<{ from: number; to: number; drop: number }> = ({ from
   const { t } = useShot();
   const cam = { lon: lerp(109.55, 109.33, ramp(t, from, to)), lat: lerp(0.15, -0.03, ramp(t, from, to)), widthKm: lerp(700, 260, ramp(t, from, to)) };
   return (
-    <MapView cam={cam}>
-      <Rivers drop={drop} />
-    </MapView>
+    <div style={{ position: "absolute", inset: 0, filter: "hue-rotate(-75deg) saturate(1.3) brightness(1.15)" }}>
+      <MapView cam={cam}>
+        <Rivers drop={drop} />
+      </MapView>
+    </div>
   );
 };
 const Rivers: React.FC<{ drop: number }> = ({ drop }) => {

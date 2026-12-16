@@ -2934,3 +2934,8 @@ CHECK NEEDED: Fakta Unik Ep042 workflow check: picture: the same picture for 14.
 - **DOCTOR ALERT (2026-12-16 16:18 WIB):** workflow "Daily episode" run 49757704480 ended "failure" (12-16 15:52 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/49757704480 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - **DOCTOR (2026-12-16 16:18 WIB):** auto-fix run started for: run:49757704480.
 - **CATCH-UP (2026-12-16 20:42 WIB):** FaktaMantra had nothing queued for 2026-12-17 (latest 2026-12-15, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
+- **Fakta Ep042 (2026-12-16):** Pontianak, kota yang konon namanya dari kuntilanak (horor, bank H2), 33.8 s, -14.0 LUFS / -1.74 dBTP, 0 Gemini requests this run (resume at the checks, retry after stop), ready for 2026-12-17T19:30:00+07:00.
+  File: fakta-video\renders\Fakta_Ep042.mp4, uploads\Ep042.txt. Fix this run: route and confluence scenes shared one blue-green map look for 14.5 s (workflow looks check); confluence scene now hue-rotated, 14 looks, longest 7.5 s; re-rendered, all checks re-run.
+  Uncertain: whisper spelling quirks only (listed in Ep042.md); the legend is told as "konon", never as fact.
+GATE: Fakta Unik Ep042 pass, 17 frames scored, lowest 4, rebuilds 3, measured 11/11 ok (2026-12-16)
+- **Fakta Unik Ep042 cloud delivery (2026-12-16):** queued for 2026-12-17T19:30:00+07:00; Queue Fakta row 45, Uploads row 115; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep042/Fakta_Ep042.mp4
