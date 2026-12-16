@@ -2954,3 +2954,4 @@ GATE: Fakta Unik Ep041 pass, 21 frames scored, lowest 4, rebuilds 1, measured 13
 
 GATE: Fakta Unik Ep043 pass, 16 frames scored, lowest 4, rebuilds 3, measured 12/12 ok (2026-12-17)
 - **Fakta Unik Ep043 cloud delivery (2026-12-17):** queued for 2026-12-17T19:30:00+07:00; Queue Fakta row 46, Uploads row 116; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep043/Fakta_Ep043.mp4
+- **UPLOAD MISSING (17 Dec):** FaktaMantra Ep043 "Bendera Singapura hampir beda, gara-gara bendera kita?!" was queued 2026-12-17 02:02 (Claude) for 2026-12-17T19:30:00+07:00 but is not on YouTube 3 h later: treated as THROTTLED by Zapier. Queue row 46 taken out (NOT UPLOADED), episode put back in held stock, re-queued not before 2026-12-17T19:02 UTC (24 h after its row, never at once), within the cap and the 2-hour gap. In Zapier: delete that held run, never replay it (duplicate).
