@@ -2994,3 +2994,4 @@ GATE: Fakta Unik Ep045 pass, 21 frames scored, lowest 4, rebuilds 2, measured 16
 - **DOCTOR (2026-12-18 00:46 WIB):** auto-fix run started for: run:50016391819.
 - **Fakta Unik Ep041 queued from held stock (2026-12-18):** queued for 2026-12-19T19:30:00+07:00; Queue Fakta row 48, Uploads row 117; nothing was queued for tomorrow; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep041/Fakta_Ep041.mp4
 - **Fakta Unik Ep043 queued from held stock (2026-12-18):** queued for 2026-12-20T18:00:00+07:00; Queue Fakta row 49, Uploads row 116; busiest 24 h window from 12-17 13:10 WIB would hold 4 uploads (limit 4; 3 in the last 24 h, 1 nightly episode(s) that must still come); video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep043/Fakta_Ep043.mp4
+- **HEALTH ALERT (2026-12-18):** 3 queued videos were not uploaded by Zapier (re-queued automatically; check Zapier).
