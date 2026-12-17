@@ -8,13 +8,5 @@
     "run": "watchdog-49918516596",
     "note": "queued 2026-12-17 02:02 (Claude) but Zapier throttled it",
     "notBefore": "2026-12-17T19:02:00.000Z"
-  },
-  {
-    "channel": "fakta",
-    "episode": "Ep041",
-    "url": "https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep041/Fakta_Ep041.mp4",
-    "topic": "Sumatra lebih luas dari Swedia, penduduknya lebih dari 5x (Indonesia vs dunia, bank D2)",
-    "made": "2026-12-17",
-    "run": "50068952503"
   }
 ]
