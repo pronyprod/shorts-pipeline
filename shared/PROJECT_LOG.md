@@ -2980,3 +2980,4 @@ CHECK NEEDED: Fakta Unik Ep044 workflow check: picture: the same picture for 10.
   Uncertain: Ep041 was also released as an emergency episode on 12-16 (not queued); the workflow should not deliver it twice.
 GATE: Fakta Unik Ep041 pass, 17 frames scored, lowest 4, rebuilds 1, measured 13/13 ok (2026-12-17)
 - **Fakta Unik Ep041 held as stock (2026-12-17):** made, checked and released, not queued yet (last queue row added 12-17 20:54 WIB; the next may go from 12-17 22:54 WIB (at least 2 h between any two rows)); the queue-later job queues it when the gap and the upload window allow; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep041/Fakta_Ep041.mp4
+- **DOCTOR (2026-12-17 21:40 WIB):** mailed the owner "Watch: FaktaMantra Ep041, new version (publishes 12-15 19:30 WIB)".
