@@ -2970,3 +2970,5 @@ CHECK NEEDED: Fakta Unik Ep044 workflow check: gate (measured): frame at 16.5 s:
 GATE: Fakta Unik Ep044 pass, 30 frames scored, lowest 4, rebuilds 2, measured 14/14 ok (2026-12-17)
 CHECK NEEDED: Fakta Unik Ep044 workflow check: picture: the same picture for 10.5 s (max 9 s) (ci/video-looks.mjs); nothing released, state kept at the checks (2026-12-17, https://github.com/pronyprod/shorts-pipeline/actions/runs/50016391819)
 - **PARKED (2026-12-17):** fakta-video Ep044: stopped again after its retry: workflow check: picture: the same picture for 10.5 s (max 9 s) (ci/video-looks.mjs). The next run makes the next topic; one repair attempt per day while tomorrow is covered, dropped after 3 days.
+- **DOCTOR ALERT (2026-12-17 16:22 WIB):** workflow "Daily episode" run 50016391819 ended "failure" (12-17 16:03 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/50016391819 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
+- **DOCTOR (2026-12-17 16:22 WIB):** auto-fix run started for: run:50016391819, run:49924232144.
