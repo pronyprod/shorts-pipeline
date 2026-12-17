@@ -2973,3 +2973,4 @@ CHECK NEEDED: Fakta Unik Ep044 workflow check: picture: the same picture for 10.
 - **DOCTOR ALERT (2026-12-17 16:22 WIB):** workflow "Daily episode" run 50016391819 ended "failure" (12-17 16:03 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/50016391819 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - **DOCTOR (2026-12-17 16:22 WIB):** auto-fix run started for: run:50016391819, run:49924232144.
 - **CATCH-UP (2026-12-17 20:54 WIB):** FaktaMantra had nothing queued for 2026-12-18 (latest 2026-12-15, 2 held) and no episode run was going: its episode run was started by ci/health.mjs.
+- **Fakta Unik Ep042 queued from held stock (2026-12-17):** queued for 2026-12-18T18:00:00+07:00; Queue Fakta row 47, Uploads row 115; nothing was queued for tomorrow; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep042/Fakta_Ep042.mp4

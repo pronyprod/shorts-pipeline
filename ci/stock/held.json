@@ -1,16 +1,6 @@
 [
   {
     "channel": "fakta",
-    "episode": "Ep042",
-    "url": "https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep042/Fakta_Ep042.mp4",
-    "topic": "Kota di Indonesia ini konon dinamai dari hantu!",
-    "made": "2026-12-16",
-    "run": "watchdog-49860819785",
-    "note": "queued 2026-12-16 20:54 (Claude) but Zapier throttled it",
-    "notBefore": "2026-12-17T13:54:00.000Z"
-  },
-  {
-    "channel": "fakta",
     "episode": "Ep043",
     "url": "https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep043/Fakta_Ep043.mp4",
     "topic": "Bendera Singapura hampir beda, gara-gara bendera kita?!",
