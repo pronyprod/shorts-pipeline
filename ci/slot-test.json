@@ -12,7 +12,9 @@
       "double": [
         "07:30",
         "17:30"
-      ]
+      ],
+      "final": "07:30",
+      "decided": "2026-12-18"
     },
     "fakta": {
       "slots": [
@@ -23,14 +25,18 @@
       "double": [
         "12:00",
         "test"
-      ]
+      ],
+      "final": "18:00",
+      "decided": "2026-12-18"
     },
     "whatif": {
       "slots": [
         "07:30",
         "20:00"
       ],
-      "pattern": "alternate"
+      "pattern": "alternate",
+      "final": "07:30",
+      "decided": "2026-12-18"
     }
   }
 }
