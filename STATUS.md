@@ -1,6 +1,6 @@
 # Pipeline status
 
-Last change seen 2026-12-17 22:50 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
+Last change seen 2026-12-17 23:48 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
 
 ## Channels
 - **Country Flux**: tomorrow covered; queued up to 2026-12-19, held 0, 2 day(s) of stock, 0 emergency episode(s)
@@ -11,7 +11,7 @@ Last change seen 2026-12-17 22:50 WIB (written by the hourly health job; nothing
 - gemini-3.1-flash-tts-preview: 7 of 10 left
 
 ## Test episodes
-- 1. fakta-reliability-gates (FaktaMantra): running since 2026-12-17T15:50 UTC (start 2 of 3)
+- 1. fakta-reliability-gates (FaktaMantra): running since 2026-12-17T16:48 UTC (start 3 of 3)
 - video test-fakta-Ep041-r49231153240: https://github.com/pronyprod/shorts-pipeline/releases/download/test-fakta-Ep041-r49231153240/Fakta_Ep041.mp4
 
 ## Needs you
