@@ -2972,3 +2972,4 @@ CHECK NEEDED: Fakta Unik Ep044 workflow check: picture: the same picture for 10.
 - **PARKED (2026-12-17):** fakta-video Ep044: stopped again after its retry: workflow check: picture: the same picture for 10.5 s (max 9 s) (ci/video-looks.mjs). The next run makes the next topic; one repair attempt per day while tomorrow is covered, dropped after 3 days.
 - **DOCTOR ALERT (2026-12-17 16:22 WIB):** workflow "Daily episode" run 50016391819 ended "failure" (12-17 16:03 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/50016391819 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - **DOCTOR (2026-12-17 16:22 WIB):** auto-fix run started for: run:50016391819, run:49924232144.
+- **CATCH-UP (2026-12-17 20:54 WIB):** FaktaMantra had nothing queued for 2026-12-18 (latest 2026-12-15, 2 held) and no episode run was going: its episode run was started by ci/health.mjs.
