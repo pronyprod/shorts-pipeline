@@ -1,6 +1,6 @@
 # Pipeline status
 
-Last change seen 2026-12-17 06:12 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
+Last change seen 2026-12-17 08:19 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
 
 ## Channels
 - **Country Flux**: tomorrow covered; queued up to 2026-12-18, held 1, 2 day(s) of stock, 0 emergency episode(s)
@@ -15,7 +15,7 @@ Last change seen 2026-12-17 06:12 WIB (written by the hourly health job; nothing
 - video test-fakta-Ep041-r49231153240: https://github.com/pronyprod/shorts-pipeline/releases/download/test-fakta-Ep041-r49231153240/Fakta_Ep041.mp4
 
 ## Needs you
-- nothing
+- Health alert: FaktaMantra had NO video on 2026-12-17: https://github.com/pronyprod/shorts-pipeline/issues/18
 
 ## Doctor (hourly self-check)
 - workflow "Daily episode" run 49924232144 ended "failure" (12-17 05:45 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/49924232144 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
