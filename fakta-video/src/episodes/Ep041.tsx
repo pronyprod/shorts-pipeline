@@ -177,8 +177,8 @@ export const Scenes: React.FC = () => (
       <Pop a={0.4} />
       <Grade tint="rgba(255,120,80,0.25)" />
     </Shot>
-    <RouteScene from={B[4]} to={B[5]} path={ROUTE} draw={[S.today + 0.2, E.today - 0.3]} center={[100.6, 0.2]} widthKm={2300} vehicle="car" color={C.kunyit} enter="slide" move="push"
-      stops={[{ at: ACEH, text: "Aceh", dy: -100 }, { at: [105.26, -5.43], text: "Lampung", dy: 100 }]} />
+    <RouteScene from={B[4]} to={B[5]} path={ROUTE} draw={[S.today + 0.2, E.today - 0.3]} center={[100.6, -0.7]} widthKm={2300} vehicle="car" color={C.kunyit} enter="slide" move="push"
+      stops={[{ at: ACEH, text: "Aceh", dy: -75 }, { at: [105.26, -5.43], text: "Lampung", dy: -135 }]} />
     <PaperScene from={B[5]} to={B[6]} kind="village" light={["day", "dusk"]} enter="rise" move="pull" />
   </>
 );
@@ -249,7 +249,7 @@ export const Overlays: React.FC = () => (
     {/* TODAY */}
     <Pill x={W / 2} y={190} from={S.today + 0.1} to={B[5]} size={TXT} bg={C.toska}>Ujung ke ujung</Pill>
     <Headline x={W / 2} y={330} from={at("today", "pulaunya")} to={B[5]} size={96} color={C.kunyit}>Padat penduduk</Headline>
-    <Stamp x={W / 2} y={1230} from={at("today", "ramai")} to={B[5]} color={C.koral} size={64}>58 juta orang</Stamp>
+    <Stamp x={W / 2} y={1265} from={at("today", "ramai")} to={B[5]} color={C.koral} size={64}>58 juta orang</Stamp>
 
     {/* QUESTION */}
     <Headline x={W / 2} y={250} from={S.question + 0.15} to={QEND} size={100}>Pulau kamu?</Headline>

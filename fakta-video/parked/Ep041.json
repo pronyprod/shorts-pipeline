@@ -15,7 +15,7 @@
   "parked": {
     "since": "2026-12-15",
     "attempts": 0,
-    "lastAttempt": "2026-12-16",
+    "lastAttempt": "2026-12-17",
     "reason": "stopped again after its retry: workflow check: picture: the same picture for 10.5 s (max 9 s) (ci/video-looks.mjs)"
   }
 }
