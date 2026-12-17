@@ -2963,3 +2963,4 @@ GATE: Fakta Unik Ep044 FAIL, 19 frames scored, lowest 4, rebuilds 1, measured 13
 CHECK NEEDED: Fakta Unik Ep044 workflow check: gate (measured): frame at 16.5 s: low contrast: luminance spread 22 (min 28); nothing released, state kept at the checks (2026-12-17, https://github.com/pronyprod/shorts-pipeline/actions/runs/49924232144)
 - **DOCTOR ALERT (2026-12-17 06:12 WIB):** workflow "Daily episode" run 49924232144 ended "failure" (12-17 05:45 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/49924232144 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - **DOCTOR (2026-12-17 06:12 WIB):** auto-fix run started for: run:49924232144.
+- **HEALTH ALERT (2026-12-17):** FaktaMantra had NO video on 2026-12-17; 3 queued videos were not uploaded by Zapier (re-queued automatically; check Zapier).
