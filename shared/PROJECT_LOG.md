@@ -2987,3 +2987,4 @@ GATE: Fakta Unik Ep041 pass, 17 frames scored, lowest 4, rebuilds 1, measured 13
 GATE: Fakta Unik Ep045 pass, 21 frames scored, lowest 4, rebuilds 2, measured 16/16 ok (2026-12-17)
 - **Fakta Unik Ep045 kept as EMERGENCY episode (2026-12-17):** evergreen, made, checked and released, not queued; the health job queues it only if a day would otherwise be empty; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep045/Fakta_Ep045.mp4
 - **TEST STARTED (2026-12-17 21:42 WIB):** test "fakta-reliability-gates" (FaktaMantra) started from the test queue (ci/stock/test-queue.json), start 1 of 3; it leaves the queue when its test release exists.
+- **TEST STARTED (2026-12-17 22:50 WIB):** test "fakta-reliability-gates" (FaktaMantra) started from the test queue (ci/stock/test-queue.json), start 2 of 3; it leaves the queue when its test release exists.
