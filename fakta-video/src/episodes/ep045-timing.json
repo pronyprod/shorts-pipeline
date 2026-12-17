@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 6.16,
+    "words": 13
+  },
+  {
+    "id": "cina",
+    "start": 6.46,
+    "end": 10.88,
+    "words": 8
+  },
+  {
+    "id": "tiga",
+    "start": 11.38,
+    "end": 15.98,
+    "words": 10
+  },
+  {
+    "id": "satu",
+    "start": 16.38,
+    "end": 20.08,
+    "words": 9
+  },
+  {
+    "id": "jauh",
+    "start": 20.48,
+    "end": 25.52,
+    "words": 13
+  },
+  {
+    "id": "tebak",
+    "start": 26.32,
+    "end": 29.74,
+    "words": 6
+  },
+  {
+    "id": "reveal",
+    "start": 30.54,
+    "end": 33.26,
+    "words": 7
+  },
+  {
+    "id": "toko",
+    "start": 33.96,
+    "end": 37.27,
+    "words": 9
+  },
+  {
+    "id": "jam",
+    "start": 37.77,
+    "end": 42.6,
+    "words": 11
+  },
+  {
+    "id": "question",
+    "start": 43.2,
+    "end": 44.87,
+    "words": 5
+  },
+  {
+    "id": "tulis",
+    "start": 45.27,
+    "end": 46.26,
+    "words": 3
+  }
+]

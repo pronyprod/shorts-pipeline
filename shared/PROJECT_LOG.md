@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-17 (Thursday), Fakta Ep044
+Last updated: 2026-12-17 (Thursday), Fakta Ep045
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -1267,7 +1267,7 @@ CHECK NEEDED: Fakta Unik Ep033 workflow check: picture: the same picture for 10.
   13-15 s, -14.2 LUFS, no music gap). 10 tests (old 8-10 min tests replaced: the owner dropped that target). Undo:
   revert this commit (the v1 builder is in 64b689f).
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-17 (Thursday), Fakta Ep044
+Last updated: 2026-12-17 (Thursday), Fakta Ep045
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -2981,3 +2981,8 @@ CHECK NEEDED: Fakta Unik Ep044 workflow check: picture: the same picture for 10.
 GATE: Fakta Unik Ep041 pass, 17 frames scored, lowest 4, rebuilds 1, measured 13/13 ok (2026-12-17)
 - **Fakta Unik Ep041 held as stock (2026-12-17):** made, checked and released, not queued yet (last queue row added 12-17 20:54 WIB; the next may go from 12-17 22:54 WIB (at least 2 h between any two rows)); the queue-later job queues it when the gap and the upload window allow; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep041/Fakta_Ep041.mp4
 - **DOCTOR (2026-12-17 21:40 WIB):** mailed the owner "Watch: FaktaMantra Ep041, new version (publishes 12-15 19:30 WIB)".
+- **Fakta Ep045 (2026-12-17, emergency):** Cina selebar Indonesia tapi cuma satu zona waktu, matahari terbit jam 10 pagi di barat (geography, old-format control, evergreen), 47.2 s, -14.0 LUFS, true peak -1.4 dBTP, 3 Gemini requests (voice A 3.1), ready for 2026-12-19T19:30:00+07:00 (emergency: released, not queued).
+  File: fakta-video/renders/Fakta_Ep045.mp4, uploads/Ep045.txt. Gate: 21 frames scored, all >= 4, rebuilds 2 (split-scene flat background, label/caption overlaps), looks 7.
+  Uncertain: far-west sunrise uses Akto (Wikipedia "Time in China"), spoken as "jam sepuluh pagi, musim dingin" (10:16 on 1 Jan); width "hampir lima ribu km" computed 4.890 km from approximate extremes.
+GATE: Fakta Unik Ep045 pass, 21 frames scored, lowest 4, rebuilds 2, measured 16/16 ok (2026-12-17)
+- **Fakta Unik Ep045 kept as EMERGENCY episode (2026-12-17):** evergreen, made, checked and released, not queued; the health job queues it only if a day would otherwise be empty; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep045/Fakta_Ep045.mp4

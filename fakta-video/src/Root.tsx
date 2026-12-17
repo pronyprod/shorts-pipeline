@@ -40,6 +40,7 @@ import { Ep039, EP039_SECONDS } from "./episodes/Ep039";
 import { Ep041, EP041_SECONDS } from "./episodes/Ep041";
 import { Ep044, EP044_SECONDS } from "./episodes/Ep044";
 import { Ep040, EP040_SECONDS } from "./episodes/Ep040";
+import { Ep045, EP045_SECONDS } from "./episodes/Ep045";
 import { Ep042, EP042_SECONDS } from "./episodes/Ep042";
 import { Ep043, EP043_SECONDS } from "./episodes/Ep043";
 import { Ep027, EP027_SECONDS } from "./episodes/Ep027";
@@ -113,6 +114,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="Fakta-Ep042" component={Ep042} durationInFrames={Math.ceil(EP042_SECONDS * FPS)} fps={FPS} width={W} height={H} />
       <Composition id="Fakta-Ep043" component={Ep043} durationInFrames={Math.ceil(EP043_SECONDS * FPS)} fps={FPS} width={W} height={H} />
       <Composition id="Fakta-Ep044" component={Ep044} durationInFrames={Math.ceil(EP044_SECONDS * FPS)} fps={FPS} width={W} height={H} />
+      <Composition id="Fakta-Ep045" component={Ep045} durationInFrames={Math.ceil(EP045_SECONDS * FPS)} fps={FPS} width={W} height={H} />
       <Composition id="Fakta-Ep027" component={Ep027} durationInFrames={Math.ceil(EP027_SECONDS * FPS)} fps={FPS} width={W} height={H} />
       <Composition id="Fakta-Ep028" component={Ep028} durationInFrames={Math.ceil(EP028_SECONDS * FPS)} fps={FPS} width={W} height={H} />
       <Composition id="Fakta-MixTest" component={MixTest} durationInFrames={MIXTEST_SECONDS * FPS} fps={FPS} width={W} height={H} defaultProps={{}} />
