@@ -4,12 +4,18 @@
   "status": "check-needed",
   "publishAt": "2026-12-17T19:30:00+07:00",
   "redo": false,
-  "reason": "workflow check: gate (measured): frame at 16.5 s: low contrast: luminance spread 22 (min 28)",
+  "reason": "workflow check: picture: the same picture for 10.5 s (max 9 s) (ci/video-looks.mjs)",
   "note": "The workflow's verification of the mandatory checks failed (2026-12-17). The render is kept in renders/ (work-in-progress cache). Resume at the mandatory checks: run every one yourself, write all of them with their numbers into result.json; fix (and re-render) only what fails.",
   "cloudStop": {
     "fixMark": "8941f261772578cfa2eed4d802fe4ad8e68425a2",
-    "retried": false,
+    "retried": true,
     "date": "2026-12-17",
-    "reason": "workflow check: gate (measured): frame at 16.5 s: low contrast: luminance spread 22 (min 28)"
+    "reason": "workflow check: picture: the same picture for 10.5 s (max 9 s) (ci/video-looks.mjs)"
+  },
+  "parked": {
+    "since": "2026-12-17",
+    "attempts": 0,
+    "lastAttempt": "2026-12-17",
+    "reason": "stopped again after its retry: workflow check: picture: the same picture for 10.5 s (max 9 s) (ci/video-looks.mjs)"
   }
 }

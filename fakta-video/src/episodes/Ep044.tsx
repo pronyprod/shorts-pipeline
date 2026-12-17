@@ -56,7 +56,7 @@ const Bars: React.FC = () => {
     <>
       <div style={{ position: "absolute", inset: 0 }}>
         <ReefWall density={0.55} fishAt={0} seed={5} deep={1} />
-        <div style={{ position: "absolute", inset: 0, background: "rgba(4,14,40,0.76)" }} />
+        <div style={{ position: "absolute", inset: 0, background: "rgba(4,14,40,0.42)" }} />
       </div>
       <Layer depth={0.5}>
         {Array.from({ length: 9 }, (_, i) => <div key={i} style={{ position: "absolute", left: 0, right: 0, top: 170 * i + ((t * 26) % 170), height: 2, background: "rgba(255,244,224,0.08)" }} />)}
@@ -93,7 +93,7 @@ export const Scenes: React.FC = () => (
       <FillReef />
       <Grade tint="rgba(255,176,0,0.14)" />
     </Shot>
-    <FaceScene from={B[5]} to={B[6]} shape="IDN" color={C.koral} enter="zoom" move="push" moods={[{ at: B[5] + 0.2, mood: "happy" }, { at: at("today", "kita"), mood: "smug" }]} says={[{ at: at("today", "Indonesia"), text: "Punya kita!", to: E.today }]} />
+    <FaceScene from={B[5]} to={B[6]} shape="IDN" color={C.koral} enter="zoom" move="push" moods={[{ at: B[5] + 0.2, mood: "happy" }, { at: at("today", "kita"), mood: "smug" }]} />
     <PaperScene from={B[6]} to={B[7]} kind="sea" light={["day", "dusk"]} enter="rise" move="pull" />
   </>
 );
@@ -167,7 +167,7 @@ export const Overlays: React.FC = () => (
     {/* TODAY */}
     <Pill x={W / 2} y={190} from={S.today + 0.1} to={B[6]} size={TXT} bg={C.krim}>Kebanggaan kita</Pill>
     <Headline x={W / 2} y={340} from={at("today", "laut")} to={B[6]} size={110} color={C.kunyit}>Laut kita!</Headline>
-    <Stamp x={W / 2} y={1230} from={at("today", "semuanya")} to={B[6]} color={C.koral} size={64}>Punya Indonesia</Stamp>
+    <Stamp x={W / 2} y={1230} from={at("today", "semuanya")} to={B[6]} color={C.koral} size={64}>Bangga!</Stamp>
 
     {/* QUESTION */}
     <Headline x={W / 2} y={250} from={S.question + 0.15} to={QEND} size={100}>Tujuan impian?</Headline>
