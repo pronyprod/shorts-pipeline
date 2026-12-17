@@ -2965,3 +2965,4 @@ CHECK NEEDED: Fakta Unik Ep044 workflow check: gate (measured): frame at 16.5 s:
 - **DOCTOR (2026-12-17 06:12 WIB):** auto-fix run started for: run:49924232144.
 - **HEALTH ALERT (2026-12-17):** FaktaMantra had NO video on 2026-12-17; 3 queued videos were not uploaded by Zapier (re-queued automatically; check Zapier).
 - **Countryballs Ep042 queued from held stock (2026-12-17):** queued for 2026-12-19T17:30:00+07:00; Queue Countryballs row 46, Uploads row 114; busiest 24 h window from 12-17 02:02 WIB would hold 4 uploads (limit 4; 2 in the last 24 h, 2 nightly episode(s) that must still come); video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep042/Ep042.mp4
+- **CATCH-UP (2026-12-17 16:03 WIB):** FaktaMantra had nothing queued for 2026-12-18 (latest 2026-12-15, 2 held) and no episode run was going: its episode run was started by ci/health.mjs.
