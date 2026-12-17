@@ -1,21 +1,21 @@
 # Pipeline status
 
-Last change seen 2026-12-17 21:40 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
+Last change seen 2026-12-17 21:42 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
 
 ## Channels
 - **Country Flux**: tomorrow covered; queued up to 2026-12-19, held 0, 2 day(s) of stock, 0 emergency episode(s)
 - **PomProds**: paused (no new episodes)
-- **FaktaMantra**: tomorrow covered; queued up to 2026-12-18, held 2, 3 day(s) of stock, 1 emergency episode(s)
+- **FaktaMantra**: tomorrow covered; queued up to 2026-12-18, held 2, 3 day(s) of stock, 2 emergency episode(s)
 
 ## Gemini voice (free: 10 requests per model per day, resets 15:00 WIB)
-- nothing used yet today
+- gemini-3.1-flash-tts-preview: 7 of 10 left
 
 ## Test episodes
-- 1. fakta-reliability-gates (FaktaMantra): next when the quota and live episodes allow
+- 1. fakta-reliability-gates (FaktaMantra): running since 2026-12-17T14:42 UTC (start 1 of 3)
 - video test-fakta-Ep041-r49231153240: https://github.com/pronyprod/shorts-pipeline/releases/download/test-fakta-Ep041-r49231153240/Fakta_Ep041.mp4
 
 ## Needs you
-- Health alert: FaktaMantra had NO video on 2026-12-17: https://github.com/pronyprod/shorts-pipeline/issues/18
+- nothing
 
 ## Doctor (hourly self-check)
 - workflow "Daily episode" run 50016391819 ended "failure" (12-17 16:03 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/50016391819 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.

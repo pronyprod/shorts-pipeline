@@ -4,6 +4,8 @@
     "channel": "fakta",
     "notBefore": "2026-12-08T15:05:00+07:00",
     "minQuota": 5,
-    "brief": "Reliability test (owner 7 Dec 2026, shared/RELIABILITY_PLAN.md): a NORMAL scene-format FaktaMantra episode exactly like a live one (next topic of the bank, owner style, rule 4b + SHOWS). It must pass the new gates: the owner rules check (shared/OWNER_RULES.md G + F lines, written to checks.ownerRules with checked and failed) and the picture check of ci/verify.mjs (ci/video-looks.mjs: 5+ looks, never the same picture over 9 s). In the TEST log entry list every owner rule with ok/fixed, and the picture numbers."
+    "brief": "Reliability test (owner 7 Dec 2026, shared/RELIABILITY_PLAN.md): a NORMAL scene-format FaktaMantra episode exactly like a live one (next topic of the bank, owner style, rule 4b + SHOWS). It must pass the new gates: the owner rules check (shared/OWNER_RULES.md G + F lines, written to checks.ownerRules with checked and failed) and the picture check of ci/verify.mjs (ci/video-looks.mjs: 5+ looks, never the same picture over 9 s). In the TEST log entry list every owner rule with ok/fixed, and the picture numbers.",
+    "startedAt": "2026-12-17T14:42:21.967Z",
+    "starts": 1
   }
 ]
