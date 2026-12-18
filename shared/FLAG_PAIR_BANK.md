@@ -399,8 +399,8 @@ Colours checked in `public/flags/4x3/` SVG fills (gh #ce1126/#fcd116/#006b3f + b
 | # | Parents | Child | What changed | Punchline | Parents | Child | Tag |
 |---|---|---|---|---|---|---|---|
 | 129 | GH Ghana | BF Burkina Faso | Red-gold-green with black star becomes red over green with a yellow star | "Lost a stripe, gold star." | shocked | innocent | ready **(DONE: Ep043)** |
-| 130 | GB United Kingdom | CK Cook Islands | Union Jack canton kept, blue field gets a ring of white stars (verify star count on still) | "I got a ring of stars." | proud | smug | ready, Western-known parent |
-| 131 | AT Austria | ID Indonesia | Red-white-red bands become red over white | "I lost my bottom stripe." | shocked | defiant | ready, Austria Western-known |
+| 130 | GB United Kingdom | CK Cook Islands **(DONE: Ep044)** | Union Jack canton kept, blue field gets a ring of white stars (verify star count on still) | "I got a ring of stars." | proud | smug | ready, Western-known parent |
+| 131 | AT Austria | ID Indonesia **(DONE: Ep044)** | Red-white-red bands become red over white | "I lost my bottom stripe." | shocked | defiant | ready, Austria Western-known |
 | 132 | PL Poland | SG Singapore | White over red flips to red over white, plus crescent and five stars | "I flipped and got a moon." | squint | proud | ready, Poland Western-known |
 | 133 | ES Spain | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 134 | BR Brazil | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
@@ -408,3 +408,18 @@ Colours checked in `public/flags/4x3/` SVG fills (gh #ce1126/#fcd116/#006b3f + b
 | 136 | ZA South Africa | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 137 | KR South Korea | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 138 | CH Switzerland | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+
+## Auto-added 2026-12-19 (top-up 2, Ep044 run)
+Colours checked in `public/flags/4x3/` SVG fills (se #005293/#fecb00; no #ed2939/#fff/#002664; fr #000091/#fff/#e1000f; td #002664/#fecb00/#c60c30; gr #0d5eaf/#fff; hn #18c3df/#fff; au #00008b/#fff/red; tv #009fca/#012169/#c8102e/#fff40d). **Auto-added, not yet reviewed by owner.**
+| # | Parents | Child | What changed | Punchline | Parents | Child | Tag |
+|---|---|---|---|---|---|---|---|
+| 139 | SE Sweden | NO Norway **(DONE: Ep044)** | Blue with yellow cross becomes red with a white-edged blue cross | "I swapped blue for red." | squint | proud | ready, Western-known both |
+| 140 | FR France | TD Chad **(DONE: Ep044)** | Blue-white-red standing becomes blue-yellow-red standing | "My white turned gold." | confused | innocent | ready, Western-known parent |
+| 141 | GR Greece | HN Honduras | Nine blue-white stripes and a cross canton become three bands (blue-white-blue) with five stars | "I traded my cross for stars." | shocked | smug | ready, Greece Western-known |
+| 142 | AU Australia | TV Tuvalu | Dark blue field with stars becomes light blue field with nine small gold stars; Union Jack canton stays | "I went sky blue, kept the Jack." | disappointed | proud | ready, Australia Western-known (verify star count on still) |
+| 143 | ES Spain | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 144 | BR Brazil | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 145 | PT Portugal | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 146 | KR South Korea | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 147 | ZA South Africa | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 148 | DE Germany | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |

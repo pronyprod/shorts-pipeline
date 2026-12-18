@@ -1858,6 +1858,10 @@ AUTO-REWORD: Countryballs Ep020 punch2: "Italy: zucchini's mom." -> "Italy: moth
   Round 1 punchline reworded once (whisper heard "colors" for "colours" 3 times). Uruguay child eyes set to "down" so they do not cover the sun. Nothing else uncertain.
 AUTO-REWORD: Countryballs Ep041 punch1: "I swapped my colours." -> "I made my cross blue." (whisper heard "I swapped my colors."; passed)
 
+- **Countryballs Ep044 (2026-12-19, cloud, Round 1 stock):** SE→NO, GB→CK, AT→ID, FR→TD (twins/classic, Western-known round 1); music "Ukulele Beach" by Doug Maxwell; cast minimalist + take + CTA ("Follow for more!"); bank top-up 2 added items #139-148.
+- countryballs-video/renders/Ep044.mp4, 23.57 s, -14.5 LUFS, -2.4 dBTP (raw render peaked at -0.5 dBTP, so the audio got a true-peak limiter via ffmpeg, video copied); ready for 2026-12-21T07:30:00+07:00 (may be held as stock).
+- Nothing uncertain; the raw Remotion mix of this episode ran above -1 dBTP, worth a look if it recurs.
+
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
 - Formats #2 and #3: pending the ID scan.
@@ -3000,3 +3004,4 @@ GATE: Fakta Unik Ep045 pass, 21 frames scored, lowest 4, rebuilds 2, measured 16
 - **HEALTH ALERT (2026-12-18):** 3 queued videos were not uploaded by Zapier (re-queued automatically; check Zapier).
 - **CATCH-UP (2026-12-19 06:03 WIB):** Country Flux had nothing queued for 2026-12-20 (latest 2026-12-19, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
 - **Countryballs Ep043 cloud delivery (2026-12-19):** queued for 2026-12-20T07:30:00+07:00; Queue Countryballs row 47, Uploads row 118; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep043/Ep043.mp4
+- **Countryballs Ep044 held as stock (2026-12-19):** made, checked and released, not queued yet (last queue row added 12-19 06:11 WIB; the next may go from 12-19 08:11 WIB (at least 2 h between any two rows)); the queue-later job queues it when the gap and the upload window allow; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep044/Ep044.mp4
