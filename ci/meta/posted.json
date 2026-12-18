@@ -578,7 +578,17 @@
       "at": "2026-12-16T11:47:40.787Z",
       "id": "17906786460379131",
       "link": "https://www.instagram.com/reel/DhAh5I_Ojb9/",
-      "captionType": "plain"
+      "captionType": "plain",
+      "insights": {
+        "at": "2026-12-18T12:09:34.543Z",
+        "ageH": 48,
+        "reach": 1096,
+        "views": 1308,
+        "ig_reels_avg_watch_time": 11939,
+        "total_interactions": 14,
+        "plays": 1308,
+        "avgWatchMs": 11939
+      }
     },
     {
       "channel": "countryballs",
@@ -587,7 +597,18 @@
       "at": "2026-12-16T11:48:22.233Z",
       "id": "1152910220847360",
       "link": "https://www.facebook.com/reel/1152910220847360",
-      "captionType": "plain"
+      "captionType": "plain",
+      "insights": {
+        "at": "2026-12-18T12:09:35.748Z",
+        "ageH": 48,
+        "blue_reels_play_count": 4181,
+        "fb_reels_total_plays": 5558,
+        "post_video_avg_time_watched": 15404,
+        "post_video_followers": 3,
+        "reach": 4181,
+        "plays": 4181,
+        "avgWatchMs": 15404
+      }
     },
     {
       "channel": "countryballs",
@@ -608,6 +629,42 @@
       "link": "https://www.facebook.com/reel/1158095590197695",
       "captionType": "trend",
       "trend": "Qatar National Day, 18 December 2026"
+    },
+    {
+      "channel": "countryballs",
+      "ep": "Ep041",
+      "platform": "instagram",
+      "at": "2026-12-18T12:10:30.575Z",
+      "id": "18111740771341796",
+      "link": "https://www.instagram.com/reel/DhFuGB_BtNG/",
+      "captionType": "plain"
+    },
+    {
+      "channel": "countryballs",
+      "ep": "Ep041",
+      "platform": "facebook",
+      "at": "2026-12-18T12:11:12.618Z",
+      "id": "1666941208231845",
+      "link": "https://www.facebook.com/reel/1666941208231845",
+      "captionType": "plain"
+    },
+    {
+      "channel": "fakta",
+      "ep": "Ep042",
+      "platform": "instagram",
+      "at": "2026-12-18T12:13:35.362Z",
+      "id": "18122443448119016",
+      "link": "https://www.instagram.com/reel/DhFuZimx8NI/",
+      "captionType": "plain"
+    },
+    {
+      "channel": "fakta",
+      "ep": "Ep042",
+      "platform": "facebook",
+      "at": "2026-12-18T12:14:16.907Z",
+      "id": "1858935572084635",
+      "link": "https://www.facebook.com/reel/1858935572084635",
+      "captionType": "plain"
     }
   ],
   "failures": {}
