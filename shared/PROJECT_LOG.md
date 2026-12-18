@@ -578,6 +578,9 @@ AUTO-REWORD: Countryballs Ep020 punch2: "Italy: zucchini's mom." -> "Italy: moth
   Uncertain: nothing uncertain. Bank still has unused ready pairs (#98, #99, #101, #102, #105-#109).
 - **Countryballs Ep042 (2026-12-16, cloud, classic):** CA→AT, CO→VE, US→LR, DK→IS (Western-known round 1), music "Claudio The Worm" by The Green Orbs; no timely slot (42), no series, no cast (not in context), CTA "Follow for more!" (arm cta). Bank topped up (#119-#128, 4 ready) because only 3 unused pairs were left.
   File: countryballs-video/renders/Ep042.mp4, 21.2 s, -14.0 LUFS, true peak -1.31 dBTP; whisper 7/7, no silence over 1 s; ready for 2026-12-19T17:30:00+07:00. Sameness guard: hook line reworded once, then ok.
+- **Countryballs Ep043 (2026-12-19, cloud, twins):** US→UY, NO→DK, CU→CZ, GH→BF (Western-known round 1), cast beat referee "Denmark. Seven points." after round 2 + take, music "Bubble Bath" by The Green Orbs; no timely slot (43), no series, CTA none (arm none). Bank topped up (#129-#138, 4 ready) because only 3 unused pairs were left.
+  File: countryballs-video/renders/Ep043.mp4, 24.4 s, -14.0 LUFS, true peak -1.13 dBTP; whisper 7/7 (cast line not covered by check-voices), no silence over 1 s; ready for 2026-12-20T07:30:00+07:00. Sameness guard: ok first time. Cast line first made 2.13 s (limit 2.1), reworded before render.
+  Nothing uncertain.
   Liberia child eyes set to "down" so they do not cover the star. Nothing else uncertain.
 
 ## 11. Open questions
@@ -2996,3 +2999,4 @@ GATE: Fakta Unik Ep045 pass, 21 frames scored, lowest 4, rebuilds 2, measured 16
 - **Fakta Unik Ep043 queued from held stock (2026-12-18):** queued for 2026-12-20T18:00:00+07:00; Queue Fakta row 49, Uploads row 116; busiest 24 h window from 12-17 13:10 WIB would hold 4 uploads (limit 4; 3 in the last 24 h, 1 nightly episode(s) that must still come); video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep043/Fakta_Ep043.mp4
 - **HEALTH ALERT (2026-12-18):** 3 queued videos were not uploaded by Zapier (re-queued automatically; check Zapier).
 - **CATCH-UP (2026-12-19 06:03 WIB):** Country Flux had nothing queued for 2026-12-20 (latest 2026-12-19, 0 held) and no episode run was going: its episode run was started by ci/health.mjs.
+- **Countryballs Ep043 cloud delivery (2026-12-19):** queued for 2026-12-20T07:30:00+07:00; Queue Countryballs row 47, Uploads row 118; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep043/Ep043.mp4

@@ -350,7 +350,7 @@ Colours checked in `public/flags/4x3/` SVGs (all files present); check stills be
 | 98 | US United States | PR Puerto Rico | 13 red-white stripes and 50 stars → 5 stripes and a blue triangle with one star | "I kept five stripes and one star." | shocked | smug | ready, Western-known **(DONE: Ep039)** |
 | 99 | US United States | CL Chile | Stripes become one white and one red band; the blue corner keeps one big star | "I kept one star and two stripes." | disappointed | proud | ready, Western-known **(DONE: Ep037)** |
 | 100 | US United States | GR Greece **(DONE: Ep036)** | Red-white stripes turn blue-white; stars in the corner become a white cross | "My stripes went blue." | confused | defiant | ready, Western-known |
-| 101 | US United States | UY Uruguay | Stripes turn white-blue; the stars in the corner become one golden sun | "I swapped my stars for the sun." | squint | proud | ready, Western-known |
+| 101 | US United States | UY Uruguay | Stripes turn white-blue; the stars in the corner become one golden sun | "I swapped my stars for the sun." | squint | proud | ready, Western-known | **(DONE: Ep043)**
 | 102 | GB United Kingdom | gb-sct Scotland | The Union Jack keeps only the white X on blue | "I kept only the X." | shocked | defiant | ready, Western-known (code gb-sct) **(DONE: Ep037)** |
 | 103 | gb-sct Scotland | JM Jamaica **(DONE: Ep036)** | White X on blue → gold X with green and black triangles | "My X turned gold." | squint | smug | ready, Western-known (code gb-sct) |
 | 104 | IE Ireland | IN India **(DONE: Ep036)** | Green-white-orange stands → lies down as saffron-white-green with a blue wheel | "I lay down and got a wheel." | confused | proud | ready, Western-known |
@@ -385,11 +385,26 @@ Colours checked in `public/flags/4x3/` SVG fills (ca #d52b1e/#fff; at #c8102e/#f
 |---|---|---|---|---|---|---|---|
 | 119 | CA Canada | AT Austria **(DONE: Ep042)** | Vertical red-white-red with maple leaf lies down as horizontal red-white-red, leaf gone | "I lay down, lost my leaf." | shocked | innocent | ready, Western-known both |
 | 120 | DK Denmark | IS Iceland **(DONE: Ep042)** | White cross on red becomes red white-edged cross on blue | "I went blue, added red." | squint | defiant | ready, Western-known both |
-| 121 | NO Norway | DK Denmark | Red with blue white-edged cross becomes red with plain white cross | "I lost my blue." | disappointed | smug | ready, Western-known both |
-| 122 | CU Cuba | CZ Czechia | Five blue-white stripes and red triangle with star becomes white over red with blue triangle | "My triangle turned blue." | confused | proud | ready (Cuba Western-known; Czechia rounds 2-4 only) |
+| 121 | NO Norway | DK Denmark | Red with blue white-edged cross becomes red with plain white cross | "I lost my blue." | disappointed | smug | ready, Western-known both | **(DONE: Ep043)**
+| 122 | CU Cuba | CZ Czechia | Five blue-white stripes and red triangle with star becomes white over red with blue triangle | "My triangle turned blue." | confused | proud | ready (Cuba Western-known; Czechia rounds 2-4 only) | **(DONE: Ep043)**
 | 123 | ES Spain | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 124 | BR Brazil | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 125 | PT Portugal | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 126 | ZA South Africa | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 127 | Grandparents variant | n/a | Idea only | n/a | n/a | n/a | needs template (idea only) |
 | 128 | "My cousin" variant | n/a | Idea only | n/a | n/a | n/a | needs template (idea only) |
+
+## Auto-added 2026-12-19 (top-up, Ep043 run)
+Colours checked in `public/flags/4x3/` SVG fills (gh #ce1126/#fcd116/#006b3f + black star; bf #de0000/#35a100 + #fff300 star; ck #006/#c8102e/#fff; pl #dc143c/#fff; sg #df0000/#fff; at #c8102e/#fff; id #e70011/#fff). **Auto-added, not yet reviewed by owner.**
+| # | Parents | Child | What changed | Punchline | Parents | Child | Tag |
+|---|---|---|---|---|---|---|---|
+| 129 | GH Ghana | BF Burkina Faso | Red-gold-green with black star becomes red over green with a yellow star | "Lost a stripe, gold star." | shocked | innocent | ready **(DONE: Ep043)** |
+| 130 | GB United Kingdom | CK Cook Islands | Union Jack canton kept, blue field gets a ring of white stars (verify star count on still) | "I got a ring of stars." | proud | smug | ready, Western-known parent |
+| 131 | AT Austria | ID Indonesia | Red-white-red bands become red over white | "I lost my bottom stripe." | shocked | defiant | ready, Austria Western-known |
+| 132 | PL Poland | SG Singapore | White over red flips to red over white, plus crescent and five stars | "I flipped and got a moon." | squint | proud | ready, Poland Western-known |
+| 133 | ES Spain | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 134 | BR Brazil | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 135 | PT Portugal | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 136 | ZA South Africa | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 137 | KR South Korea | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 138 | CH Switzerland | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
