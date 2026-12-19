@@ -618,7 +618,17 @@
       "id": "17927694900226303",
       "link": "https://www.instagram.com/reel/DhB-63WBC3b/",
       "captionType": "trend",
-      "trend": "Qatar National Day, 18 December 2026"
+      "trend": "Qatar National Day, 18 December 2026",
+      "insights": {
+        "at": "2026-12-19T02:03:23.309Z",
+        "ageH": 49,
+        "reach": 1765,
+        "views": 2188,
+        "ig_reels_avg_watch_time": 13660,
+        "total_interactions": 14,
+        "plays": 2188,
+        "avgWatchMs": 13660
+      }
     },
     {
       "channel": "countryballs",
@@ -628,7 +638,18 @@
       "id": "1158095590197695",
       "link": "https://www.facebook.com/reel/1158095590197695",
       "captionType": "trend",
-      "trend": "Qatar National Day, 18 December 2026"
+      "trend": "Qatar National Day, 18 December 2026",
+      "insights": {
+        "at": "2026-12-19T02:03:24.382Z",
+        "ageH": 49,
+        "blue_reels_play_count": 240,
+        "fb_reels_total_plays": 288,
+        "post_video_avg_time_watched": 10882,
+        "post_video_followers": 0,
+        "reach": 240,
+        "plays": 240,
+        "avgWatchMs": 10882
+      }
     },
     {
       "channel": "countryballs",
