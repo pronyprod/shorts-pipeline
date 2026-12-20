@@ -1,0 +1,576 @@
+[
+ {
+  "text": "Hah?!",
+  "startMs": 0,
+  "endMs": 500,
+  "timestampMs": 0,
+  "confidence": 1
+ },
+ {
+  "text": " Tau",
+  "startMs": 500,
+  "endMs": 950,
+  "timestampMs": 500,
+  "confidence": 1
+ },
+ {
+  "text": " gak",
+  "startMs": 950,
+  "endMs": 1470,
+  "timestampMs": 950,
+  "confidence": 1
+ },
+ {
+  "text": " sih,",
+  "startMs": 1470,
+  "endMs": 2040,
+  "timestampMs": 1470,
+  "confidence": 1
+ },
+ {
+  "text": " ada",
+  "startMs": 2040,
+  "endMs": 2230,
+  "timestampMs": 2040,
+  "confidence": 1
+ },
+ {
+  "text": " candi",
+  "startMs": 2230,
+  "endMs": 2660,
+  "timestampMs": 2230,
+  "confidence": 1
+ },
+ {
+  "text": " di",
+  "startMs": 2660,
+  "endMs": 2830,
+  "timestampMs": 2660,
+  "confidence": 1
+ },
+ {
+  "text": " Indonesia",
+  "startMs": 2830,
+  "endMs": 3790,
+  "timestampMs": 2830,
+  "confidence": 1
+ },
+ {
+  "text": " yang",
+  "startMs": 3790,
+  "endMs": 4060,
+  "timestampMs": 3790,
+  "confidence": 1
+ },
+ {
+  "text": " lebih",
+  "startMs": 4060,
+  "endMs": 4540,
+  "timestampMs": 4060,
+  "confidence": 1
+ },
+ {
+  "text": " tua",
+  "startMs": 4540,
+  "endMs": 4840,
+  "timestampMs": 4540,
+  "confidence": 1
+ },
+ {
+  "text": " dari",
+  "startMs": 4840,
+  "endMs": 5140,
+  "timestampMs": 4840,
+  "confidence": 1
+ },
+ {
+  "text": " Angkor",
+  "startMs": 5140,
+  "endMs": 5560,
+  "timestampMs": 5140,
+  "confidence": 1
+ },
+ {
+  "text": " Wat?",
+  "startMs": 5560,
+  "endMs": 5860,
+  "timestampMs": 5560,
+  "confidence": 0.5
+ },
+ {
+  "text": " Angkor",
+  "startMs": 6160,
+  "endMs": 6523,
+  "timestampMs": 6160,
+  "confidence": 0.5
+ },
+ {
+  "text": " Wat",
+  "startMs": 6523,
+  "endMs": 6730,
+  "timestampMs": 6523,
+  "confidence": 0.5
+ },
+ {
+  "text": " di",
+  "startMs": 6730,
+  "endMs": 6900,
+  "timestampMs": 6730,
+  "confidence": 1
+ },
+ {
+  "text": " Kamboja",
+  "startMs": 6900,
+  "endMs": 7480,
+  "timestampMs": 6900,
+  "confidence": 1
+ },
+ {
+  "text": " itu",
+  "startMs": 7480,
+  "endMs": 7870,
+  "timestampMs": 7480,
+  "confidence": 1
+ },
+ {
+  "text": " terkenal",
+  "startMs": 7870,
+  "endMs": 8400,
+  "timestampMs": 7870,
+  "confidence": 1
+ },
+ {
+  "text": " banget,",
+  "startMs": 8400,
+  "endMs": 9270,
+  "timestampMs": 8400,
+  "confidence": 1
+ },
+ {
+  "text": " kompleks",
+  "startMs": 9270,
+  "endMs": 9770,
+  "timestampMs": 9270,
+  "confidence": 1
+ },
+ {
+  "text": " keagamaan",
+  "startMs": 9770,
+  "endMs": 10420,
+  "timestampMs": 9770,
+  "confidence": 1
+ },
+ {
+  "text": " terbesar",
+  "startMs": 10420,
+  "endMs": 11010,
+  "timestampMs": 10420,
+  "confidence": 1
+ },
+ {
+  "text": " di",
+  "startMs": 11010,
+  "endMs": 11160,
+  "timestampMs": 11010,
+  "confidence": 1
+ },
+ {
+  "text": " dunia.",
+  "startMs": 11160,
+  "endMs": 11510,
+  "timestampMs": 11160,
+  "confidence": 1
+ },
+ {
+  "text": " Tapi",
+  "startMs": 12010,
+  "endMs": 12220,
+  "timestampMs": 12010,
+  "confidence": 0.5
+ },
+ {
+  "text": " Candi",
+  "startMs": 12220,
+  "endMs": 12720,
+  "timestampMs": 12220,
+  "confidence": 1
+ },
+ {
+  "text": " Borobudur",
+  "startMs": 12720,
+  "endMs": 13550,
+  "timestampMs": 12720,
+  "confidence": 1
+ },
+ {
+  "text": " kita",
+  "startMs": 13550,
+  "endMs": 13920,
+  "timestampMs": 13550,
+  "confidence": 1
+ },
+ {
+  "text": " juga",
+  "startMs": 13920,
+  "endMs": 14310,
+  "timestampMs": 13920,
+  "confidence": 1
+ },
+ {
+  "text": " raksasa,",
+  "startMs": 14310,
+  "endMs": 15420,
+  "timestampMs": 14310,
+  "confidence": 1
+ },
+ {
+  "text": " candi",
+  "startMs": 15420,
+  "endMs": 15760,
+  "timestampMs": 15420,
+  "confidence": 1
+ },
+ {
+  "text": " Buddha",
+  "startMs": 15760,
+  "endMs": 16180,
+  "timestampMs": 15760,
+  "confidence": 1
+ },
+ {
+  "text": " terbesar",
+  "startMs": 16180,
+  "endMs": 17020,
+  "timestampMs": 16180,
+  "confidence": 1
+ },
+ {
+  "text": " di",
+  "startMs": 17020,
+  "endMs": 17230,
+  "timestampMs": 17020,
+  "confidence": 1
+ },
+ {
+  "text": " dunia.",
+  "startMs": 17230,
+  "endMs": 17640,
+  "timestampMs": 17230,
+  "confidence": 1
+ },
+ {
+  "text": " Isinya",
+  "startMs": 18040,
+  "endMs": 18416,
+  "timestampMs": 18040,
+  "confidence": 0.5
+ },
+ {
+  "text": " lima",
+  "startMs": 18416,
+  "endMs": 18685,
+  "timestampMs": 18416,
+  "confidence": 0.5
+ },
+ {
+  "text": " ratus",
+  "startMs": 18685,
+  "endMs": 19008,
+  "timestampMs": 18685,
+  "confidence": 0.5
+ },
+ {
+  "text": " empat",
+  "startMs": 19008,
+  "endMs": 19330,
+  "timestampMs": 19008,
+  "confidence": 0.5
+ },
+ {
+  "text": " patung",
+  "startMs": 19330,
+  "endMs": 19900,
+  "timestampMs": 19330,
+  "confidence": 1
+ },
+ {
+  "text": " Buddha",
+  "startMs": 19900,
+  "endMs": 20280,
+  "timestampMs": 19900,
+  "confidence": 1
+ },
+ {
+  "text": " dan",
+  "startMs": 20280,
+  "endMs": 20570,
+  "timestampMs": 20280,
+  "confidence": 1
+ },
+ {
+  "text": " lebih",
+  "startMs": 20570,
+  "endMs": 21240,
+  "timestampMs": 20570,
+  "confidence": 1
+ },
+ {
+  "text": " dari",
+  "startMs": 21240,
+  "endMs": 21740,
+  "timestampMs": 21240,
+  "confidence": 1
+ },
+ {
+  "text": " dua",
+  "startMs": 21740,
+  "endMs": 22140,
+  "timestampMs": 21740,
+  "confidence": 0.5
+ },
+ {
+  "text": " ribu",
+  "startMs": 22140,
+  "endMs": 22640,
+  "timestampMs": 22140,
+  "confidence": 0.5
+ },
+ {
+  "text": " panel",
+  "startMs": 22640,
+  "endMs": 23130,
+  "timestampMs": 22640,
+  "confidence": 1
+ },
+ {
+  "text": " relief.",
+  "startMs": 23130,
+  "endMs": 23640,
+  "timestampMs": 23130,
+  "confidence": 1
+ },
+ {
+  "text": " Coba",
+  "startMs": 24440,
+  "endMs": 24470,
+  "timestampMs": 24440,
+  "confidence": 0.5
+ },
+ {
+  "text": " tebak,",
+  "startMs": 24470,
+  "endMs": 25400,
+  "timestampMs": 24470,
+  "confidence": 1
+ },
+ {
+  "text": " mana",
+  "startMs": 25400,
+  "endMs": 25480,
+  "timestampMs": 25400,
+  "confidence": 1
+ },
+ {
+  "text": " yang",
+  "startMs": 25480,
+  "endMs": 25740,
+  "timestampMs": 25480,
+  "confidence": 1
+ },
+ {
+  "text": " dibangun",
+  "startMs": 25740,
+  "endMs": 26430,
+  "timestampMs": 25740,
+  "confidence": 1
+ },
+ {
+  "text": " duluan?",
+  "startMs": 26430,
+  "endMs": 26790,
+  "timestampMs": 26430,
+  "confidence": 1
+ },
+ {
+  "text": " BOROBUDUR,",
+  "startMs": 27590,
+  "endMs": 28350,
+  "timestampMs": 27590,
+  "confidence": 1
+ },
+ {
+  "text": " sekitar",
+  "startMs": 28350,
+  "endMs": 28867,
+  "timestampMs": 28350,
+  "confidence": 1
+ },
+ {
+  "text": " tiga",
+  "startMs": 28867,
+  "endMs": 29190,
+  "timestampMs": 28867,
+  "confidence": 0.5
+ },
+ {
+  "text": " abad",
+  "startMs": 29190,
+  "endMs": 29680,
+  "timestampMs": 29190,
+  "confidence": 1
+ },
+ {
+  "text": " lebih",
+  "startMs": 29680,
+  "endMs": 30020,
+  "timestampMs": 29680,
+  "confidence": 1
+ },
+ {
+  "text": " dulu",
+  "startMs": 30020,
+  "endMs": 30390,
+  "timestampMs": 30020,
+  "confidence": 1
+ },
+ {
+  "text": " dari",
+  "startMs": 30390,
+  "endMs": 30760,
+  "timestampMs": 30390,
+  "confidence": 1
+ },
+ {
+  "text": " Angkor",
+  "startMs": 30760,
+  "endMs": 31396,
+  "timestampMs": 30760,
+  "confidence": 1
+ },
+ {
+  "text": " Wat!",
+  "startMs": 31396,
+  "endMs": 31850,
+  "timestampMs": 31396,
+  "confidence": 0.5
+ },
+ {
+  "text": " Jadi",
+  "startMs": 32550,
+  "endMs": 32580,
+  "timestampMs": 32550,
+  "confidence": 0.5
+ },
+ {
+  "text": " candi",
+  "startMs": 32580,
+  "endMs": 33010,
+  "timestampMs": 32580,
+  "confidence": 1
+ },
+ {
+  "text": " senior",
+  "startMs": 33010,
+  "endMs": 33570,
+  "timestampMs": 33010,
+  "confidence": 1
+ },
+ {
+  "text": " itu",
+  "startMs": 33570,
+  "endMs": 33860,
+  "timestampMs": 33570,
+  "confidence": 1
+ },
+ {
+  "text": " ada",
+  "startMs": 33860,
+  "endMs": 34140,
+  "timestampMs": 33860,
+  "confidence": 1
+ },
+ {
+  "text": " di",
+  "startMs": 34140,
+  "endMs": 34400,
+  "timestampMs": 34140,
+  "confidence": 1
+ },
+ {
+  "text": " Magelang,",
+  "startMs": 34400,
+  "endMs": 35240,
+  "timestampMs": 34400,
+  "confidence": 1
+ },
+ {
+  "text": " Jawa",
+  "startMs": 35240,
+  "endMs": 35620,
+  "timestampMs": 35240,
+  "confidence": 1
+ },
+ {
+  "text": " Tengah.",
+  "startMs": 35620,
+  "endMs": 36340,
+  "timestampMs": 35620,
+  "confidence": 1
+ },
+ {
+  "text": " Kamu",
+  "startMs": 36940,
+  "endMs": 36980,
+  "timestampMs": 36940,
+  "confidence": 0.5
+ },
+ {
+  "text": " udah",
+  "startMs": 36980,
+  "endMs": 37260,
+  "timestampMs": 36980,
+  "confidence": 1
+ },
+ {
+  "text": " pernah",
+  "startMs": 37260,
+  "endMs": 37800,
+  "timestampMs": 37260,
+  "confidence": 1
+ },
+ {
+  "text": " ke",
+  "startMs": 37800,
+  "endMs": 37980,
+  "timestampMs": 37800,
+  "confidence": 1
+ },
+ {
+  "text": " Borobudur?",
+  "startMs": 37980,
+  "endMs": 38940,
+  "timestampMs": 37980,
+  "confidence": 1
+ },
+ {
+  "text": " Tulis",
+  "startMs": 39340,
+  "endMs": 39400,
+  "timestampMs": 39340,
+  "confidence": 1
+ },
+ {
+  "text": " di",
+  "startMs": 39400,
+  "endMs": 39570,
+  "timestampMs": 39400,
+  "confidence": 1
+ },
+ {
+  "text": " komentar!",
+  "startMs": 39570,
+  "endMs": 40090,
+  "timestampMs": 39570,
+  "confidence": 1
+ }
+]

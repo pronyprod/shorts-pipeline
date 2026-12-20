@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-17 (Thursday), Fakta Ep045
+Last updated: 2026-12-21 (Monday), Fakta Ep046
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -3011,3 +3011,10 @@ GATE: Fakta Unik Ep045 pass, 21 frames scored, lowest 4, rebuilds 2, measured 16
 - **EMERGENCY USED (2026-12-20):** FaktaMantra had nothing for 2026-12-21 by 12:00 WIB: evergreen episode Ep045 moved to held stock and queued by the queue step; 0 emergency episode(s) left (the next runs refill to 2).
 - **Fakta Unik Ep045 queued from held stock (2026-12-20):** queued for 2026-12-21T18:00:00+07:00; Queue Fakta row 50, Uploads row 120; nothing was queued for tomorrow; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep045/Fakta_Ep045.mp4
 - **Weekly review (2026-12-20, cloud):** 96 episodes with numbers (posted 6 Nov-14 Dec): Country Flux median 3,041 views / 94.3% viewed, best Ep008 31,214 and Ep037 22,189 (new, 100.1% viewed), worst Ep016 1,047; PomProds median 955 (no new episode since Ep028), best Ep020 1,316, worst Ep004 99; Fakta Unik median 1,360 / 56.1%, best Ep007 19,524, worst Ep022 262. Banks: Country Flux order Ep045-Ep058 rewritten (Twins Ep048/053/058) + 5 pairs added (#149-#153); PomProds order unchanged (evidence unchanged), 3 ideas added (#52-#54); Fakta order Ep046-Ep055 rewritten (vs dunia 3, Kenapa/flag 2, 5 new ideas V26, V27, D20, M11, S21). Top instruction: Country Flux big-name flags in round 1 and title (Ep037 pattern), PomProds Absurd scale B/A only, Fakta vs dunia + Kenapa/flag first. Cast vs no-cast, scene vs old, voice A vs B: report only (early sign); no HANDOFF entry needed.
+- **DROPPED (2026-12-21):** fakta-video Ep041 was parked since 2026-12-15 and is dropped (kept in fakta-video/parked/dropped/). Reason: stopped again after its retry: workflow check: picture: the same picture for 10.5 s (max 9 s) (ci/video-looks.mjs)
+- **DROPPED (2026-12-21):** fakta-video Ep044 was parked since 2026-12-17 and is dropped (kept in fakta-video/parked/dropped/). Reason: stopped again after its retry: workflow check: picture: the same picture for 10.5 s (max 9 s) (ci/video-looks.mjs)
+- **TEST RUN (cloud): Fakta Ep046 (2026-12-21):** Borobudur sekitar tiga abad lebih tua dari Angkor Wat (vs dunia / sejarah, bank D5; bank not marked, test run), 41.0 s, -14.0 LUFS, true peak -1.9 dBTP, 2 Gemini requests (voice A 3.1), ready for 2026-12-22T18:00:00+07:00.
+  File: fakta-video/renders/Fakta_Ep046.mp4, uploads/Ep046.txt. Gate: 17 frames scored, all >= 4, rebuilds 1 (tebak temples clipped by the punch zoom, fixed), looks 6, no series (46).
+  Uncertain: timeline years 825 / 1122 are approximate marks (voice says only "sekitar tiga abad"); tools/doctor.sh could not run in the cloud (no service-account key).
+GATE: Fakta Unik Ep046 pass, 17 frames scored, lowest 4, rebuilds 1, measured 14/14 ok (2026-12-21)
+- **Fakta Unik Ep046 cloud delivery (TEST, not for upload) (2026-12-21):** queued for 2026-12-22T18:00:00+07:00; Queue Test row 21, Uploads Test row 21; video https://github.com/pronyprod/shorts-pipeline/releases/download/test-fakta-Ep046-r50677033014/Fakta_Ep046.mp4

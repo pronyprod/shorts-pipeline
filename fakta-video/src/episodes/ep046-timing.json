@@ -1,0 +1,56 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 5.86,
+    "words": 14
+  },
+  {
+    "id": "angkor",
+    "start": 6.16,
+    "end": 11.51,
+    "words": 12
+  },
+  {
+    "id": "kita",
+    "start": 12.01,
+    "end": 17.64,
+    "words": 11
+  },
+  {
+    "id": "isi",
+    "start": 18.04,
+    "end": 23.64,
+    "words": 13
+  },
+  {
+    "id": "tebak",
+    "start": 24.44,
+    "end": 26.79,
+    "words": 6
+  },
+  {
+    "id": "reveal",
+    "start": 27.59,
+    "end": 31.85,
+    "words": 9
+  },
+  {
+    "id": "today",
+    "start": 32.55,
+    "end": 36.34,
+    "words": 9
+  },
+  {
+    "id": "question",
+    "start": 36.94,
+    "end": 38.94,
+    "words": 5
+  },
+  {
+    "id": "tulis",
+    "start": 39.34,
+    "end": 40.09,
+    "words": 3
+  }
+]
