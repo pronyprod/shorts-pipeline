@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "channel": "fakta",
+    "episode": "Ep045",
+    "url": "https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep045/Fakta_Ep045.mp4",
+    "topic": "Cina selebar Indonesia tapi cuma satu zona waktu: matahari terbit jam 10 pagi di barat (geography, emergency, evergreen)",
+    "made": "2026-12-17",
+    "run": "50068952503",
+    "evergreen": true,
+    "note": "emergency episode used 2026-12-20"
+  }
+]
