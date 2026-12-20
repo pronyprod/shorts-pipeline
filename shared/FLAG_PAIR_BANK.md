@@ -206,7 +206,14 @@ Order Ep028-Ep053 (rewritten by weekly review 2026-12-13 for Ep040-Ep053; Twins 
 - Ep051: Classic Flag Family
 - Ep052: Classic Flag Family
 - Ep053: Twins
+- Ep054: Classic Flag Family
+- Ep055: Classic Flag Family (timely round)
+- Ep056: Classic Flag Family
+- Ep057: Classic Flag Family
+- Ep058: Twins
+(Ep045-Ep058 rewritten by weekly review 2026-12-20 for the next 14 episodes: classic about 4 in 5, Twins on Ep048, Ep053, Ep058, timely rounds on the numbers divisible by 5, no series slots. Unused pairs in this order, biggest-name flags first: #149 DE→UG, #142 AU→TV, #150 RU→HR, #153 IT→IR, #132 PL→SG, #141 GR→HN; Twins pairs #151 NL↔LU and #152 IT↔IE.)
 Evidence (`shared/WHAT_WORKS.md`, 2026-12-13): classic median 11,107 views (15 episodes with numbers) but 3,041 since 17 Nov (Ep021, 023, 025-028, 030: one hit, Ep026 15,385, plus Ep021 18,079); Twins median 2,966 (5 episodes; since 17 Nov 2,846); subs per 1,000 views: classic median 1.6, Twins 1.5. Since 8 Dec no episode has passed 3,701 (exact views Ep031 3,701, Ep032 1,249, Ep033 Twins 1,578, Ep034 2,541), and average % viewed on Ep028-Ep030 fell to 85-88 (was 94-102). Classic stays the base, Twins stay about 1 in 5 (was 1 in 4: Twins have no hit since Ep010). Reverse quiz (since 17 Nov mean 2,238: Ep013, Ep017, Ep024), Size duel (2,881) and Words (1,161) stay paused, and under the 3 Dec rule no other format enters the order.
+Evidence (`shared/WHAT_WORKS.md`, 2026-12-20): classic median 5,403 views (21 episodes with numbers), 2,954 since 17 Nov (13 episodes) with three hits (Ep021 18,079, Ep026 15,385, Ep037 22,189); Twins median 2,846 (6 episodes; since 17 Nov 2,767, with Ep038 exact 1,860: 2,568); subs per 1,000 views: classic median 1.6, Twins 1.4. Ep037 (Germany title; DE, US, MX, GB parents) is the third-best episode so far (22,189, 100.1% viewed), Ep039 (America, exact 3,310) the best of the other recent ones; the Western-known-rule episodes Ep033-Ep040 have a median of 1,718.5 against 3,041 for Ep024-Ep030, so the rule gives hits, not a better typical episode. Cast episodes (Ep035, Ep036, Ep039, Ep040) have a median of 1,343 against 2,214.5 for no-cast (4 against 4: early sign). Classic stays the base, Twins about 1 in 5; Reverse quiz (since 17 Nov mean 2,238), Size duel (2,881) and Words (1,161) stay paused, and under the 3 Dec rule no other format enters the order.
 (The 1 Dec order with series slots is replaced; Ep026 and Ep027 were classic.)
 Titles: "[This/Their kid] + a concrete visual verb + CAPS word + one emoji + Guess the flag/parents" is still the best
 pattern (Ep002, Ep007, Ep008); a title opening with a country can work too (Ep021 "Denmark's kid ADDED A BLUE STRIPE",
@@ -423,3 +430,13 @@ Colours checked in `public/flags/4x3/` SVG fills (se #005293/#fecb00; no #ed2939
 | 146 | KR South Korea | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 147 | ZA South Africa | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 148 | DE Germany | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+
+## Added by weekly review 2026-12-20
+Big-name parents first (Ep037 pattern). Colours checked in the `public/flags/4x3/` SVG files (ug black/yellow #ffe700/red #de3108/white disc with grey crane; ru #0039a6/#d52b1e/#fff; hr #171796/#f7db17/#0093dd/#fff; nl #21468b/#ae1c28/#fff; lu #00a1de/#ed2939/#fff; it #009246/#fff/#ce2b37; ie #169b62/#fff/#ff883e). Check stills before use. Not yet reviewed by owner.
+| # | Parents | Child | What changed | Punchline | Parents | Child | Tag |
+|---|---|---|---|---|---|---|---|
+| 149 | DE Germany | UG Uganda | Black-red-gold in three bands becomes six stripes black-yellow-red-black-yellow-red with a white disc and a grey crowned crane | "I doubled my stripes, got a bird." | shocked | proud | ready, Germany Western-known (added by weekly review 2026-12-20); Uganda rounds 2-4 only |
+| 150 | RU Russia | HR Croatia | White-blue-red becomes red-white-blue plus a red-white chequered crest | "I flipped and got a chessboard." | squint | smug | ready, Russia Western-known (added by weekly review 2026-12-20); flag look only; not the same joke as #8 NL→HR "I learned chess" |
+| 151 | NL Netherlands | LU Luxembourg (Twins) | Same red-white-blue stripes, Luxembourg's blue is much lighter | "I'm the sky-blue one." | confused | innocent | Twins, ready, Western-known both (added by weekly review 2026-12-20) |
+| 152 | IT Italy | IE Ireland (Twins) | Green-white-red against green-white-orange: red turned orange | "My red turned orange." | squint | defiant | Twins, ready, Western-known both (added by weekly review 2026-12-20); IT→IE was a classic round in Ep004 |
+| 153 | IT Italy | IR Iran | Vertical green-white-red lies down as green-white-red and gets a red emblem and small writing | "I lay down and got a logo." | confused | proud | ready, Italy Western-known (added by weekly review 2026-12-20); flag look only, verify emblem on the still |
