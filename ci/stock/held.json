@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "channel": "fakta",
+    "episode": "Ep041",
+    "url": "https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep041/Fakta_Ep041.mp4",
+    "topic": "Sumatra lebih luas dari Swedia, penduduknya lebih dari 5x (vs dunia, bank D2)",
+    "made": "2026-12-16",
+    "run": "49810689975",
+    "evergreen": true,
+    "note": "emergency episode used 2026-12-20"
+  }
+]
