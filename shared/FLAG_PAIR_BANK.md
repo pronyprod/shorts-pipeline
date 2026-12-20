@@ -408,7 +408,7 @@ Colours checked in `public/flags/4x3/` SVG fills (gh #ce1126/#fcd116/#006b3f + b
 | 129 | GH Ghana | BF Burkina Faso | Red-gold-green with black star becomes red over green with a yellow star | "Lost a stripe, gold star." | shocked | innocent | ready **(DONE: Ep043)** |
 | 130 | GB United Kingdom | CK Cook Islands **(DONE: Ep044)** | Union Jack canton kept, blue field gets a ring of white stars (verify star count on still) | "I got a ring of stars." | proud | smug | ready, Western-known parent |
 | 131 | AT Austria | ID Indonesia **(DONE: Ep044)** | Red-white-red bands become red over white | "I lost my bottom stripe." | shocked | defiant | ready, Austria Western-known |
-| 132 | PL Poland | SG Singapore | White over red flips to red over white, plus crescent and five stars | "I flipped and got a moon." | squint | proud | ready, Poland Western-known |
+| 132 | PL Poland | SG Singapore | White over red flips to red over white, plus crescent and five stars | "I flipped and got a moon." | squint | proud | ready, Poland Western-known **(DONE: Ep045)** |
 | 133 | ES Spain | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 134 | BR Brazil | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 135 | PT Portugal | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
@@ -422,8 +422,8 @@ Colours checked in `public/flags/4x3/` SVG fills (se #005293/#fecb00; no #ed2939
 |---|---|---|---|---|---|---|---|
 | 139 | SE Sweden | NO Norway **(DONE: Ep044)** | Blue with yellow cross becomes red with a white-edged blue cross | "I swapped blue for red." | squint | proud | ready, Western-known both |
 | 140 | FR France | TD Chad **(DONE: Ep044)** | Blue-white-red standing becomes blue-yellow-red standing | "My white turned gold." | confused | innocent | ready, Western-known parent |
-| 141 | GR Greece | HN Honduras | Nine blue-white stripes and a cross canton become three bands (blue-white-blue) with five stars | "I traded my cross for stars." | shocked | smug | ready, Greece Western-known |
-| 142 | AU Australia | TV Tuvalu | Dark blue field with stars becomes light blue field with nine small gold stars; Union Jack canton stays | "I went sky blue, kept the Jack." | disappointed | proud | ready, Australia Western-known (verify star count on still) |
+| 141 | GR Greece | HN Honduras | Nine blue-white stripes and a cross canton become three bands (blue-white-blue) with five stars | "I traded my cross for stars." | shocked | smug | ready, Greece Western-known **(DONE: Ep045)** |
+| 142 | AU Australia | TV Tuvalu | Dark blue field with stars becomes light blue field with nine small gold stars; Union Jack canton stays | "I went sky blue, kept the Jack." | disappointed | proud | ready, Australia Western-known (verify star count on still) **(DONE: Ep045)** |
 | 143 | ES Spain | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 144 | BR Brazil | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 145 | PT Portugal | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
@@ -435,8 +435,23 @@ Colours checked in `public/flags/4x3/` SVG fills (se #005293/#fecb00; no #ed2939
 Big-name parents first (Ep037 pattern). Colours checked in the `public/flags/4x3/` SVG files (ug black/yellow #ffe700/red #de3108/white disc with grey crane; ru #0039a6/#d52b1e/#fff; hr #171796/#f7db17/#0093dd/#fff; nl #21468b/#ae1c28/#fff; lu #00a1de/#ed2939/#fff; it #009246/#fff/#ce2b37; ie #169b62/#fff/#ff883e). Check stills before use. Not yet reviewed by owner.
 | # | Parents | Child | What changed | Punchline | Parents | Child | Tag |
 |---|---|---|---|---|---|---|---|
-| 149 | DE Germany | UG Uganda | Black-red-gold in three bands becomes six stripes black-yellow-red-black-yellow-red with a white disc and a grey crowned crane | "I doubled my stripes, got a bird." | shocked | proud | ready, Germany Western-known (added by weekly review 2026-12-20); Uganda rounds 2-4 only |
+| 149 | DE Germany | UG Uganda | Black-red-gold in three bands becomes six stripes black-yellow-red-black-yellow-red with a white disc and a grey crowned crane | "I doubled stripes, got a bird." | shocked | proud | ready, Germany Western-known (added by weekly review 2026-12-20); Uganda rounds 2-4 only |
 | 150 | RU Russia | HR Croatia | White-blue-red becomes red-white-blue plus a red-white chequered crest | "I flipped and got a chessboard." | squint | smug | ready, Russia Western-known (added by weekly review 2026-12-20); flag look only; not the same joke as #8 NL→HR "I learned chess" |
 | 151 | NL Netherlands | LU Luxembourg (Twins) | Same red-white-blue stripes, Luxembourg's blue is much lighter | "I'm the sky-blue one." | confused | innocent | Twins, ready, Western-known both (added by weekly review 2026-12-20) |
 | 152 | IT Italy | IE Ireland (Twins) | Green-white-red against green-white-orange: red turned orange | "My red turned orange." | squint | defiant | Twins, ready, Western-known both (added by weekly review 2026-12-20); IT→IE was a classic round in Ep004 |
-| 153 | IT Italy | IR Iran | Vertical green-white-red lies down as green-white-red and gets a red emblem and small writing | "I lay down and got a logo." | confused | proud | ready, Italy Western-known (added by weekly review 2026-12-20); flag look only, verify emblem on the still |
+| 153 | IT Italy | IR Iran | Vertical green-white-red lies down as green-white-red and gets a red emblem and small writing | "I lay down and got a logo." | confused | proud | ready, Italy Western-known (added by weekly review 2026-12-20); flag look only, verify emblem on the still **(DONE: Ep045)** |
+
+## Auto-added 2026-12-21 (top-up, Ep046 run)
+Colours checked in `public/flags/4x3/` SVG fills (it #009246/#fff/#ce2b37; mx green-white-red + coat of arms; jp #bc002d/#fff; bd #006a4e/#f42a41; ch white cross on red; to #c10000/#fff). **Auto-added, not yet reviewed by owner.**
+| # | Parents | Child | What changed | Punchline | Parents | Child | Tag |
+|---|---|---|---|---|---|---|---|
+| 154 | IT Italy | MX Mexico | Same green-white-red standing stripes; Mexico adds an eagle coat of arms in the white | "I adopted an eagle." | confused | innocent | ready, Western-known both |
+| 155 | CH Switzerland | TO Tonga | Red field with a white cross becomes red field with a white corner holding a red cross | "My cross turned red." | disappointed | defiant | ready, Western-known parent |
+| 156 | JP Japan | BD Bangladesh | Red disc on white becomes slightly off-centre red disc on green | "I went green, shifted left." | shocked | proud | ready, Japan Western-known |
+| 157 | FR France | RU Russia | Standing blue-white-red becomes lying white-blue-red | "I lay down, swapped colours." | squint | smug | ready, Western-known both |
+| 158 | ES Spain | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 159 | BR Brazil | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 160 | PT Portugal | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 161 | ZA South Africa | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 162 | KR South Korea | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 163 | CA Canada | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
