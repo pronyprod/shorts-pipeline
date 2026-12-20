@@ -3009,3 +3009,4 @@ GATE: Fakta Unik Ep045 pass, 21 frames scored, lowest 4, rebuilds 2, measured 16
 - **EMERGENCY USED (2026-12-20):** FaktaMantra had nothing for 2026-12-21 by 12:00 WIB: evergreen episode Ep041 moved to held stock and queued by the queue step; 1 emergency episode(s) left (the next runs refill to 2).
 - **Fakta Unik Ep041 left held stock (2026-12-20):** it already has a live queue row; not queued again.
 - **EMERGENCY USED (2026-12-20):** FaktaMantra had nothing for 2026-12-21 by 12:00 WIB: evergreen episode Ep045 moved to held stock and queued by the queue step; 0 emergency episode(s) left (the next runs refill to 2).
+- **Fakta Unik Ep045 queued from held stock (2026-12-20):** queued for 2026-12-21T18:00:00+07:00; Queue Fakta row 50, Uploads row 120; nothing was queued for tomorrow; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep045/Fakta_Ep045.mp4
