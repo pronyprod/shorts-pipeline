@@ -1862,6 +1862,10 @@ AUTO-REWORD: Countryballs Ep041 punch1: "I swapped my colours." -> "I made my cr
 - countryballs-video/renders/Ep044.mp4, 23.57 s, -14.5 LUFS, -2.4 dBTP (raw render peaked at -0.5 dBTP, so the audio got a true-peak limiter via ffmpeg, video copied); ready for 2026-12-21T07:30:00+07:00 (may be held as stock).
 - Nothing uncertain; the raw Remotion mix of this episode ran above -1 dBTP, worth a look if it recurs.
 
+- **TEST RUN (cloud): Countryballs Ep045:** AU→TV, PL→SG, GR→HN, IT→IR (classic, Western-known round 1, no cast, no CTA); music "Sand Castle" by Quincas Moreira; ready for 2026-12-22T07:30:00+07:00.
+  File: countryballs-video/renders/Ep045.mp4, 20.6 s, -14.0 LUFS (ffmpeg -13.90), true peak -1.44 dBTP, whisper 7/7 lines, 0 Gemini requests (Kokoro).
+  Uncertain: timely slot (45): no timely topic found (nothing non-political dated in the last 30 days); round 1 punchline reworded once for the sameness guard (before voice checks), Iran eyes set to "up" to show the emblem.
+
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
 - Formats #2 and #3: pending the ID scan.
@@ -3011,3 +3015,4 @@ GATE: Fakta Unik Ep045 pass, 21 frames scored, lowest 4, rebuilds 2, measured 16
 - **EMERGENCY USED (2026-12-20):** FaktaMantra had nothing for 2026-12-21 by 12:00 WIB: evergreen episode Ep045 moved to held stock and queued by the queue step; 0 emergency episode(s) left (the next runs refill to 2).
 - **Fakta Unik Ep045 queued from held stock (2026-12-20):** queued for 2026-12-21T18:00:00+07:00; Queue Fakta row 50, Uploads row 120; nothing was queued for tomorrow; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep045/Fakta_Ep045.mp4
 - **Weekly review (2026-12-20, cloud):** 96 episodes with numbers (posted 6 Nov-14 Dec): Country Flux median 3,041 views / 94.3% viewed, best Ep008 31,214 and Ep037 22,189 (new, 100.1% viewed), worst Ep016 1,047; PomProds median 955 (no new episode since Ep028), best Ep020 1,316, worst Ep004 99; Fakta Unik median 1,360 / 56.1%, best Ep007 19,524, worst Ep022 262. Banks: Country Flux order Ep045-Ep058 rewritten (Twins Ep048/053/058) + 5 pairs added (#149-#153); PomProds order unchanged (evidence unchanged), 3 ideas added (#52-#54); Fakta order Ep046-Ep055 rewritten (vs dunia 3, Kenapa/flag 2, 5 new ideas V26, V27, D20, M11, S21). Top instruction: Country Flux big-name flags in round 1 and title (Ep037 pattern), PomProds Absurd scale B/A only, Fakta vs dunia + Kenapa/flag first. Cast vs no-cast, scene vs old, voice A vs B: report only (early sign); no HANDOFF entry needed.
+- **Countryballs Ep045 cloud delivery (TEST, not for upload) (2026-12-21):** queued for 2026-12-22T07:30:00+07:00; Queue Test row 20, Uploads Test row 20; video https://github.com/pronyprod/shorts-pipeline/releases/download/test-countryballs-Ep045-r50675500571/Ep045.mp4
