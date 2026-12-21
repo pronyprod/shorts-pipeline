@@ -42,6 +42,7 @@ videos even when held stock shifts episodes between slots. The 2-week review fal
 below; ci/cf-cast.mjs then marks no more episodes (no session needed). Undo/stop by hand: CF_CAST=off.
 
 ## Log of cast beats used (newest first)
+- Ep047 (2026-12-22): oddone, "All rectangles. How boring." after round 2; take "Luxembourg proves one shade changes everything."
 - Ep044 (2026-12-19): minimalist, "Fifteen stars? Too busy." after round 2; take "Indonesia proves two stripes are enough."
 - Ep043 (2026-12-19): referee, "Denmark. Seven points." after round 2; take "Uruguay's sun beats fifty stars."
 - Ep040 (2026-12-14): hypefan, "Indonesia! Love that red!" after round 2; take "Italy proves one stripe changes everything."

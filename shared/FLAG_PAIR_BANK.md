@@ -437,8 +437,8 @@ Big-name parents first (Ep037 pattern). Colours checked in the `public/flags/4x3
 |---|---|---|---|---|---|---|---|
 | 149 | DE Germany | UG Uganda **(DONE: Ep045)** | Black-red-gold in three bands becomes six stripes black-yellow-red-black-yellow-red with a white disc and a grey crowned crane | "I doubled my stripes, got a bird." | shocked | proud | ready, Germany Western-known (added by weekly review 2026-12-20); Uganda rounds 2-4 only |
 | 150 | RU Russia | HR Croatia **(DONE: Ep045)** | White-blue-red becomes red-white-blue plus a red-white chequered crest | "I flipped and got a chessboard." | squint | smug | ready, Russia Western-known (added by weekly review 2026-12-20); flag look only; not the same joke as #8 NL→HR "I learned chess" |
-| 151 | NL Netherlands | LU Luxembourg (Twins) | Same red-white-blue stripes, Luxembourg's blue is much lighter | "I'm the sky-blue one." | confused | innocent | Twins, ready, Western-known both (added by weekly review 2026-12-20) |
-| 152 | IT Italy | IE Ireland (Twins) | Green-white-red against green-white-orange: red turned orange | "My red turned orange." | squint | defiant | Twins, ready, Western-known both (added by weekly review 2026-12-20); IT→IE was a classic round in Ep004 |
+| 151 | NL Netherlands | LU Luxembourg (Twins) | Same red-white-blue stripes, Luxembourg's blue is much lighter | "I'm the light blue one." | confused | innocent | Twins, ready, Western-known both (added by weekly review 2026-12-20)  **(DONE: Ep047)** |
+| 152 | IT Italy | IE Ireland (Twins) | Green-white-red against green-white-orange: red turned orange | "My red turned orange." | squint | defiant | Twins, ready, Western-known both (added by weekly review 2026-12-20); IT→IE was a classic round in Ep004  **(DONE: Ep047)** |
 | 153 | IT Italy | IR Iran **(DONE: Ep045)** | Vertical green-white-red lies down as green-white-red and gets a red emblem and small writing | "I lay down and got a logo." | confused | proud | ready, Italy Western-known (added by weekly review 2026-12-20); flag look only, verify emblem on the still |
 
 ## Auto-added 2026-12-21 (top-up, Ep046 run)
@@ -447,8 +447,8 @@ Colours checked in `public/flags/4x3/` SVG fills (be #000001/#ffd90c/#f31830; cm
 |---|---|---|---|---|---|---|---|
 | 154 | BE Belgium | CM Cameroon **(DONE: Ep046)** | Black-yellow-red verticals become green-red-yellow verticals with a yellow star | "I turned green, got a star." | confused | innocent | ready, Belgium Western-known |
 | 155 | CN China | MA Morocco **(DONE: Ep046)** | Red with five yellow stars becomes plain red with one green-outlined star in the centre | "One green star in the middle." | disappointed | defiant | ready, China Western-known; childEyes up |
-| 156 | IT Italy | MG Madagascar | Green-white-red verticals: white moves to the hoist side, red and green stack as horizontals | "I moved my white to the front." | confused | smug | ready, Italy Western-known (verify wording on still) |
-| 157 | NL Netherlands | HT Haiti | Red-white-blue horizontals become blue over red with a white panel and a small emblem | "I lost my stripe, got a badge." | shocked | proud | ready, Netherlands Western-known (verify emblem on still) |
+| 156 | IT Italy | MG Madagascar | Green-white-red verticals: white moves to the hoist side, red and green stack as horizontals | "I moved my white to the front." | confused | smug | ready, Italy Western-known (verify wording on still)  **(DONE: Ep047)** |
+| 157 | NL Netherlands | HT Haiti | Red-white-blue horizontals become blue over red with a white panel and a small emblem | "I lost my stripe, got a badge." | shocked | proud | ready, Netherlands Western-known (verify emblem on still)  **(DONE: Ep047)** |
 | 158 | ES Spain | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 159 | BR Brazil | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 160 | PT Portugal | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |

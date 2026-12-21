@@ -66,6 +66,7 @@ import { ep043 } from "./ep043";
 import { ep044 } from "./ep044";
 import { ep045 } from "./ep045";
 import { ep046 } from "./ep046";
+import { ep047 } from "./ep047";
 import ep038Voices from "./ep038.voices.json";
 import ep039Voices from "./ep039.voices.json";
 import ep040Voices from "./ep040.voices.json";
@@ -75,6 +76,7 @@ import ep043Voices from "./ep043.voices.json";
 import ep044Voices from "./ep044.voices.json";
 import ep045Voices from "./ep045.voices.json";
 import ep046Voices from "./ep046.voices.json";
+import ep047Voices from "./ep047.voices.json";
 import { templatetest } from "./templatetest";
 import templatetestVoices from "./templatetest.voices.json";
 
@@ -118,5 +120,6 @@ export const EPISODES: Record<string, { episode: Episode; voices: VoiceManifest 
   ep044: { episode: ep044, voices: ep044Voices },
   ep045: { episode: ep045, voices: ep045Voices },
   ep046: { episode: ep046, voices: ep046Voices },
+  ep047: { episode: ep047, voices: ep047Voices },
   templatetest: { episode: templatetest, voices: templatetestVoices },
 };
