@@ -1,11 +1,11 @@
 # Pipeline status
 
-Last change seen 2026-12-21 08:59 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
+Last change seen 2026-12-21 09:25 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
 
 ## Channels
 - **Country Flux**: tomorrow covered; queued up to 2026-12-22, held 1, 2 day(s) of stock, 0 emergency episode(s)
 - **PomProds**: paused (no new episodes)
-- **FaktaMantra**: tomorrow covered; queued none, held 1, 1 day(s) of stock, 0 emergency episode(s)
+- **FaktaMantra**: tomorrow covered; queued up to 2026-12-22, held 0, 1 day(s) of stock, 0 emergency episode(s)
 
 ## Gemini voice (free: 10 requests per model per day, resets 15:00 WIB)
 - gemini-3.1-flash-tts-preview: 8 of 10 left
@@ -22,3 +22,4 @@ Last change seen 2026-12-21 08:59 WIB (written by the hourly health job; nothing
 
 ## Doctor (hourly self-check)
 - Fakta Unik Ep042 "Kota di Indonesia ini konon dinamai dari hantu!" is public but still had 0 views two days after publishing (https://youtube.com/shorts/idGbCD3FGdM): YouTube is not showing it. Owner action: decide whether to upload it again as a new video (a session does it on your OK).
+- workflow "Daily episode" run 50709387815 ended "failure" (12-21 08:43 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/50709387815 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
