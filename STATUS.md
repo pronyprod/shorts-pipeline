@@ -1,11 +1,11 @@
 # Pipeline status
 
-Last change seen 2026-12-21 07:22 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
+Last change seen 2026-12-21 08:59 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
 
 ## Channels
 - **Country Flux**: tomorrow covered; queued up to 2026-12-22, held 1, 2 day(s) of stock, 0 emergency episode(s)
 - **PomProds**: paused (no new episodes)
-- **FaktaMantra**: NOTHING for 2026-12-22 yet (catch-up on it); queued none, held 0, 0 day(s) of stock, 0 emergency episode(s)
+- **FaktaMantra**: tomorrow covered; queued none, held 1, 1 day(s) of stock, 0 emergency episode(s)
 
 ## Gemini voice (free: 10 requests per model per day, resets 15:00 WIB)
 - gemini-3.1-flash-tts-preview: 8 of 10 left
@@ -21,4 +21,4 @@ Last change seen 2026-12-21 07:22 WIB (written by the hourly health job; nothing
 - nothing
 
 ## Doctor (hourly self-check)
-- all checks fine
+- Fakta Unik Ep042 "Kota di Indonesia ini konon dinamai dari hantu!" is public but still had 0 views two days after publishing (https://youtube.com/shorts/idGbCD3FGdM): YouTube is not showing it. Owner action: decide whether to upload it again as a new video (a session does it on your OK).
