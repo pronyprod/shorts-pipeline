@@ -79,7 +79,7 @@ jobs:
           BRANCH="$(git rev-parse --abbrev-ref HEAD)"
           git commit -q -m "stock: queue held episode (run $GITHUB_RUN_ID)" || die "git commit failed"
           for i in 1 2 3; do
-            git pull -q --rebase "$REMOTE" "$BRANCH" && git push -q "$REMOTE" "HEAD:refs/heads/$BRANCH" && exit 0
+            bash ci/pull-rebase.sh "$REMOTE" "$BRANCH" && git push -q "$REMOTE" "HEAD:refs/heads/$BRANCH" && exit 0
             sleep 20
           done
           die "git push failed"

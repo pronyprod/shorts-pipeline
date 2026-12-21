@@ -65,12 +65,12 @@ jobs:
             git add shared/PROJECT_LOG.md ci/stock/ 2>/dev/null || true
             git diff --cached --quiet && return 0
             git commit -q -m "queue-later: held stock queued (run $GITHUB_RUN_ID)"
-            for i in 1 2 3 4 5; do git pull -q --rebase "$REMOTE" main && git push -q "$REMOTE" HEAD:refs/heads/main && return 0; sleep 15; done
+            for i in 1 2 3 4 5; do bash ci/pull-rebase.sh "$REMOTE" main && git push -q "$REMOTE" HEAD:refs/heads/main && return 0; sleep 15; done
             echo "::error::git push failed"; exit 1
           }
           start=$(date +%s)
           for round in $(seq 1 8); do
-            git pull -q --rebase "$REMOTE" main || { echo "::error::git pull failed"; exit 1; }
+            bash ci/pull-rebase.sh "$REMOTE" main || { echo "::error::git pull failed"; exit 1; }
             set +e; node ci/stock.mjs queue-held --later; code=$?; set -e
             node ci/yt-queue.mjs || echo "::warning::direct upload, see the summary; the hourly health job repeats it"
             save

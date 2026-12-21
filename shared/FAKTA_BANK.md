@@ -165,7 +165,7 @@ While FAKTA_SCENES is off (old style), live episodes take the next topic in this
 | D2 | **(DONE: Ep041)** "Sumatra lebih luas dari Swedia" | Sumatra ~473.000 km² vs Swedia ~450.000 km²; split overlay | Wikipedia "Sumatra", "Sweden" |
 | D3 | "Penduduk Pulau Jawa lebih banyak dari Rusia" | Jawa ~150+ juta vs Rusia ~146 juta (check years); numbers bars | BPS; UN World Population Prospects |
 | D4 | "Jabodetabek vs seluruh Australia" | metro population ~30+ juta vs Australia ~27 juta (check definitions); dot grid | BPS; ABS |
-| D5 | "Borobudur 300 tahun lebih tua dari Angkor Wat" | 9th c. vs 12th c.; timeline both | UNESCO pages for both |
+| D5 **(DONE: Ep046)** | "Borobudur 300 tahun lebih tua dari Angkor Wat" | 9th c. vs 12th c.; timeline both | UNESCO pages for both |
 | D6 | "17.000 pulau vs Filipina 7.641" | island counts; numbers + map | BIG/Kemendagri island count; NAMRIA (Philippines) |
 | D7 | "Gunung api aktif: Indonesia vs Jepang" | ~127 vs ~111 active volcanoes; paper volcano + bars | PVMBG; Japan Meteorological Agency |
 | D8 | "Monas lebih tinggi dari Big Ben" | 132 m vs 96 m (Elizabeth Tower); split bars + paper city | Wikipedia "National Monument (Indonesia)", "Big Ben" |

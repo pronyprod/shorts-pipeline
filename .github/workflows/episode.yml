@@ -492,7 +492,9 @@ jobs:
             node ci/quota-sync.mjs || echo "::warning title=Gemini ledger::the test's Gemini requests could not be added to main's counter"
           else
             git commit -q -m "$CHANNEL: daily run $GITHUB_RUN_ID round $ROUND ($KIND)" || die "git commit failed"
-            $GIT pull -q --rebase "$REMOTE" main 2> "$RUNNER_TEMP/pull.txt" || die "git pull --rebase failed: $(tail -1 "$RUNNER_TEMP/pull.txt" | cut -c1-160)"
+            # the commit itself is kept with the renders, so a failed push can be repaired without making the episode again
+            mkdir -p ci-out; git format-patch -1 --stdout > ci-out/commit.patch || true
+            GIT="$GIT" bash ci/pull-rebase.sh "$REMOTE" main 2> "$RUNNER_TEMP/pull.txt" || die "git pull with rebase failed: $(tail -1 "$RUNNER_TEMP/pull.txt" | cut -c1-160)"
             $GIT push -q "$REMOTE" HEAD:refs/heads/main 2> "$RUNNER_TEMP/push.txt" || die "git push failed: $(tail -1 "$RUNNER_TEMP/push.txt" | cut -c1-160)"
           fi
 
@@ -504,6 +506,7 @@ jobs:
           path: |
             ${{ env.PROJECT }}/renders/*.mp4
             ci-out/render-*.log
+            ci-out/commit.patch
           if-no-files-found: ignore
           retention-days: 14
 
