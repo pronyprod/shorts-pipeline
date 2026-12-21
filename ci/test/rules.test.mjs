@@ -249,7 +249,7 @@ test("2026-12-08 P-1208-a A2: a Fakta test waits until Fakta has 2 days of stock
   const { testStockOk } = await import("../rules.mjs");
   assert.equal(testStockOk("fakta", 0), false);
   assert.equal(testStockOk("fakta", 1), false);
-  assert.equal(testStockOk("fakta", 2), true);
+  assert.equal(testStockOk("fakta", 2, 1), true); // and one emergency episode (owner 21 Dec 2026)
   assert.equal(testStockOk("countryballs", 0), true);
 });
 

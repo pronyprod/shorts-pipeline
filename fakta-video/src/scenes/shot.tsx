@@ -2,6 +2,8 @@
 //   - it is visible from `from` to `to` (seconds), with an eased transition of TRANS seconds into the next shot
 //     (no hard static cuts: the next shot zooms / slides / rises / wipes / irises in over the previous one);
 //   - its camera never stands still: `move` (push, pull, panL, panR, rise, drift) plus a slow breathing drift;
+//   - a shot longer than 6.5 s cuts to a new view by itself (views.ts: camera move + another light); `cuts` puts those
+//     cuts on words (owner 21 Dec 2026: the picture changes at least every ~7 s by design);
 //   - children can sit on <Layer depth> planes for parallax (depth 0.3 = far, 1 = the shot's own plane, 1.3 = near).
 // `look` names the scene type (map, split, timeline, paper, face, numbers, beforeAfter, ...). The episode check
 // (scripts/scene-check.mjs) counts looks: 4-6 different ones per episode, never the same look twice in a row.
@@ -9,6 +11,7 @@ import React, { createContext, useContext } from "react";
 import { Easing, interpolate, staticFile } from "remotion";
 import { useT } from "../components/ui";
 import { C, H, W } from "../theme";
+import { viewAt, viewCuts, viewFrame, viewLight } from "./views";
 
 export type Look = "map" | "split" | "timeline" | "paper" | "face" | "numbers" | "beforeAfter" | "title" | "relief" | "route" | "calendar";
 export type Enter = "zoom" | "slide" | "rise" | "wipe" | "iris" | "fade";
@@ -40,6 +43,14 @@ const camOf = (move: Move, p: number, t: number, amount: number): Cam => {
   return { x: base.x + breathe.x, y: base.y + breathe.y, s: base.s, r: base.r + breathe.r };
 };
 
+/** the "sun" light of a view (views.ts): brighter picture under a warm spotlight; k = 0..1 how far it is on */
+const Sun: React.FC<{ k: number }> = ({ k }) => (
+  <>
+    <div style={{ position: "absolute", inset: 0, opacity: k, mixBlendMode: "multiply", background: "radial-gradient(ellipse 75% 55% at 50% 46%, rgb(255,214,140) 0%, rgb(255,176,76) 45%, rgb(200,64,36) 100%)" }} />
+    <div style={{ position: "absolute", inset: 0, opacity: k, mixBlendMode: "screen", background: "linear-gradient(180deg, rgb(110,46,0) 0%, rgb(0,0,0) 77%)" }} />
+  </>
+);
+
 export const Shot: React.FC<{
   from: number;
   to: number;
@@ -50,14 +61,21 @@ export const Shot: React.FC<{
   bg?: string;
   backdrop?: boolean; // the rich <Backdrop> under a `bg` shot (default on; quality gate Q4, 9 Dec 2026)
   first?: boolean; // the first shot of the episode: no transition in
+  cuts?: number[]; // seconds where the view changes (best on a word); a gap over 6.5 s is cut anyway
   children: React.ReactNode;
-}> = ({ from, to, enter = "zoom", move = "push", amount = 1, bg, backdrop = true, first = false, children }) => {
+}> = ({ from, to, enter = "zoom", move = "push", amount = 1, bg, backdrop = true, first = false, cuts, children }) => {
   const t = useT();
   const start = first ? from : from - TRANS / 2;
   const end = to + TRANS / 2;
   if (t < start || t > end) return null;
   const p = clamp01((t - start) / (end - start));
-  const cam = camOf(move, p, t, amount);
+  const base = camOf(move, p, t, amount);
+  const view = viewAt(t, viewCuts(from, to, cuts));
+  const k = ease(view.k);
+  const [was, now] = [viewFrame(Math.max(0, view.i - 1)), viewFrame(view.i)];
+  const kick = view.i > 0 ? Math.sin(Math.PI * view.k) : 0; // a short push while the view changes, so it reads as a cut
+  const sun = lerp(viewLight(Math.max(0, view.i - 1)) === "sun" ? 1 : 0, viewLight(view.i) === "sun" ? 1 : 0, k);
+  const cam: Cam = { x: base.x, y: base.y + lerp(was.y, now.y, k), s: base.s * lerp(was.s, now.s, k) * (1 + 0.05 * kick), r: base.r };
   const e = first ? 1 : ramp(t, from - TRANS / 2, from + TRANS / 2);
   // the incoming shot covers the outgoing one, so only the incoming side animates
   let style: React.CSSProperties = {};
@@ -79,11 +97,13 @@ export const Shot: React.FC<{
             inset: 0,
             transform: `translate(${camOut.x}px, ${camOut.y}px) scale(${camOut.s}) rotate(${camOut.r}deg)`,
             transformOrigin: "50% 46%",
+            ...(sun > 0 ? { filter: `brightness(${lerp(1, 1.8, sun)})` } : {}),
           }}
         >
           {bg && backdrop && <Backdrop seed={Math.round(from * 7)} />}
           {children}
         </div>
+        {sun > 0 && <Sun k={sun} />}
       </div>
     </ShotCtx.Provider>
   );

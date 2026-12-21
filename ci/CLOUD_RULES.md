@@ -156,7 +156,11 @@ and this format (G = all channels, then the channel's own section) and confirm e
 episode files. `checked` = the number of rules you checked, `failed` = the numbers of rules the video breaks. Fix a
 broken rule before release (edit, re-render, check again); a rule you cannot meet = CHECK NEEDED, never a release. The
 workflow also measures the picture itself (`ci/video-looks.mjs`: scene-format FaktaMantra needs 5+ different looks and
-never the same picture for more than 9 s).
+never the same picture for more than 9 s). `gate-check.mjs --video` runs that same measurement for you and lists every hold
+over 7 s with its seconds: fix it in this run (owner 21 Dec 2026: Ep041, Ep042 and Ep044 were good episodes, parked only for
+this). A `<Shot>` over 6.5 s already changes view by itself (camera cut + sunlight, `src/scenes/views.ts`); put the change on
+a word with `cuts={[at("line", "word")]}`, and give labels drawn INSIDE a scene a dark plate or ink outline so they stay
+readable in both lights.
 
 After you finish, the workflow (`ci/verify.mjs`) measures the MP4 again itself (ffprobe, decode, length, loudness,
 true peak, silence), re-runs the PomProds line-join check and episode self-test and the Countryballs whisper check,

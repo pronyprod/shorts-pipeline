@@ -44,9 +44,9 @@ const Bars: React.FC = () => {
   const k1 = ramp(t, at("isi", "empat"), at("isi", "empat") + 1.0);
   const k2 = ramp(t, at("ampat", "lebih"), at("ampat", "lebih") + 1.1);
   const row = (y: number, name: string, color: string, k: number, v: number, big: boolean) => (
-    <div style={{ position: "absolute", left: 70, top: y, width: 940, opacity: Math.min(1, k * 3) }}>
-      <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: TXT, color: C.putih, textTransform: "uppercase", textShadow: "0 5px 0 rgba(27,16,40,0.9)" }}>{name}</div>
-      <div style={{ marginTop: 8, height: 96, width: (940 * v * k) / 560, background: color, border: `6px solid ${C.tinta}`, borderRadius: 16, boxShadow: "0 10px 24px rgba(0,0,0,0.5)", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "flex-end", paddingRight: 16 }}>
+    <div style={{ position: "absolute", left: 80, top: y, width: 920, opacity: Math.min(1, k * 3) }}>
+      <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: TXT, color: C.putih, textTransform: "uppercase", display: "inline-block", padding: "2px 20px", borderRadius: 14, background: "rgba(27,16,40,0.82)" }}>{name}</div>
+      <div style={{ marginTop: 8, height: 96, width: (920 * v * k) / 560, background: color, border: `6px solid ${C.tinta}`, borderRadius: 16, boxShadow: "0 10px 24px rgba(0,0,0,0.5)", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "flex-end", paddingRight: 16 }}>
         <span style={{ fontFamily: FONT, fontWeight: 800, fontSize: 58, color: C.tinta }}>{k > 0.35 ? `${Math.round(v * k)}${big ? "+" : ""}` : ""}</span>
       </div>
     </div>
@@ -61,10 +61,10 @@ const Bars: React.FC = () => {
       <Layer depth={0.5}>
         {Array.from({ length: 9 }, (_, i) => <div key={i} style={{ position: "absolute", left: 0, right: 0, top: 170 * i + ((t * 26) % 170), height: 2, background: "rgba(255,244,224,0.08)" }} />)}
       </Layer>
-      {row(660, "Great Barrier Reef", C.koral, k1, 450, false)}
-      {row(860, "Raja Ampat", C.toska, k2, 550, true)}
+      {row(725, "Great Barrier Reef", C.koral, k1, 450, false)}
+      {row(920, "Raja Ampat", C.toska, k2, 550, true)}
       <svg width={W} height={1920} style={{ position: "absolute", inset: 0 }}>
-        {[0, 1, 2, 3, 4].map((i) => <ellipse key={i} cx={170 + i * 190} cy={1060 + sway(i)} rx={30} ry={14} fill="rgba(61,219,217,0.25)" />)}
+        {[0, 1, 2, 3, 4].map((i) => <ellipse key={i} cx={170 + i * 190} cy={1120 + sway(i)} rx={30} ry={14} fill="rgba(61,219,217,0.25)" />)}
       </svg>
     </>
   );
@@ -85,7 +85,7 @@ export const Scenes: React.FC = () => (
       <Grade tint="rgba(61,219,217,0.18)" />
     </Shot>
     <MapZoomScene from={B[2]} to={B[3]} target={GBR} startKm={9000} endKm={2300} zoomShare={0.8} enter="wipe" pins={[{ at: GBR, text: "Great Barrier Reef", from: at("gbr", "Australia"), dy: -110 }]} />
-    <Shot from={B[3]} to={B[4]} look="numbers" enter="slide" move="drift" amount={0.5} bg="linear-gradient(180deg, #0F3D63 0%, #0B0A16 100%)">
+    <Shot from={B[3]} to={B[4]} look="numbers" cuts={[S.ampat - 0.1]} enter="slide" move="drift" amount={0.5} bg="linear-gradient(180deg, #0F3D63 0%, #0B0A16 100%)">
       <Bars />
       <Grade />
     </Shot>

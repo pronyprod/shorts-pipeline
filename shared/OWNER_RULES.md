@@ -37,6 +37,8 @@ one is possible. Never delete a line; a rule the owner lifts gets "(lifted DATE)
   sits on the right country/place **[machine: scene-check SHOWS]**.
 - F4. Scene format: no flat, static background; 5-7 different looks, a new visual every 2-3 s, never the same look twice
   in a row (owner 6 Dec 2026, Bogor Ep030: "videonya jelek") **[machine: video-looks.mjs, 5+ looks, max 9 s same picture]**.
+  By design at least every ~7 s a new view (owner 21 Dec 2026) **[machine: src/scenes/views.ts cuts every scene over 6.5 s;
+  gate-check lists holds over 7 s to cloud Claude before it finishes]**.
   Old-format control episodes (P-1206-g) keep their look but still follow F1-F3 and F5-F8.
 - F5. The same scene is not repeated again and again (planning chat, kopi luwak: the same village in 8 of 13 frames).
 - F6. Spoken style = the owner's everyday Indonesian (fakta-video/CLAUDE.md 2b), not textbook; myths always as

@@ -82,7 +82,7 @@ export const redoDue = (state, channel, now = new Date()) => {
 export const AUTOFIX_PER_DAY = 3;
 export const autofixWindowOpen = (now = new Date()) => { const h = wibHour(now); return h < 17.5 || h >= 23.5; };
 // Problems an auto-fix run can work on (a late redo or a wrong repository variable it cannot change: report only).
-export const autofixable = (key) => !/^(redo-late|var|exp-risk|dup):/.test(key); // dup: public content, the owner decides
+export const autofixable = (key) => !/^(redo-late|var|exp-risk|dup|empty|views0):/.test(key); // dup, views0: public content, the owner decides; empty: the episode runs fill it
 export const autofixPick = (alerts, attempts = {}, now = new Date()) =>
   alerts.filter((a) => autofixable(a.key) && (attempts[a.key]?.n ?? 0) < 2 && (!attempts[a.key] || now.getTime() - Date.parse(attempts[a.key].at) >= 6 * 3600000));
 // ---------- videos for the owner to watch (owner 7 Dec 2026: "Yes, email me") ----------
@@ -224,7 +224,29 @@ export const cfCast = (n, bankText = "") => !/^- cast dropped:/m.test(bankText) 
 // 2 days of stock (consecutive queued days from tomorrow + held episodes), so tests never take the Gemini 3.1 quota
 // that live episodes need. Other channels: no extra condition.
 export const TEST_MIN_STOCK = { fakta: 2 };
-export const testStockOk = (channel, stockDays) => stockDays >= (TEST_MIN_STOCK[channel] ?? 0);
+// owner 21 Dec 2026: ... and one emergency episode, "before any compilation or test uses voice quota".
+export const testStockOk = (channel, stockDays, emergency = 0) => stockDays >= (TEST_MIN_STOCK[channel] ?? 0) && (channel !== "fakta" || emergency >= 1);
+// 18-20 Dec 2026 (test fakta-stock-first): GitHub starts the evening schedule after midnight nearly every night. Such a
+// run may only skip itself when the channel has 2 days ready (queued ahead + held), not merely because today is queued.
+export const LATE_RUN_STOCK = 2;
+export const lateRunSkip = ({ scheduled, test, lateNight, needed, level }) => scheduled && !test && lateNight && !needed && level >= LATE_RUN_STOCK;
+// The hourly health job starts a FaktaMantra run for STOCK after the 15:00 WIB reset (until 06:00, the same quota day)
+// while it has under 2 days or no emergency episode and voice A has an episode's worth + 2 spare.
+export const faktaStockCatchup = ({ level, emergency, left31, hour, need = 4, spare = 2 }) => {
+  if (level >= 2 && emergency >= 1) return { start: false, why: `${level} days of stock and ${emergency} emergency episode(s)` };
+  const why = `${level} day(s) of stock, ${emergency} emergency episode(s), voice A ${left31} left`;
+  if (hour >= 6 && hour < 15.1) return { start: false, why: `${why}; waits for the 15:00 WIB reset` };
+  return { start: left31 >= need + spare, why };
+};
+// Doctor: nothing for tomorrow. A session (local) always sees it; the cloud alerts from 17:00 WIB (the runs after the
+// 15:00 reset get their chance first).
+export const emptyTomorrow = ({ name, day, covered, hour, local = false }) =>
+  !covered && (local || hour >= 17) ? `${name} has nothing for ${day} yet (no queued and no held episode).` : "";
+// Doctor: a public video YouTube never showed to anyone (FaktaMantra Ep042, 18 Dec 2026: 0 views after 49 h). Uploads
+// rows; column T = "<views> @<h>h".
+export const zeroViews = (rows = [], now = new Date()) => rows
+  .filter((r) => /^0 @/.test(String(r?.[19] ?? "")) && now.getTime() - Date.parse(`${String(r[10]).slice(0, 10)}T00:00:00+07:00`) < 6 * 86400000)
+  .map((r) => ({ channel: r[0], episode: r[1], title: r[4], link: r[12] ?? "" }));
 
 // P-1208-a A1 (8 Dec 2026): FaktaMantra's voice model. Voice A = gemini-3.1 (Puck) stays the main voice. When 3.1 has
 // fewer requests left than an episode needs and the fallback is allowed (see faktaFallbackAllowed), gemini-3.8 (the

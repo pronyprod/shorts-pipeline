@@ -17,7 +17,7 @@
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { CHANNELS, activeChannels, sheetGet } from "./sheet.mjs";
-import { AUTOFIX_PER_DAY, autofixPick, autofixWindowOpen, canMakeDeadline, geminiLeft, repo, releaseMatches, resumedRedoEpisode, runOkMet, fbPostedOn, fbPostMissing, watchItems, wibDate } from "./rules.mjs";
+import { AUTOFIX_PER_DAY, autofixPick, autofixWindowOpen, canMakeDeadline, geminiLeft, repo, releaseMatches, resumedRedoEpisode, runOkMet, fbPostedOn, fbPostMissing, watchItems, wibDate, wibHour, emptyTomorrow, zeroViews } from "./rules.mjs";
 import { activeCompilationRuns, dispatchCompilation, dispatchEpisode, gh, preflightEpisode, readVarJson } from "./ops.mjs";
 
 const env = process.env;
@@ -70,6 +70,28 @@ await guard("queued videos", async () => {
       else alert(`video:${k}:${r[0]}:${r[4]}`, `${NAME[k]} ${r[0]} is queued for ${fmt(r[4])} but its video cannot be downloaded (${why}); Zapier would fail.`, "none yet: a session must re-deliver it (the upload watchdog re-queues missing uploads)");
     }
   }
+});
+
+// ---------- 1b. tomorrow has a video, and a published video was really shown (21 Dec 2026) ----------
+// The doctor said "all checks fine" while FaktaMantra had nothing for 22 Dec and no stock, and Ep042 sat at 0 views.
+await guard("empty tomorrow", async () => {
+  const held = readArr(path.join(repo, "ci", "stock", "held.json")).filter((x) => !x.test);
+  const emergency = readArr(path.join(repo, "ci", "stock", "emergency.json"));
+  const day = wibDate(new Date(now.getTime() + 86400000));
+  for (const k of activeChannels()) {
+    if (!queues[k]) continue; // the sheet could not be read: check 1 reports that
+    const days = new Set(queues[k].map((r) => r[4].slice(0, 10)));
+    let ahead = 0;
+    while (days.has(wibDate(new Date(now.getTime() + (ahead + 1) * 86400000)))) ahead++;
+    const heldN = held.filter((x) => x.channel === k).length;
+    const why = emptyTomorrow({ name: NAME[k], day, covered: ahead > 0 || heldN > 0, hour: wibHour(now), local: LOCAL });
+    if (why) alert(`empty:${k}:${day}`, why, "none: the catch-up run or an emergency episode fills it; a session checks the run");
+    else info(`${NAME[k]}: ${ahead} day(s) queued ahead, ${heldN} held, ${emergency.filter((x) => x.channel === k).length} emergency episode(s)`);
+  }
+});
+await guard("zero views", async () => {
+  for (const z of zeroViews(await sheetGet("Uploads!A2:T"), now))
+    alert(`views0:${z.channel}:${z.episode}`, `${z.channel} ${z.episode} "${z.title}" is public but still had 0 views two days after publishing (${z.link}): YouTube is not showing it.`, "decide whether to upload it again as a new video (a session does it on your OK)");
 });
 
 // ---------- 2. redo deadlines (and unfinished episodes) ----------

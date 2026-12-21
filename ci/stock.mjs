@@ -29,7 +29,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { CHANNELS, activeChannels, doubleActive, nextSlot, pausedChannels, sheetGet, slotTimes } from "./sheet.mjs";
-import { FAKTA_FALLBACK_MODEL, FAKTA_MAIN_MODEL, FAKTA_SPARE_STOCK, faktaEmergencyRound, faktaFallbackAllowed, faktaStockRound } from "./rules.mjs";
+import { FAKTA_FALLBACK_MODEL, FAKTA_MAIN_MODEL, FAKTA_SPARE_STOCK, FAKTA_STOCK_MIN, faktaEmergencyRound, faktaFallbackAllowed, faktaStockRound, lateRunSkip, testStockOk } from "./rules.mjs";
 
 const repo = path.resolve(import.meta.dirname, "..");
 const env = process.env;
@@ -245,11 +245,16 @@ if (cmd === "plan") {
   // catch-up runs had already made the night's episodes; they started Claude again and ran into the Claude usage
   // limit (PomProds and Fakta stopped within seconds, "ended without a result file"). Manual runs still run.
   const urg = urgency(queues, channel, runStart.toISOString());
-  const late = { skip: env.GITHUB_EVENT_NAME === "schedule" && env.TEST !== "true" && urg.lateNight && !urg.needed,
+  // (21 Dec 2026) but only when 2 days are ready: these late runs are the ones that build the stock (rules lateRunSkip)
+  const late = { skip: lateRunSkip({ scheduled: env.GITHUB_EVENT_NAME === "schedule", test: env.TEST === "true", lateNight: urg.lateNight, needed: urg.needed, level: level(channel) }),
     reason: `Late scheduled run (started after midnight WIB): this night's ${c.sheetName} episode is already queued (latest ${latestOf(queues, channel) || "none"}); the evening run makes the next one.` };
   if (env.REDO && round === 1) decide(true, "redo", `Redo of ${env.REDO}.`);
   if (pausedChannels().includes(channel) && env.TEST !== "true")
     decide(false, "paused", `${c.sheetName} is paused (repository variable PAUSED_CHANNELS): no new episodes. Queued videos still go out.`);
+  // owner 21 Dec 2026: no FaktaMantra test (the weekly self-test, 21 Dec 03:38) takes voice A before 2 days of stock and
+  // one emergency episode exist. A test with its own brief was already checked by the door or the test queue.
+  if (channel === "fakta" && env.TEST === "true" && !env.BRIEF && !testStockOk(channel, level(channel), emergencyOf(channel)))
+    decide(false, "test-waits", `FaktaMantra has ${level(channel)} day(s) of stock and ${emergencyOf(channel)} emergency episode(s): voice A is kept for them; the test runs again next week.`);
   if (round === 1) {
     if (env.REDO) decide(true, "redo", `Redo of ${env.REDO}.`);
     if (existsSync(state)) decide(true, "resume", "An unfinished episode is in the state file: it is finished first.");
@@ -281,7 +286,8 @@ if (cmd === "plan") {
   };
   // owner 9 Dec 2026: once voice B's split fix is proven (ci/stock/voice-b.json), FaktaMantra's second round makes
   // 1-2 evergreen EMERGENCY episodes with voice B first (before the stock round below and the weekly compilation)
-  if (channel === "fakta") {
+  // stock to 2 days first, then the emergency episode (owner 21 Dec 2026)
+  if (channel === "fakta" && level(channel) >= FAKTA_STOCK_MIN) {
     const vb = path.join(repo, "ci", "stock", "voice-b.json");
     const proven = existsSync(vb) && JSON.parse(readFileSync(vb, "utf8")).proven === true;
     const used = geminiUsed();

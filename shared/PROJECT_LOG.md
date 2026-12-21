@@ -3021,3 +3021,10 @@ GATE: Fakta Unik Ep045 pass, 21 frames scored, lowest 4, rebuilds 2, measured 16
   Nothing uncertain; childEyes "up" on HN and MA so the stars stay visible.
 AUTO-REWORD: Countryballs Ep046 punch4: "One star, green, dead centre." -> "One green star in the middle." (whisper heard "One Star Green Dead Center."; passed)
 - **Countryballs Ep046 held as stock (2026-12-21):** made, checked and released, not queued yet (last queue row added 12-21 07:14 WIB; the next may go from 12-21 09:14 WIB (at least 2 h between any two rows)); the queue-later job queues it when the gap and the upload window allow; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep046/Ep046.mp4
+- **Picture varies by design + stock never starves (owner 21 Dec 2026, laptop, ~09:15 WIB; tests fakta-views, fakta-stock-first):**
+  (1) A scene (`<Shot>`) over 6.5 s cuts to a new view by itself (fakta-video/src/scenes/views.ts: small camera move + a warm spotlight that raises contrast; `cuts={[...]}` puts it on a word). gate-check lists holds over 7 s to cloud Claude before it finishes; the release rule stays 9 s. Reproduced locally first: Ep044 10.5 s before, 6.5 s after; Ep042 7.5 -> 4 s.
+  (2) Cause of the empty stock: GitHub started every evening run after midnight, and a late run skipped itself when TODAY was queued, so on 18, 19 and 20 Dec FaktaMantra made nothing and voice A's requests expired. A late run now skips only with 2 days ready (rules lateRunSkip); after 15:00 WIB the health job also starts a FaktaMantra run for stock while it has under 2 days or no emergency episode (faktaStockCatchup).
+  (3) Order: 2 days of stock, then the emergency episode, then tests (testStockOk; the weekly self-test skips FaktaMantra until then) and compilations (already so).
+  (4) Doctor: nothing for tomorrow, and a public video with 0 views after two days, are problems now (it said "all checks fine" on 21 Dec 08:25).
+  (5) Ep044 unparked (0 Gemini requests, voice from the cache) for 22 Dec 18:00.
+  Undo: `git revert` this commit (Ep044: move the state file back to fakta-video/parked/).

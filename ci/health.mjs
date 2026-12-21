@@ -24,7 +24,7 @@ import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs
 import path from "node:path";
 import { CHANNELS, activeChannels, pausedChannels, sheetGet } from "./sheet.mjs";
 import { activeLimit } from "./claude-limit.mjs";
-import { faktaDoubleGate, FAKTA_DOUBLE_DAYS, FAKTA_SPARE_STOCK, redoDue as isRedoDue, testStockOk, TEST_MIN_STOCK } from "./rules.mjs";
+import { faktaDoubleGate, FAKTA_DOUBLE_DAYS, FAKTA_SPARE_STOCK, redoDue as isRedoDue, testStockOk, TEST_MIN_STOCK, faktaStockCatchup, geminiLeft } from "./rules.mjs";
 
 const repo = path.resolve(import.meta.dirname, "..");
 const cmd = process.argv[2];
@@ -223,7 +223,13 @@ if (cmd === "check") {
     // scheduled run may come after the publish time); the same Gemini-reset and 4 h rules apply.
     const st = c.state;
     const redoDue = isRedoDue(st, k, now); // Gemini channels only after the 15:00 WIB reset (ci/rules.mjs)
-    if (coveredTomorrow(c) && !redoDue) continue;
+    // (21 Dec 2026, test fakta-stock-first) tomorrow covered: FaktaMantra still gets a run after the 15:00 reset while it
+    // has under 2 days of stock or no emergency episode, so voice A's daily requests never expire unused
+    const emergencyN = readArr(EMERG).filter((e) => e.channel === k).length;
+    const sc = k === "fakta" && env.STOCK === "on" && coveredTomorrow(c)
+      ? faktaStockCatchup({ level: stockDays(c), emergency: emergencyN, left31: geminiLeft("fakta-video", now, repo, { voiceB: "off" }), hour: h }) : { start: false };
+    if (sc.why) say(`stock catch-up: FaktaMantra: ${sc.why}${sc.start ? "" : "; nothing started"}`);
+    if (coveredTomorrow(c) && !redoDue && !sc.start) continue;
     if (waitingForFix(c.state)) {
       say(`catch-up: ${NAME[k]} needs tomorrow but ${c.state.episode} waits for a fix; not restarted`);
       continue;
@@ -243,8 +249,8 @@ if (cmd === "check") {
     await gh("POST", "/actions/workflows/episode.yml/dispatches", { ref: "main", inputs: { channel: k, test: false } });
     last[k] = now.toISOString();
     writeFileSync(file, `${JSON.stringify(last, null, 2)}\n`);
-    appendFileSync(path.join(repo, "shared", "PROJECT_LOG.md"), `- **CATCH-UP (${today} ${new Date(now.getTime() + WIB).toISOString().slice(11, 16)} WIB):** ${redoDue ? `${NAME[k]} redo ${st.episode} waited for the quota and must replace the video queued for ${st.publishAt}` : `${NAME[k]} had nothing queued for ${needDay()} (latest ${c.latest || "none"}, ${c.heldN} held)`} and no episode run was going: its episode run was started by ci/health.mjs.\n`);
-    say(`catch-up: started ${NAME[k]} (${redoDue ? `redo ${st.episode} for ${st.publishAt}` : `nothing for ${needDay()}`})`);
+    appendFileSync(path.join(repo, "shared", "PROJECT_LOG.md"), `- **CATCH-UP (${today} ${new Date(now.getTime() + WIB).toISOString().slice(11, 16)} WIB):** ${redoDue ? `${NAME[k]} redo ${st.episode} waited for the quota and must replace the video queued for ${st.publishAt}` : sc.start ? `${NAME[k]} builds stock (${sc.why})` : `${NAME[k]} had nothing queued for ${needDay()} (latest ${c.latest || "none"}, ${c.heldN} held)`} and no episode run was going: its episode run was started by ci/health.mjs.\n`);
+    say(`catch-up: started ${NAME[k]} (${redoDue ? `redo ${st.episode} for ${st.publishAt}` : sc.start ? "stock" : `nothing for ${needDay()}`})`);
     break;
   }
   if (!out.length) say("catch-up: every channel has tomorrow covered");
@@ -359,8 +365,8 @@ if (cmd === "check") {
   const open = Object.entries(cov).filter(([, c]) => !coveredTomorrow(c)).map(([k]) => NAME[k]);
   if (open.length) waitFor(`live episodes first (${open.join(", ")} has nothing for ${needDay()} yet)`);
   // P-1208-a A2: a Fakta test only with at least 2 days of Fakta stock (live episodes need the Gemini 3.1 quota)
-  if (cov[t.channel] && !testStockOk(t.channel, stockDays(cov[t.channel])))
-    waitFor(`${NAME[t.channel] ?? t.channel} has ${stockDays(cov[t.channel])} day(s) of stock; its tests wait for ${TEST_MIN_STOCK[t.channel]}`);
+  if (cov[t.channel] && !testStockOk(t.channel, stockDays(cov[t.channel]), readArr(EMERG).filter((e) => e.channel === t.channel).length))
+    waitFor(`${NAME[t.channel] ?? t.channel} has ${stockDays(cov[t.channel])} day(s) of stock; its tests wait for ${TEST_MIN_STOCK[t.channel]} and one emergency episode`);
   const lim = activeLimit(now.getTime());
   if (lim) waitFor("the last run hit a Claude usage limit");
   if (GEMINI.has(t.channel)) {
