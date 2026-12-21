@@ -1,1 +1,10 @@
-{ "episode": "Ep047", "topic": "Victoria dari Tidore: cengkih nutup ongkos keliling dunia (sejarah, emergency evergreen)", "step": 3, "status": "check-needed", "reason": "voice lines 7-10 still DIFF after the 4-request cap (take split shifted by numbers whisper heard as digits)", "publishAt": "2026-12-23T18:00:00+07:00", "voiceAttempts": 4, "note": "Script ep047-script.ts passes story-check --script. Raw take data/tts/ep047/raw/episode.wav plus retakes of lines 2,3,5 are cached. Next run: one whole-block re-take (or single-line retakes of 7-10), then make-voice, captions, Ep047.tsx, checks. No Ep047.md/uploads/bank mark yet." }
+{
+ "episode": "Ep047",
+ "topic": "Victoria dari Tidore: cengkih nutup ongkos keliling dunia (sejarah, emergency evergreen)",
+ "step": 3,
+ "status": "waiting-quota",
+ "reason": "per-run cap of 4 Gemini requests reached; all 10 lines match the script, but make-voice JOIN CHECK failed on lines 4 and 6 (last word cut off, 0.03/0.02 s decay). Needs one more take.",
+ "publishAt": "2026-12-23T18:00:00+07:00",
+ "voiceAttempts": 8,
+ "note": "Lines 1-10 all match the script (retakes of 2,3,5,7,8,9,10 cached in data/tts/ep047). make-voice join check fails only on lines 4 (mahal) and 6 (tebak), taken from the episode take: next run re-takes those lines (or the whole block) with a fresh 4-request cap, then make-voice, captions, Ep047.tsx, checks. 2 requests left today (Pacific day). No Ep047.md/uploads/bank mark yet."
+}
