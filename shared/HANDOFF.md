@@ -5,11 +5,11 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-21 ~09:50 WIB (Mon)
+Last update: 2026-12-21 ~12:05 WIB (Mon)
 
 ## NOW
-- 2026-12-21 09:50 WIB: **22 Dec is covered and FaktaMantra has 2 days again.** Waiting for: the first direct uploads
-  (Country Flux Ep046 from ~11:15, FaktaMantra Ep046 at least 2 h later) and the 15:00 voice A reset (emergency episode).
+- 2026-12-21 12:05 WIB: **22 Dec is covered and FaktaMantra has 2 days again.** Waiting for: the first direct
+  upload of FaktaMantra (Ep046, from ~14:00) and the 15:00 voice A reset (emergency episode).
 - **1. FaktaMantra.** Ep044 (Raja Ampat) passed every check on the first try with the new picture (run 50709387815, 0 Gemini
   requests) and is queued for 22 Dec 18:00. The same run also made Ep046 (Borobudur without cement) with the voice A
   requests that would have expired at 15:00: gate 19 frames all >= 4, held for 23 Dec.
@@ -21,7 +21,8 @@ Last update: 2026-12-21 ~09:50 WIB (Mon)
   - The doctor now reports an empty tomorrow and a public video with 0 views (it said "all fine" this morning).
 - **2. Uploads.** UPLOAD_PATH=api is ON for all channels since 09:36 (P-1206-d had only built the uploader; the dailies still
   used Zapier). Never twice: the queue moved to new tabs "Direct ..." (column G = upload record), the channel is searched
-  before every upload, Zapier's old tabs only get a row after 2 failed direct uploads. Not yet proven on a real daily.
+  before every upload, Zapier's old tabs only get a row after 2 failed direct uploads. **Proven on Country Flux:** Ep046 uploaded directly 12:00,
+  scheduled 23 Dec 07:30, on the channel once, nothing in Zapier's tab. FaktaMantra: next. PomProds: paused, no proof.
   - **16-21 Dec check:** everything that reached YouTube went public at its slot, no duplicates. Not uploaded: only the three rows
     added 16 Dec 13:05, 16 Dec 20:54 and 17 Dec 02:02; Zapier worked again from 17 Dec 13:10, so a used-up monthly
     limit is unlikely, but the cause cannot be seen from here. FaktaMantra had no video on 16 and 17 Dec.
@@ -109,7 +110,7 @@ Last update: 2026-12-21 ~09:50 WIB (Mon)
 - Older prompts (P-1206-c/d/e/g, P-1208-a): see this file's git history (all done or partly, left items in NEXT).
 
 ## NEXT
-- Today: check the first direct upload of each channel (record in column G, scheduled at its slot, exactly one video).
+- Today: check the first direct upload of FaktaMantra (record in column G, scheduled at its slot, exactly one video).
 - 15:00 WIB reset: the hourly job starts the FaktaMantra run; round 1 = the first emergency episode.
 - Voice B proof (non-urgent): cached Ep034 voice B takes through the new trim (0 requests), then one voice B test
   take; report to the owner before FAKTA_VOICE_B=on. Ep034 (parked) gets its voice A repair only when tomorrow is
