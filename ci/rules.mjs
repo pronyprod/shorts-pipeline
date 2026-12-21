@@ -1238,3 +1238,21 @@ export const dispatchBadOptions = (cmd, args = []) => {
 // 13 Dec 2026: adding a video to a playlist answered HTTP 409 alreadyExists (an earlier try had gone through) and the
 // whole tracking run stopped. The video is in the playlist: that is the goal, so it counts as added.
 export const playlistAddAlreadyDone = (status, reason) => status === 409 && /alreadyExists|duplicate/i.test(String(reason ?? ""));
+
+// Three-way merge of ci/stock/held.json (21 Dec 2026): entries are keyed by channel+episode. Anything removed by either
+// side (relative to base) stays removed; anything added by either side is kept; no duplicates.
+export const mergeHeld = ({ base = [], upstream = [], mine = [] }) => {
+  const key = (x) => `${x.channel}/${x.episode}`;
+  const keys = (l) => new Set(l.map(key));
+  const [b, u, m] = [keys(base), keys(upstream), keys(mine)];
+  const out = [];
+  const seen = new Set();
+  for (const x of [...upstream, ...mine]) {
+    const k = key(x);
+    if (seen.has(k)) continue;
+    if (b.has(k) && (!u.has(k) || !m.has(k))) continue;
+    seen.add(k);
+    out.push(x);
+  }
+  return out;
+};
