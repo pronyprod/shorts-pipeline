@@ -3016,3 +3016,8 @@ GATE: Fakta Unik Ep045 pass, 21 frames scored, lowest 4, rebuilds 2, measured 16
   File: countryballs-video/renders/Ep045.mp4, 21.2 s, -13.9 LUFS, true peak -1.19 dBTP, voices 7/7 matched (Kokoro, 0 retries), ready for 2026-12-22T07:30:00+07:00.
   Nothing uncertain; sameness guard ok.
 - **Countryballs Ep045 cloud delivery (2026-12-21):** queued for 2026-12-22T07:30:00+07:00; Queue Countryballs row 49, Uploads row 121; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep045/Ep045.mp4
+- **Countryballs Ep046 (2026-12-21, cloud, Round: stock):** GR→HN, PL→SG, BE→CM, CN→MA, music "At The Fair" by The Green Orbs; classic, no cast, CTA ("Follow for more!"), no series; no timely slot (46). Bank top-up done (items #154-#163, 4 ready), 4 of them used or marked DONE (#132, #141, #154, #155).
+  File: countryballs-video/renders/Ep046.mp4, 22.2 s, -14.0 LUFS, true peak -1.43 dBTP, voices 7/7 matched (Kokoro, punch4 reworded after 2 retries), ready for 2026-12-23T07:30:00+07:00 (may be held as stock).
+  Nothing uncertain; childEyes "up" on HN and MA so the stars stay visible.
+AUTO-REWORD: Countryballs Ep046 punch4: "One star, green, dead centre." -> "One green star in the middle." (whisper heard "One Star Green Dead Center."; passed)
+- **Countryballs Ep046 held as stock (2026-12-21):** made, checked and released, not queued yet (last queue row added 12-21 07:14 WIB; the next may go from 12-21 09:14 WIB (at least 2 h between any two rows)); the queue-later job queues it when the gap and the upload window allow; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep046/Ep046.mp4
