@@ -46,7 +46,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Queue held episodes (one at a time, gap and cap)
+      - name: Queue held episodes (one at a time, gap and cap) and upload each to YouTube
+        env:
+          UPLOAD_PATH: ${{ vars.UPLOAD_PATH || 'zapier' }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_COUNTRYBALLS: ${{ secrets.YT_REFRESH_COUNTRYBALLS }}
+          YT_REFRESH_WHATIF: ${{ secrets.YT_REFRESH_WHATIF }}
+          YT_REFRESH_FAKTA: ${{ secrets.YT_REFRESH_FAKTA }}
         run: |
           echo "Started: $WHY" >> "$GITHUB_STEP_SUMMARY"
           git config user.name "github-actions[bot]"
@@ -65,6 +72,7 @@ jobs:
           for round in $(seq 1 8); do
             git pull -q --rebase "$REMOTE" main || { echo "::error::git pull failed"; exit 1; }
             set +e; node ci/stock.mjs queue-held --later; code=$?; set -e
+            node ci/yt-queue.mjs || echo "::warning::direct upload, see the summary; the hourly health job repeats it"
             save
             case $code in
               0) break ;;

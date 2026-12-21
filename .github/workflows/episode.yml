@@ -425,6 +425,22 @@ jobs:
           SHEET_ID: ${{ secrets.SHEET_ID }}
         run: node ci/deliver.mjs
 
+      # (owner 21 Dec 2026) uploaded straight to YouTube, scheduled for its slot; a failure is repeated hourly by health.yml
+      - name: Upload the queued video to YouTube (direct; Zapier only as a fallback)
+        if: always() && env.GO == 'true' && env.TEST != 'true' && steps.ctx.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+          UPLOAD_PATH: ${{ vars.UPLOAD_PATH || 'zapier' }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_COUNTRYBALLS: ${{ secrets.YT_REFRESH_COUNTRYBALLS }}
+          YT_REFRESH_WHATIF: ${{ secrets.YT_REFRESH_WHATIF }}
+          YT_REFRESH_FAKTA: ${{ secrets.YT_REFRESH_FAKTA }}
+        run: node ci/yt-queue.mjs
+
       # (owner 27 Nov 2026) a run must always leave a result file with its reason, also when Claude wrote none:
       # a Claude usage limit -> "claude-limit" (never counted as a stop), anything else -> "check-needed"
       - name: Result file when Claude left none

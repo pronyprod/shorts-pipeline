@@ -148,6 +148,46 @@ export const queueRowVideo = (videos, row) => {
     ?? null;
 };
 
+// ---------- direct upload of the dailies (owner 21 Dec 2026; ci/yt-queue.mjs; test direct-upload) ----------
+// Column G of a queue row records its upload: "" new | "claim <who> <try> <ISO>" a job is on it | "failed <tries> <ISO>
+// <why>" | "api <video id> <ISO>" | "found <video id> <ISO>" already on the channel | "zapier <ISO>" handed to Zapier.
+export const CLAIM_MIN = 45;
+export const UPLOAD_TRIES = 2;
+export const uploadRecord = (cell) => {
+  const s = String(cell ?? "").trim();
+  if (!s) return { kind: "" };
+  const p = s.split(/\s+/);
+  const ms = (x) => Date.parse(x ?? "");
+  if ((p[0] === "api" || p[0] === "found") && p[1]) return { kind: p[0], id: p[1], ms: ms(p[2]) };
+  if (p[0] === "zapier") return { kind: "zapier", ms: ms(p[1]) };
+  if (p[0] === "claim") return { kind: "claim", who: p[1], tries: Number(p[2]) || 1, ms: ms(p[3]) };
+  if (p[0] === "failed") return { kind: "failed", tries: Number(p[1]) || 1, ms: ms(p[2]) };
+  return { kind: "other" };
+};
+export const uploadAction = ({ record, at, now, mode }) => {
+  const r = uploadRecord(record);
+  if (["api", "found", "zapier", "other"].includes(r.kind)) return { do: "done" };
+  if (r.kind === "claim" && now - r.ms < CLAIM_MIN * 60000) return { do: "busy" };
+  const tries = r.tries ?? 0;
+  if (mode !== "api") return { do: "zapier", tries };
+  const near = Date.parse(at) - now < 4 * 3600000;
+  return tries >= UPLOAD_TRIES || (tries >= 1 && near) ? { do: "zapier", tries } : { do: "upload", tries };
+};
+// Is this row's video already on the channel (public or scheduled, same title)? A redo has the title of its old upload,
+// so only a video uploaded after the redo's row counts there.
+export const existingUpload = (videos, row, rows = []) => {
+  const redo = rows.some((r) => String(r.ep ?? "").startsWith(`${row.ep} (REMOVED `));
+  return videos.find((v) => liveUpload(v) && normTitle(v.title) === normTitle(row.title) && (!redo || uploadedAfter(v, addedAt(row.added)))) ?? null;
+};
+// Upload watchdog: since when should the row be on YouTube? null = the direct upload still owns it.
+export const watchdogSince = ({ added, record }) => {
+  const r = uploadRecord(record);
+  if (["", "claim", "failed"].includes(r.kind)) return null;
+  return r.kind === "zapier" && !Number.isNaN(r.ms) ? r.ms : addedAt(added);
+};
+export const uploadStuck = ({ added, record, at, now }) =>
+  watchdogSince({ added, record }) === null && now - addedAt(added) > 2 * 3600000 && Date.parse(at) > now - 86400000;
+
 // Old uploads of redone episodes that are still SCHEDULED: they must be unscheduled (private, no publish time) so only
 // the redo publishes. A queue row "EpNNN (REMOVED ...)" plus the live "EpNNN" row added later = a redo. Public videos
 // are never returned (changing public content is the owner's call; publicDuplicates reports them).

@@ -29,10 +29,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { redoPublishAt, resumedRedoEpisode } from "./rules.mjs";
 
+// queueTab = the queue (the record of every queued episode; column G = how it was uploaded, ci/yt-queue.mjs). zapierTab =
+// the tab Zapier watches: since 21 Dec 2026 only fallback rows are written there, so Zapier never uploads a video twice.
 export const CHANNELS = {
-  countryballs: { project: "countryballs-video", queueTab: "Queue Countryballs", sheetName: "Countryballs", time: "07:30", time2: "18:00", file: (ep) => `${ep}.mp4` },
-  whatif: { project: "whatif-video", queueTab: "Queue PomProds", sheetName: "PomProds", time: "07:30", file: (ep) => `WhatIf_${ep}.mp4` },
-  fakta: { project: "fakta-video", queueTab: "Queue Fakta", sheetName: "Fakta Unik", time: "18:00", time2: "12:00", file: (ep) => `Fakta_${ep}.mp4` },
+  countryballs: { project: "countryballs-video", queueTab: "Direct Countryballs", zapierTab: "Queue Countryballs", sheetName: "Countryballs", time: "07:30", time2: "18:00", file: (ep) => `${ep}.mp4` },
+  whatif: { project: "whatif-video", queueTab: "Direct PomProds", zapierTab: "Queue PomProds", sheetName: "PomProds", time: "07:30", file: (ep) => `WhatIf_${ep}.mp4` },
+  fakta: { project: "fakta-video", queueTab: "Direct Fakta", zapierTab: "Queue Fakta", sheetName: "Fakta Unik", time: "18:00", time2: "12:00", file: (ep) => `Fakta_${ep}.mp4` },
 };
 // Paused channels (owner 3 Dec 2026: PomProds paused, full gas on Country Flux and FaktaMantra): the repository
 // variable PAUSED_CHANNELS (e.g. "whatif") stops NEW production for a channel: no episode runs (test runs and redos
@@ -270,12 +272,12 @@ const channelOf = () => {
 
 // Only run a command when this file is the program (ci/stock.mjs imports the helpers below).
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
-export { get as sheetGet };
+export { get as sheetGet, put as sheetPut, api as sheetApi, writeRow as sheetWriteRow };
 if (!isMain) {
   // imported
 } else if (cmd === "check") {
   const titles = await tabTitles();
-  const need = ["Uploads", "Hashtags", ...Object.values(CHANNELS).map((c) => c.queueTab)];
+  const need = ["Uploads", "Hashtags", ...Object.values(CHANNELS).flatMap((c) => [c.queueTab, c.zapierTab])];
   const missing = need.filter((t) => !titles.includes(t));
   if (missing.length) fail(`tabs missing: ${missing.join(", ")}`);
   console.log(`sheet: access OK, ${titles.length} tabs, all needed tabs present`);

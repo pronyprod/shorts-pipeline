@@ -235,7 +235,7 @@ if (cmd === "whoami") {
 // + 24 h, so it is re-queued only after that 24 h window, never at once (the row still counts in the window).
 else if (cmd === "missing") {
   const { CHANNELS: SHEET } = await import("./sheet.mjs");
-  const { queueRowVideo, oldRedoUploads, publicDuplicates } = await import("./rules.mjs");
+  const { queueRowVideo, oldRedoUploads, publicDuplicates, watchdogSince, uploadRecord } = await import("./rules.mjs");
   const check = { at: new Date().toISOString(), duplicates: [], unscheduled: [], failed: [] };
   const { existsSync, readFileSync, writeFileSync, appendFileSync } = await import("node:fs");
   const path = await import("node:path");
@@ -253,9 +253,10 @@ else if (cmd === "missing") {
   const found = [];
   for (const key of wanted) {
     const tab = SHEET[key].queueTab;
-    const rows = (await getRows(`'${tab}'!A1:F`)).map((r, i) => ({ row: i + 1, ep: r[0] ?? "", title: r[1] ?? "", url: r[3] ?? "", at: r[4] ?? "", added: r[5] ?? "" }));
+    const rows = (await getRows(`'${tab}'!A1:G`)).map((r, i) => ({ row: i + 1, ep: r[0] ?? "", title: r[1] ?? "", url: r[3] ?? "", at: r[4] ?? "", added: r[5] ?? "", record: r[6] ?? "" }));
     const live = rows.filter((r) => r.row >= 3 && /^Ep\d{3}$/.test(r.ep) && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(r.at));
-    const due = live.filter((r) => nowMs - addedMs(r.added) >= minAge && Date.parse(r.at) >= nowMs - 3 * 86400000);
+    // rows the direct upload (ci/yt-queue.mjs) still works on are not due here
+    const due = live.filter((r) => watchdogSince(r) !== null && nowMs - watchdogSince(r) >= minAge && Date.parse(r.at) >= nowMs - 3 * 86400000);
     const redone = rows.some((r) => / \(REMOVED /.test(r.ep) && nowMs - addedMs(r.added) < 14 * 86400000);
     if (!due.length && !redone) continue;
     const videos = await videosOf(key, 1);
@@ -282,7 +283,8 @@ else if (cmd === "missing") {
       }
     }
     for (const r of due) {
-      if (queueRowVideo(videos, r)) continue;
+      const upId = uploadRecord(r.record).id; // direct upload: its id is known
+      if (queueRowVideo(videos, r) || (upId && videos.some((v) => v.id === upId && (v.privacy !== "private" || v.publishAt)))) continue;
       found.push({ key, tab, ...r });
       say(`MISSING on YouTube: ${CHANNELS[key].yt} ${r.ep} "${r.title}" (queue row ${r.row}, added ${r.added}, publish ${r.at})`);
     }

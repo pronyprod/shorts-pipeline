@@ -53,6 +53,7 @@ jobs:
       YT_REFRESH_COUNTRYBALLS: ${{ secrets.YT_REFRESH_COUNTRYBALLS }}
       YT_REFRESH_WHATIF: ${{ secrets.YT_REFRESH_WHATIF }}
       YT_REFRESH_FAKTA: ${{ secrets.YT_REFRESH_FAKTA }}
+      UPLOAD_PATH: ${{ vars.UPLOAD_PATH || 'zapier' }}
       MAX_UPLOADS_24H: ${{ vars.MAX_UPLOADS_24H || '4' }}
       HARD_UPLOADS_24H: ${{ vars.HARD_UPLOADS_24H || '4' }}
       QUEUE_GAP_H: ${{ vars.QUEUE_GAP_H || '2' }}
@@ -87,6 +88,9 @@ jobs:
       - name: 1b. Test queue (start the next queued test episode when live episodes are covered and the quota allows)
         if: env.JOB == 'auto'
         run: node ci/health.mjs tests || echo "::warning::test queue step failed"
+      - name: 1c. Direct YouTube upload (queued videos without an upload record; owner 21 Dec 2026)
+        if: env.JOB == 'auto'
+        run: node ci/yt-queue.mjs || echo "::warning::direct upload, see the summary"
       - name: 2. Upload watchdog (every queued video must be on YouTube)
         id: watchdog
         if: env.JOB == 'auto'

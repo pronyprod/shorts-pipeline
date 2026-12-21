@@ -4,6 +4,7 @@
 //   node ci/yt-upload.mjs --channel countryballs|fakta|whatif --file F.mp4 --title-file T --description-file D
 //        [--thumbnail F.jpg] [--privacy private|unlisted] [--publish-at ISO (stays private until then)]
 //        [--lang en|id] [--category 24|27] [--out result.json] [--dry-run]
+//        [--no-synthetic (leave the altered-content field as Zapier did: unset; the daily animated Shorts)]
 // Env: YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_<CHANNEL> (on the laptop: node tools/yt-local.mjs upload ...).
 // Status fields are always sent together (6 Dec 2026: an update without containsSyntheticMedia/embeddable resets them).
 import { readFileSync, statSync, writeFileSync } from "node:fs";
@@ -31,7 +32,7 @@ const privacy = publishAt ? "private" : opt("privacy", "private");
 const lang = opt("lang", channel === "fakta" ? "id" : "en");
 const meta = {
   snippet: { title, description, categoryId: opt("category", channel === "fakta" ? "27" : "24"), defaultLanguage: lang, defaultAudioLanguage: lang },
-  status: { privacyStatus: privacy, ...(publishAt ? { publishAt: new Date(publishAt).toISOString() } : {}), selfDeclaredMadeForKids: false, containsSyntheticMedia: true, embeddable: true, license: "youtube" },
+  status: { privacyStatus: privacy, ...(publishAt ? { publishAt: new Date(publishAt).toISOString() } : {}), selfDeclaredMadeForKids: false, ...(args.includes("--no-synthetic") ? {} : { containsSyntheticMedia: true }), embeddable: true, license: "youtube" },
 };
 const size = statSync(file).size;
 if (args.includes("--dry-run")) {

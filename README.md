@@ -2,8 +2,8 @@
 
 Daily Shorts for three channels (countryballs, PomProds, Fakta), made by Claude Code on GitHub Actions so the
 laptop can be off. One run = one episode for one channel: Claude writes, voices, renders and checks it; the
-workflow then publishes the MP4 as a GitHub Release, puts its download link in the spreadsheet queue (Zapier
-uploads from there) and commits the state back here.
+workflow then publishes the MP4 as a GitHub Release, puts it in the spreadsheet queue, uploads it straight to
+YouTube (scheduled for its slot) and commits the state back here.
 
 ## What is where
 
@@ -15,6 +15,7 @@ uploads from there) and commits the state back here.
 | `ci/setup.sh` | Installs ffmpeg, whisper.cpp, Chrome, fonts and unpacks the music on the Linux runner |
 | `ci/sheet.mjs` | Spreadsheet: publish time, queue row, Uploads row, with read-back checks |
 | `ci/deliver.mjs` | Release upload, public download check, spreadsheet rows, log line |
+| `ci/yt-queue.mjs` | Direct YouTube upload of every queued video (tabs "Direct ...", column G = the upload record); after each delivery and hourly |
 | `assets/*.enc` | The music, encrypted (the YouTube Audio Library licence does not allow sharing the files) |
 | `tools/` | Laptop-side helpers: sync from the laptop folders, redaction, secrets scan, music packing |
 | `.github/workflows/episode.yml` | The daily workflow + the manual "Run workflow" button |
@@ -74,6 +75,9 @@ Never put any of these in a file in this repo or in a chat.
 - Queue and Uploads rows: next empty row, whole row in one write, leading apostrophes on Episode / Publish at /
   Planned date, row 2 never touched, read back and compared; any difference stops with `CHECK NEEDED` in the log.
   Log tags: `CHECK NEEDED` = something to look at; `CLAUDE LIMIT` = the Claude usage/rate limit stopped a run before it made anything (nothing to fix, the next run makes the episode); `CLEARED <date>` = an old CHECK NEEDED that turned out harmless.
+- Uploads (21 Dec 2026): the queue tabs are "Direct ..."; Zapier watches the old "Queue ..." tabs and only gets a row
+  there as a fallback (two failed direct uploads, or repository variable `UPLOAD_PATH` not `api`). The channel is checked
+  for the video before every upload and hand-over, so nothing is uploaded twice.
 - A failed delivery is remembered in `ci/pending/` and retried by that channel's next run before anything new.
 - Nothing is committed without passing `tools/scan.sh` (keys, tokens, personal details, Drive IDs, music files).
 

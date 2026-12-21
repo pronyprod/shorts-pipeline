@@ -17,7 +17,7 @@
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { CHANNELS, activeChannels, sheetGet } from "./sheet.mjs";
-import { AUTOFIX_PER_DAY, autofixPick, autofixWindowOpen, canMakeDeadline, geminiLeft, repo, releaseMatches, resumedRedoEpisode, runOkMet, fbPostedOn, fbPostMissing, watchItems, wibDate, wibHour, emptyTomorrow, zeroViews } from "./rules.mjs";
+import { AUTOFIX_PER_DAY, autofixPick, autofixWindowOpen, canMakeDeadline, geminiLeft, repo, releaseMatches, resumedRedoEpisode, runOkMet, fbPostedOn, fbPostMissing, watchItems, wibDate, wibHour, emptyTomorrow, zeroViews, uploadStuck } from "./rules.mjs";
 import { activeCompilationRuns, dispatchCompilation, dispatchEpisode, gh, preflightEpisode, readVarJson } from "./ops.mjs";
 
 const env = process.env;
@@ -48,8 +48,10 @@ const guard = async (name, fn) => {
 const queues = {};
 await guard("queued videos", async () => {
   for (const k of activeChannels()) {
-    const rows = (await sheetGet(`'${CHANNELS[k].queueTab}'!A3:E`)).filter((r) => /^Ep\d{3}$/.test(r[0] ?? "") && /^\d{4}-\d{2}-\d{2}T/.test(r[4] ?? ""));
+    const rows = (await sheetGet(`'${CHANNELS[k].queueTab}'!A3:G`)).filter((r) => /^Ep\d{3}$/.test(r[0] ?? "") && /^\d{4}-\d{2}-\d{2}T/.test(r[4] ?? ""));
     queues[k] = rows;
+    for (const r of rows)
+      if (uploadStuck({ added: r[5], record: r[6], at: r[4], now: now.getTime() })) alert(`upload:${k}:${r[0]}:${r[4]}`, `${NAME[k]} ${r[0]} (${fmt(r[4])}) was queued ${String(r[5]).slice(0, 16)} and is still not on YouTube (record: "${String(r[6] ?? "").slice(0, 160)}").`, "none: the hourly run tries again, then Zapier; the auto-fix run looks at it");
     for (const r of rows) {
       const at = Date.parse(r[4]);
       if (at < now.getTime() || at > now.getTime() + 36 * 3600000) continue;
@@ -67,7 +69,7 @@ await guard("queued videos", async () => {
         }
       }
       if (ok) info(`${NAME[k]} ${r[0]} (${fmt(r[4])}): video downloadable`);
-      else alert(`video:${k}:${r[0]}:${r[4]}`, `${NAME[k]} ${r[0]} is queued for ${fmt(r[4])} but its video cannot be downloaded (${why}); Zapier would fail.`, "none yet: a session must re-deliver it (the upload watchdog re-queues missing uploads)");
+      else alert(`video:${k}:${r[0]}:${r[4]}`, `${NAME[k]} ${r[0]} is queued for ${fmt(r[4])} but its video cannot be downloaded (${why}); the upload would fail.`, "none yet: a session must re-deliver it (the upload watchdog re-queues missing uploads)");
     }
   }
 });
