@@ -197,7 +197,7 @@ Order Ep028-Ep053 (rewritten by weekly review 2026-12-13 for Ep040-Ep053; Twins 
 - Ep042: Classic Flag Family
 - Ep043: Twins
 - Ep044: Classic Flag Family
-- Ep045: Classic Flag Family (timely round)
+- Ep045: Classic Flag Family (timely round) **(DONE: Ep045)**
 - Ep046: Classic Flag Family
 - Ep047: Classic Flag Family
 - Ep048: Twins
@@ -423,7 +423,7 @@ Colours checked in `public/flags/4x3/` SVG fills (se #005293/#fecb00; no #ed2939
 | 139 | SE Sweden | NO Norway **(DONE: Ep044)** | Blue with yellow cross becomes red with a white-edged blue cross | "I swapped blue for red." | squint | proud | ready, Western-known both |
 | 140 | FR France | TD Chad **(DONE: Ep044)** | Blue-white-red standing becomes blue-yellow-red standing | "My white turned gold." | confused | innocent | ready, Western-known parent |
 | 141 | GR Greece | HN Honduras | Nine blue-white stripes and a cross canton become three bands (blue-white-blue) with five stars | "I traded my cross for stars." | shocked | smug | ready, Greece Western-known |
-| 142 | AU Australia | TV Tuvalu | Dark blue field with stars becomes light blue field with nine small gold stars; Union Jack canton stays | "I went sky blue, kept the Jack." | disappointed | proud | ready, Australia Western-known (verify star count on still) |
+| 142 | AU Australia | TV Tuvalu **(DONE: Ep045)** | Dark blue field with stars becomes light blue field with nine small gold stars; Union Jack canton stays | "I went sky blue, kept the Jack." | disappointed | proud | ready, Australia Western-known (verify star count on still) |
 | 143 | ES Spain | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 144 | BR Brazil | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 145 | PT Portugal | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
@@ -435,8 +435,8 @@ Colours checked in `public/flags/4x3/` SVG fills (se #005293/#fecb00; no #ed2939
 Big-name parents first (Ep037 pattern). Colours checked in the `public/flags/4x3/` SVG files (ug black/yellow #ffe700/red #de3108/white disc with grey crane; ru #0039a6/#d52b1e/#fff; hr #171796/#f7db17/#0093dd/#fff; nl #21468b/#ae1c28/#fff; lu #00a1de/#ed2939/#fff; it #009246/#fff/#ce2b37; ie #169b62/#fff/#ff883e). Check stills before use. Not yet reviewed by owner.
 | # | Parents | Child | What changed | Punchline | Parents | Child | Tag |
 |---|---|---|---|---|---|---|---|
-| 149 | DE Germany | UG Uganda | Black-red-gold in three bands becomes six stripes black-yellow-red-black-yellow-red with a white disc and a grey crowned crane | "I doubled my stripes, got a bird." | shocked | proud | ready, Germany Western-known (added by weekly review 2026-12-20); Uganda rounds 2-4 only |
-| 150 | RU Russia | HR Croatia | White-blue-red becomes red-white-blue plus a red-white chequered crest | "I flipped and got a chessboard." | squint | smug | ready, Russia Western-known (added by weekly review 2026-12-20); flag look only; not the same joke as #8 NL→HR "I learned chess" |
+| 149 | DE Germany | UG Uganda **(DONE: Ep045)** | Black-red-gold in three bands becomes six stripes black-yellow-red-black-yellow-red with a white disc and a grey crowned crane | "I doubled my stripes, got a bird." | shocked | proud | ready, Germany Western-known (added by weekly review 2026-12-20); Uganda rounds 2-4 only |
+| 150 | RU Russia | HR Croatia **(DONE: Ep045)** | White-blue-red becomes red-white-blue plus a red-white chequered crest | "I flipped and got a chessboard." | squint | smug | ready, Russia Western-known (added by weekly review 2026-12-20); flag look only; not the same joke as #8 NL→HR "I learned chess" |
 | 151 | NL Netherlands | LU Luxembourg (Twins) | Same red-white-blue stripes, Luxembourg's blue is much lighter | "I'm the sky-blue one." | confused | innocent | Twins, ready, Western-known both (added by weekly review 2026-12-20) |
 | 152 | IT Italy | IE Ireland (Twins) | Green-white-red against green-white-orange: red turned orange | "My red turned orange." | squint | defiant | Twins, ready, Western-known both (added by weekly review 2026-12-20); IT→IE was a classic round in Ep004 |
-| 153 | IT Italy | IR Iran | Vertical green-white-red lies down as green-white-red and gets a red emblem and small writing | "I lay down and got a logo." | confused | proud | ready, Italy Western-known (added by weekly review 2026-12-20); flag look only, verify emblem on the still |
+| 153 | IT Italy | IR Iran **(DONE: Ep045)** | Vertical green-white-red lies down as green-white-red and gets a red emblem and small writing | "I lay down and got a logo." | confused | proud | ready, Italy Western-known (added by weekly review 2026-12-20); flag look only, verify emblem on the still |
