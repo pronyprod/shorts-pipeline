@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-17 (Thursday), Fakta Ep045
+Last updated: 2026-12-21 (Monday), Fakta Ep044
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -3028,3 +3028,8 @@ AUTO-REWORD: Countryballs Ep046 punch4: "One star, green, dead centre." -> "One 
   (4) Doctor: nothing for tomorrow, and a public video with 0 views after two days, are problems now (it said "all checks fine" on 21 Dec 08:25).
   (5) Ep044 unparked (0 Gemini requests, voice from the cache) for 22 Dec 18:00.
   Undo: `git revert` this commit (Ep044: move the state file back to fakta-video/parked/).
+- **Fakta Ep044 (2026-12-21, repair of parked episode):** Raja Ampat 75% of the world's coral species vs Great Barrier Reef, Indonesia vs dunia (nature), 41.3 s, -13.9 LUFS / -2.2 dBTP, 0 Gemini requests (voice from cache), picture re-rendered with views that change by design, ready for 2026-12-22T18:00:00+07:00.
+  File: fakta-video\renders\Fakta_Ep044.mp4, uploads\Ep044.txt. Gate: 18 frames all >= 4, rebuilds 0; gate-check ok (looks check included).
+  Uncertain: nothing (whisper drops the 1.8 s "tulis" clip alone; checked padded).
+GATE: Fakta Unik Ep044 pass, 18 frames scored, lowest 4, rebuilds 0, measured 14/14 ok (2026-12-21)
+- **Fakta Unik Ep044 held as stock (2026-12-21):** made, checked and released, not queued yet (last queue row added 12-21 07:14 WIB; the next may go from 12-21 09:14 WIB (at least 2 h between any two rows)); the queue-later job queues it when the gap and the upload window allow (needed: it goes first); video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep044/Fakta_Ep044.mp4
