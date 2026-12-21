@@ -96,5 +96,12 @@
     "voice": "A (3.1)",
     "at": "2026-12-21T02:00:00.000Z",
     "why": "3.1 (records rebuilt by hand on 21 Dec: the run's commit was lost)"
+  },
+  {
+    "episode": "Ep047",
+    "model": "gemini-3.1-flash-tts-preview",
+    "voice": "A (3.1)",
+    "at": "2026-12-21T08:55:09.330Z",
+    "why": "3.1 has 10 requests left"
   }
 ]
