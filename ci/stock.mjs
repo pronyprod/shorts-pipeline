@@ -29,7 +29,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { CHANNELS, activeChannels, doubleActive, nextSlot, pausedChannels, sheetGet, slotTimes } from "./sheet.mjs";
-import { FAKTA_FALLBACK_MODEL, FAKTA_MAIN_MODEL, FAKTA_SPARE_STOCK, FAKTA_STOCK_MIN, faktaEmergencyRound, faktaFallbackAllowed, faktaStockRound, lateRunSkip, testStockOk } from "./rules.mjs";
+import { FAKTA_FALLBACK_MODEL, FAKTA_MAIN_MODEL, FAKTA_SPARE_STOCK, FAKTA_STOCK_MIN, faktaEmergencyRound, faktaFallbackAllowed, faktaStockRound, emergencyFirst, lateRunSkip, testStockOk } from "./rules.mjs";
 
 const repo = path.resolve(import.meta.dirname, "..");
 const env = process.env;
@@ -261,6 +261,8 @@ if (cmd === "plan") {
     if (existsSync(pending) && env.TEST !== "true") decide(true, "delivery-retry", "A delivery from an earlier run is retried.");
     if (late.skip) decide(false, "late-night", late.reason);
     if (ahead < 1) decide(true, "mandatory", `Nothing queued for ${addDays(D, 1)} yet.`);
+    if (emergencyFirst({ channel, test: env.TEST === "true", stockOn, ahead, level: level(channel), emergency: emergencyOf(channel), left31: 10 - (geminiUsed()[FAKTA_MAIN_MODEL] ?? 0) }))
+      decide(true, "emergency", `FaktaMantra has ${level(channel)} days of stock and no emergency (evergreen) episode: that comes first (owner 21 Dec 2026); released, not queued.`);
     if (!stockOn && !force) decide(true, "daily", "Stock is off: the usual one episode per run (queued if the upload window allows, else held).");
     if (level(channel) >= target) decide(false, "at-target", `${c.sheetName} already has ${level(channel)} days (queued + held).`);
     decide(true, "daily", `Below the ${TARGET_DAYS}-day target (${level(channel)} queued + held): the usual episode.`);

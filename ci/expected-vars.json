@@ -13,6 +13,7 @@
     "COMPILATIONS": "countryballs,fakta",
     "FB_FACT_POSTS": "on",
     "META_FB_CATEGORY_TEST": "fakta:ENTERTAINMENT:5",
-    "FAKTA_VOICE_B": "off"
+    "FAKTA_VOICE_B": "off",
+    "UPLOAD_PATH": "api"
   }
 }

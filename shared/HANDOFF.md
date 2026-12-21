@@ -5,72 +5,38 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-11 ~10:20 WIB (Fri)
+Last update: 2026-12-21 ~09:50 WIB (Mon)
 
 ## NOW
-- 2026-12-11 10:10 WIB: **Ep036 RELEASED and queued for TODAY 19:30 WIB (11 Dec covered).** Try 2, run 48701965710
-  (resume, 0 Gemini requests, no rebuild): quality gate 18 key frames all >= 4, 15 measured frames ok, rebuilds 0;
-  release fakta-Ep036 downloads without login; Queue Fakta row 40, Uploads row 104. Round 2 made nothing (voice A
-  0 left until 15:00). Next: 12 Dec (Ep037) after the 15:00 WIB reset by the hourly catch-up, then a stock
-  episode from the spare voice A (STOCK on); expectation set for 12 Dec 15:00 WIB.
-- 2026-12-11 10:05 WIB: **Ep036 rescue try 1 passed every check but was parked on a scoring gap; try 2 started.**
-  Run 48696519364: voice, loudness (-13.9 LUFS / -1.9 dBTP), facts, owner rules Q1-Q11, story/scene checks and every
-  frame the workflow measured PASSED (the picture fix worked). The only failure: cloud Claude's scored key frames
-  had a 4.1 s gap (0.4-4.5 s; max 3.6 s), and with its rebuild count at 2 verify parked it. Nothing was released.
-  - Fix (test first, gate-selfcheck): `node ci/gate-check.mjs` runs verify's own scoring rules on result.json; CLOUD_RULES
-    makes cloud Claude run it before finishing, so a missing frame is scored instead of parking a good video.
-  - Try 2 (door, 0 Gemini requests, no rebuild): the note tells Claude to reuse or re-render the same video, score one
-    more frame at ~2.5 s and run the self-check. Ready ~11:00 WIB, for today's 19:30 slot.
-- 2026-12-11 09:25 WIB: **Items 2-4 of the 11 Dec prompt built (tests first, committed; pushed after the rescue run).**
-  - Item 2, gate tuning: story-check now writes each scene's start time (data/epNNN-cuts.json); a frame the
-    workflow samples inside a 0.5 s transition (cut +/- 0.25 s) that fails ONLY on contrast is judged by the settled
-    frames 0.2 s before and after the transition instead. A flat background still fails, and so does a frame outside the
-    window: Ep036's 25.5 s frame (0.41 s after its cut) would still have failed, correctly. CLOUD_RULES: Claude scores
-    settled frames. Test gate-transition. Undo: `git revert` the commit.
-  - Item 3, spare voice A: compilations already never take voice A below 2 days of stock (the workflow passes
-    --stock-days 0); now they also take no voice B while FAKTA_VOICE_B is off. The door refuses a FaktaMantra TEST run
-    while fewer than 2 days are queued ahead (--force overrides). Round 2 with STOCK on already gives spare voice A to
-    a stock episode after the daily (4 + 4 + 2 reserve). Door bug found and fixed: for FaktaMantra it counted voice B's
-    quota ("6 of 10 left" while voice A had 0); it now counts voice A while voice B is off. Tests
-    fakta-spare-voice, door-fakta-quota.
-  - 12 Dec: after the 15:00 WIB reset the hourly catch-up starts the next episode (Ep037) with voice A; expectation
-    recorded (queued by 12 Dec 15:00 WIB), so the hourly doctor alerts early.
-  - Item 4: STOCK is "on" again (door, read back).
-- 2026-12-11 09:15 WIB: **Ep036 same-day rescue for TODAY 19:30 (owner 11 Dec prompt, item 1).** Run 48696519364
-  (door, 09:13; resumes Ep036, 0 Gemini requests; expectation: queued for 19:30 by 17:30 WIB).
-  - What failed on 10 Dec: NOT the cross-fades. The two sampled frames (25.5 s, 28.5 s) sit 0.16 s AFTER the 0.5 s
-    transitions, in the first second of the next scene, which was still almost empty: a dimmed dark map with only
-    the outline (reveal scene, the coast line had not started unrolling) and a dark backdrop with no bar yet
-    (numbers scene). I reproduced the cloud numbers locally with the gate's own formula (24.4 and 18.8 vs 25/19).
-  - Fix (src/episodes/Ep036.tsx, picture only): the unroll line and its ticks start with the scene, no dim layer,
-    an extra contrast overlay, the Sulawesi shape filled gold; the Sulawesi bar is a third grown from the first frame,
-    brighter backdrop, light contrast overlay, Cambodia outline with its pill. Measured locally on 13 frames 25.2-32.5 s:
-    lowest 32.3 (min 28), the two failing frames now 34.6 and 37.7; scene-check and story-check pass.
-  - The state file gives Ep036 one fresh try (maintainer note: resume at the render, 0 Gemini requests, full gate
-    fresh). Dispatched through the door after the push; if it passes it is queued for today 19:30 WIB (its slot).
-    If it fails again it is parked and 12 Dec comes from the 15:00 WIB voice A reset (item 3).
-  - **My miss last night:** the 23:30 push and this rescue were planned for 23:30-00:00, but my watcher ended
-    and I did not act until the owner's prompt this morning. So nothing ran overnight, and the waiting fixes
-    (voice B off, door options, no background tasks in cloud Claude, fact-post check) were only pushed at 09:10.
-- 2026-12-10 (summary; details in git history of this file and PROJECT_LOG): 11 Dec was missed. Ep034 was parked
-  after two voice B ad-lib failures (the daily fired 12:06, before voice A's reset). Ep035 (voice A) stopped once
-  because cloud Claude put the voice take in the background (fixed: background tasks and Monitor off in every cloud
-  Claude step), then parked after voice A cut off words at the line joins. Ep036 (voice A, 4 requests) failed the
-  gate on 2 frames (above). Voice B is off as the automatic fallback (FAKTA_VOICE_B=off; trim fix built, proof on
-  non-urgent work only). The "fact post MISSED" was my own false alarm (posted 10:38); the doctor now checks the
-  real record. The door now refuses unknown options (`--dry-run` had started a real run).
-- 2026-12-10 08:25 WIB: **Facebook test B LIVE (owner: "Only B first").** The next 5 FaktaMantra Facebook Reels
-  are published with content category ENTERTAINMENT (was OTHER); the Page category stays "Education" (one thing at
-  a time). Draft check passed first (run 48447882465: test Reel took ENTERTAINMENT, then deleted). Switch:
-  repository variable META_FB_CATEGORY_TEST=fakta:ENTERTAINMENT:5 (rules fbReelCategory stops by itself after 5;
-  each post records its category in ci/meta/posted.json, the 48 h plays are stored there automatically).
-  **Undo:** `bash tools/doctor.sh dispatch var META_FB_CATEGORY_TEST ""` (code: `git revert fe671ed`).
-  **Read-out:** baseline = last 8 Reels 0, 0, 0, 1, 1, 2, 7, 17 plays (median 1). "Clearly helps" = median of the 5
-  test Reels at 48 h >= 50 plays, or 3 of 5 above 17. Pace ~2 Reels a day (Ep033 fresh tonight, then the backlog),
-  so all 5 have 48 h numbers ~14-15 Dec. If not clearly better: tell the owner and run test A (owner posts one
-  Reel by hand from Meta Business Suite).
+- 2026-12-21 09:50 WIB: **22 Dec is covered and FaktaMantra has 2 days again.** Waiting for: the first direct uploads
+  (Country Flux Ep046 from ~11:15, FaktaMantra Ep046 at least 2 h later) and the 15:00 voice A reset (emergency episode).
+- **1. FaktaMantra.** Ep044 (Raja Ampat) passed every check on the first try with the new picture (run 50709387815, 0 Gemini
+  requests) and is queued for 22 Dec 18:00. The same run also made Ep046 (Borobudur without cement) with the voice A
+  requests that would have expired at 15:00: gate 19 frames all >= 4, held for 23 Dec.
+  - Its commit was lost (two jobs changed the held list at once). Video and voice were safe in the release; I rebuilt the
+    records. Its title, hook line and pinned comment are newly written, its picture source is gone. The lists now merge.
+  - **Why the stock was empty:** GitHub started the evening runs after midnight every night and a late run skipped
+    itself because TODAY was queued, so 18-20 Dec made nothing. Now it skips only with 2 days ready, and after 15:00 the
+    hourly job starts a run while there are under 2 days or no emergency episode. Order: 2 days, emergency, then the rest.
+  - The doctor now reports an empty tomorrow and a public video with 0 views (it said "all fine" this morning).
+- **2. Uploads.** UPLOAD_PATH=api is ON for all channels since 09:36 (P-1206-d had only built the uploader; the dailies still
+  used Zapier). Never twice: the queue moved to new tabs "Direct ..." (column G = upload record), the channel is searched
+  before every upload, Zapier's old tabs only get a row after 2 failed direct uploads. Not yet proven on a real daily.
+  - **16-21 Dec check:** everything that reached YouTube went public at its slot, no duplicates. Not uploaded: only the three rows
+    added 16 Dec 13:05, 16 Dec 20:54 and 17 Dec 02:02; Zapier worked again from 17 Dec 13:10, so a used-up monthly
+    limit is unlikely, but the cause cannot be seen from here. FaktaMantra had no video on 16 and 17 Dec.
+- **3. Picture.** Any scene over 6.5 s changes view by itself (camera + light), or on a word the episode chooses. Ep044: longest
+  hold 10.5 s -> 6.5 s. The 9 s rule is unchanged; the self-check lists holds over 7 s before the run finishes.
+- **4. Facebook test B: no help.** The 5 ENTERTAINMENT Reels had 1, 6, 0, 0, 0 plays at 48 h (median 0; baseline median 1).
+  No more work on the FaktaMantra Facebook Page; the automatic Reels and fact posts keep running. Test A is dropped.
 
 ## OWNER DECISIONS (newest first)
+- 2026-12-21 ~08:25 WIB (owner, back after a week off): 1 FaktaMantra 22 Dec today, "then rebuild stock to 2 days and the
+  first emergency episode before any compilation or test uses voice quota". 2 "Switch ALL channels to the direct YouTube
+  API upload path ... with Zapier only as a fallback; prove it on the next real episode of each channel and confirm no
+  video is uploaded twice." 3 Vary the picture "at least every ~7 s by design ... Keep the 9 s rule." 4 Facebook test B:
+  "If not clearly better, stop investing in the FaktaMantra Facebook Page (keep the automatic Reels/fact posts running
+  at zero effort)". Outcome: not better, so STOPPED (test A is not run either).
 - 2026-12-11 ~09:00 WIB (owner, via planning chat): "Rescue Ep036 (Sulawesi) TODAY ... Fix those transitions
   (brighter cross-fade or a cut instead of a dark dip), re-render (0 Gemini requests), re-check ... queue it for
   TODAY's slot via the same-day rescue (or 12 Dec ...). Dispatch through the door now." 2: gate tuning, frames in the
@@ -108,6 +74,9 @@ Last update: 2026-12-11 ~10:20 WIB (Fri)
   watch Claude usage (stop at ~70% weekly and say so); PomProds (whatif) stays paused.
 
 ## OPEN QUESTIONS for the owner
+- **FaktaMantra Ep042 ("Kota di Indonesia ini konon dinamai dari hantu!", public 18 Dec 18:00) still has 0 views.** It is
+  public, processed and not restricted, but YouTube never showed it. Upload it again as a new video, or leave it?
+  Nothing is changed without your answer.
 - For you to click (the API cannot): (1) a channel trailer for visitors: Studio > Customisation > Layout > "Channel
   trailer for people who haven't subscribed"; we can make a 30-45 s "best moments" video for it when you want. (2)
   Community posts: 2 ready-to-paste posts per channel per week will come here (polls: "which flag next?") once the
@@ -116,12 +85,10 @@ Last update: 2026-12-11 ~10:20 WIB (Fri)
   stops running the health job entirely. Needs the owner's signup.
 
 ## PROMPTS RECEIVED
-- (owner, 11 Dec ~09:00, no ID) Ep036 rescue / gate tuning / 12 Dec / STOCK on: PARTLY. 1 DONE (Ep036 queued for
-  11 Dec 19:30, run 48701965710); 2 DONE (pushed); 3 rules pushed, the 12 Dec episode comes after 15:00; 4 DONE.
-- (owner, 10 Dec ~19:20, no ID) urgent 11 Dec: PARTLY. 1 run 48545365734 stopped (Claude ended with the voice take in
-  the background), retry 48547809620 running (voice A); 2 voice B off +
-  trim fix built and tested locally (push after 23:30); 3 cause found (my expectation window; the post happened
-  10:38), real-outcome check built + test; 4 emergency with voice A built, runs after the push.
+- (owner, 21 Dec ~08:25, no ID) five items after the week off: PARTLY. 1 Ep044 queued for 22 Dec, 2 days of stock; the
+  emergency episode comes after 15:00. 2 built and on; proof on the next real episodes. 3 DONE. 4 DONE (stopped).
+- (owner, 11 Dec ~09:00, no ID) Ep036 rescue / gate tuning / 12 Dec / STOCK on: DONE.
+- (owner, 10 Dec ~19:20, no ID) urgent 11 Dec: DONE except the voice B proof (still off, non-urgent).
 - (owner, 9 Dec ~23:30, no ID) overnight list: PARTLY. Done: fact-post miss cause + fix, Reels record bug, Ep033
   retry path (door fix), 11 Dec expectation. Ep033 v2 released 03:49; Facebook audit + cause in NOW. Owner's Page check:
   clean (10 Dec).
@@ -142,23 +109,17 @@ Last update: 2026-12-11 ~10:20 WIB (Fri)
 - Older prompts (P-1206-c/d/e/g, P-1208-a): see this file's git history (all done or partly, left items in NEXT).
 
 ## NEXT
-- Today 19:30 WIB: Ep036 publishes (check YouTube + Reels). 15:00 WIB+: the catch-up makes Ep037 (12 Dec) with voice A,
-  round 2 a stock episode; I check both runs.
-- 15:00 WIB reset: the 12 Dec episode with voice A (daily/catch-up), then stock/emergency with the spare requests.
+- Today: check the first direct upload of each channel (record in column G, scheduled at its slot, exactly one video).
+- 15:00 WIB reset: the hourly job starts the FaktaMantra run; round 1 = the first emergency episode.
 - Voice B proof (non-urgent): cached Ep034 voice B takes through the new trim (0 requests), then one voice B test
   take; report to the owner before FAKTA_VOICE_B=on. Ep034 (parked) gets its voice A repair only when tomorrow is
   covered (one per day, dropped after 3 days).
-- ~14-15 Dec: Facebook test B read-out (5 FaktaMantra Reels with ENTERTAINMENT, 48 h plays vs median 1); report
-  here; if not clearly better, ask the owner to run test A.
 - Keep the gate's per-frame scores (checks.gate) with each delivery (PROJECT_LOG or a file) so the owner's
   "4 key frames with gate scores" can be answered exactly (today only "22 frames, lowest 4" is kept).
 - Round 2 after a DELIVERED redo skips as "first-failed" (run 48379917677: "the first episode did not deliver"):
   proposal, test first: a delivered redo counts as delivered, so round 2 makes tomorrow's episode / the emergency
   episode. Not changed tonight (Claude weekly 90% until 16:00 WIB 10 Dec; the live runs come first).
-- 10-11 Dec: first Country Flux episodes with the end CTA (Ep036 and every even number); check the card.
 - Compilations: scored key frames (gate items 7) are not yet in the compilation build; machine checks are.
-- Sat 12 Dec 10:30 WIB: first weekly compilations (Flag Family #1, then Kompilasi FaktaMantra #1; Shorts 3-9 Dec),
-  public 18:00 WIB; check both runs and videos; the doctor alerts if the run has not succeeded by 16:00.
 - Planning chat (PLANNING.md): after the Bogor approval, next are FaktaMantra 2/day (gate counting) and P-1206-c
   items 2-4 for Fakta; waiting for a prompt.
 - P-1208-b item 1: after a few episode runs with the "where Claude spent it" table, move the code-able steps out of
@@ -168,6 +129,9 @@ Last update: 2026-12-11 ~10:20 WIB (Fri)
 - Add a doctor check: an unfinished NON-redo episode vs its publish slot (deadline), like the redo check.
 
 ## DONE (older; full text with undo steps in shared/PROJECT_LOG.md and this file's git history)
+- 10-11 Dec: 11 Dec was missed at first (voice B ad-libs parked Ep034, Ep035 parked on cut words), then rescued the same day
+  with Ep036; transition frames are judged by their settled neighbours; spare voice A goes to stock before tests and
+  compilations; voice B off; STOCK on. Facebook test B set up (10 Dec) and read out (21 Dec, see NOW).
 - 10 Dec: Facebook field-by-field comparison (Reel category OTHER vs ENTERTAINMENT elsewhere; last 8 Reels median 1
   play); owner chose test B.
 - 9-10 Dec overnight: GitHub skipped the evening schedules; Ep033 v2 released 03:49 (cave wall fix, 0 Gemini);

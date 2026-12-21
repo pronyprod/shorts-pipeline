@@ -278,6 +278,10 @@ export const faktaStockCatchup = ({ level, emergency, left31, hour, need = 4, sp
   if (hour >= 6 && hour < 15.1) return { start: false, why: `${why}; waits for the 15:00 WIB reset` };
   return { start: left31 >= need + spare, why };
 };
+// With 2 days of stock and no emergency episode, the first round makes the emergency episode (owner 21 Dec 2026:
+// "rebuild stock to 2 days and the first emergency episode before any compilation or test uses voice quota").
+export const emergencyFirst = ({ channel, test, stockOn, ahead, level, emergency, left31, need = 4 }) =>
+  channel === "fakta" && !test && stockOn === true && ahead >= 1 && level >= 2 && emergency === 0 && left31 >= need;
 // Doctor: nothing for tomorrow. A session (local) always sees it; the cloud alerts from 17:00 WIB (the runs after the
 // 15:00 reset get their chance first).
 export const emptyTomorrow = ({ name, day, covered, hour, local = false }) =>

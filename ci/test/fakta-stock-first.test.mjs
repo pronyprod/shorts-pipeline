@@ -4,7 +4,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { emptyTomorrow, faktaStockCatchup, lateRunSkip, testStockOk, zeroViews } from "../rules.mjs";
+import { emergencyFirst, emptyTomorrow, faktaStockCatchup, lateRunSkip, testStockOk, zeroViews } from "../rules.mjs";
 
 const src = (f) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
 
@@ -57,4 +57,15 @@ test("Ep042: a public video with 0 views after two days is reported", () => {
   const now = new Date("2026-12-21T01:30:00Z");
   assert.deepEqual(zeroViews([row("Ep042", "2026-12-18", "0 @49h"), row("Ep041", "2026-12-17", "1120 @48h")], now).map((z) => z.episode), ["Ep042"]);
   assert.deepEqual(zeroViews([row("Ep042", "2026-12-01", "0 @49h")], now), [], "old rows are not reported again");
+});
+test("21 Dec, 2 days of stock and no emergency episode: the FIRST round makes the emergency episode, not a third day", () => {
+  const b = { channel: "fakta", test: false, stockOn: true, ahead: 1, level: 2, emergency: 0, left31: 10 };
+  assert.equal(emergencyFirst(b), true);
+  assert.equal(emergencyFirst({ ...b, level: 1 }), false, "stock to 2 days comes first");
+  assert.equal(emergencyFirst({ ...b, ahead: 0 }), false, "tomorrow comes first");
+  assert.equal(emergencyFirst({ ...b, emergency: 1 }), false);
+  assert.equal(emergencyFirst({ ...b, left31: 3 }), false);
+  assert.equal(emergencyFirst({ ...b, channel: "countryballs" }), false);
+  const s = src("stock.mjs");
+  assert.ok(s.indexOf("emergencyFirst({") > 0 && s.indexOf("emergencyFirst({") < s.indexOf('decide(true, "daily"'), "decided in round 1, before the usual episode");
 });
