@@ -1,0 +1,62 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 4.57,
+    "words": 11
+  },
+  {
+    "id": "umum",
+    "start": 4.87,
+    "end": 9.52,
+    "words": 12
+  },
+  {
+    "id": "kita",
+    "start": 10.02,
+    "end": 14.7,
+    "words": 10
+  },
+  {
+    "id": "monako",
+    "start": 15.1,
+    "end": 20.99,
+    "words": 13
+  },
+  {
+    "id": "tebak",
+    "start": 21.79,
+    "end": 24.63,
+    "words": 6
+  },
+  {
+    "id": "reveal",
+    "start": 25.43,
+    "end": 27.82,
+    "words": 7
+  },
+  {
+    "id": "swiss",
+    "start": 28.52,
+    "end": 32.11,
+    "words": 9
+  },
+  {
+    "id": "nepal",
+    "start": 32.61,
+    "end": 37.6,
+    "words": 10
+  },
+  {
+    "id": "question",
+    "start": 38.2,
+    "end": 40.58,
+    "words": 6
+  },
+  {
+    "id": "tulis",
+    "start": 40.98,
+    "end": 42.02,
+    "words": 3
+  }
+]
