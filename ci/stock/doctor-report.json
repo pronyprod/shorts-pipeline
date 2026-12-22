@@ -1,6 +1,7 @@
 {
-  "at": "2026-12-22T02:17:10.188Z",
+  "at": "2026-12-22T10:16:01.998Z",
   "problems": [
-    "Fakta Unik Ep042 \"Kota di Indonesia ini konon dinamai dari hantu!\" is public but still had 0 views two days after publishing (https://youtube.com/shorts/idGbCD3FGdM): YouTube is not showing it. Owner action: decide whether to upload it again as a new video (a session does it on your OK)."
+    "Fakta Unik Ep042 \"Kota di Indonesia ini konon dinamai dari hantu!\" is public but still had 0 views two days after publishing (https://youtube.com/shorts/idGbCD3FGdM): YouTube is not showing it. Owner action: decide whether to upload it again as a new video (a session does it on your OK).",
+    "workflow \"Daily episode\" run 51017455591 ended \"failure\" (12-22 16:03 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/51017455591 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported."
   ]
 }
