@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-21 (Monday), Fakta Ep044
+Last updated: 2026-12-22 (Tuesday), Fakta Ep048
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -3074,3 +3074,8 @@ GATE: Fakta Unik Ep047 pass, 31 frames scored, lowest 4, rebuilds 2, measured 15
 - **Fakta Unik Ep047 queued from held stock (2026-12-22):** queued for 2026-12-24T18:00:00+07:00; Direct Fakta row 53, Uploads row 126; busiest 24 h window from 12-21 12:00 WIB would hold 4 uploads (limit 4; 3 in the last 24 h, 1 nightly episode(s) that must still come); video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep047/Fakta_Ep047.mp4
 - **UPLOADED DIRECTLY (2026-12-22 09:24 WIB):** FaktaMantra Ep047 "Kapal keliling dunia ini lunas gara-gara cengkih?!" (publishes 2026-12-24 18:00 WIB) as buSe7sSY1I0, scheduled for 2026-12-24T11:00:00.000Z (read back from YouTube).
 - **CATCH-UP (2026-12-22 16:03 WIB):** FaktaMantra builds stock (2 day(s) of stock, 0 emergency episode(s), voice A 10 left) and no episode run was going: its episode run was started by ci/health.mjs.
+- **Fakta Ep048 (2026-12-22, emergency):** Pulau Miangas lebih dekat ke Filipina (~92 km) daripada ke Manado (~500 km), tapi milik kita lewat arbitrase Palmas 1928 (geografi/hukum, old-format control, evergreen; bank V19 slot, Sebatik dropped as its border changed in 2026), voice A (3.1), 50.6 s, -14.0 LUFS, -1.77 dBTP, 3 Gemini requests (line 12 slow re-take, second whole take tried for the long pause after "Hah?!": first take kept, pause after "Hah?!" shortened in the clip), music "The Curious Kitten" by Aaron Kenny, ready for 2026-12-25T18:00:00+07:00 (emergency: released, not queued).
+  File: fakta-video/renders/Fakta_Ep048.mp4, uploads/Ep048.txt. Gate 21 frames all >= 4, 0 rebuilds after the 2 picture fixes before the final render (clouds behind headlines, stamp over pill).
+  Uncertain: Sebatik dropped (border redrawn 2026); distances differ a little by source (87 vs computed 92 km, 521 vs 494 km), only "sekitar lima ratus" / "kurang dari seratus" is spoken.
+GATE: Fakta Unik Ep048 pass, 21 frames scored, lowest 4, rebuilds 0, measured 17/17 ok (2026-12-22)
+- **Fakta Unik Ep048 kept as EMERGENCY episode (2026-12-22):** evergreen, made, checked and released, not queued; the health job queues it only if a day would otherwise be empty; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep048/Fakta_Ep048.mp4

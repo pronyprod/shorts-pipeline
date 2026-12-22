@@ -1,0 +1,80 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 5.26,
+    "words": 15
+  },
+  {
+    "id": "miangas",
+    "start": 5.56,
+    "end": 9.47,
+    "words": 8
+  },
+  {
+    "id": "manado",
+    "start": 9.97,
+    "end": 12.8,
+    "words": 7
+  },
+  {
+    "id": "filipina",
+    "start": 13.2,
+    "end": 16.27,
+    "words": 7
+  },
+  {
+    "id": "bendera",
+    "start": 16.77,
+    "end": 22.72,
+    "words": 14
+  },
+  {
+    "id": "klaim",
+    "start": 23.12,
+    "end": 27.03,
+    "words": 9
+  },
+  {
+    "id": "haag",
+    "start": 27.43,
+    "end": 30.34,
+    "words": 8
+  },
+  {
+    "id": "tebak",
+    "start": 31.14,
+    "end": 33.3,
+    "words": 5
+  },
+  {
+    "id": "reveal",
+    "start": 34.1,
+    "end": 37.62,
+    "words": 9
+  },
+  {
+    "id": "bukti",
+    "start": 38.32,
+    "end": 41.99,
+    "words": 9
+  },
+  {
+    "id": "sekarang",
+    "start": 42.49,
+    "end": 46.1,
+    "words": 7
+  },
+  {
+    "id": "question",
+    "start": 46.7,
+    "end": 48.45,
+    "words": 5
+  },
+  {
+    "id": "tulis",
+    "start": 48.85,
+    "end": 49.66,
+    "words": 3
+  }
+]

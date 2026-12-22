@@ -243,3 +243,4 @@ question so it reads well with that line after it, and write titles that also wo
 viewers. Two more ideas, not yet in use: the 2-part series (already 1 in 5) and a recurring character or running gag.
 - **E1 (emergency, DONE: Ep040, 13 Dec 2026):** Jan Carstensz 1623 saw snow near the equator and was laughed at; Puncak Jaya is the highest mountain on any island (sejarah/geografi, evergreen).
 - **E2 (emergency, DONE: Ep045, 17 Dec 2026):** Cina selebar Indonesia (hampir 5.000 km) tapi cuma satu zona waktu; di ujung barat (Xinjiang) matahari terbit jam 10 pagi di musim dingin (geografi, evergreen; bank #4 with a new WOW).
+- **E3 (emergency, DONE: Ep048, 22 Dec 2026):** Pulau Miangas ~92 km dari Filipina tapi ~500 km dari Manado; arbitrase Palmas 1928 (Huber): dekat saja bukan dasar milik, yang menentukan kuasa nyata (geografi/hukum, evergreen; Sebatik V19 dropped because its border changed in 2026).
