@@ -297,12 +297,12 @@ const Stage: React.FC = () => {
 // the reveal: Swiss and Vatikan, two perfect squares side by side under spotlights, 1:1 frames, confetti
 const Squares: React.FC<{ revealAt: number }> = ({ revealAt }) => {
   const { t } = useShot();
-  const pop = ramp(t, revealAt, revealAt + 0.7);
+  const pop = ramp(t, revealAt - 0.8, revealAt + 0.3);
   const pop2 = ramp(t, at("reveal", "Vatikan") - 0.1, at("reveal", "Vatikan") + 0.6);
   const h = 370;
   return (
     <>
-      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 50% 46%, #2D7A6A 0%, #123B3C 60%, #081B22 100%)" }} />
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(circle at 50% 46%, #3FA58F 0%, #1B5A58 55%, #0B2A33 100%)" }} />
       <Layer depth={0.45}>
         <svg width={W} height={1920} style={{ position: "absolute", inset: 0 }}>
           {Array.from({ length: 34 }, (_, i) => <rect key={i} x={(i * 97) % 1080} y={((i * 53 + t * (40 + (i % 5) * 14)) % 900) + 560} width={14} height={14} fill={[C.kunyit, C.toska, C.koral, "#FFFFFF"][i % 4]} opacity={0.75 * pop} transform={`rotate(${i * 37 + t * 120} ${(i * 97) % 1080} ${560})`} />)}
