@@ -402,6 +402,16 @@ export const RemotionRoot: React.FC = () => {
           calculateMetadata={calculateFlagFamilyMetadata}
         />
         <Composition
+          id="Ep048"
+          component={FlagFamilyEpisode}
+          durationInFrames={570}
+          fps={30}
+          width={1080}
+          height={1920}
+          defaultProps={{ episodeId: "ep048", music: "" }}
+          calculateMetadata={calculateFlagFamilyMetadata}
+        />
+        <Composition
           id="Ep021"
           component={FlagFamilyEpisode}
           durationInFrames={570}

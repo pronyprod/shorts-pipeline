@@ -200,7 +200,7 @@ Order Ep028-Ep053 (rewritten by weekly review 2026-12-13 for Ep040-Ep053; Twins 
 - Ep045: Classic Flag Family (timely round) **(DONE: Ep045)**
 - Ep046: Classic Flag Family
 - Ep047: Classic Flag Family
-- Ep048: Twins
+- Ep048: Twins **(DONE: Ep048)**
 - Ep049: Classic Flag Family
 - Ep050: Classic Flag Family (timely round)
 - Ep051: Classic Flag Family
@@ -455,3 +455,18 @@ Colours checked in `public/flags/4x3/` SVG fills (be #000001/#ffd90c/#f31830; cm
 | 161 | KR South Korea | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 162 | CH Switzerland | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 163 | FI Finland | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+
+## Auto-added 2026-12-23 (top-up, Ep048 run)
+Colours checked in `public/flags/4x3/` SVG fills (is #003897/#d72828/#fff; se #005293/#fecb00; hu #d43516/#fff/#388d00; nl #ae1c28/#fff/#21468b; hn #18c3df/#fff; ni #0067c6/#fff + emblem; cl #0039a6/#d52b1e/#fff; pr #0050f0/#ed0000/#fff; cn #ee1c25/#ff0; tr #e30a17/#fff; in #f93/#fff/#128807/#008; at #c8102e/#fff; eg #ce1126/#fff/#000001; ml #009a00/#ff0; pt green/red + emblem; ad blue/yellow/red + arms; be #000001/#ffd90c/#f31830; fr #000091/#fff/#e1000f; mx green/white/red + eagle). **Auto-added, not yet reviewed by owner.**
+| # | Parents | Child | What changed | Punchline | Parents | Child | Tag |
+|---|---|---|---|---|---|---|---|
+| 164 | IS Iceland | SE Sweden **(DONE: Ep048)** | Blue with a white-edged red cross becomes blue with a yellow cross | "I swapped red for yellow." | confused | innocent | ready, Western-known both (Twins-style) |
+| 165 | HU Hungary | NL Netherlands **(DONE: Ep048)** | Red-white-green horizontals become red-white-blue | "My green turned blue." | shocked | smug | ready, Twins-style |
+| 166 | HN Honduras | NI Nicaragua **(DONE: Ep048)** | Blue-white-blue with five stars becomes blue-white-blue with a triangle emblem | "I traded stars for a triangle." | disappointed | defiant | ready, Twins-style; childEyes up |
+| 167 | CL Chile | PR Puerto Rico **(DONE: Ep048)** | Blue square with a star over white/red bands becomes a blue triangle with a star over red/white stripes | "My square became a triangle." | squint | proud | ready, Western-known both |
+| 168 | CN China | TR Turkey | Red with yellow stars becomes red with a white crescent and star | "I traded stars for a moon." | squint | smug | ready, Western-known both |
+| 169 | HU Hungary | IN India | Red-white-green becomes saffron-white-green with a blue wheel | "I got a wheel and went orange." | confused | proud | ready, Hungary less known (rounds 2-4) |
+| 170 | AT Austria | EG Egypt | Red-white-red becomes red-white-black with a gold eagle | "I got an eagle, lost a stripe." | shocked | defiant | ready, Western-known both |
+| 171 | ML Mali | PT Portugal | Green-yellow-red verticals become green and red with a coat of arms | "I lost my yellow, got a crest." | disappointed | proud | ready, Portugal Western-known; verify on still |
+| 172 | AD Andorra | BE Belgium | Blue-yellow-red with arms becomes black-yellow-red without arms | "I swapped blue for black." | confused | innocent | ready, Belgium Western-known; verify on still |
+| 173 | FR France | MX Mexico | Blue-white-red becomes green-white-red with an eagle | "I went green and got an eagle." | squint | smug | ready, Western-known both; FR→IT was a "went green" round in Ep040 (vary the punchline) |

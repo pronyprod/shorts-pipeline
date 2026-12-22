@@ -1862,6 +1862,10 @@ AUTO-REWORD: Countryballs Ep041 punch1: "I swapped my colours." -> "I made my cr
 - countryballs-video/renders/Ep044.mp4, 23.57 s, -14.5 LUFS, -2.4 dBTP (raw render peaked at -0.5 dBTP, so the audio got a true-peak limiter via ffmpeg, video copied); ready for 2026-12-21T07:30:00+07:00 (may be held as stock).
 - Nothing uncertain; the raw Remotion mix of this episode ran above -1 dBTP, worth a look if it recurs.
 
+- **Countryballs Ep048 (2026-12-23):** IS→SE, HU→NL, HN→NI, CL→PR (Twins-style classic; cast: referee "Nine out of ten.", take "One colour swap makes a whole new country.", CTA "Follow for more!"); music "Claudio The Worm"; ready for 2026-12-25T07:30:00+07:00. Bank top-up: 10 items added (#164-#173, 10 ready), bank had 1 unused pair.
+  countryballs-video/renders/Ep048.mp4, 24.6 s, -14.3 LUFS, -1.75 dBTP; voices 7/7 match (punch2 and punch3 re-taken once each, attempt 1); sameness ok.
+  Uncertain: the first render had an AAC true-peak overshoot of +0.5 dBTP at 8.7 s (also after a re-take), so the final audio was post-processed with ffmpeg alimiter (limit 0.6, AAC 192k, video copied); no template change. Check the bank's "Twins" slot: no Twins-only pairs were left, so round 2-3 are near-twin pairs inside a classic episode.
+
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
 - Formats #2 and #3: pending the ID scan.
@@ -3087,3 +3091,5 @@ CHECK NEEDED: Fakta Unik Ep049 workflow check: gate (measured): frame at 25.5 s:
 - **DOCTOR ALERT (2026-12-22 17:16 WIB):** workflow "Daily episode" run 51017455591 ended "failure" (12-22 16:03 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/51017455591 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - **DOCTOR (2026-12-22 17:16 WIB):** auto-fix run started for: run:51017455591.
 - **DOCTOR (2026-12-22 23:47 WIB):** auto-fix run started for: run:51017455591.
+- **Countryballs Ep048 cloud delivery (2026-12-23):** queued for 2026-12-25T07:30:00+07:00; Direct Countryballs row 52, Uploads row 127; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep048/Ep048.mp4
+- **UPLOADED DIRECTLY (2026-12-23 02:42 WIB):** Country Flux Ep048 "Iceland's kid swapped its RED for yellow 🌻 Guess the flag" (publishes 2026-12-25 07:30 WIB) as mG-k4LG2Zqo, scheduled for 2026-12-25T00:30:00.000Z (read back from YouTube).
