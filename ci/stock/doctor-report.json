@@ -1,6 +1,4 @@
 {
-  "at": "2026-12-23T01:30:46.096Z",
-  "problems": [
-    "workflow \"Daily episode\" run 51017455591 ended \"failure\" (12-22 16:03 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/51017455591 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported."
-  ]
+  "at": "2026-12-23T09:14:54.239Z",
+  "problems": []
 }
