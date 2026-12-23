@@ -27,6 +27,11 @@ one is possible. Never delete a line; a rule the owner lifts gets "(lifted DATE)
   until its ad-lib fix is proven on non-urgent work and the owner switches it back on; emergency episodes use voice A
   **[machine: repository variable FAKTA_VOICE_B "off"; rules.mjs faktaFallbackAllowed / faktaStockRound /
   faktaEmergencyRound]**.
+- G9. Uploads go straight to YouTube (owner 21 Dec 2026), never twice: the channel is checked before every upload,
+  Zapier only after 2 failed direct uploads **[machine: UPLOAD_PATH=api, ci/yt-queue.mjs, rules.mjs existingUpload]**.
+- G10. A public video stuck at 0 views two days after publishing (owner 23 Dec 2026, Ep042 re-uploaded once): the next
+  one is NOT re-uploaded; a session investigates the cause (processing, restrictions, duplicate or claim, title and
+  first frame, Studio traffic sources) and reports it **[machine: doctor "zero views", rules.mjs ZERO_VIEWS_ACTION]**.
 
 ## F: FaktaMantra
 - F1. No round icon badges at all (owner 6 Dec 2026: "simbol bulet ... gausah pake itu aja"; `<Icon>` draws nothing).

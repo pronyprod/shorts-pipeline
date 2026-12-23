@@ -235,7 +235,7 @@ if (cmd === "whoami") {
 // + 24 h, so it is re-queued only after that 24 h window, never at once (the row still counts in the window).
 else if (cmd === "missing") {
   const { CHANNELS: SHEET } = await import("./sheet.mjs");
-  const { queueRowVideo, oldRedoUploads, publicDuplicates, watchdogSince, uploadRecord } = await import("./rules.mjs");
+  const { queueRowVideo, oldRedoUploads, publicDuplicates, watchdogSince, uploadRecord, privateStatus } = await import("./rules.mjs");
   const check = { at: new Date().toISOString(), duplicates: [], unscheduled: [], failed: [] };
   const { existsSync, readFileSync, writeFileSync, appendFileSync } = await import("node:fs");
   const path = await import("node:path");
@@ -268,8 +268,7 @@ else if (cmd === "missing") {
       const what = `${CHANNELS[key].yt} ${v.id} "${v.title}" (old version of a redone episode, scheduled for ${v.publishAt})`;
       if (!fix) { say(`would unschedule ${what}`); continue; }
       try {
-        const st = v.status;
-        const status = { privacyStatus: "private", license: st.license, embeddable: st.embeddable, publicStatsViewable: st.publicStatsViewable, selfDeclaredMadeForKids: st.selfDeclaredMadeForKids, ...(st.containsSyntheticMedia !== undefined ? { containsSyntheticMedia: st.containsSyntheticMedia } : {}) };
+        const status = privateStatus(v.status);
         await ytPut(key, "videos", { part: "status" }, { id: v.id, status });
         const back = (await yt(key, 1, "videos", { part: "status", id: v.id })).items?.[0]?.status;
         if (!back || back.privacyStatus !== "private" || back.publishAt) throw new Error(`read back: ${JSON.stringify(back)}`);
@@ -726,6 +725,30 @@ else if (cmd === "growth") {
 }
 // diagnose (P-1209-c, read-only): why did views move? Daily views by traffic source, per-video retention and
 // subscribers with publish dates, and countries for two periods. Writes ci-out/diagnose-<channel>.json.
+//   youtube.mjs make-private --channel fakta --id VIDEO_ID --owner-ok "owner's words, date" [--dry-run]
+// One video private (its other settings kept, read back, logged with the undo). A public video is the owner's call:
+// refused without --owner-ok (23 Dec 2026: Ep042 at 0 views, re-uploaded once as a new video).
+else if (cmd === "make-private") {
+  const key = opt("channel");
+  const id = opt("id");
+  const ok = opt("owner-ok");
+  if (!CHANNELS[key] || !/^[\w-]{11}$/.test(id ?? "")) fail("make-private needs --channel and --id (11 characters)");
+  if (!ok) fail("make-private changes public content: give the owner's approval with --owner-ok \"...\"");
+  const { privateStatus } = await import("./rules.mjs");
+  const v = (await yt(key, 1, "videos", { part: "status,snippet", id })).items?.[0];
+  if (!v) fail(`${id} is not a video of ${CHANNELS[key].yt}`);
+  say(`${CHANNELS[key].yt} ${id} "${v.snippet.title}" is ${v.status.privacyStatus}${v.status.publishAt ? `, scheduled ${v.status.publishAt}` : ""}`);
+  if (v.status.privacyStatus === "private" && !v.status.publishAt) say("already private: nothing changed");
+  else if (DRY) say("(dry run) would make it private");
+  else {
+    await ytPut(key, "videos", { part: "status" }, { id, status: privateStatus(v.status) });
+    const back = (await yt(key, 1, "videos", { part: "status", id })).items?.[0]?.status;
+    if (!back || back.privacyStatus !== "private" || back.publishAt) fail(`read back: ${JSON.stringify(back)}`);
+    const d = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
+    (await import("node:fs")).appendFileSync(new URL("../shared/PROJECT_LOG.md", import.meta.url), `- **MADE PRIVATE (${d} WIB):** ${CHANNELS[key].yt} ${id} "${v.snippet.title}" (was ${v.status.privacyStatus}); owner: ${ok}. Undo: set it to Public in YouTube Studio.\n`);
+    say(`made private and read back: ${id}`);
+  }
+}
 //   youtube.mjs diagnose --channel countryballs --from 2026-11-01 [--split 2026-11-16]
 else if (cmd === "diagnose") {
   const key = opt("channel") ?? "countryballs";

@@ -5,33 +5,26 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-21 ~12:05 WIB (Mon)
+Last update: 2026-12-23 ~09:00 WIB (Wed)
 
 ## NOW
-- 2026-12-21 12:05 WIB: **22 Dec is covered and FaktaMantra has 2 days again.** Waiting for: the first direct
-  upload of FaktaMantra (Ep046, from ~14:00) and the 15:00 voice A reset (emergency episode).
-- **1. FaktaMantra.** Ep044 (Raja Ampat) passed every check on the first try with the new picture (run 50709387815, 0 Gemini
-  requests) and is queued for 22 Dec 18:00. The same run also made Ep046 (Borobudur without cement) with the voice A
-  requests that would have expired at 15:00: gate 19 frames all >= 4, held for 23 Dec.
-  - Its commit was lost (two jobs changed the held list at once). Video and voice were safe in the release; I rebuilt the
-    records. Its title, hook line and pinned comment are newly written, its picture source is gone. The lists now merge.
-  - **Why the stock was empty:** GitHub started the evening runs after midnight every night and a late run skipped
-    itself because TODAY was queued, so 18-20 Dec made nothing. Now it skips only with 2 days ready, and after 15:00 the
-    hourly job starts a run while there are under 2 days or no emergency episode. Order: 2 days, emergency, then the rest.
-  - The doctor now reports an empty tomorrow and a public video with 0 views (it said "all fine" this morning).
-- **2. Uploads.** UPLOAD_PATH=api is ON for all channels since 09:36 (P-1206-d had only built the uploader; the dailies still
-  used Zapier). Never twice: the queue moved to new tabs "Direct ..." (column G = upload record), the channel is searched
-  before every upload, Zapier's old tabs only get a row after 2 failed direct uploads. **Proven on Country Flux:** Ep046 uploaded directly 12:00,
-  scheduled 23 Dec 07:30, on the channel once, nothing in Zapier's tab. FaktaMantra: next. PomProds: paused, no proof.
-  - **16-21 Dec check:** everything that reached YouTube went public at its slot, no duplicates. Not uploaded: only the three rows
-    added 16 Dec 13:05, 16 Dec 20:54 and 17 Dec 02:02; Zapier worked again from 17 Dec 13:10, so a used-up monthly
-    limit is unlikely, but the cause cannot be seen from here. FaktaMantra had no video on 16 and 17 Dec.
-- **3. Picture.** Any scene over 6.5 s changes view by itself (camera + light), or on a word the episode chooses. Ep044: longest
-  hold 10.5 s -> 6.5 s. The 9 s rule is unchanged; the self-check lists holds over 7 s before the run finishes.
-- **4. Facebook test B: no help.** The 5 ENTERTAINMENT Reels had 1, 6, 0, 0, 0 plays at 48 h (median 0; baseline median 1).
-  No more work on the FaktaMantra Facebook Page; the automatic Reels and fact posts keep running. Test A is dropped.
+- 2026-12-23 09:00 WIB: **Ep042 re-upload under way (owner's OK this morning).** Its old rows are marked REMOVED, and it
+  is back in held stock with a new title ("Konon kuntilanak ditembak meriam, lalu lahirlah kota ini?!") and hook. The
+  queue-later job queues it at the next free slot (26 Dec 18:00 expected), the direct path uploads it once; the old
+  video (idGbCD3FGdM) is made private. Waiting for: the new queue row and its upload record, then a check on YouTube.
+- **Direct upload proven on both live channels (21 Dec item 2 DONE):** since 21 Dec every daily went straight to YouTube
+  (Country Flux Ep046-Ep048, FaktaMantra Ep046, Ep047, Ep049), each scheduled at its slot, each on the channel once;
+  Zapier's tabs got nothing new. PomProds is paused, so it is not proven there.
+- **Stock and emergency (21 Dec item 1 DONE):** FaktaMantra has 23, 24 and 25 Dec queued and its first emergency episode
+  (Ep048, Pulau Miangas, 22 Dec, voice A). Country Flux has 23-25 Dec queued. The 22 Dec run was marked failed:
+  Ep049 failed one picture check (low contrast at 25.5 s); the next run rebuilt it once and it passed (25 Dec).
+- New rule (OWNER_RULES G10): the next video stuck at 0 views gets a cause investigation, not a re-upload; the doctor
+  alert says so.
 
 ## OWNER DECISIONS (newest first)
+- 2026-12-23 ~08:15 WIB (owner): "Ep042 (0 views): yes, set the old video private and upload it again once as a new video
+  with a fresh title and hook, at a normal FaktaMantra slot, through the direct API path. Log it; if another video gets
+  0 views, investigate the cause instead of re-uploading."
 - 2026-12-21 ~08:25 WIB (owner, back after a week off): 1 FaktaMantra 22 Dec today, "then rebuild stock to 2 days and the
   first emergency episode before any compilation or test uses voice quota". 2 "Switch ALL channels to the direct YouTube
   API upload path ... with Zapier only as a fallback; prove it on the next real episode of each channel and confirm no
@@ -75,9 +68,6 @@ Last update: 2026-12-21 ~12:05 WIB (Mon)
   watch Claude usage (stop at ~70% weekly and say so); PomProds (whatif) stays paused.
 
 ## OPEN QUESTIONS for the owner
-- **FaktaMantra Ep042 ("Kota di Indonesia ini konon dinamai dari hantu!", public 18 Dec 18:00) still has 0 views.** It is
-  public, processed and not restricted, but YouTube never showed it. Upload it again as a new video, or leave it?
-  Nothing is changed without your answer.
 - For you to click (the API cannot): (1) a channel trailer for visitors: Studio > Customisation > Layout > "Channel
   trailer for people who haven't subscribed"; we can make a 30-45 s "best moments" video for it when you want. (2)
   Community posts: 2 ready-to-paste posts per channel per week will come here (polls: "which flag next?") once the
@@ -86,8 +76,9 @@ Last update: 2026-12-21 ~12:05 WIB (Mon)
   stops running the health job entirely. Needs the owner's signup.
 
 ## PROMPTS RECEIVED
-- (owner, 21 Dec ~08:25, no ID) five items after the week off: PARTLY. 1 Ep044 queued for 22 Dec, 2 days of stock; the
-  emergency episode comes after 15:00. 2 built and on; proof on the next real episodes. 3 DONE. 4 DONE (stopped).
+- (owner, 23 Dec ~08:15, no ID) Ep042 re-upload: PARTLY (queued through held stock; upload and private switch to check).
+- (owner, 21 Dec ~08:25, no ID) five items after the week off: DONE. 1 stock + emergency Ep048. 2 direct upload proven on
+  Country Flux and FaktaMantra (PomProds paused). 3 DONE. 4 DONE (stopped).
 - (owner, 11 Dec ~09:00, no ID) Ep036 rescue / gate tuning / 12 Dec / STOCK on: DONE.
 - (owner, 10 Dec ~19:20, no ID) urgent 11 Dec: DONE except the voice B proof (still off, non-urgent).
 - (owner, 9 Dec ~23:30, no ID) overnight list: PARTLY. Done: fact-post miss cause + fix, Reels record bug, Ep033
@@ -110,8 +101,8 @@ Last update: 2026-12-21 ~12:05 WIB (Mon)
 - Older prompts (P-1206-c/d/e/g, P-1208-a): see this file's git history (all done or partly, left items in NEXT).
 
 ## NEXT
-- Today: check the first direct upload of FaktaMantra (record in column G, scheduled at its slot, exactly one video).
-- 15:00 WIB reset: the hourly job starts the FaktaMantra run; round 1 = the first emergency episode.
+- 23-24 Dec: Ep042's new queue row (26 Dec 18:00 expected), its direct upload (column G "api <id>"), exactly one
+  scheduled copy on YouTube, the old one private. 28 Dec: its 48 h views; at 0 again, investigate (G10), no re-upload.
 - Voice B proof (non-urgent): cached Ep034 voice B takes through the new trim (0 requests), then one voice B test
   take; report to the owner before FAKTA_VOICE_B=on. Ep034 (parked) gets its voice A repair only when tomorrow is
   covered (one per day, dropped after 3 days).

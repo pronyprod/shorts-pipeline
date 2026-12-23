@@ -282,13 +282,18 @@ export const faktaStockCatchup = ({ level, emergency, left31, hour, need = 4, sp
 // "rebuild stock to 2 days and the first emergency episode before any compilation or test uses voice quota").
 export const emergencyFirst = ({ channel, test, stockOn, ahead, level, emergency, left31, need = 4 }) =>
   channel === "fakta" && !test && stockOn === true && ahead >= 1 && level >= 2 && emergency === 0 && left31 >= need;
+// YouTube status for "make private": the video's own settings stay, the publish time goes (never publishes later).
+export const privateStatus = (st = {}) => ({ privacyStatus: "private", license: st.license, embeddable: st.embeddable, publicStatsViewable: st.publicStatsViewable, selfDeclaredMadeForKids: st.selfDeclaredMadeForKids, ...(st.containsSyntheticMedia !== undefined ? { containsSyntheticMedia: st.containsSyntheticMedia } : {}) });
 // Doctor: nothing for tomorrow. A session (local) always sees it; the cloud alerts from 17:00 WIB (the runs after the
 // 15:00 reset get their chance first).
 export const emptyTomorrow = ({ name, day, covered, hour, local = false }) =>
   !covered && (local || hour >= 17) ? `${name} has nothing for ${day} yet (no queued and no held episode).` : "";
 // Doctor: a public video YouTube never showed to anyone (FaktaMantra Ep042, 18 Dec 2026: 0 views after 49 h). Uploads
 // rows; column T = "<views> @<h>h".
+// Owner 23 Dec 2026 (Ep042 was re-uploaded once): the next video stuck at 0 views gets a cause investigation, no re-upload.
+export const ZERO_VIEWS_ACTION = "none: a session investigates the cause (owner 23 Dec 2026: no more re-uploads; check processing, restrictions, a duplicate or claim, the title and the first frame, Studio traffic sources)";
 export const zeroViews = (rows = [], now = new Date()) => rows
+  .filter((r) => !/^Removed/i.test(String(r?.[9] ?? "")))
   .filter((r) => /^0 @/.test(String(r?.[19] ?? "")) && now.getTime() - Date.parse(`${String(r[10]).slice(0, 10)}T00:00:00+07:00`) < 6 * 86400000)
   .map((r) => ({ channel: r[0], episode: r[1], title: r[4], link: r[12] ?? "" }));
 

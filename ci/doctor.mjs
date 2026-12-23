@@ -17,7 +17,7 @@
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { CHANNELS, activeChannels, sheetGet } from "./sheet.mjs";
-import { AUTOFIX_PER_DAY, autofixPick, autofixWindowOpen, canMakeDeadline, geminiLeft, repo, releaseMatches, resumedRedoEpisode, runOkMet, fbPostedOn, fbPostMissing, watchItems, wibDate, wibHour, emptyTomorrow, zeroViews, uploadStuck } from "./rules.mjs";
+import { ZERO_VIEWS_ACTION, AUTOFIX_PER_DAY, autofixPick, autofixWindowOpen, canMakeDeadline, geminiLeft, repo, releaseMatches, resumedRedoEpisode, runOkMet, fbPostedOn, fbPostMissing, watchItems, wibDate, wibHour, emptyTomorrow, zeroViews, uploadStuck } from "./rules.mjs";
 import { activeCompilationRuns, dispatchCompilation, dispatchEpisode, gh, preflightEpisode, readVarJson } from "./ops.mjs";
 
 const env = process.env;
@@ -93,7 +93,7 @@ await guard("empty tomorrow", async () => {
 });
 await guard("zero views", async () => {
   for (const z of zeroViews(await sheetGet("Uploads!A2:T"), now))
-    alert(`views0:${z.channel}:${z.episode}`, `${z.channel} ${z.episode} "${z.title}" is public but still had 0 views two days after publishing (${z.link}): YouTube is not showing it.`, "decide whether to upload it again as a new video (a session does it on your OK)");
+    alert(`views0:${z.channel}:${z.episode}`, `${z.channel} ${z.episode} "${z.title}" is public but still had 0 views two days after publishing (${z.link}): YouTube is not showing it.`, ZERO_VIEWS_ACTION);
 });
 
 // ---------- 2. redo deadlines (and unfinished episodes) ----------
