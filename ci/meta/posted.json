@@ -892,7 +892,17 @@
       "at": "2026-12-21T02:01:07.537Z",
       "id": "18659777797022870",
       "link": "https://www.instagram.com/reel/DhMWvXrgQ65/",
-      "captionType": "plain"
+      "captionType": "plain",
+      "insights": {
+        "at": "2026-12-23T02:54:03.705Z",
+        "ageH": 49,
+        "reach": 1143,
+        "views": 1437,
+        "ig_reels_avg_watch_time": 14163,
+        "total_interactions": 6,
+        "plays": 1437,
+        "avgWatchMs": 14163
+      }
     },
     {
       "channel": "countryballs",
@@ -901,7 +911,18 @@
       "at": "2026-12-21T02:01:31.758Z",
       "id": "1072719749182164",
       "link": "https://www.facebook.com/reel/1072719749182164",
-      "captionType": "plain"
+      "captionType": "plain",
+      "insights": {
+        "at": "2026-12-23T02:54:05.198Z",
+        "ageH": 49,
+        "blue_reels_play_count": 334,
+        "fb_reels_total_plays": 390,
+        "post_video_avg_time_watched": 6955,
+        "post_video_followers": 0,
+        "reach": 334,
+        "plays": 334,
+        "avgWatchMs": 6955
+      }
     },
     {
       "channel": "countryballs",
