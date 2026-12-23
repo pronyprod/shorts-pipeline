@@ -1866,6 +1866,11 @@ AUTO-REWORD: Countryballs Ep041 punch1: "I swapped my colours." -> "I made my cr
   countryballs-video/renders/Ep048.mp4, 24.6 s, -14.3 LUFS, -1.75 dBTP; voices 7/7 match (punch2 and punch3 re-taken once each, attempt 1); sameness ok.
   Uncertain: the first render had an AAC true-peak overshoot of +0.5 dBTP at 8.7 s (also after a re-take), so the final audio was post-processed with ffmpeg alimiter (limit 0.6, AAC 192k, video copied); no template change. Check the bank's "Twins" slot: no Twins-only pairs were left, so round 2-3 are near-twin pairs inside a classic episode.
 
+- **Countryballs Ep049 (2026-12-24, cloud):** CN→TR, AD→BE, FR→MX, AT→EG (classic, Western-known round 1; no cast, no CTA, no timely slot, no series: newFormats off); music "Bubble Bath" by The Green Orbs.
+  countryballs-video/renders/Ep049.mp4, 20.4 s, -13.9 LUFS, -1.21 dBTP; voices 7/7 match (Kokoro; punch3 re-taken twice for a true-peak overshoot of +0.7 to +1.1 dBTP in the mix, then reworded); sameness ok; ready for 2026-12-26T07:30:00+07:00.
+  Uncertain: nothing. Bank punchline for AT→EG ("lost a stripe") was wrong (Egypt's bottom stripe turns black), so it now reads "I went black, got an eagle."
+AUTO-REWORD: Countryballs Ep049 punch3: "I turned green, got an eagle." -> "I went green, got an eagle." (old line passed whisper; mix true peak overshot after 2 retakes; new line whisper heard "I went green, got an eagle."; passed)
+
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
 - Formats #2 and #3: pending the ID scan.
@@ -3103,3 +3108,5 @@ GATE: Fakta Unik Ep049 pass, 17 frames scored, lowest 4, rebuilds 1, measured 14
 - **UPLOADED DIRECTLY (2026-12-23 08:31 WIB):** FaktaMantra Ep042 "Konon kuntilanak ditembak meriam, lalu lahirlah kota ini?!" (publishes 2026-12-26 18:00 WIB) as 9Qf4tA1z7-g, scheduled for 2026-12-26T11:00:00.000Z (read back from YouTube).
 - **MADE PRIVATE (23 Dec 2026, 08:24 WIB):** FaktaMantra idGbCD3FGdM "Kota di Indonesia ini konon dinamai dari hantu!" (was public); owner: owner 23 Dec 2026: set the old Ep042 video private and upload it again once. Undo: set it to Public in YouTube Studio.
 - **Ep042 re-upload done (23 Dec 2026 08:31 WIB):** queued from held stock for 2026-12-26T18:00:00+07:00 (Direct Fakta row 55) and uploaded directly as 9Qf4tA1z7-g (private, scheduled, read back); exactly one copy on the channel; the old idGbCD3FGdM is private. Undo: delete 9Qf4tA1z7-g in Studio and mark row 55 REMOVED; set idGbCD3FGdM public.
+- **Countryballs Ep049 cloud delivery (2026-12-24):** queued for 2026-12-26T07:30:00+07:00; Direct Countryballs row 53, Uploads row 130; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep049/Ep049.mp4
+- **UPLOADED DIRECTLY (2026-12-24 02:20 WIB):** Country Flux Ep049 "China's kid swapped its STARS for a moon 🌙 Guess the flag" (publishes 2026-12-26 07:30 WIB) as bgKDTE75Yn0, scheduled for 2026-12-26T00:30:00.000Z (read back from YouTube).

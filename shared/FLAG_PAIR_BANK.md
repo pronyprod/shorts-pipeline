@@ -464,9 +464,9 @@ Colours checked in `public/flags/4x3/` SVG fills (is #003897/#d72828/#fff; se #0
 | 165 | HU Hungary | NL Netherlands **(DONE: Ep048)** | Red-white-green horizontals become red-white-blue | "My green turned blue." | shocked | smug | ready, Twins-style |
 | 166 | HN Honduras | NI Nicaragua **(DONE: Ep048)** | Blue-white-blue with five stars becomes blue-white-blue with a triangle emblem | "I traded stars for a triangle." | disappointed | defiant | ready, Twins-style; childEyes up |
 | 167 | CL Chile | PR Puerto Rico **(DONE: Ep048)** | Blue square with a star over white/red bands becomes a blue triangle with a star over red/white stripes | "My square became a triangle." | squint | proud | ready, Western-known both |
-| 168 | CN China | TR Turkey | Red with yellow stars becomes red with a white crescent and star | "I traded stars for a moon." | squint | smug | ready, Western-known both |
+| 168 | CN China | TR Turkey | Red with yellow stars becomes red with a white crescent and star | "I traded stars for a moon." | squint | smug | ready, Western-known both | **(DONE: Ep049)**
 | 169 | HU Hungary | IN India | Red-white-green becomes saffron-white-green with a blue wheel | "I got a wheel and went orange." | confused | proud | ready, Hungary less known (rounds 2-4) |
-| 170 | AT Austria | EG Egypt | Red-white-red becomes red-white-black with a gold eagle | "I got an eagle, lost a stripe." | shocked | defiant | ready, Western-known both |
+| 170 | AT Austria | EG Egypt | Red-white-red becomes red-white-black with a gold eagle | "I got an eagle, lost a stripe." | shocked | defiant | ready, Western-known both | **(DONE: Ep049)**
 | 171 | ML Mali | PT Portugal | Green-yellow-red verticals become green and red with a coat of arms | "I lost my yellow, got a crest." | disappointed | proud | ready, Portugal Western-known; verify on still |
-| 172 | AD Andorra | BE Belgium | Blue-yellow-red with arms becomes black-yellow-red without arms | "I swapped blue for black." | confused | innocent | ready, Belgium Western-known; verify on still |
-| 173 | FR France | MX Mexico | Blue-white-red becomes green-white-red with an eagle | "I went green and got an eagle." | squint | smug | ready, Western-known both; FR→IT was a "went green" round in Ep040 (vary the punchline) |
+| 172 | AD Andorra | BE Belgium | Blue-yellow-red with arms becomes black-yellow-red without arms | "I swapped blue for black." | confused | innocent | ready, Belgium Western-known; verify on still | **(DONE: Ep049)**
+| 173 | FR France | MX Mexico | Blue-white-red becomes green-white-red with an eagle | "I went green and got an eagle." | squint | smug | ready, Western-known both; FR→IT was a "went green" round in Ep040 (vary the punchline) | **(DONE: Ep049)**
