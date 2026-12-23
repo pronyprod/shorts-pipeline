@@ -5,13 +5,13 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-23 ~09:00 WIB (Wed)
+Last update: 2026-12-23 ~08:35 WIB (Wed)
 
 ## NOW
-- 2026-12-23 09:00 WIB: **Ep042 re-upload under way (owner's OK this morning).** Its old rows are marked REMOVED, and it
-  is back in held stock with a new title ("Konon kuntilanak ditembak meriam, lalu lahirlah kota ini?!") and hook. The
-  queue-later job queues it at the next free slot (26 Dec 18:00 expected), the direct path uploads it once; the old
-  video (idGbCD3FGdM) is made private. Waiting for: the new queue row and its upload record, then a check on YouTube.
+- 2026-12-23 08:35 WIB: **Ep042 re-uploaded (owner's OK this morning): DONE.** The old video (idGbCD3FGdM) is private
+  (read back). The new one, "Konon kuntilanak ditembak meriam, lalu lahirlah kota ini?!" with a new hook, was queued
+  from held stock for 26 Dec 18:00 and uploaded directly at 08:31 as 9Qf4tA1z7-g: private, scheduled 26 Dec 18:00, on
+  the channel once, nothing in Zapier's tab. Its 48 h views come on 28 Dec; at 0 again: investigate (G10), no re-upload.
 - **Direct upload proven on both live channels (21 Dec item 2 DONE):** since 21 Dec every daily went straight to YouTube
   (Country Flux Ep046-Ep048, FaktaMantra Ep046, Ep047, Ep049), each scheduled at its slot, each on the channel once;
   Zapier's tabs got nothing new. PomProds is paused, so it is not proven there.
@@ -76,7 +76,7 @@ Last update: 2026-12-23 ~09:00 WIB (Wed)
   stops running the health job entirely. Needs the owner's signup.
 
 ## PROMPTS RECEIVED
-- (owner, 23 Dec ~08:15, no ID) Ep042 re-upload: PARTLY (queued through held stock; upload and private switch to check).
+- (owner, 23 Dec ~08:15, no ID) Ep042 re-upload: DONE (old private; new 9Qf4tA1z7-g scheduled 26 Dec 18:00).
 - (owner, 21 Dec ~08:25, no ID) five items after the week off: DONE. 1 stock + emergency Ep048. 2 direct upload proven on
   Country Flux and FaktaMantra (PomProds paused). 3 DONE. 4 DONE (stopped).
 - (owner, 11 Dec ~09:00, no ID) Ep036 rescue / gate tuning / 12 Dec / STOCK on: DONE.
@@ -101,8 +101,7 @@ Last update: 2026-12-23 ~09:00 WIB (Wed)
 - Older prompts (P-1206-c/d/e/g, P-1208-a): see this file's git history (all done or partly, left items in NEXT).
 
 ## NEXT
-- 23-24 Dec: Ep042's new queue row (26 Dec 18:00 expected), its direct upload (column G "api <id>"), exactly one
-  scheduled copy on YouTube, the old one private. 28 Dec: its 48 h views; at 0 again, investigate (G10), no re-upload.
+- 26 Dec 18:00: Ep042 (new) goes public; 28 Dec: its 48 h views; at 0 again, investigate the cause (G10), no re-upload.
 - Voice B proof (non-urgent): cached Ep034 voice B takes through the new trim (0 requests), then one voice B test
   take; report to the owner before FAKTA_VOICE_B=on. Ep034 (parked) gets its voice A repair only when tomorrow is
   covered (one per day, dropped after 3 days).
