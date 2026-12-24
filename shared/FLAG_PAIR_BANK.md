@@ -202,7 +202,7 @@ Order Ep028-Ep053 (rewritten by weekly review 2026-12-13 for Ep040-Ep053; Twins 
 - Ep047: Classic Flag Family
 - Ep048: Twins **(DONE: Ep048)**
 - Ep049: Classic Flag Family
-- Ep050: Classic Flag Family (timely round)
+- Ep050: Classic Flag Family (timely round) **(DONE: Ep050)**
 - Ep051: Classic Flag Family
 - Ep052: Classic Flag Family
 - Ep053: Twins
@@ -465,8 +465,23 @@ Colours checked in `public/flags/4x3/` SVG fills (is #003897/#d72828/#fff; se #0
 | 166 | HN Honduras | NI Nicaragua **(DONE: Ep048)** | Blue-white-blue with five stars becomes blue-white-blue with a triangle emblem | "I traded stars for a triangle." | disappointed | defiant | ready, Twins-style; childEyes up |
 | 167 | CL Chile | PR Puerto Rico **(DONE: Ep048)** | Blue square with a star over white/red bands becomes a blue triangle with a star over red/white stripes | "My square became a triangle." | squint | proud | ready, Western-known both |
 | 168 | CN China | TR Turkey | Red with yellow stars becomes red with a white crescent and star | "I traded stars for a moon." | squint | smug | ready, Western-known both | **(DONE: Ep049)**
-| 169 | HU Hungary | IN India | Red-white-green becomes saffron-white-green with a blue wheel | "I got a wheel and went orange." | confused | proud | ready, Hungary less known (rounds 2-4) |
+| 169 | HU Hungary | IN India | Red-white-green becomes saffron-white-green with a blue wheel | "I got a wheel and went orange." | confused | proud | ready, Hungary less known (rounds 2-4) | **(DONE: Ep050)**
 | 170 | AT Austria | EG Egypt | Red-white-red becomes red-white-black with a gold eagle | "I got an eagle, lost a stripe." | shocked | defiant | ready, Western-known both | **(DONE: Ep049)**
 | 171 | ML Mali | PT Portugal | Green-yellow-red verticals become green and red with a coat of arms | "I lost my yellow, got a crest." | disappointed | proud | ready, Portugal Western-known; verify on still |
 | 172 | AD Andorra | BE Belgium | Blue-yellow-red with arms becomes black-yellow-red without arms | "I swapped blue for black." | confused | innocent | ready, Belgium Western-known; verify on still | **(DONE: Ep049)**
 | 173 | FR France | MX Mexico | Blue-white-red becomes green-white-red with an eagle | "I went green and got an eagle." | squint | smug | ready, Western-known both; FR→IT was a "went green" round in Ep040 (vary the punchline) | **(DONE: Ep049)**
+
+## Auto-added 2026-12-25 (top-up, Ep050 run)
+**auto-added, not yet reviewed by owner.** Colours checked in `public/flags/4x3/` SVG fills (cu #002a8f/#cb1515/#fff; gr #0d5eaf/#fff; ca #d52b1e/#fff; lv #981e32/#fff; fi #002f6c/#fff; is #003897/#d72828/#fff; ru, py, es, br checked by eye).
+| # | Parents | Child | What changed | Punchline | Parents | Child | Tag |
+|---|---|---|---|---|---|---|---|
+| 174 | GR Greece | CU Cuba | Nine blue-white stripes with a white cross canton become five blue-white stripes with a red triangle and white star | "I traded my cross for a star." | shocked | smug | ready, Western-known both **(DONE: Ep050)** |
+| 175 | CA Canada | LV Latvia | Red-white-red verticals with a maple leaf lie down as dark red-white-dark red, no leaf | "I'm sideways now. No leaf." | squint | proud | ready, Western-known; Latvia rounds 2-4 **(DONE: Ep050)** |
+| 176 | FI Finland | IS Iceland | White with a blue cross becomes blue with a white-edged red cross | "I flipped blue, added red." | confused | innocent | ready, Timely (Finland Independence Day 6 Dec; source all-things-nordic.com 2026-12-06) **(DONE: Ep050)** |
+| 177 | RU Russia | PY Paraguay | White-blue-red flips to red-white-blue and gets a round seal | "I flipped and got a seal." | squint | defiant | ready, flag look only |
+| 178 | ES Spain | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 179 | BR Brazil | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 180 | KR South Korea | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 181 | CH Switzerland | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 182 | NO Norway | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 183 | GB United Kingdom | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
