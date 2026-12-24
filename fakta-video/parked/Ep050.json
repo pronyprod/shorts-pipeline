@@ -1,0 +1,21 @@
+{
+  "episode": "Ep050",
+  "topic": "Tahun Baru 2027: Kiribati jam lima sore WIB, Pulau Baker 26 jam kemudian (timely, geography)",
+  "step": 3,
+  "status": "check-needed",
+  "publishAt": "2026-12-27T18:00:00+07:00",
+  "reason": "Ep050 voice: take 2 had a line-10 join failure and 48.5 s of speech (too long); script cut to 11 lines (terbelah removed); take 3 blocked by Gemini SAFETY, run cap of 4 requests used (retry after stop)",
+  "note": "Script is now shortened (11 lines, ~92 words, terbelah removed). No data/tts/ep050 exists. Next run: re-take the whole block (1 request; on a SAFETY block find and rewrite the likely line, e.g. the hook or today line, once), then make-voice, captions, build Ep050.tsx (not written).",
+  "cloudStop": {
+    "fixMark": "f3850abde6a98bd00316d0d6968d925bb26449a7",
+    "retried": true,
+    "date": "2026-12-25",
+    "reason": "Ep050 voice: take 2 had a line-10 join failure and 48.5 s of speech (too long); script cut to 11 lines (terbelah removed); take 3 blocked by Gemini SAFETY, run cap of 4 requests used (retry after stop)"
+  },
+  "parked": {
+    "since": "2026-12-25",
+    "attempts": 0,
+    "lastAttempt": "2026-12-25",
+    "reason": "stopped again after its retry: Ep050 voice: take 2 had a line-10 join failure and 48.5 s of speech (too long); script cut to 11 lines (terbelah removed); take 3 blocked by Gemini SAFETY, run cap of 4 requests used (retry after stop"
+  }
+}
