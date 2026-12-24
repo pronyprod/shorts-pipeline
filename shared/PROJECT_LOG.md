@@ -3124,3 +3124,4 @@ AUTO-REWORD: Countryballs Ep050 punch2: "I lay down, dropped the leaf." -> "I la
 - **PARKED (2026-12-25):** fakta-video Ep050: stopped again after its retry: Ep050 voice: take 2 had a line-10 join failure and 48.5 s of speech (too long); script cut to 11 lines (terbelah removed); take 3 blocked by Gemini SAFETY, run cap of 4 requests used (retry after stop. The next run makes the next topic; one repair attempt per day while tomorrow is covered, dropped after 3 days.
 - **DOCTOR ALERT (2026-12-25 03:06 WIB):** workflow "Daily episode" run 51657746608 ended "failure" (12-25 03:01 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/51657746608 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - **DOCTOR (2026-12-25 03:06 WIB):** auto-fix run started for: run:51657746608.
+- **DOCTOR (2026-12-25 06:45 WIB):** auto-fix run started for: run:51631800663.
