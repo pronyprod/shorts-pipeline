@@ -3138,3 +3138,4 @@ GATE: Fakta Unik Ep051 pass, 20 frames scored, lowest 4, rebuilds 1, measured 16
 GATE: Fakta Unik Ep052 FAIL, 20 frames scored, lowest 4, rebuilds 2, measured 13/14 ok (2026-12-25)
 CHECK NEEDED: Fakta Unik Ep052 workflow check: gate (measured): frame at 10.5 s: settled frame 10.75 s next to the transition at 10.30 s: low contrast: luminance spread 22 (min 28); nothing released, state kept at the checks (2026-12-25, https://github.com/pronyprod/shorts-pipeline/actions/runs/51756849370)
 - **DOCTOR ALERT (2026-12-25 16:55 WIB):** workflow "Daily episode" run 51756849370 ended "failure" (12-25 15:40 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/51756849370 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
+- **DOCTOR (2026-12-26 00:22 WIB):** auto-fix run started for: run:51756849370, run:51657746608.
