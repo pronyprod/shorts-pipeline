@@ -467,7 +467,7 @@ Colours checked in `public/flags/4x3/` SVG fills (is #003897/#d72828/#fff; se #0
 | 168 | CN China | TR Turkey | Red with yellow stars becomes red with a white crescent and star | "I traded stars for a moon." | squint | smug | ready, Western-known both | **(DONE: Ep049)**
 | 169 | HU Hungary | IN India | Red-white-green becomes saffron-white-green with a blue wheel | "I got a wheel and went orange." | confused | proud | ready, Hungary less known (rounds 2-4) | **(DONE: Ep050)**
 | 170 | AT Austria | EG Egypt | Red-white-red becomes red-white-black with a gold eagle | "I got an eagle, lost a stripe." | shocked | defiant | ready, Western-known both | **(DONE: Ep049)**
-| 171 | ML Mali | PT Portugal | Green-yellow-red verticals become green and red with a coat of arms | "I lost my yellow, got a crest." | disappointed | proud | ready, Portugal Western-known; verify on still |
+| 171 | ML Mali | PT Portugal **(DONE: Ep051)** | Green-yellow-red verticals become green and red with a coat of arms | "I lost my yellow, got a crest." | disappointed | proud | ready, Portugal Western-known; verify on still |
 | 172 | AD Andorra | BE Belgium | Blue-yellow-red with arms becomes black-yellow-red without arms | "I swapped blue for black." | confused | innocent | ready, Belgium Western-known; verify on still | **(DONE: Ep049)**
 | 173 | FR France | MX Mexico | Blue-white-red becomes green-white-red with an eagle | "I went green and got an eagle." | squint | smug | ready, Western-known both; FR→IT was a "went green" round in Ep040 (vary the punchline) | **(DONE: Ep049)**
 
@@ -478,10 +478,17 @@ Colours checked in `public/flags/4x3/` SVG fills (is #003897/#d72828/#fff; se #0
 | 174 | GR Greece | CU Cuba | Nine blue-white stripes with a white cross canton become five blue-white stripes with a red triangle and white star | "I traded my cross for a star." | shocked | smug | ready, Western-known both **(DONE: Ep050)** |
 | 175 | CA Canada | LV Latvia | Red-white-red verticals with a maple leaf lie down as dark red-white-dark red, no leaf | "I'm sideways now. No leaf." | squint | proud | ready, Western-known; Latvia rounds 2-4 **(DONE: Ep050)** |
 | 176 | FI Finland | IS Iceland | White with a blue cross becomes blue with a white-edged red cross | "I flipped blue, added red." | confused | innocent | ready, Timely (Finland Independence Day 6 Dec; source all-things-nordic.com 2026-12-06) **(DONE: Ep050)** |
-| 177 | RU Russia | PY Paraguay | White-blue-red flips to red-white-blue and gets a round seal | "I flipped and got a seal." | squint | defiant | ready, flag look only |
+| 177 | RU Russia | PY Paraguay **(DONE: Ep051)** | White-blue-red flips to red-white-blue and gets a round seal | "I flipped and got a seal." | squint | defiant | ready, flag look only |
 | 178 | ES Spain | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 179 | BR Brazil | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 180 | KR South Korea | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 181 | CH Switzerland | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 182 | NO Norway | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 183 | GB United Kingdom | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+
+## Ep051 pairs (2026-12-26)
+Colours checked in `public/flags/4x3/` SVG fills. Auto-added, not yet reviewed by owner.
+| # | Parents | Child | What changed | Punchline | Parents | Child | Tag |
+|---|---|---|---|---|---|---|---|
+| 184 | NL Netherlands | TH Thailand | Red-white-blue becomes red-white-blue-white-red with a wide blue centre | "Blue sits in the middle now." | shocked | smug | ready **(DONE: Ep051)** |
+| 185 | CH Switzerland | TO Tonga | Red with white cross becomes red with a white canton holding a red cross | "My cross moved to the corner." | confused | innocent | ready **(DONE: Ep051)** |
