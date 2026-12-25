@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-25 (Friday), Fakta Ep052
+Last updated: 2026-12-26 (Saturday), Fakta Ep053
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -3144,3 +3144,9 @@ CHECK NEEDED: Fakta Unik Ep052 workflow check: gate (measured): frame at 10.5 s:
   Nothing uncertain. First plan US→PR was dropped (already used in Ep039); NL→TH replaced it.
 - **Countryballs Ep051 cloud delivery (2026-12-26):** queued for 2026-12-28T07:30:00+07:00; Direct Countryballs row 55, Uploads row 133; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep051/Ep051.mp4
 - **UPLOADED DIRECTLY (2026-12-26 01:58 WIB):** Country Flux Ep051 "Dutch flag put its BLUE in the middle 🔷 Guess the flag" (publishes 2026-12-28 07:30 WIB) as rXOmvJeR47o, scheduled for 2026-12-28T00:30:00.000Z (read back from YouTube).
+- **PARKED (2026-12-26):** fakta-video Ep052: stopped twice (quality gate failed after 2 rebuilds: workflow check: gate (measured): frame at 10.5 s: settled frame 10.75 s next to the transition at 10.30 s: low contrast: l). The next run makes the next topic; one repair attempt per day while tomorrow is covered, dropped after 3 days.
+- **Fakta Ep053 (2026-12-26):** Jabodetabek punya lebih banyak penduduk (31 juta) dari seluruh Australia (28 juta) tapi luasnya cuma sedikit di atas Pulau Bali (vs dunia, bank D4), 43.2 s, -14.0 LUFS (-2.0 dBTP), voice A, 2 Gemini requests, ready for 2026-12-28T18:00:00+07:00 (no series story; gate rebuilds 2).
+  File: fakta-video/renders/Fakta_Ep053.mp4, uploads/Ep053.txt.
+  Uncertain: nothing (D3 Java vs Russia skipped, repeats Ep028; Jabodetabek 31 juta = Census 2020).
+GATE: Fakta Unik Ep053 FAIL, 20 frames scored, lowest 4, rebuilds 2, measured 13/14 ok (2026-12-26)
+CHECK NEEDED: Fakta Unik Ep053 workflow check: gate (measured): frame at 28.5 s: flat or empty background: 70% of the picture band has no detail (max 40%; add texture, depth, light, layers); nothing released, state kept at the checks (2026-12-26, https://github.com/pronyprod/shorts-pipeline/actions/runs/51839848372)

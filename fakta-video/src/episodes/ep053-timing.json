@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 5.61,
+    "words": 12
+  },
+  {
+    "id": "jabo",
+    "start": 5.91,
+    "end": 11.31,
+    "words": 9
+  },
+  {
+    "id": "aus",
+    "start": 11.81,
+    "end": 17.07,
+    "words": 10
+  },
+  {
+    "id": "aupop",
+    "start": 17.57,
+    "end": 19.91,
+    "words": 7
+  },
+  {
+    "id": "jabopop",
+    "start": 20.41,
+    "end": 24.21,
+    "words": 8
+  },
+  {
+    "id": "tebak",
+    "start": 25.01,
+    "end": 27.44,
+    "words": 5
+  },
+  {
+    "id": "reveal",
+    "start": 28.24,
+    "end": 31.17,
+    "words": 7
+  },
+  {
+    "id": "seribu",
+    "start": 31.87,
+    "end": 34.78,
+    "words": 7
+  },
+  {
+    "id": "today",
+    "start": 35.38,
+    "end": 38.51,
+    "words": 8
+  },
+  {
+    "id": "question",
+    "start": 39.11,
+    "end": 40.62,
+    "words": 4
+  },
+  {
+    "id": "tulis",
+    "start": 41.02,
+    "end": 42.24,
+    "words": 3
+  }
+]
