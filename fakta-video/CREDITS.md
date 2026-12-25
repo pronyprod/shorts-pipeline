@@ -69,6 +69,7 @@ Tracks from the **YouTube Audio Library**, downloaded on 30 Oct 2026 (320 kbps) 
 | Ep048 (`renders/Fakta_Ep048.mp4`, Pulau Miangas) | The Curious Kitten | Aaron Kenny | Music: "The Curious Kitten" by Aaron Kenny (YouTube Audio Library) |
 | Ep049 (`renders/Fakta_Ep049.mp4`, bendera persegi Swiss dan Vatikan) | Good Starts | Jingle Punks | Music: "Good Starts" by Jingle Punks (YouTube Audio Library) |
 | Ep051 (`renders/Fakta_Ep051.mp4`, batu Malin Kundang dipahat) | Sneaky Business | Biz Baz Studio | Music: "Sneaky Business" by Biz Baz Studio (YouTube Audio Library) |
+| Ep052 (`renders/Fakta_Ep052.mp4`, Selat Sunda lebih sempit dari Dover) | Mr. Sunny Face | Wayne Jones | Music: "Mr. Sunny Face" by Wayne Jones (YouTube Audio Library) |
 | Ep036 (`renders/Fakta_Ep036.mp4`, Sulawesi seluas Kamboja) | Cooper Ave | The Westerlies | Music: "Cooper Ave" by The Westerlies (YouTube Audio Library) |
 | Ep001 V1 / V2 (published files) | "Peta Pulse" (generated, retired) | channel | none needed |
 

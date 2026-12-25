@@ -1,0 +1,13 @@
+{
+  "episode": "Ep052",
+  "step": 5,
+  "status": "stopped",
+  "publishAt": "2026-12-28T18:00:00+07:00",
+  "redo": false,
+  "reason": "workflow check: gate (measured): frame at 10.5 s: settled frame 10.75 s next to the transition at 10.30 s: low contrast: luminance spread 22 (min 28)",
+  "cloudStop": {
+    "reason": "quality gate failed after 2 rebuilds: workflow check: gate (measured): frame at 10.5 s: settled frame 10.75 s next to the transition at 10.30 s: low contrast: luminance spread 22 (min 28)",
+    "retried": true,
+    "date": "2026-12-25"
+  }
+}

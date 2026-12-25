@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-25 (Friday), Fakta Ep051
+Last updated: 2026-12-25 (Friday), Fakta Ep052
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -3132,3 +3132,8 @@ AUTO-REWORD: Countryballs Ep050 punch2: "I lay down, dropped the leaf." -> "I la
 GATE: Fakta Unik Ep051 pass, 20 frames scored, lowest 4, rebuilds 1, measured 16/16 ok (2026-12-25)
 - **Fakta Unik Ep051 cloud delivery (2026-12-25):** queued for 2026-12-27T18:00:00+07:00; Direct Fakta row 56, Uploads row 132; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep051/Fakta_Ep051.mp4
 - **UPLOADED DIRECTLY (2026-12-25 16:08 WIB):** FaktaMantra Ep051 "Batu Malin Kundang ternyata bukan kutukan?!" (publishes 2026-12-27 18:00 WIB) as M_MTDH4OE5Y, scheduled for 2026-12-27T11:00:00.000Z (read back from YouTube).
+- **Fakta Ep052 (2026-12-25):** Selat Sunda 24 km, lebih sempit dari Selat Dover 33 km; dangkal, dulu daratan saat zaman es (geografi, emergency/evergreen), 43.3 s, -14.0 LUFS (-1.58 dBTP), voice A, 2 Gemini requests, ready for 2026-12-28T18:00:00+07:00 (kept as emergency episode).
+  File: fakta-video/renders/Fakta_Ep052.mp4, uploads/Ep052.txt.
+  Uncertain: the 0.7 s gap after "Hah?!" in the voice take was shortened in the clip with ffmpeg (no re-take); "dua puluh meter" is the minimum depth at the NE end only (said "di bagian tertentu"); ferry time 2-3 h from id.wikipedia (approximate). No series story, not a timely slot.
+GATE: Fakta Unik Ep052 FAIL, 20 frames scored, lowest 4, rebuilds 2, measured 13/14 ok (2026-12-25)
+CHECK NEEDED: Fakta Unik Ep052 workflow check: gate (measured): frame at 10.5 s: settled frame 10.75 s next to the transition at 10.30 s: low contrast: luminance spread 22 (min 28); nothing released, state kept at the checks (2026-12-25, https://github.com/pronyprod/shorts-pipeline/actions/runs/51756849370)
