@@ -1,6 +1,6 @@
 # Pipeline status
 
-Last change seen 2026-12-26 01:59 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
+Last change seen 2026-12-26 03:17 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
 
 ## Channels
 - **Country Flux**: tomorrow covered; queued up to 2026-12-28, held 0, 2 day(s) of stock, 0 emergency episode(s)
@@ -21,4 +21,3 @@ Last change seen 2026-12-26 01:59 WIB (written by the hourly health job; nothing
 
 ## Doctor (hourly self-check)
 - workflow "Daily episode" run 51756849370 ended "failure" (12-25 15:40 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/51756849370 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
-- workflow "Daily episode" run 51657746608 ended "failure" (12-25 03:01 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/51657746608 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
