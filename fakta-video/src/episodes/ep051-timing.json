@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 6.38,
+    "words": 15
+  },
+  {
+    "id": "legenda",
+    "start": 6.68,
+    "end": 11.81,
+    "words": 12
+  },
+  {
+    "id": "pulang",
+    "start": 12.31,
+    "end": 16.51,
+    "words": 10
+  },
+  {
+    "id": "badai",
+    "start": 17.01,
+    "end": 22.53,
+    "words": 11
+  },
+  {
+    "id": "batu",
+    "start": 23.13,
+    "end": 28.62,
+    "words": 12
+  },
+  {
+    "id": "tebak",
+    "start": 29.42,
+    "end": 31.76,
+    "words": 7
+  },
+  {
+    "id": "reveal",
+    "start": 32.56,
+    "end": 36.4,
+    "words": 8
+  },
+  {
+    "id": "pahat",
+    "start": 37.1,
+    "end": 41.11,
+    "words": 7
+  },
+  {
+    "id": "mirip",
+    "start": 41.61,
+    "end": 44.69,
+    "words": 9
+  },
+  {
+    "id": "question",
+    "start": 45.29,
+    "end": 47.02,
+    "words": 4
+  },
+  {
+    "id": "tulis",
+    "start": 47.42,
+    "end": 48.22,
+    "words": 3
+  }
+]

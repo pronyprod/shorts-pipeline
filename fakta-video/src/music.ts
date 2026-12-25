@@ -85,6 +85,7 @@ export const USED: Record<number, string> = {
   47: "dog-and-pony-show", // Ep047 Victoria cengkih (45 s): least recently used (Ep004)
   48: "the-curious-kitten", // Ep048 Pulau Miangas (51 s): least recently used (Ep040)
   49: "good-starts", // Ep049 bendera persegi (43 s): least recently used (Ep041)
+  51: "sneaky-business", // Ep051 batu Malin Kundang (48 s): least recently used
 };
 
 // Rotation: an episode that already has a track keeps it. A new episode takes the eligible track that was

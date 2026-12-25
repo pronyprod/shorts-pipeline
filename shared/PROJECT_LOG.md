@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-22 (Tuesday), Fakta Ep048
+Last updated: 2026-12-25 (Friday), Fakta Ep051
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -3126,3 +3126,9 @@ AUTO-REWORD: Countryballs Ep050 punch2: "I lay down, dropped the leaf." -> "I la
 - **DOCTOR (2026-12-25 03:06 WIB):** auto-fix run started for: run:51657746608.
 - **DOCTOR (2026-12-25 06:45 WIB):** auto-fix run started for: run:51631800663.
 - **CATCH-UP (2026-12-25 15:40 WIB):** FaktaMantra builds stock (1 day(s) of stock, 1 emergency episode(s), voice A 10 left) and no episode run was going: its episode run was started by ci/health.mjs.
+- **Fakta Ep051 (2026-12-25):** Batu Malin Kundang bukan kutukan, dipahat dua seniman tahun 1980-an (mitos, bank M1), 49.2 s, -14.0 LUFS (-1.9 dBTP), voice A, 1 Gemini request, ready for 2026-12-27T18:00:00+07:00.
+  File: fakta-video/renders/Fakta_Ep051.mp4, uploads/Ep051.txt.
+  Uncertain: the sources give only "1980-an" (no exact year), so the video says the decade; the on-screen timeline starts at 1980 as the decade start; "dua seniman" from Wikipedia and Kumparan. No series story, not a timely slot.
+GATE: Fakta Unik Ep051 pass, 20 frames scored, lowest 4, rebuilds 1, measured 16/16 ok (2026-12-25)
+- **Fakta Unik Ep051 cloud delivery (2026-12-25):** queued for 2026-12-27T18:00:00+07:00; Direct Fakta row 56, Uploads row 132; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep051/Fakta_Ep051.mp4
+- **UPLOADED DIRECTLY (2026-12-25 16:08 WIB):** FaktaMantra Ep051 "Batu Malin Kundang ternyata bukan kutukan?!" (publishes 2026-12-27 18:00 WIB) as M_MTDH4OE5Y, scheduled for 2026-12-27T11:00:00.000Z (read back from YouTube).
