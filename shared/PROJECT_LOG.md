@@ -3152,3 +3152,5 @@ GATE: Fakta Unik Ep053 FAIL, 20 frames scored, lowest 4, rebuilds 2, measured 13
 CHECK NEEDED: Fakta Unik Ep053 workflow check: gate (measured): frame at 28.5 s: flat or empty background: 70% of the picture band has no detail (max 40%; add texture, depth, light, layers); nothing released, state kept at the checks (2026-12-26, https://github.com/pronyprod/shorts-pipeline/actions/runs/51839848372)
 - **DOCTOR ALERT (2026-12-26 03:27 WIB):** workflow "Daily episode" run 51839848372 ended "failure" (12-26 02:56 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/51839848372 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - **DOCTOR (2026-12-26 03:27 WIB):** auto-fix run started for: run:51839848372.
+- **DOCTOR (2026-12-26 07:09 WIB):** auto-fix run started for: run:51756849370.
+- **HEALTH ALERT (2026-12-26):** FaktaMantra Ep053 stopped twice and waits for a fix: quality gate failed after 2 rebuilds: workflow check: gate (measured): frame at 28.5 s: flat or empty background: 70% of the picture band has no detail (max 40%.
