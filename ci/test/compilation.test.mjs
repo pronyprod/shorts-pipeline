@@ -200,3 +200,9 @@ test("2026-12-09 owner quality gate in compilations: FaktaMantra clips with a fa
   assert.equal(compilationClipGate({ channel: "countryballs", frames: bad }).keep, true);
   assert.equal(compilationClipGate({ channel: "countryballs", frames: bad }).failing, 1);
 });
+
+test("2026-12-26 weekly compilation countryballs: an extra estimated at ~9.7 s was voiced at 9.1 s and failed the build; the script check keeps a margin", () => {
+  const say = Array.from({ length: 20 }, () => "word").join(" "); // estimate 9.65 s: was accepted (lower bound 9.5), real voice 9.1 s (< 9.5 at build)
+  const short = { ...good, sentences: [{ ...good.sentences[0], say, beats: [{ look: "flags" }, { look: "map" }, { look: "timeline" }, { look: "numbers" }] }] };
+  assert.match(compilationExtraProblems({ extra: short }).join(" | "), /10-15 s/);
+});

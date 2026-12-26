@@ -647,7 +647,8 @@ export const compilationExtraProblems = ({ extra, past = "" }) => {
   const out = [];
   const ss = extra.sentences ?? [];
   const est = ss.reduce((a, s) => a + spokenWords(s.say) / WORDS_PER_SEC, 0) + 0.3 * Math.max(0, ss.length - 1) + EXTRA_LEAD_TAIL;
-  if (est < COMPILATION_EXTRA_SEC[0] - 0.5 || est > COMPILATION_EXTRA_SEC[1] + 0.5) out.push(`"${extra.title}": about ${est.toFixed(1)} s of voice; an extra is 10-15 s`);
+  // the estimate runs ~0.5 s long (26 Dec 2026: est 9.7 s, real voice 9.1 s failed the build's 9.5 s floor), so the floor keeps a margin
+  if (est < COMPILATION_EXTRA_SEC[0] + 0.5 || est > COMPILATION_EXTRA_SEC[1] + 0.5) out.push(`"${extra.title}": about ${est.toFixed(1)} s of voice; an extra is 10-15 s`);
   let last = "";
   for (const [i, s] of ss.entries()) {
     const beats = s.beats ?? [];
