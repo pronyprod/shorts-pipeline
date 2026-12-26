@@ -1,19 +1,19 @@
 {
   "cfDouble": {
     "streak": 0,
-    "date": "2026-12-26"
+    "date": "2026-12-27"
   },
-  "lastCheck": "2026-12-26",
+  "lastCheck": "2026-12-27",
   "stillOpenNote": "2026-12-27",
   "faktaDouble": {
     "streak": 0,
-    "date": "2026-12-26"
+    "date": "2026-12-27"
   },
   "reported": {
-    "missed:fakta:2026-12-16": "2026-12-16",
     "missed:fakta:2026-12-17": "2026-12-17",
     "zapier:2026-12-17": "2026-12-17",
     "zapier:2026-12-18": "2026-12-18",
-    "fix:fakta:Ep053": "2026-12-26"
+    "fix:fakta:Ep053": "2026-12-26",
+    "fix:fakta:Ep055": "2026-12-27"
   }
 }
