@@ -3154,3 +3154,4 @@ CHECK NEEDED: Fakta Unik Ep053 workflow check: gate (measured): frame at 28.5 s:
 - **DOCTOR (2026-12-26 03:27 WIB):** auto-fix run started for: run:51839848372.
 - **DOCTOR (2026-12-26 07:09 WIB):** auto-fix run started for: run:51756849370.
 - **HEALTH ALERT (2026-12-26):** FaktaMantra Ep053 stopped twice and waits for a fix: quality gate failed after 2 rebuilds: workflow check: gate (measured): frame at 28.5 s: flat or empty background: 70% of the picture band has no detail (max 40%.
+- **DOCTOR ALERT (2026-12-26 17:48 WIB):** workflow "Weekly compilation" run 51934774022 ended "failure" (12-26 17:28 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/51934774022 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
