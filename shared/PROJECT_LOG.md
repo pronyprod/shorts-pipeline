@@ -3178,3 +3178,4 @@ CHECK NEEDED: Fakta Unik Ep055 workflow check: "visual" check did not pass: {"pa
 - **DOCTOR ALERT (2026-12-27 03:11 WIB):** workflow "Daily episode" run 51993350646 ended "failure" (12-27 01:57 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/51993350646 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - **Fakta Unik Ep054 queued from held stock (2026-12-27):** queued for 2026-12-28T18:00:00+07:00; Direct Fakta row 57, Uploads row 135; nothing was queued for tomorrow; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep054/Fakta_Ep054.mp4
 - **UPLOADED DIRECTLY (2026-12-27 03:12 WIB):** FaktaMantra Ep054 "Prambanan dulu 240 candi, kini hampir semua tinggal batu?!" (publishes 2026-12-28 18:00 WIB) as OQMRhnAQvGo, scheduled for 2026-12-28T11:00:00.000Z (read back from YouTube).
+- **DOCTOR (2026-12-27 04:26 WIB):** auto-fix run started for: run:51993350646.
