@@ -1,6 +1,6 @@
 # Pipeline status
 
-Last change seen 2026-12-26 03:27 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
+Last change seen 2026-12-26 08:07 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
 
 ## Channels
 - **Country Flux**: tomorrow covered; queued up to 2026-12-28, held 0, 2 day(s) of stock, 0 emergency episode(s)
@@ -17,7 +17,7 @@ Last change seen 2026-12-26 03:27 WIB (written by the hourly health job; nothing
 - video test-countryballs-Ep045-r50675500571: https://github.com/pronyprod/shorts-pipeline/releases/download/test-countryballs-Ep045-r50675500571/Ep045.mp4
 
 ## Needs you
-- nothing
+- Health alert: FaktaMantra Ep053 stopped twice and waits for a fix: quality gate failed after 2 rebuilds: workflow check: gate (measured): frame at 28.5 s: flat or empty background: 70% of the picture band has no detail (max 40%: https://github.com/pronyprod/shorts-pipeline/issues/23
 
 ## Doctor (hourly self-check)
 - workflow "Daily episode" run 51839848372 ended "failure" (12-26 02:56 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/51839848372 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
