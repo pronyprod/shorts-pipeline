@@ -1,0 +1,13 @@
+{
+  "episode": "Ep055",
+  "step": 5,
+  "status": "stopped",
+  "publishAt": "2026-12-28T18:00:00+07:00",
+  "redo": false,
+  "reason": "workflow check: \"visual\" check did not pass: {\"pass\":false,\"stills\":20,\"beats\":8,\"issues\":[\"after the tear (27-31 s) the remaining flag looks orange/yellow instead of red over white, caused by the odd-view; \"ownerRules\" check did not pass: {\"pass\":false,\"checked\":28,\"failed\":[\"G1\"],\"detail\":\"G1-G10, F1-F20 checked;",
+  "cloudStop": {
+    "reason": "quality gate failed after 2 rebuilds: workflow check: \"visual\" check did not pass: {\"pass\":false,\"stills\":20,\"beats\":8,\"issues\":[\"after the tear (27-31 s) the remaining flag looks orange/yellow instead of red over white, caused by the odd-view; \"ownerRules\" check did not pass: {\"pass\":false,\"checked",
+    "retried": true,
+    "date": "2026-12-27"
+  }
+}

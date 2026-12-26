@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 3.9,
+    "words": 11
+  },
+  {
+    "id": "context",
+    "start": 4.2,
+    "end": 10.35,
+    "words": 15
+  },
+  {
+    "id": "baru",
+    "start": 10.85,
+    "end": 13.28,
+    "words": 5
+  },
+  {
+    "id": "atap",
+    "start": 13.78,
+    "end": 17.22,
+    "words": 9
+  },
+  {
+    "id": "tiga",
+    "start": 17.82,
+    "end": 22.22,
+    "words": 10
+  },
+  {
+    "id": "tebak",
+    "start": 23.02,
+    "end": 25.93,
+    "words": 7
+  },
+  {
+    "id": "reveal",
+    "start": 26.73,
+    "end": 30.56,
+    "words": 7
+  },
+  {
+    "id": "ganti",
+    "start": 31.26,
+    "end": 35,
+    "words": 8
+  },
+  {
+    "id": "today",
+    "start": 35.6,
+    "end": 37.88,
+    "words": 4
+  },
+  {
+    "id": "question",
+    "start": 38.48,
+    "end": 40.71,
+    "words": 4
+  },
+  {
+    "id": "tulis",
+    "start": 41.11,
+    "end": 42.21,
+    "words": 3
+  }
+]
