@@ -204,7 +204,7 @@ Order Ep028-Ep053 (rewritten by weekly review 2026-12-13 for Ep040-Ep053; Twins 
 - Ep049: Classic Flag Family
 - Ep050: Classic Flag Family (timely round) **(DONE: Ep050)**
 - Ep051: Classic Flag Family
-- Ep052: Classic Flag Family
+- Ep052: Classic Flag Family **(DONE: Ep052)**
 - Ep053: Twins
 - Ep054: Classic Flag Family
 - Ep055: Classic Flag Family (timely round)
@@ -492,3 +492,20 @@ Colours checked in `public/flags/4x3/` SVG fills. Auto-added, not yet reviewed b
 |---|---|---|---|---|---|---|---|
 | 184 | NL Netherlands | TH Thailand | Red-white-blue becomes red-white-blue-white-red with a wide blue centre | "Blue sits in the middle now." | shocked | smug | ready **(DONE: Ep051)** |
 | 185 | CH Switzerland | TO Tonga | Red with white cross becomes red with a white canton holding a red cross | "My cross moved to the corner." | confused | innocent | ready **(DONE: Ep051)** |
+
+## Ep052 pairs and top-up (2026-12-27)
+Colours checked in `public/flags/4x3/` SVG fills (ru #0039a6/#d52b1e/#fff; cz #11457e/#d7141a/#fff; it #009246/#fff/#ce2b37; bg #00966e/#d62612/#fff; gb-eng #ce1124/#fff; tr #e30a17/#fff; dz #006233/#d21034/#fff; ie #009a49/#ff7900/#fff; ng #008753/#fff; hu #d43516/#fff/#388d00; ir #239f40/#da0000/#fff; pl #dc143c/#fff). **Auto-added, not yet reviewed by owner.**
+| # | Parents | Child | What changed | Punchline | Parents | Child | Tag |
+|---|---|---|---|---|---|---|---|
+| 186 | RU Russia | CZ Czechia | White-blue-red stripes become white over red with a blue triangle | "My blue became a wedge." | squint | proud | ready **(DONE: Ep052)** |
+| 187 | IT Italy | BG Bulgaria | Green-white-red verticals lie down as white-green-red | "I lay down, white first." | confused | smug | ready **(DONE: Ep052)** |
+| 188 | GB-ENG England | CH Switzerland | White with red cross becomes red with white cross | "Red and white swapped." | shocked | defiant | ready **(DONE: Ep052)** |
+| 189 | TR Turkey | DZ Algeria | Red with white crescent and star becomes half green, half white with a red crescent and star | "Half green, red moon." | disappointed | innocent | ready **(DONE: Ep052)** |
+| 190 | IE Ireland | NG Nigeria | Green-white-orange becomes green-white-green | "I lost my orange." | disappointed | smug | ready, Western-known parent |
+| 191 | HU Hungary | MX Mexico | Red-white-green lying down stands up as green-white-red and gets an eagle | "I stood up, got an eagle." | confused | proud | ready, verify emblem on still (childEyes up) |
+| 192 | BG Bulgaria | IR Iran | White-green-red lying bands become green-white-red with a red emblem | "I moved my white, got a logo." | squint | innocent | ready, verify emblem on still |
+| 193 | CZ Czechia | PL Poland | White over red with a blue triangle becomes plain white over red | "I lost my blue triangle." | shocked | defiant | ready |
+| 194 | ES Spain | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 195 | BR Brazil | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 196 | KR South Korea | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 197 | PT Portugal | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |

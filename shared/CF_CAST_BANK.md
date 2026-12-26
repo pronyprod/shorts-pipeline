@@ -42,6 +42,7 @@ videos even when held stock shifts episodes between slots. The 2-week review fal
 below; ci/cf-cast.mjs then marks no more episodes (no session needed). Undo/stop by hand: CF_CAST=off.
 
 ## Log of cast beats used (newest first)
+- Ep052 (2026-12-27): referee, "Bulgaria. Seven points." after round 2; take "Czechia's blue triangle steals the show."
 - Ep048 (2026-12-23): referee, "Nine out of ten." after round 2; take "One colour swap makes a whole new country."
 - Ep047 (2026-12-22): oddone, "All rectangles. How boring." after round 2; take "Luxembourg proves one shade changes everything."
 - Ep044 (2026-12-19): minimalist, "Fifteen stars? Too busy." after round 2; take "Indonesia proves two stripes are enough."
