@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 8.08,
+    "words": 18
+  },
+  {
+    "id": "context",
+    "start": 8.38,
+    "end": 11.63,
+    "words": 7
+  },
+  {
+    "id": "siwa",
+    "start": 12.13,
+    "end": 18.49,
+    "words": 11
+  },
+  {
+    "id": "gempa",
+    "start": 19.09,
+    "end": 23.85,
+    "words": 10
+  },
+  {
+    "id": "tebak",
+    "start": 24.65,
+    "end": 27.1,
+    "words": 7
+  },
+  {
+    "id": "reveal",
+    "start": 27.9,
+    "end": 30.41,
+    "words": 7
+  },
+  {
+    "id": "aturan",
+    "start": 31.11,
+    "end": 35.61,
+    "words": 13
+  },
+  {
+    "id": "selesai",
+    "start": 36.21,
+    "end": 40.28,
+    "words": 12
+  },
+  {
+    "id": "today",
+    "start": 40.88,
+    "end": 43.31,
+    "words": 7
+  },
+  {
+    "id": "question",
+    "start": 43.91,
+    "end": 45.42,
+    "words": 4
+  },
+  {
+    "id": "tulis",
+    "start": 45.82,
+    "end": 46.47,
+    "words": 3
+  }
+]

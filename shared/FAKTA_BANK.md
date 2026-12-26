@@ -138,7 +138,7 @@ While FAKTA_SCENES is off (old style), live episodes take the next topic in this
 |---|---|---|---|
 | S1 | "Tahun 671, biksu dari Cina belajar di Sumatra" | I-Tsing sails to Sriwijaya, 1.000+ biksu; map zoom to Palembang, sea + ships, timeline | Wikipedia "Yijing (monk)", "Srivijaya"; I-Tsing's own account |
 | S2 | "Sumpah yang menyatukan Nusantara: Palapa" | Gajah Mada 1336, oath not to eat palapa until Nusantara united; map of Majapahit's claimed reach | Wikipedia "Gajah Mada", "Palapa Oath"; Pararaton |
-| S3 | "Candi yang dibangun ulang batu demi batu" | Prambanan 9th c., fell in an earthquake, main temple reconstruction finished 1953; before/after | UNESCO "Prambanan Temple Compounds"; Wikipedia "Prambanan" |
+| S3 **(DONE: Ep054)** | "Candi yang dibangun ulang batu demi batu" | Prambanan 9th c., fell in an earthquake, main temple reconstruction finished 1953; before/after | UNESCO "Prambanan Temple Compounds"; Wikipedia "Prambanan" |
 | S4 | "Armada raksasa Cheng Ho mampir ke Semarang" | 1405-1433 voyages, ships far bigger than Columbus's; Sam Poo Kong; split ship sizes (⚠ ship size disputed: say "konon" or compare fleet size instead) | Wikipedia "Zheng He", "Sam Poo Kong" |
 | S5 | "Tulisan tertua di Indonesia ada di tiang batu" | Kutai Yupa inscriptions ~400 M, Mulawarman; timeline | Wikipedia "Kutai Martadipura", "Yupa"; Museum Nasional |
 | S6 | "Raja yang meninggalkan jejak kaki di batu" | Prasasti Ciaruteun, Purnawarman of Tarumanagara, footprints like Wisnu | Wikipedia "Ciaruteun inscription", "Tarumanagara" |

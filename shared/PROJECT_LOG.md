@@ -3162,3 +3162,10 @@ CHECK NEEDED: Fakta Unik Ep053 workflow check: gate (measured): frame at 28.5 s:
   Nothing uncertain. Punchlines and cast line were shortened once (before render) to stay under the 24.7 s limit; eyes set up on England and Switzerland so the crosses stay visible.
 - **Countryballs Ep052 cloud delivery (2026-12-27):** queued for 2026-12-29T07:30:00+07:00; Direct Countryballs row 56, Uploads row 134; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep052/Ep052.mp4
 - **UPLOADED DIRECTLY (2026-12-27 00:51 WIB):** Country Flux Ep052 "Russia's blue stripe became a wedge 🔺 Guess the flag" (publishes 2026-12-29 07:30 WIB) as 4byQLzvruRo, scheduled for 2026-12-29T00:30:00.000Z (read back from YouTube).
+- **PARKED (2026-12-27):** fakta-video Ep053: stopped twice (quality gate failed after 2 rebuilds: workflow check: gate (measured): frame at 28.5 s: flat or empty background: 70% of the picture band has no detail (max 40%). The next run makes the next topic; one repair attempt per day while tomorrow is covered, dropped after 3 days.
+- **Fakta Ep054 (2026-12-27):** Prambanan dulu 240 candi, hampir semuanya masih tumpukan batu; cuma 6 candi kecil dibangun ulang, aturan 75% batu asli (sejarah, bank S3), 47.4 s, -13.9 LUFS (-1.8 dBTP), voice A, 3 Gemini requests, ready for 2026-12-28T18:00:00+07:00 (no series story).
+  File: fakta-video/renders/Fakta_Ep054.mp4, uploads/Ep054.txt.
+  Uncertain: "6 of 224" is the Wikipedia count as of Feb 2023; "hampir semuanya tumpukan batu" is our subtraction (240 minus 22 rebuilt); the 16th-century quake date is only "sekitar".
+GATE: Fakta Unik Ep054 PASS, 21 frames scored, lowest 4, rebuilds 2 (2026-12-27)
+GATE: Fakta Unik Ep054 pass, 21 frames scored, lowest 4, rebuilds 2, measured 16/16 ok (2026-12-27)
+- **Fakta Unik Ep054 held as stock (2026-12-27):** made, checked and released, not queued yet (last queue row added 12-27 00:51 WIB; the next may go from 12-27 02:51 WIB (at least 2 h between any two rows)); the queue-later job queues it when the gap and the upload window allow; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep054/Fakta_Ep054.mp4

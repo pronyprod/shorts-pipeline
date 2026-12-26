@@ -9,5 +9,11 @@
     "reason": "quality gate failed after 2 rebuilds: workflow check: gate (measured): frame at 28.5 s: flat or empty background: 70% of the picture band has no detail (max 40%; add texture, depth, light, layers)",
     "retried": true,
     "date": "2026-12-26"
+  },
+  "parked": {
+    "since": "2026-12-27",
+    "attempts": 0,
+    "lastAttempt": "2026-12-27",
+    "reason": "stopped twice (quality gate failed after 2 rebuilds: workflow check: gate (measured): frame at 28.5 s: flat or empty background: 70% of the picture band has no detail (max 40%)"
   }
 }
