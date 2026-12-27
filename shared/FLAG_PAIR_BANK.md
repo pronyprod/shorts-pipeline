@@ -205,7 +205,7 @@ Order Ep028-Ep053 (rewritten by weekly review 2026-12-13 for Ep040-Ep053; Twins 
 - Ep050: Classic Flag Family (timely round) **(DONE: Ep050)**
 - Ep051: Classic Flag Family
 - Ep052: Classic Flag Family **(DONE: Ep052)**
-- Ep053: Twins
+- Ep053: Twins **(DONE: Ep053)**
 - Ep054: Classic Flag Family
 - Ep055: Classic Flag Family (timely round)
 - Ep056: Classic Flag Family
@@ -437,8 +437,8 @@ Big-name parents first (Ep037 pattern). Colours checked in the `public/flags/4x3
 |---|---|---|---|---|---|---|---|
 | 149 | DE Germany | UG Uganda **(DONE: Ep045)** | Black-red-gold in three bands becomes six stripes black-yellow-red-black-yellow-red with a white disc and a grey crowned crane | "I doubled my stripes, got a bird." | shocked | proud | ready, Germany Western-known (added by weekly review 2026-12-20); Uganda rounds 2-4 only |
 | 150 | RU Russia | HR Croatia **(DONE: Ep045)** | White-blue-red becomes red-white-blue plus a red-white chequered crest | "I flipped and got a chessboard." | squint | smug | ready, Russia Western-known (added by weekly review 2026-12-20); flag look only; not the same joke as #8 NL→HR "I learned chess" |
-| 151 | NL Netherlands | LU Luxembourg (Twins) | Same red-white-blue stripes, Luxembourg's blue is much lighter | "I'm the light blue one." | confused | innocent | Twins, ready, Western-known both (added by weekly review 2026-12-20)  **(DONE: Ep047)** |
-| 152 | IT Italy | IE Ireland (Twins) | Green-white-red against green-white-orange: red turned orange | "My red turned orange." | squint | defiant | Twins, ready, Western-known both (added by weekly review 2026-12-20); IT→IE was a classic round in Ep004  **(DONE: Ep047)** |
+| 151 | NL Netherlands | LU Luxembourg (Twins) | Same red-white-blue stripes, Luxembourg's blue is much lighter | "I'm the light blue one." | confused | innocent | Twins, ready, Western-known both (added by weekly review 2026-12-20)  **(DONE: Ep047)** | **(DONE: Ep053)**
+| 152 | IT Italy | IE Ireland (Twins) | Green-white-red against green-white-orange: red turned orange | "My red turned orange." | squint | defiant | Twins, ready, Western-known both (added by weekly review 2026-12-20); IT→IE was a classic round in Ep004  **(DONE: Ep047)** | **(DONE: Ep053)**
 | 153 | IT Italy | IR Iran **(DONE: Ep045)** | Vertical green-white-red lies down as green-white-red and gets a red emblem and small writing | "I lay down and got a logo." | confused | proud | ready, Italy Western-known (added by weekly review 2026-12-20); flag look only, verify emblem on the still |
 
 ## Auto-added 2026-12-21 (top-up, Ep046 run)
@@ -501,10 +501,10 @@ Colours checked in `public/flags/4x3/` SVG fills (ru #0039a6/#d52b1e/#fff; cz #1
 | 187 | IT Italy | BG Bulgaria | Green-white-red verticals lie down as white-green-red | "I lay down, white first." | confused | smug | ready **(DONE: Ep052)** |
 | 188 | GB-ENG England | CH Switzerland | White with red cross becomes red with white cross | "Red and white swapped." | shocked | defiant | ready **(DONE: Ep052)** |
 | 189 | TR Turkey | DZ Algeria | Red with white crescent and star becomes half green, half white with a red crescent and star | "Half green, red moon." | disappointed | innocent | ready **(DONE: Ep052)** |
-| 190 | IE Ireland | NG Nigeria | Green-white-orange becomes green-white-green | "I lost my orange." | disappointed | smug | ready, Western-known parent |
+| 190 | IE Ireland | NG Nigeria | Green-white-orange becomes green-white-green | "I lost my orange." | disappointed | smug | ready, Western-known parent | **(DONE: Ep053)**
 | 191 | HU Hungary | MX Mexico | Red-white-green lying down stands up as green-white-red and gets an eagle | "I stood up, got an eagle." | confused | proud | ready, verify emblem on still (childEyes up) |
 | 192 | BG Bulgaria | IR Iran | White-green-red lying bands become green-white-red with a red emblem | "I moved my white, got a logo." | squint | innocent | ready, verify emblem on still |
-| 193 | CZ Czechia | PL Poland | White over red with a blue triangle becomes plain white over red | "I lost my blue triangle." | shocked | defiant | ready |
+| 193 | CZ Czechia | PL Poland | White over red with a blue triangle becomes plain white over red | "I lost my blue triangle." | shocked | defiant | ready | **(DONE: Ep053)**
 | 194 | ES Spain | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 195 | BR Brazil | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 196 | KR South Korea | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
