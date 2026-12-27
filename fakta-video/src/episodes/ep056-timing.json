@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 7.9,
+    "words": 18
+  },
+  {
+    "id": "context",
+    "start": 8.2,
+    "end": 12.63,
+    "words": 9
+  },
+  {
+    "id": "legenda",
+    "start": 13.13,
+    "end": 18.63,
+    "words": 11
+  },
+  {
+    "id": "kamar",
+    "start": 19.23,
+    "end": 23.9,
+    "words": 11
+  },
+  {
+    "id": "biasa",
+    "start": 24.5,
+    "end": 27.56,
+    "words": 8
+  },
+  {
+    "id": "tebak",
+    "start": 28.26,
+    "end": 31.76,
+    "words": 7
+  },
+  {
+    "id": "reveal",
+    "start": 32.56,
+    "end": 34.35,
+    "words": 3
+  },
+  {
+    "id": "lukisan",
+    "start": 35.05,
+    "end": 38.66,
+    "words": 10
+  },
+  {
+    "id": "today",
+    "start": 39.26,
+    "end": 44.35,
+    "words": 10
+  },
+  {
+    "id": "question",
+    "start": 44.95,
+    "end": 46.96,
+    "words": 6
+  },
+  {
+    "id": "tulis",
+    "start": 47.36,
+    "end": 48.62,
+    "words": 3
+  }
+]

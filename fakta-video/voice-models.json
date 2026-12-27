@@ -159,5 +159,12 @@
     "voice": "A (3.1)",
     "at": "2026-12-26T19:47:38.973Z",
     "why": "3.1 has 7 requests left"
+  },
+  {
+    "episode": "Ep056",
+    "model": "gemini-3.1-flash-tts-preview",
+    "voice": "A (3.1)",
+    "at": "2026-12-27T19:00:05.058Z",
+    "why": "3.1 has 10 requests left"
   }
 ]
