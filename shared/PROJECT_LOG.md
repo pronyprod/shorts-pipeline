@@ -3181,3 +3181,4 @@ CHECK NEEDED: Fakta Unik Ep055 workflow check: "visual" check did not pass: {"pa
 - **DOCTOR (2026-12-27 04:26 WIB):** auto-fix run started for: run:51993350646.
 - **HEALTH ALERT (2026-12-27):** FaktaMantra Ep055 stopped twice and waits for a fix: quality gate failed after 2 rebuilds: workflow check: "visual" check did not pass: {"pass":false,"stills":20,"beats":8,"issues":["after the tear (27-31 s) the r.
 - **DOCTOR (2026-12-27 08:19 WIB):** auto-fix run started for: run:51934774022.
+- **DOCTOR ALERT (2026-12-27 16:03 WIB):** workflow "Weekly review" run 52078754299 ended "failure" (12-27 15:03 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/52078754299 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
