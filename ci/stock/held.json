@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "channel": "countryballs",
+    "episode": "Ep055",
+    "url": "https://github.com/pronyprod/shorts-pipeline/releases/download/test-countryballs-Ep055-r52172399753/Ep055.mp4",
+    "topic": "BE→DE, FR→CR, HU→MX, PH→HT",
+    "made": "2026-12-28",
+    "run": "52172399753",
+    "test": true
+  }
+]

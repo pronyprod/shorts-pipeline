@@ -207,7 +207,7 @@ Order Ep028-Ep053 (rewritten by weekly review 2026-12-13 for Ep040-Ep053; Twins 
 - Ep052: Classic Flag Family **(DONE: Ep052)**
 - Ep053: Twins **(DONE: Ep053)**
 - Ep054: Classic Flag Family **(DONE: Ep054)**
-- Ep055: Classic Flag Family (timely round)
+- Ep055: Classic Flag Family (timely round) **(DONE: Ep055)**
 - Ep056: Classic Flag Family
 - Ep057: Classic Flag Family
 - Ep058: Twins
@@ -502,7 +502,7 @@ Colours checked in `public/flags/4x3/` SVG fills (ru #0039a6/#d52b1e/#fff; cz #1
 | 188 | GB-ENG England | CH Switzerland | White with red cross becomes red with white cross | "Red and white swapped." | shocked | defiant | ready **(DONE: Ep052)** |
 | 189 | TR Turkey | DZ Algeria | Red with white crescent and star becomes half green, half white with a red crescent and star | "Half green, red moon." | disappointed | innocent | ready **(DONE: Ep052)** |
 | 190 | IE Ireland | NG Nigeria | Green-white-orange becomes green-white-green | "I lost my orange." | disappointed | smug | ready, Western-known parent | **(DONE: Ep053)**
-| 191 | HU Hungary | MX Mexico | Red-white-green lying down stands up as green-white-red and gets an eagle | "I stood up, got an eagle." | confused | proud | ready, verify emblem on still (childEyes up) |
+| 191 | HU Hungary | MX Mexico | Red-white-green lying down stands up as green-white-red and gets an eagle | "I stood up, got an eagle." | confused | proud | ready, verify emblem on still (childEyes up) | **(DONE: Ep055)**
 | 192 | BG Bulgaria | IR Iran | White-green-red lying bands become green-white-red with a red emblem | "I moved white, got a logo." | squint | innocent | ready, verify emblem on still |
 | 193 | CZ Czechia | PL Poland | White over red with a blue triangle becomes plain white over red | "I lost my blue triangle." | shocked | defiant | ready | **(DONE: Ep053)**
 | 194 | ES Spain | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
@@ -519,3 +519,19 @@ Colours checked in `public/flags/4x3/` SVG fills (es #ad1519/#c8b100; pt #060/re
 | 192 | BG Bulgaria | IR Iran | (listed in the Ep052 section) | "I moved white, got a logo." | **(DONE: Ep054)** |
 | 200 | CZ Czechia | SK Slovakia | White over red with blue wedge becomes white-blue-red with a shield | "My wedge became a shield." | ready **(DONE: Ep054)** |
 
+
+## Ep055 pairs and top-up (2026-12-28)
+Colours checked in `public/flags/4x3/` SVG fills (be #000001/#ffd90c/#f31830; de #000001/#fc0; fr #000091/#fff/#e1000f; cr #0000b4/#fff/#d90000; hu #d43516/#fff/#388d00; mx #006847/#fff/#ce1126 + eagle; ph #0038a8/#ce1126/#fcd116/#fff; ht #00209f/#d21034 + arms; ws #002b7f/#ce1126/#fff; to #c10000/#fff). **Auto-added, not yet reviewed by owner.** Round 4 was Timely (Haiti Independence Day, 1 Jan; source officeholidays.com 2027 calendar, fetched 2026-12-28).
+| # | Parents | Child | What changed | Punchline | Tag |
+|---|---|---|---|---|---|
+| 201 | BE Belgium | DE Germany | Black-yellow-red verticals become black-red-gold horizontals | "My red slid to the middle." | ready, Western-known both **(DONE: Ep055)** |
+| 202 | FR France | CR Costa Rica | Blue-white-red verticals lie down as blue-white-red-white-blue | "I lay down, grew stripes." | ready, Western-known parent **(DONE: Ep055)** |
+| 191 | HU Hungary | MX Mexico | (listed in the Ep052 section) | "I stood up, got an eagle." | **(DONE: Ep055)** |
+| 203 | PH Philippines | HT Haiti | Blue over red with a white triangle and sun becomes blue over red with a white panel and arms | "My sun became a badge." | ready, Timely **(DONE: Ep055)** |
+| 204 | TO Tonga | WS Samoa | Red with a white canton and red cross becomes red with a blue canton and five white stars | "My cross became five stars." | ready, flag look only (Tonga less known; rounds 2-4) |
+| 205 | LI Liechtenstein | RO Romania | verify: Liechtenstein blue-red with crown vs Romania blue-yellow-red verticals | n/a | needs verification |
+| 206 | ES Spain | idea: verify a child | n/a | n/a | needs verification |
+| 207 | BR Brazil | idea: verify a child | n/a | n/a | needs verification |
+| 208 | KR South Korea | idea: verify a child | n/a | n/a | needs verification |
+| 209 | NO Norway | idea: verify a child | n/a | n/a | needs verification |
+| 210 | GB United Kingdom | idea: verify a child | n/a | n/a | needs verification |

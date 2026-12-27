@@ -1874,6 +1874,9 @@ AUTO-REWORD: Countryballs Ep049 punch3: "I turned green, got an eagle." -> "I we
 - **TEST RUN (cloud): Countryballs Ep054 (2026-12-28):** ES→PT, DK→FI, BG→IR, CZ→SK (classic, Western-known round 1); music "Claudio The Worm" (The Green Orbs); no cast, no CTA, no timely slot.
   `countryballs-video/renders/Ep054.mp4`, 20.5 s, -13.9 LUFS (true peak -1.27 dBTP); voices 7/7 whisper match; ready for 2026-12-31T07:30:00+07:00.
   Nothing uncertain (flag-look claims only, checked on the SVGs and stills).
+- **TEST RUN (cloud): Countryballs Ep055 (2026-12-28):** BE→DE, FR→CR, HU→MX, PH→HT (classic, Western-known round 1, timely round 4: Haiti Independence Day 1 Jan, source officeholidays.com calendar page, no publication date shown); music "Bubble Bath" (The Green Orbs); no cast, no CTA, no series (55). Bank topped up (#201-#210, 5 ready) because only 1 unused pair was left.
+  `countryballs-video/renders/Ep055.mp4`, 20.2 s, -14.0 LUFS (true peak -1.10 dBTP); voices 7/7 whisper match; no silence over 1 s; ready for 2026-12-31T07:30:00+07:00.
+  Uncertain: the timely source page shows no publication date (calendar for 1 Jan 2027). Mexico and Haiti eyes set to "up" for the emblems.
 
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
@@ -3205,3 +3208,4 @@ GATE: Fakta Unik Ep056 pass, 21 frames scored, lowest 4, rebuilds 1, measured 17
 - **Fakta Unik Ep056 queued from held stock (2026-12-28):** queued for 2026-12-29T18:00:00+07:00; Direct Fakta row 58, Uploads row 137; nothing was queued for tomorrow; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep056/Fakta_Ep056.mp4
 - **UPLOADED DIRECTLY (2026-12-28 03:14 WIB):** FaktaMantra Ep056 "Hotel ini punya kamar khusus buat Nyi Roro Kidul?!" (publishes 2026-12-29 18:00 WIB) as GR5hPvW-m1c, scheduled for 2026-12-29T11:00:00.000Z (read back from YouTube).
 - **Countryballs Ep054 cloud delivery (TEST, not for upload) (2026-12-28):** queued for 2026-12-31T07:30:00+07:00; Queue Test row 22, Uploads Test row 22; video https://github.com/pronyprod/shorts-pipeline/releases/download/test-countryballs-Ep054-r52172399753/Ep054.mp4
+- **Countryballs Ep055 held as stock (TEST) (2026-12-28):** made, checked and released, not queued yet (busiest 24 h window from 12-28 01:13 WIB would hold 4 uploads (limit 4; 2 in the last 24 h, 1 nightly episode(s) that must still come)); the queue-later job queues it when the gap and the upload window allow; video https://github.com/pronyprod/shorts-pipeline/releases/download/test-countryballs-Ep055-r52172399753/Ep055.mp4
