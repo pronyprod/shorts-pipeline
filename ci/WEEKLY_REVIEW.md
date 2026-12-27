@@ -77,7 +77,7 @@ YouTube demonetized "generic or repetitive" AI/faceless channels (16-23 Nov 2026
 - Cast vs no-cast (only once episodes have a `cast` beat, shared/CF_CAST_BANK.md): median `views48hExact` and average %
   viewed of cast vs no-cast Country Flux episodes of the same weeks and slots. After 2 full weeks of the cast test, if
   cast episodes are clearly worse (median views at least 20% lower over at least 6 cast episodes), drop the cast: log
-  "cast dropped: <numbers>" and note it in shared/CF_CAST_BANK.md and shared/HANDOFF.md (NOW + OWNER DECISIONS).
+  "cast dropped: <numbers>" and write it in shared/PROJECT_LOG.md as "OWNER NOTE" (the review never edits HANDOFF.md or CF_CAST_BANK.md; a session copies it).
 - FaktaMantra: added after the owner approves its format tests.
 
 ## 2e. FaktaMantra format mix (planning prompt P-1206-g, owner 6 Dec 2026)
@@ -85,9 +85,9 @@ Live Fakta runs 75/25 since Ep031 (FAKTA_SCENES=mix; old-format control = episod
 ci/fakta-format.mjs; Ep030 Bogor redo = scenes). In WHAT_WORKS.md add "FaktaMantra: scene vs old": per format the
 episodes, median `views48hExact` and median average % viewed (when available). Until 3 weeks have passed (and at least 4
 old-format episodes), report only. After that: if the scene format is not worse than the old one (within 15%) or
-better, log "format mix decided: scenes, <numbers>" and add to shared/HANDOFF.md NOW: "set FAKTA_SCENES=on (100% scenes)" (the
+better, log "format mix decided: scenes, <numbers>" and add to shared/PROJECT_LOG.md an "OWNER NOTE": "set FAKTA_SCENES=on (100% scenes)" (the
 workflow token cannot change repository variables; the next working session does it). If
-the scene format is 15%+ worse, do NOT switch: open an owner note in shared/HANDOFF.md (OPEN QUESTIONS) with the
+the scene format is 15%+ worse, do NOT switch: add an "OWNER NOTE" to shared/PROJECT_LOG.md with the
 numbers and a proposal, and log it.
 
 ## 2f. FaktaMantra voice A vs voice B (planning prompt P-1208-a, 8 Dec 2026)
@@ -95,7 +95,7 @@ Voice A = gemini-3.1 (Puck), the main voice. Voice B = gemini-3.8, used automati
 8 Dec 2026: for every Fakta video, information only, no automatic changes); from 9 Dec 2026 every video is listed in
 `fakta-video/voice-models.json` with its voice (before that only voice B episodes; an older episode not listed used A). In WHAT_WORKS.md add "FaktaMantra: voice A vs B": per voice the
 episodes, median `views48hExact` and median average % viewed (when available). Report only, until at least 4 voice B
-episodes exist; then, if voice B is 15%+ worse, add an owner note to shared/HANDOFF.md (OPEN QUESTIONS) with the
+episodes exist; then, if voice B is 15%+ worse, add an "OWNER NOTE" to shared/PROJECT_LOG.md with the
 numbers (e.g. "keep voice B only as a last resort / build stock earlier instead").
 
 ## 2g. Claude usage per run (planning prompt P-1208-b, 8 Dec 2026)
