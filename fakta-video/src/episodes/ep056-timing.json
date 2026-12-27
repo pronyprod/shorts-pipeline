@@ -2,67 +2,67 @@
   {
     "id": "hook",
     "start": 0,
-    "end": 7.9,
+    "end": 7.69,
     "words": 18
   },
   {
     "id": "context",
-    "start": 8.2,
-    "end": 12.63,
+    "start": 7.99,
+    "end": 12.46,
     "words": 9
   },
   {
     "id": "legenda",
-    "start": 13.13,
-    "end": 18.63,
+    "start": 12.96,
+    "end": 18.17,
     "words": 11
   },
   {
     "id": "kamar",
-    "start": 19.23,
-    "end": 23.9,
+    "start": 18.77,
+    "end": 23.49,
     "words": 11
   },
   {
     "id": "biasa",
-    "start": 24.5,
-    "end": 27.56,
+    "start": 24.09,
+    "end": 27.49,
     "words": 8
   },
   {
     "id": "tebak",
-    "start": 28.26,
-    "end": 31.76,
+    "start": 28.19,
+    "end": 31.81,
     "words": 7
   },
   {
     "id": "reveal",
-    "start": 32.56,
-    "end": 34.35,
+    "start": 32.61,
+    "end": 34.53,
     "words": 3
   },
   {
     "id": "lukisan",
-    "start": 35.05,
-    "end": 38.66,
+    "start": 35.23,
+    "end": 39.37,
     "words": 10
   },
   {
     "id": "today",
-    "start": 39.26,
-    "end": 44.35,
+    "start": 39.97,
+    "end": 44.98,
     "words": 10
   },
   {
     "id": "question",
-    "start": 44.95,
-    "end": 46.96,
+    "start": 45.58,
+    "end": 47.82,
     "words": 6
   },
   {
     "id": "tulis",
-    "start": 47.36,
-    "end": 48.62,
+    "start": 48.22,
+    "end": 49.17,
     "words": 3
   }
 ]

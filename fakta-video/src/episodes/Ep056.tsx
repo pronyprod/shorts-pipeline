@@ -121,7 +121,7 @@ const DoorGrid: React.FC<{ from: number }> = ({ from }) => {
 const CoastPin: React.FC<{ drop: number }> = ({ drop }) => {
   const { t } = useShot();
   const k = Math.min(1, Math.max(0, (t - drop) / 0.5));
-  const bounce = k < 1 ? -(1 - k) * 340 : -Math.abs(Math.sin((t - drop - 0.5) * 5)) * 14 * Math.exp(-(t - drop - 0.5) * 2);
+  const bounce = k < 1 ? -(1 - k) * 700 : -Math.abs(Math.sin((t - drop - 0.5) * 5)) * 14 * Math.exp(-(t - drop - 0.5) * 2);
   return (
     <>
       <Layer depth={0.3}>
@@ -147,7 +147,7 @@ const CoastPin: React.FC<{ drop: number }> = ({ drop }) => {
           <rect x={-190} y={-224} width={380} height={26} fill="#C0392B" stroke={C.tinta} strokeWidth={6} />
         </g>
         {/* the pin */}
-        <g transform={`translate(540,${760 + bounce})`}>
+        <g opacity={t >= drop - 0.02 ? 1 : 0} transform={`translate(540,${760 + bounce})`}>
           <ellipse cx={0} cy={140 - bounce * 0} rx={26} ry={8} fill="rgba(10,6,20,0.4)" transform={`translate(0,${-bounce})`} />
           <path d="M 0 130 C -70 50 -70 -30 0 -50 C 70 -30 70 50 0 130 Z" fill={C.koral} stroke={C.tinta} strokeWidth={7} />
           <circle cx={0} cy={22} r={26} fill={C.krim} stroke={C.tinta} strokeWidth={5} />
@@ -194,7 +194,7 @@ const Painting: React.FC = () => {
 
 export const Scenes: React.FC = () => (
   <>
-    <MapZoomScene from={B[0]} to={B[1]} first target={RATU} startKm={22000} endKm={300} zoomShare={0.85} pins={[{ at: RATU, text: "Jawa Barat", from: at("hook", "hotel"), dy: -110 }]} />
+    <MapZoomScene from={B[0]} to={B[1]} first target={RATU} startKm={22000} endKm={300} zoomShare={0.85} pins={[{ at: RATU, text: "Jawa Barat", from: 5.0, dy: -110 }]} />
     <PaperScene from={B[1]} to={B[2]} kind="harbour" light={["day", "day"]} enter="wipe" move="push" />
     <PaperScene from={B[2]} to={B[3]} kind="sea" light={["dusk", "night"]} enter="zoom" move="pull" ships={1} />
     <Shot from={B[3]} to={B[4]} look="relief" enter="rise" move="push" amount={0.5} bg="linear-gradient(180deg, #0F4A3A 0%, #1E8B67 100%)" cuts={[at("kamar", "dihias")]}>
@@ -229,7 +229,8 @@ const segments = timing.map((s) => ({ id: s.id, start: s.start, end: s.end }));
 const BOUNCE = timing.filter((s) => s.id === "reveal").map((s) => [s.start, s.end] as [number, number]);
 // labels show other words than the caption at the same time: hide the pages that would repeat them
 export const PLAN = hideCaptions(planCaptions2(captions, segments, KEYS, BOUNCE), [
-  [at("kamar", "tiga") - 0.05, at("kamar", "delapan") + 0.6],
+  [S.kamar - 0.05, at("kamar", "delapan") + 0.6],
+  [S.lukisan - 0.05, at("lukisan", "karya") - 0.05],
   [at("reveal", "Presiden") - 0.05, E.reveal],
   [S.question - 0.05, E.question],
 ]);
@@ -260,7 +261,7 @@ export const Overlays: React.FC = () => (
     {/* KAMAR */}
     <Headline x={W / 2} y={380} from={at("kamar", "tiga")} to={B[4]} size={170} color={C.kunyit}>308</Headline>
     <Pill x={W / 2} y={190} from={S.kamar + 0.1} to={B[4]} size={TXT} bg={C.krim}>Kamar khusus</Pill>
-    <Stamp x={W / 2} y={1230} from={at("kamar", "khusus")} to={B[4]} color={C.koral} size={68}>Serba hijau</Stamp>
+    <Stamp x={W / 2} y={1130} from={at("kamar", "khusus")} to={B[4]} color={C.koral} size={68}>Serba hijau</Stamp>
 
     {/* BIASA (the contrast) */}
     <Pill x={W / 2} y={190} from={S.biasa + 0.1} to={B[5]} size={TXT} bg={C.toska}>Semua kamar harus laku</Pill>
@@ -269,7 +270,7 @@ export const Overlays: React.FC = () => (
     {/* TEBAK + REVEAL */}
     <Pill x={W / 2} y={190} from={S.tebak} to={S.reveal} size={TXT} bg={C.kunyit}>Tebak dulu di komentar</Pill>
     <Headline x={W / 2} y={380} from={at("tebak", "Coba")} to={S.reveal} size={190} color={C.kunyit}>???</Headline>
-    <Stamp x={W / 2} y={1230} from={at("tebak", "siapa")} to={S.reveal} color={C.kunyit} size={64}>Ayo jawab!</Stamp>
+    <Stamp x={W / 2} y={1250} from={at("tebak", "siapa")} to={S.reveal} color={C.kunyit} size={64}>Ayo jawab!</Stamp>
     <Headline x={W / 2} y={360} from={at("reveal", "Presiden")} to={B[6]} size={110} color={C.kunyit}>SUKARNO</Headline>
     <Stamp x={W / 2} y={1230} from={at("reveal", "sendiri")} to={B[6]} color={C.kunyit} size={84}>WOW!</Stamp>
 
@@ -280,6 +281,13 @@ export const Overlays: React.FC = () => (
     {/* TODAY */}
     <Pill x={W / 2} y={190} from={S.today + 0.1} to={S.question} size={TXT} bg={C.toska}>Pantangan pantai</Pill>
     <Stamp x={W / 2} y={1200} from={at("today", "jangan")} to={S.question} color={C.koral} size={72}>No hijau!</Stamp>
+
+    {/* extra beats in the long gaps */}
+    <Pill x={W / 2} y={330} from={S.context + 1.7} to={B[2]} size={TXT} bg={C.kunyit}>Hotel tepi laut</Pill>
+    <Pill x={W / 2} y={330} from={S.legenda + 2.7} to={B[3]} size={TXT} bg={C.toska}>Cerita rakyat</Pill>
+    <Pill x={W / 2} y={330} from={S.biasa + 2.0} to={B[5]} size={TXT} bg={C.krim}>Penuh = untung</Pill>
+    <Pill x={W / 2} y={1130} from={S.tebak + 2.2} to={S.reveal} size={TXT} bg={C.krim}>Tokoh terkenal</Pill>
+    <Pill x={W / 2} y={330} from={S.today + 1.9} to={S.question} size={TXT} bg={C.krim}>Kepercayaan lokal</Pill>
 
     {/* QUESTION */}
     <Headline x={W / 2} y={250} from={S.question + 0.15} to={QEND} size={84}>Berani atau tidak?</Headline>

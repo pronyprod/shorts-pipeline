@@ -203,7 +203,7 @@ While FAKTA_SCENES is off (old style), live episodes take the next topic in this
 | M2 | "Gunung yang bentuknya perahu terbalik" | Sangkuriang legend; Tangkuban Perahu's real shape and height (2.084 m) | Wikipedia "Sangkuriang", "Tangkuban Perahu" |
 | M3 | "Danau Toba dari seekor ikan?" | the legend of Toba; the real caldera (pairs with Ep026 facts, no repeat of its numbers) | Wikipedia "Lake Toba" (legend section) |
 | M4 **(DONE: Ep037)** | "1.000 candi dalam satu malam?" | Roro Jonggrang legend; real Candi Sewu has 249 temples; Prambanan | Wikipedia "Roro Jonggrang", "Sewu" |
-| M5 | "Kamar hotel yang disiapkan untuk Nyi Roro Kidul" | legend; Room 308 at Samudra Beach Hotel kept for her (documented) | Wikipedia "Nyai Roro Kidul" |
+| M5 **(DONE: Ep056)** | "Kamar hotel yang disiapkan untuk Nyi Roro Kidul" | legend; Room 308 at Samudra Beach Hotel kept for her (documented) | Wikipedia "Nyai Roro Kidul" |
 | M6 | "Kenapa namanya Banyuwangi: air yang harum" | the legend of Sri Tanjung; the real city | Wikipedia "Banyuwangi" |
 | M7 | "Timun Mas dan raksasa" | the tale; told with paper scenes | folklore collections |
 | M8 | "Batu Menangis dari Kalimantan Barat" | the tale; the real place (check) | folklore collections |
