@@ -206,7 +206,7 @@ Order Ep028-Ep053 (rewritten by weekly review 2026-12-13 for Ep040-Ep053; Twins 
 - Ep051: Classic Flag Family
 - Ep052: Classic Flag Family **(DONE: Ep052)**
 - Ep053: Twins **(DONE: Ep053)**
-- Ep054: Classic Flag Family
+- Ep054: Classic Flag Family **(DONE: Ep054)**
 - Ep055: Classic Flag Family (timely round)
 - Ep056: Classic Flag Family
 - Ep057: Classic Flag Family
@@ -503,9 +503,19 @@ Colours checked in `public/flags/4x3/` SVG fills (ru #0039a6/#d52b1e/#fff; cz #1
 | 189 | TR Turkey | DZ Algeria | Red with white crescent and star becomes half green, half white with a red crescent and star | "Half green, red moon." | disappointed | innocent | ready **(DONE: Ep052)** |
 | 190 | IE Ireland | NG Nigeria | Green-white-orange becomes green-white-green | "I lost my orange." | disappointed | smug | ready, Western-known parent | **(DONE: Ep053)**
 | 191 | HU Hungary | MX Mexico | Red-white-green lying down stands up as green-white-red and gets an eagle | "I stood up, got an eagle." | confused | proud | ready, verify emblem on still (childEyes up) |
-| 192 | BG Bulgaria | IR Iran | White-green-red lying bands become green-white-red with a red emblem | "I moved my white, got a logo." | squint | innocent | ready, verify emblem on still |
+| 192 | BG Bulgaria | IR Iran | White-green-red lying bands become green-white-red with a red emblem | "I moved white, got a logo." | squint | innocent | ready, verify emblem on still |
 | 193 | CZ Czechia | PL Poland | White over red with a blue triangle becomes plain white over red | "I lost my blue triangle." | shocked | defiant | ready | **(DONE: Ep053)**
 | 194 | ES Spain | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 195 | BR Brazil | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 196 | KR South Korea | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 197 | PT Portugal | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+
+## Ep054 pairs (2026-12-28)
+Colours checked in `public/flags/4x3/` SVG fills (es #ad1519/#c8b100; pt #060/red; dk #c8102e/#fff; fi #002f6c/#fff; bg #fff/#00966e/#d62612; ir #239f40/#fff/#da0000; cz #fff/#d7141a/#11457e; sk #fff/#0b4ea2/#ee1c25). **Auto-added, not yet reviewed by owner.** Round 3 used #192 BG→IR; #191 HU→MX stays unused.
+| # | Parents | Child | What changed | Punchline | Tag |
+|---|---|---|---|---|---|
+| 198 | ES Spain | PT Portugal | Red-yellow-red horizontals stand up as green and red verticals | "I stood up and went green." | ready **(DONE: Ep054)** |
+| 199 | DK Denmark | FI Finland | Red with white cross becomes white with blue cross | "My red turned snow white." | ready **(DONE: Ep054)** |
+| 192 | BG Bulgaria | IR Iran | (listed in the Ep052 section) | "I moved white, got a logo." | **(DONE: Ep054)** |
+| 200 | CZ Czechia | SK Slovakia | White over red with blue wedge becomes white-blue-red with a shield | "My wedge became a shield." | ready **(DONE: Ep054)** |
+

@@ -1871,6 +1871,10 @@ AUTO-REWORD: Countryballs Ep041 punch1: "I swapped my colours." -> "I made my cr
   Uncertain: nothing. Bank punchline for AT→EG ("lost a stripe") was wrong (Egypt's bottom stripe turns black), so it now reads "I went black, got an eagle."
 AUTO-REWORD: Countryballs Ep049 punch3: "I turned green, got an eagle." -> "I went green, got an eagle." (old line passed whisper; mix true peak overshot after 2 retakes; new line whisper heard "I went green, got an eagle."; passed)
 
+- **TEST RUN (cloud): Countryballs Ep054 (2026-12-28):** ES→PT, DK→FI, BG→IR, CZ→SK (classic, Western-known round 1); music "Claudio The Worm" (The Green Orbs); no cast, no CTA, no timely slot.
+  `countryballs-video/renders/Ep054.mp4`, 20.5 s, -13.9 LUFS (true peak -1.27 dBTP); voices 7/7 whisper match; ready for 2026-12-31T07:30:00+07:00.
+  Nothing uncertain (flag-look claims only, checked on the SVGs and stills).
+
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
 - Formats #2 and #3: pending the ID scan.
@@ -3200,3 +3204,4 @@ GATE: Fakta Unik Ep056 pass, 21 frames scored, lowest 4, rebuilds 1, measured 17
 - **Fakta Unik Ep056 held as stock (2026-12-28):** made, checked and released, not queued yet (last queue row added 12-28 01:13 WIB; the next may go from 12-28 03:13 WIB (at least 2 h between any two rows)); the queue-later job queues it when the gap and the upload window allow; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep056/Fakta_Ep056.mp4
 - **Fakta Unik Ep056 queued from held stock (2026-12-28):** queued for 2026-12-29T18:00:00+07:00; Direct Fakta row 58, Uploads row 137; nothing was queued for tomorrow; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep056/Fakta_Ep056.mp4
 - **UPLOADED DIRECTLY (2026-12-28 03:14 WIB):** FaktaMantra Ep056 "Hotel ini punya kamar khusus buat Nyi Roro Kidul?!" (publishes 2026-12-29 18:00 WIB) as GR5hPvW-m1c, scheduled for 2026-12-29T11:00:00.000Z (read back from YouTube).
+- **Countryballs Ep054 cloud delivery (TEST, not for upload) (2026-12-28):** queued for 2026-12-31T07:30:00+07:00; Queue Test row 22, Uploads Test row 22; video https://github.com/pronyprod/shorts-pipeline/releases/download/test-countryballs-Ep054-r52172399753/Ep054.mp4
