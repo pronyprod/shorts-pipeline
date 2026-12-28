@@ -1,0 +1,2147 @@
+{
+ "id": "lf002",
+ "title": "Why the Nordic Countries All Have a Cross on Their Flag | Flag Family Explained",
+ "thumbnail": "One cross, 5 countries",
+ "voice": "af_bella",
+ "music": "Bubble Bath - The Green Orbs.mp3",
+ "thumbAt": 3.4,
+ "description": "Denmark, Sweden, Norway, Finland and Iceland all fly the same idea: a cross pushed to one side. Why? It starts with a legend from 1219 about a flag falling from the sky, and ends with a flag that is just two colours swapped. The true story of the Nordic cross family, and a Country Flux quiz at the end: guess the kid before the reveal.",
+ "footer": [
+  "Music: \"Bubble Bath\" by The Green Orbs (YouTube Audio Library, attribution not required).",
+  "Country Flux: our own countryballs, our own flag pairs.",
+  "#flags #vexillology #geography #countryballs"
+ ],
+ "parts": [
+  {
+   "type": "talk",
+   "chapter": "Five flags, one cross",
+   "screen": "ONE CROSS",
+   "sources": [
+    "Wikipedia: Nordic cross flag"
+   ],
+   "sentences": [
+    {
+     "say": "Look at these five flags.",
+     "flags": [
+      {
+       "iso2": "dk"
+      },
+      {
+       "iso2": "se"
+      },
+      {
+       "iso2": "no"
+      },
+      {
+       "iso2": "fi"
+      },
+      {
+       "iso2": "is"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "5 FLAGS"
+      }
+     ]
+    },
+    {
+     "say": "Different colours, but every one has the same cross.",
+     "flags": [
+      {
+       "iso2": "dk"
+      },
+      {
+       "iso2": "se"
+      },
+      {
+       "iso2": "no"
+      },
+      {
+       "iso2": "fi"
+      },
+      {
+       "iso2": "is"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        12,
+        62
+       ],
+       "endKm": 2600,
+       "highlight": [
+        "DNK",
+        "SWE",
+        "NOR",
+        "FIN",
+        "ISL"
+       ],
+       "screen": "SAME CROSS"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "And the cross is not in the middle.",
+     "flags": [
+      {
+       "iso2": "se"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        15,
+        62
+       ],
+       "endKm": 700,
+       "highlight": [
+        "SWE"
+       ]
+      },
+      {
+       "look": "flags",
+       "screen": "NOT IN THE MIDDLE"
+      }
+     ]
+    },
+    {
+     "say": "It is pushed towards the side that hangs on the pole.",
+     "flags": [
+      {
+       "iso2": "se"
+      },
+      {
+       "iso2": "dk"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Left part",
+         "value": 1,
+         "unit": "short"
+        },
+        {
+         "text": "Right part",
+         "value": 2,
+         "unit": "long"
+        }
+       ],
+       "screen": "PUSHED TO THE POLE"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "Flag experts call it the Nordic cross.",
+     "flags": [
+      {
+       "iso2": "dk"
+      },
+      {
+       "iso2": "se"
+      },
+      {
+       "iso2": "no"
+      },
+      {
+       "iso2": "fi"
+      },
+      {
+       "iso2": "is"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        8.2,
+        61.6
+       ],
+       "endKm": 5047,
+       "highlight": [
+        "DNK",
+        "SWE",
+        "NOR",
+        "FIN",
+        "ISL"
+       ]
+      },
+      {
+       "look": "flags",
+       "screen": "THE NORDIC CROSS"
+      }
+     ]
+    },
+    {
+     "say": "So who started it, and why did everyone copy it?",
+     "flags": [
+      {
+       "iso2": "dk"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        10,
+        56
+       ],
+       "endKm": 900,
+       "highlight": [
+        "DNK"
+       ],
+       "screen": "WHO STARTED IT?"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "Today: a flag from the sky, a vote in parliament, and two flags with their colours swapped.",
+     "flags": [
+      {
+       "iso2": "dk"
+      },
+      {
+       "iso2": "no"
+      },
+      {
+       "iso2": "is"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        0,
+        60.666666666666664
+       ],
+       "endKm": 3677,
+       "highlight": [
+        "DNK",
+        "NOR",
+        "ISL"
+       ]
+      },
+      {
+       "look": "flags",
+       "screen": "TODAY"
+      },
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1219,
+         "text": "The sky flag"
+        },
+        {
+         "year": 1821,
+         "text": "The vote"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talk",
+   "chapter": "The flag from the sky",
+   "screen": "DANNEBROG",
+   "sources": [
+    "Wikipedia: Flag of Denmark (Dannebrog)",
+    "denmark.dk: Dannebrog 800 years",
+    "The Copenhagen Post: myths around the Dannebrog (2019)",
+    "Wikipedia: Battle of Lindanise"
+   ],
+   "sentences": [
+    {
+     "say": "It starts with Denmark, and a legend.",
+     "flags": [
+      {
+       "iso2": "dk"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "A LEGEND"
+      }
+     ]
+    },
+    {
+     "say": "The story says that on 15 June 1219, a Danish army was fighting at Lyndanisse.",
+     "flags": [
+      {
+       "iso2": "dk"
+      },
+      {
+       "iso2": "ee"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1219,
+         "text": "Battle of Lyndanisse"
+        }
+       ],
+       "screen": "15 JUNE 1219"
+      },
+      {
+       "look": "map",
+       "target": [
+        24.75,
+        59.44
+       ],
+       "endKm": 900,
+       "highlight": [
+        "EST"
+       ]
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "Today that place is Tallinn, the capital of Estonia.",
+     "flags": [
+      {
+       "iso2": "ee"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        25,
+        58.8
+       ],
+       "endKm": 700,
+       "highlight": [
+        "EST"
+       ]
+      },
+      {
+       "look": "flags",
+       "screen": "TALLINN TODAY"
+      }
+     ]
+    },
+    {
+     "say": "The Danes were losing.",
+     "flags": [
+      {
+       "iso2": "dk"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Danes",
+         "value": 1,
+         "unit": "losing"
+        }
+       ],
+       "screen": "LOSING"
+      }
+     ]
+    },
+    {
+     "say": "Their king, Valdemar the Second, led the army himself.",
+     "flags": [
+      {
+       "iso2": "dk"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "KING VALDEMAR II"
+      },
+      {
+       "look": "map",
+       "target": [
+        10,
+        56
+       ],
+       "endKm": 700,
+       "highlight": [
+        "DNK"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Then, the legend says, a red flag with a white cross fell from the sky.",
+     "flags": [
+      {
+       "iso2": "dk"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "FROM THE SKY"
+      },
+      {
+       "look": "map",
+       "target": [
+        10,
+        56
+       ],
+       "endKm": 700,
+       "highlight": [
+        "DNK"
+       ]
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "The Danes took heart and won the battle.",
+     "flags": [
+      {
+       "iso2": "dk"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1219,
+         "text": "Victory"
+        }
+       ],
+       "screen": "THEY WON"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "The Danes call that flag the Dannebrog.",
+     "flags": [
+      {
+       "iso2": "dk"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        10,
+        56
+       ],
+       "endKm": 700,
+       "highlight": [
+        "DNK"
+       ]
+      },
+      {
+       "look": "flags",
+       "screen": "DANNEBROG"
+      }
+     ]
+    },
+    {
+     "say": "The name is usually translated as the cloth of the Danes.",
+     "flags": [
+      {
+       "iso2": "dk"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Danne",
+         "value": 1,
+         "unit": "Danes"
+        },
+        {
+         "text": "Brog",
+         "value": 1,
+         "unit": "cloth"
+        }
+       ],
+       "screen": "CLOTH OF THE DANES"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "Historians say the falling flag is a story, not history.",
+     "flags": [
+      {
+       "iso2": "dk"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Proof of the sky flag",
+         "value": 0
+        }
+       ],
+       "screen": "JUST A STORY"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "The oldest known picture of it is from the late 1300s, in a book of coats of arms.",
+     "flags": [
+      {
+       "iso2": "dk"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1219,
+         "text": "The legend"
+        },
+        {
+         "year": 1370,
+         "text": "Oldest picture"
+        }
+       ],
+       "screen": "LATE 1300s"
+      },
+      {
+       "look": "flags"
+      },
+      {
+       "look": "map",
+       "target": [
+        10,
+        56
+       ],
+       "endKm": 700,
+       "highlight": [
+        "DNK"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Even so, Guinness World Records lists it as the oldest national flag still in use.",
+     "flags": [
+      {
+       "iso2": "dk"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "OLDEST FLAG"
+      },
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Denmark",
+         "value": 1,
+         "unit": "oldest"
+        }
+       ]
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "In 2019, Denmark celebrated 800 years of the Dannebrog.",
+     "flags": [
+      {
+       "iso2": "dk"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1219,
+         "text": "Legend"
+        },
+        {
+         "year": 2019,
+         "text": "800 years"
+        }
+       ],
+       "screen": "800 YEARS"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talk",
+   "chapter": "Sweden's blue and yellow",
+   "screen": "SWEDEN",
+   "sources": [
+    "Wikipedia: Flag of Sweden",
+    "sharingsweden.se: The Nordic flags",
+    "Wikipedia: Nordic cross flag",
+    "Wikipedia: National Day of Sweden"
+   ],
+   "sentences": [
+    {
+     "say": "Next door, Sweden took the same cross, but its own colours.",
+     "flags": [
+      {
+       "iso2": "se"
+      },
+      {
+       "iso2": "dk"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "SAME CROSS"
+      },
+      {
+       "look": "map",
+       "target": [
+        12.5,
+        59
+       ],
+       "endKm": 978,
+       "highlight": [
+        "SWE",
+        "DNK"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Blue and yellow have been Swedish colours since at least 1275.",
+     "flags": [
+      {
+       "iso2": "se"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1275,
+         "text": "Royal coat of arms"
+        }
+       ],
+       "screen": "SINCE 1275"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "They come from the royal coat of arms: three gold crowns on blue.",
+     "flags": [
+      {
+       "iso2": "se"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Gold crowns",
+         "value": 3
+        },
+        {
+         "text": "Blue shield",
+         "value": 1
+        }
+       ],
+       "screen": "3 GOLD CROWNS"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "Gold crowns, blue shield, so a gold cross on blue.",
+     "flags": [
+      {
+       "iso2": "se"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        15,
+        62
+       ],
+       "endKm": 700,
+       "highlight": [
+        "SWE"
+       ]
+      },
+      {
+       "look": "flags",
+       "screen": "GOLD ON BLUE"
+      }
+     ]
+    },
+    {
+     "say": "For almost a century, Sweden and Norway shared one king.",
+     "flags": [
+      {
+       "iso2": "se"
+      },
+      {
+       "iso2": "no"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        14,
+        62
+       ],
+       "endKm": 1800,
+       "highlight": [
+        "SWE",
+        "NOR"
+       ],
+       "screen": "ONE KING"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "When that union ended in 1905, Sweden wrote a new flag law the next year.",
+     "flags": [
+      {
+       "iso2": "se"
+      },
+      {
+       "iso2": "no"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1905,
+         "text": "Union ends"
+        },
+        {
+         "year": 1906,
+         "text": "Flag law"
+        }
+       ],
+       "screen": "1906 LAW"
+      },
+      {
+       "look": "flags"
+      },
+      {
+       "look": "map",
+       "target": [
+        12,
+        61.5
+       ],
+       "endKm": 700,
+       "highlight": [
+        "SWE",
+        "NOR"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The flag you see today was set on 22 June 1906.",
+     "flags": [
+      {
+       "iso2": "se"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "22 JUNE 1906"
+      },
+      {
+       "look": "map",
+       "target": [
+        15,
+        62
+       ],
+       "endKm": 700,
+       "highlight": [
+        "SWE"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Sweden even has a flag day: 6 June, its National Day.",
+     "flags": [
+      {
+       "iso2": "se"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1906,
+         "text": "Flag law"
+        }
+       ],
+       "screen": "6 JUNE"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talk",
+   "chapter": "Norway's freedom colours",
+   "screen": "NORWAY",
+   "sources": [
+    "Stortinget (stortinget.no): The Norwegian flag",
+    "Wikipedia: Flag of Norway"
+   ],
+   "sentences": [
+    {
+     "say": "Norway's flag is the most clever one.",
+     "flags": [
+      {
+       "iso2": "no"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "THE CLEVER ONE"
+      }
+     ]
+    },
+    {
+     "say": "For centuries Norway had been ruled from Denmark, and it used the Danish flag.",
+     "flags": [
+      {
+       "iso2": "no"
+      },
+      {
+       "iso2": "dk"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        10,
+        59
+       ],
+       "endKm": 1400,
+       "highlight": [
+        "NOR",
+        "DNK"
+       ],
+       "screen": "RULED FROM DENMARK"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "In 1821, Norway's parliament chose a design by Frederik Meltzer.",
+     "flags": [
+      {
+       "iso2": "no"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1821,
+         "text": "Parliament votes"
+        }
+       ],
+       "screen": "1821"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "The vote on 4 May 1821 was 40 out of 59.",
+     "flags": [
+      {
+       "iso2": "no"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Yes",
+         "value": 40,
+         "unit": "votes"
+        },
+        {
+         "text": "All",
+         "value": 59,
+         "unit": "votes"
+        }
+       ],
+       "screen": "40 OF 59"
+      },
+      {
+       "look": "flags"
+      },
+      {
+       "look": "map",
+       "target": [
+        9,
+        61
+       ],
+       "endKm": 700,
+       "highlight": [
+        "NOR"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "He took the Danish flag and laid a blue cross on top of the white one.",
+     "flags": [
+      {
+       "iso2": "dk"
+      },
+      {
+       "iso2": "no"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "ADD BLUE"
+      },
+      {
+       "look": "map",
+       "target": [
+        9.5,
+        58.5
+       ],
+       "endKm": 727,
+       "highlight": [
+        "DNK",
+        "NOR"
+       ]
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "Why red, white and blue?",
+     "flags": [
+      {
+       "iso2": "no"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Red",
+         "value": 1
+        },
+        {
+         "text": "White",
+         "value": 1
+        },
+        {
+         "text": "Blue",
+         "value": 1
+        }
+       ],
+       "screen": "WHY THESE?"
+      }
+     ]
+    },
+    {
+     "say": "Norway's parliament says those were the colours of liberty, the colours of the revolutions in France and the United States.",
+     "flags": [
+      {
+       "iso2": "no"
+      },
+      {
+       "iso2": "fr"
+      },
+      {
+       "iso2": "us"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "COLOURS OF LIBERTY"
+      },
+      {
+       "look": "map",
+       "target": [
+        -40,
+        45
+       ],
+       "endKm": 9000,
+       "highlight": [
+        "FRA",
+        "USA",
+        "NOR"
+       ]
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "The king did not like parliament choosing a flag.",
+     "flags": [
+      {
+       "iso2": "no"
+      },
+      {
+       "iso2": "se"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        12,
+        61.5
+       ],
+       "endKm": 700,
+       "highlight": [
+        "NOR",
+        "SWE"
+       ]
+      },
+      {
+       "look": "flags",
+       "screen": "THE KING SAID NO"
+      }
+     ]
+    },
+    {
+     "say": "He refused to sign the law, but in July 1821 he allowed the flag on Norwegian ships anyway.",
+     "flags": [
+      {
+       "iso2": "no"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1821,
+         "text": "Ships may fly it"
+        }
+       ],
+       "screen": "JULY 1821"
+      },
+      {
+       "look": "flags"
+      },
+      {
+       "look": "map",
+       "target": [
+        9,
+        61
+       ],
+       "endKm": 700,
+       "highlight": [
+        "NOR"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "One flag, three neighbours inside it: Danish red and white, plus a blue cross.",
+     "flags": [
+      {
+       "iso2": "no"
+      },
+      {
+       "iso2": "dk"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "A FLAG IN A FLAG"
+      },
+      {
+       "look": "map",
+       "target": [
+        9.5,
+        58.5
+       ],
+       "endKm": 727,
+       "highlight": [
+        "NOR",
+        "DNK"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talk",
+   "chapter": "Finland and Iceland",
+   "screen": "FINLAND + ICELAND",
+   "sources": [
+    "Finnish Ministry of the Interior (stm.fi): History of the flag",
+    "Wikipedia: Flag of Finland",
+    "Wikipedia: Flag of Iceland"
+   ],
+   "sentences": [
+    {
+     "say": "Finland waited much longer for its own flag.",
+     "flags": [
+      {
+       "iso2": "fi"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "FINLAND"
+      },
+      {
+       "look": "map",
+       "target": [
+        26,
+        64
+       ],
+       "endKm": 700,
+       "highlight": [
+        "FIN"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "It became independent from Russia in 1917.",
+     "flags": [
+      {
+       "iso2": "fi"
+      },
+      {
+       "iso2": "ru"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1917,
+         "text": "Independence"
+        }
+       ],
+       "screen": "1917"
+      },
+      {
+       "look": "map",
+       "target": [
+        30,
+        62
+       ],
+       "endKm": 1800,
+       "highlight": [
+        "FIN",
+        "RUS"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "On 28 May 1918 it adopted a blue cross on white.",
+     "flags": [
+      {
+       "iso2": "fi"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "28 MAY 1918"
+      },
+      {
+       "look": "map",
+       "target": [
+        26,
+        64
+       ],
+       "endKm": 700,
+       "highlight": [
+        "FIN"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The idea of a blue cross on white is older, from the 1800s.",
+     "flags": [
+      {
+       "iso2": "fi"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1918,
+         "text": "Official"
+        }
+       ],
+       "screen": "OLDER IDEA"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "People often say the blue is for its lakes and the sky, and the white is for the snow.",
+     "flags": [
+      {
+       "iso2": "fi"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Blue",
+         "value": 1,
+         "unit": "lakes and sky"
+        },
+        {
+         "text": "White",
+         "value": 1,
+         "unit": "snow"
+        }
+       ],
+       "screen": "LAKES AND SNOW"
+      },
+      {
+       "look": "flags"
+      },
+      {
+       "look": "map",
+       "target": [
+        26,
+        64
+       ],
+       "endKm": 700,
+       "highlight": [
+        "FIN"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Iceland went further and put a cross inside a cross.",
+     "flags": [
+      {
+       "iso2": "is"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "A CROSS IN A CROSS"
+      },
+      {
+       "look": "map",
+       "target": [
+        -19,
+        65
+       ],
+       "endKm": 700,
+       "highlight": [
+        "ISL"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Its design dates from 19 June 1915: a red cross inside a white cross, on blue.",
+     "flags": [
+      {
+       "iso2": "is"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1915,
+         "text": "Design approved"
+        }
+       ],
+       "screen": "19 JUNE 1915"
+      },
+      {
+       "look": "flags"
+      },
+      {
+       "look": "map",
+       "target": [
+        -19,
+        65
+       ],
+       "endKm": 700,
+       "highlight": [
+        "ISL"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "In 1918 it became the national flag of Iceland.",
+     "flags": [
+      {
+       "iso2": "is"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "1918"
+      },
+      {
+       "look": "map",
+       "target": [
+        -19,
+        65
+       ],
+       "endKm": 700,
+       "highlight": [
+        "ISL"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Many people read it as blue mountains, white ice and red volcanic fire.",
+     "flags": [
+      {
+       "iso2": "is"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Blue",
+         "value": 1,
+         "unit": "mountains"
+        },
+        {
+         "text": "White",
+         "value": 1,
+         "unit": "ice"
+        },
+        {
+         "text": "Red",
+         "value": 1,
+         "unit": "fire"
+        }
+       ],
+       "screen": "ICE AND FIRE"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "Now put Iceland next to Norway.",
+     "flags": [
+      {
+       "iso2": "is"
+      },
+      {
+       "iso2": "no"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        -5,
+        63
+       ],
+       "endKm": 2613,
+       "highlight": [
+        "ISL",
+        "NOR"
+       ]
+      },
+      {
+       "look": "flags",
+       "screen": "SIDE BY SIDE"
+      }
+     ]
+    },
+    {
+     "say": "Same pattern, but Norway is red with a blue cross, and Iceland is blue with a red cross.",
+     "flags": [
+      {
+       "iso2": "no"
+      },
+      {
+       "iso2": "is"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Norway",
+         "value": 1,
+         "unit": "red field"
+        },
+        {
+         "text": "Iceland",
+         "value": 1,
+         "unit": "blue field"
+        }
+       ],
+       "screen": "COLOURS SWAPPED"
+      },
+      {
+       "look": "flags"
+      },
+      {
+       "look": "map",
+       "target": [
+        -5,
+        63
+       ],
+       "endKm": 2613,
+       "highlight": [
+        "NOR",
+        "ISL"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "They are the closest twins of the whole family.",
+     "flags": [
+      {
+       "iso2": "no"
+      },
+      {
+       "iso2": "is"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags"
+      },
+      {
+       "look": "map",
+       "target": [
+        -5,
+        63
+       ],
+       "endKm": 2000,
+       "highlight": [
+        "NOR",
+        "ISL"
+       ],
+       "screen": "CLOSEST TWINS"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talk",
+   "chapter": "The island kids",
+   "screen": "ISLAND KIDS",
+   "sources": [
+    "Wikipedia: Flag of Åland",
+    "Wikipedia: Flag of the Faroe Islands",
+    "Wikipedia: Nordic cross flag"
+   ],
+   "sentences": [
+    {
+     "say": "The family does not stop at five countries.",
+     "flags": [
+      {
+       "iso2": "dk"
+      },
+      {
+       "iso2": "se"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "MORE KIDS"
+      },
+      {
+       "look": "map",
+       "target": [
+        12.5,
+        59
+       ],
+       "endKm": 978,
+       "highlight": [
+        "DNK",
+        "SWE"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The Faroe Islands, in the North Atlantic, have their own cross flag.",
+     "flags": [
+      {
+       "iso2": "fo"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags"
+      },
+      {
+       "look": "map",
+       "target": [
+        -7,
+        62
+       ],
+       "endKm": 900,
+       "highlight": [
+        "FRO"
+       ],
+       "screen": "FAROE ISLANDS"
+      }
+     ]
+    },
+    {
+     "say": "Faroese students in Copenhagen designed it in 1919.",
+     "flags": [
+      {
+       "iso2": "fo"
+      },
+      {
+       "iso2": "dk"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1919,
+         "text": "Designed by students"
+        }
+       ],
+       "screen": "1919"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "White, with a red cross outlined in blue.",
+     "flags": [
+      {
+       "iso2": "fo"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        -7,
+        62
+       ],
+       "endKm": 700,
+       "highlight": [
+        "FRO"
+       ]
+      },
+      {
+       "look": "flags",
+       "screen": "WHITE + RED + BLUE"
+      }
+     ]
+    },
+    {
+     "say": "Its name, Merkið, simply means the banner.",
+     "flags": [
+      {
+       "iso2": "fo"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Merkið",
+         "value": 1,
+         "unit": "the banner"
+        }
+       ],
+       "screen": "MERKIÐ"
+      }
+     ]
+    },
+    {
+     "say": "And then there is Åland, a group of islands between Sweden and Finland.",
+     "flags": [
+      {
+       "iso2": "ax"
+      },
+      {
+       "iso2": "se"
+      },
+      {
+       "iso2": "fi"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        20,
+        60.2
+       ],
+       "endKm": 700,
+       "highlight": [
+        "SWE",
+        "FIN"
+       ],
+       "screen": "ÅLAND"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "Åland belongs to Finland, but its people speak Swedish.",
+     "flags": [
+      {
+       "iso2": "ax"
+      },
+      {
+       "iso2": "fi"
+      },
+      {
+       "iso2": "se"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Belongs to",
+         "value": 1,
+         "unit": "Finland"
+        },
+        {
+         "text": "Speaks",
+         "value": 1,
+         "unit": "Swedish"
+        }
+       ],
+       "screen": "FINNISH, SWEDISH"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "So its flag is the flag of Sweden with a red cross for Finland in the middle.",
+     "flags": [
+      {
+       "iso2": "ax"
+      },
+      {
+       "iso2": "se"
+      },
+      {
+       "iso2": "fi"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        20.333333333333332,
+        62.06666666666666
+       ],
+       "endKm": 1173,
+       "highlight": [
+        "FIN",
+        "SWE"
+       ]
+      },
+      {
+       "look": "flags",
+       "screen": "SWEDEN + RED"
+      },
+      {
+       "look": "map",
+       "target": [
+        20.333333333333332,
+        62.06666666666666
+       ],
+       "endKm": 1173,
+       "highlight": [
+        "FIN",
+        "SWE"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "It was first raised in Mariehamn on 3 April 1954.",
+     "flags": [
+      {
+       "iso2": "ax"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1954,
+         "text": "First raised"
+        }
+       ],
+       "screen": "3 APRIL 1954"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talk",
+   "chapter": "Guess the kid",
+   "screen": "YOUR TURN",
+   "sources": [
+    "Wikipedia: Nordic cross flag"
+   ],
+   "sentences": [
+    {
+     "say": "Now it is your turn.",
+     "flags": [
+      {
+       "iso2": "dk"
+      },
+      {
+       "iso2": "se"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "YOUR TURN"
+      }
+     ]
+    },
+    {
+     "say": "Mom and dad share one flag, and the kid has a flag that looks like theirs.",
+     "flags": [
+      {
+       "iso2": "dk"
+      },
+      {
+       "iso2": "se"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        12,
+        60
+       ],
+       "endKm": 2200,
+       "highlight": [
+        "DNK",
+        "SWE",
+        "NOR"
+       ],
+       "screen": "GUESS THE KID"
+      },
+      {
+       "look": "flags"
+      },
+      {
+       "look": "map",
+       "target": [
+        12.5,
+        59
+       ],
+       "endKm": 978,
+       "highlight": [
+        "DNK",
+        "SWE"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Say your guess before the kid shows up.",
+     "flags": [
+      {
+       "iso2": "dk"
+      },
+      {
+       "iso2": "se"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "BEFORE THE REVEAL"
+      },
+      {
+       "look": "map",
+       "target": [
+        12.5,
+        59
+       ],
+       "endKm": 978,
+       "highlight": [
+        "DNK",
+        "SWE"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "rounds",
+   "chapter": "Flag Family quiz",
+   "episode": "lf002q",
+   "screen": "Flag Family",
+   "left": "GUESS\nTHE KID"
+  },
+  {
+   "type": "talk",
+   "chapter": "One cross, one family",
+   "screen": "THE FAMILY",
+   "sources": [
+    "Wikipedia: Flag of Denmark (Dannebrog)",
+    "Wikipedia: Nordic cross flag",
+    "Stortinget (stortinget.no): The Norwegian flag"
+   ],
+   "sentences": [
+    {
+     "say": "So that is the Nordic cross family.",
+     "flags": [
+      {
+       "iso2": "dk"
+      },
+      {
+       "iso2": "se"
+      },
+      {
+       "iso2": "no"
+      },
+      {
+       "iso2": "fi"
+      },
+      {
+       "iso2": "is"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "THE FAMILY"
+      }
+     ]
+    },
+    {
+     "say": "Denmark is the parent, with the oldest flag still flying.",
+     "flags": [
+      {
+       "iso2": "dk"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1219,
+         "text": "Legend"
+        },
+        {
+         "year": 1370,
+         "text": "Oldest picture"
+        }
+       ],
+       "screen": "THE PARENT"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "Sweden, Norway, Finland and Iceland kept the cross and changed the colours.",
+     "flags": [
+      {
+       "iso2": "se"
+      },
+      {
+       "iso2": "no"
+      },
+      {
+       "iso2": "fi"
+      },
+      {
+       "iso2": "is"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        12,
+        62
+       ],
+       "endKm": 2600,
+       "highlight": [
+        "SWE",
+        "NOR",
+        "FIN",
+        "ISL"
+       ],
+       "screen": "SAME CROSS"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "And the Faroe Islands and Åland are the youngest kids.",
+     "flags": [
+      {
+       "iso2": "fo"
+      },
+      {
+       "iso2": "ax"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        6.5,
+        61.1
+       ],
+       "endKm": 2471,
+       "highlight": [
+        "FRO",
+        "FIN"
+       ]
+      },
+      {
+       "look": "flags",
+       "screen": "YOUNGEST KIDS"
+      }
+     ]
+    },
+    {
+     "say": "Next time you see a cross pushed to one side, you know where it comes from.",
+     "flags": [
+      {
+       "iso2": "dk"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Cross to the side",
+         "value": 1,
+         "unit": "Nordic"
+        }
+       ],
+       "screen": "NOW YOU KNOW"
+      },
+      {
+       "look": "flags"
+      },
+      {
+       "look": "map",
+       "target": [
+        10,
+        56
+       ],
+       "endKm": 700,
+       "highlight": [
+        "DNK"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Which two do you mix up the most, Norway and Iceland, or Sweden and Åland?",
+     "flags": [
+      {
+       "iso2": "no"
+      },
+      {
+       "iso2": "is"
+      },
+      {
+       "iso2": "se"
+      },
+      {
+       "iso2": "ax"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "WHICH PAIR?"
+      },
+      {
+       "look": "map",
+       "target": [
+        6.25,
+        62.05
+       ],
+       "endKm": 4674,
+       "highlight": [
+        "NOR",
+        "ISL",
+        "SWE",
+        "FIN"
+       ]
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "Which flag family should we explain next? Tell us in the comments.",
+     "flags": [
+      {
+       "iso2": "dk"
+      },
+      {
+       "iso2": "nl"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Your idea",
+         "value": 1
+        }
+       ],
+       "screen": "WHICH ONE NEXT?"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

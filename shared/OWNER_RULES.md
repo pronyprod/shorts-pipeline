@@ -163,6 +163,19 @@ A video that fails is never released. Full guide: fakta-video/STYLE_GUIDE.md.
   (~1 s, whoosh/pop SFX, music continues, no voice), then the clip. Order: number card, clip, short extra, next card
   **[machine: the build fails without a 0.8-1.3 s card before every clip]**.
 
+## L: original long-form, "Flag Family explained" (owner, 28 Dec 2026: "Ya, bangun 2 episode uji")
+- L1. Uploaded PRIVATE first; the session sends the owner the links and waits for the owner's OK before anything goes
+  public (no publish time set at upload) **[machine: ci/longform.mjs uploads with --privacy private only]**.
+- L2. The daily episodes and FaktaMantra stock come first: no long-form build while an episode run is active, and it
+  never uses Gemini quota (Kokoro voice, Country Flux).
+- L3. Free tools only; the push window (no push 18:30-23:30 WIB) holds; stop at ~70% weekly Claude usage and say so.
+- L4. Nothing from other channels (characters, jokes, catchphrases, music); every flag fact checked against a source,
+  sources listed in the description **[machine: longformScriptProblems: every line names its flags, every part has
+  sources]**.
+- L5. Test of 2 episodes (Netherlands family, Nordic cross). Win = either reaches 50% average viewed and 1,000 views at
+  7 days, or 10+ watch hours in its first 14 days. Stop = both under 25% average viewed after 7 days, or under 200 views
+  each.
+
 ## P: PomProds (paused)
 - P1. Growth and scale must be visible (29 Oct 2026); things in the right size order (30 Nov 2026, water cube vs pyramid).
 - P2. No "You see" **[machine: verify.mjs]**; lines join without loops (26 Nov 2026, Ep020) **[machine: line-join check]**.

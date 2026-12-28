@@ -598,7 +598,8 @@ export const musicGapProblems = (silences = [], maxSec = 1) =>
 // Country names in a line, as flag codes (ISO 3166 alpha-2, the names of the flag files), in the order they are said.
 // The longest name wins ("Papua New Guinea" is not also "Guinea"; "Nigeria" is not "Niger").
 const NAME_ALIASES = { "czech republic": "cz", czech: "cz", "ivory coast": "ci", turkey: "tr", "united states": "us", usa: "us", america: "us", uk: "gb", britain: "gb", "great britain": "gb", vatican: "va", "vatican city": "va", burma: "mm", "east timor": "tl", swaziland: "sz", "cape verde": "cv", "south korea": "kr", "north korea": "kp", "guinea-bissau": "gw", "bosnia and herzegovina": "ba", bosnia: "ba", "trinidad and tobago": "tt", "antigua and barbuda": "ag", "saint kitts and nevis": "kn", "sao tome and principe": "st", "democratic republic of the congo": "cd", "dr congo": "cd", "republic of the congo": "cg", congo: "cg" };
-const NOT_COUNTRIES = new Set(["EU", "EZ", "UN", "QO", "XA", "XB", "ZZ", "AC", "CP", "CQ", "DG", "EA", "IC", "TA", "AQ", "BV", "HM", "UM"]);
+// CS, YU, SU, DD...: withdrawn codes Intl still names ("Serbia" for CS, 28 Dec 2026): never a flag we show
+const NOT_COUNTRIES = new Set(["CS", "YU", "SU", "DD", "BU", "TP", "ZR", "AN", "NT", "EU", "EZ", "UN", "QO", "XA", "XB", "ZZ", "AC", "CP", "CQ", "DG", "EA", "IC", "TA", "AQ", "BV", "HM", "UM"]);
 let NAMES;
 const countryNames = () => {
   if (NAMES) return NAMES;
@@ -1315,3 +1316,65 @@ export const mergeHeld = ({ base = [], upstream = [], mine = [] }) => {
   }
   return out;
 };
+
+// Original long-form "Flag Family explained" (owner 28 Dec 2026, OWNER_RULES L1-L5; ci/longform.mjs). A 6-10 min 16:9
+// Country Flux video: "talk" parts (voiced lines with scene-library visuals, like the compilation extras) and "rounds"
+// parts (a Flag Family quiz rendered with the channel's own countryballs). Checked before anything is voiced.
+export const LONGFORM_SEC = [360, 600];
+export const LONGFORM_ROUNDS_SEC = 22;
+export const longformEstimateSec = (script) =>
+  (script.parts ?? []).reduce((a, p) => a + (p.type === "rounds" ? LONGFORM_ROUNDS_SEC : (p.sentences ?? []).reduce((b, s) => b + spokenWords(s.say) / WORDS_PER_SEC + 0.3, 0) + EXTRA_LEAD_TAIL), 0);
+export const longformScriptProblems = ({ script, mapCodes = null }) => {
+  const out = [];
+  const title = String(script.title ?? "");
+  if (!title || title.length > 100) out.push(`title must be 1-100 characters (is ${title.length})`);
+  for (const t of [title, script.description, ...(script.footer ?? [])]) if (/[<>]/.test(String(t ?? ""))) out.push("YouTube refuses < and > in the title or description");
+  const dn = new Intl.DisplayNames(["en"], { type: "region" });
+  const texts = [title, script.description, script.thumbnail];
+  for (const [pi, p] of (script.parts ?? []).entries()) {
+    const where = `part ${pi + 1} "${p.chapter ?? ""}"`;
+    if (!p.chapter) out.push(`${where}: no chapter title`);
+    if (p.type === "rounds") {
+      if (!/^lf\d{3}[a-z]$/.test(String(p.episode ?? ""))) out.push(`${where}: rounds need an episode id like lf001q`);
+      continue;
+    }
+    if (p.type !== "talk") { out.push(`${where}: unknown type "${p.type}"`); continue; }
+    if (!(p.sources ?? []).length) out.push(`${where}: no sources (every flag fact is checked against a source, L4)`);
+    let last = "";
+    for (const [i, s] of (p.sentences ?? []).entries()) {
+      texts.push(s.say, ...(s.beats ?? []).map((b) => b.screen));
+      const beats = s.beats ?? [];
+      if (!beats.length) out.push(`${where} line ${i}: no visual`);
+      const per = spokenWords(s.say) / WORDS_PER_SEC / Math.max(1, beats.length);
+      if (per > 3.5) out.push(`${where} line ${i}: ${per.toFixed(1)} s per visual; a new visual every 2-3 s`);
+      for (const b of beats) {
+        if (!COMPILATION_LOOKS.includes(b.look)) out.push(`${where} line ${i}: unknown look "${b.look}"`);
+        if (b.look === last) out.push(`${where} line ${i}: the same look "${b.look}" twice in a row`);
+        last = b.look;
+        if (String(b.screen ?? "").length > 22) out.push(`${where} line ${i}: screen text "${b.screen}" over 22 characters`);
+        // lf002, 28 Dec 2026: "country ALA not in countries.json" stopped the render
+        if (mapCodes) for (const c of b.highlight ?? []) if (!mapCodes.has(c)) out.push(`${where} line ${i}: the map cannot draw ${c} (not in fakta-video/src/data/countries.json)`);
+      }
+      const shown = new Set((s.flags ?? []).flatMap((f) => [f.iso2, f.as].filter(Boolean)));
+      for (const code of flagNamesIn(s.say)) if (!shown.has(code)) out.push(`${where} line ${i}: names ${dn.of(code.toUpperCase())} but its flag is not on screen`);
+    }
+  }
+  for (const t of texts) if (t && VIEWS_TALK.test(t)) out.push(`talks about views ("${String(t).slice(0, 60)}")`);
+  const est = longformEstimateSec(script);
+  if (est < LONGFORM_EST_MIN || est > LONGFORM_SEC[1]) out.push(`about ${(est / 60).toFixed(1)} min estimated (at least ${(LONGFORM_EST_MIN / 60).toFixed(1)}: the voice reads ~7% faster); a long-form episode is 6-10 min`);
+  return out;
+};
+// 28 Dec 2026 (lf001 build): a track's silent tail (and lead-in) must not loop into the long-form: the part of the
+// track to loop, from silencedetect's [{ start, end }] (seconds). Only silences touching the ends count.
+export const musicLoopRange = (duration, silences = []) => {
+  let from = 0;
+  let to = duration;
+  for (const s of silences) {
+    if (s.start <= 0.05) from = Math.max(from, s.end);
+    if (s.end >= duration - 0.05) to = Math.min(to, s.start);
+  }
+  return { from, to };
+};
+// Kokoro reads long-form scripts faster than the estimate (lf001: 355.8 s real against ~382 s estimated, 0.93x), so
+// the script check wants an estimate of at least 6 min / 0.93
+export const LONGFORM_EST_MIN = 388;

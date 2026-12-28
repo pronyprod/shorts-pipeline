@@ -56,6 +56,8 @@
 | Ep051 | Sand Castle | Quincas Moreira | YouTube Audio Library, attribution not required |
 | Ep052 | At The Fair | The Green Orbs | YouTube Audio Library, attribution not required |
 | Ep053 | Rainy Day Games | The Green Orbs | YouTube Audio Library, attribution not required |
+| lf001 (long-form) | Sand Castle | Quincas Moreira | YouTube Audio Library, attribution not required |
+| lf002 (long-form) | Bubble Bath | The Green Orbs | YouTube Audio Library, attribution not required |
 
 Credit line for descriptions (copy exactly; one per episode):
 - Ep001: `Music: "Bubble Bath" by The Green Orbs (YouTube Audio Library, attribution not required)`

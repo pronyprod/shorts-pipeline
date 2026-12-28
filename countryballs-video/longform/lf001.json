@@ -1,0 +1,2412 @@
+{
+ "id": "lf001",
+ "title": "Why So Many Flags Look Like the Dutch Flag | Flag Family Explained",
+ "thumbnail": "Who copied who?",
+ "voice": "af_bella",
+ "music": "Sand Castle - Quincas Moreira.mp3",
+ "thumbAt": 3.4,
+ "description": "Red, white and blue stripes fly over the Netherlands, Luxembourg, Russia and half of the Slavic world. Some of these flags really are family. One of them only looks like it. Here is the true story of the red-white-blue flag family, from an orange flag in the 1500s to a law about the shade of blue, and a Country Flux quiz at the end: guess the kid before the reveal.",
+ "footer": [
+  "Music: \"Sand Castle\" by Quincas Moreira (YouTube Audio Library, attribution not required).",
+  "Country Flux: our own countryballs, our own flag pairs.",
+  "#flags #vexillology #geography #countryballs"
+ ],
+ "parts": [
+  {
+   "type": "talk",
+   "chapter": "Three flags, one look",
+   "screen": "SAME FLAG?",
+   "sources": [
+    "Wikipedia: Flag of the Netherlands",
+    "Wikipedia: Flag of Luxembourg",
+    "Wikipedia: Flag of Russia"
+   ],
+   "sentences": [
+    {
+     "say": "Look at these three flags.",
+     "flags": [
+      {
+       "iso2": "nl"
+      },
+      {
+       "iso2": "lu"
+      },
+      {
+       "iso2": "ru"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "SPOT THE TWINS"
+      }
+     ]
+    },
+    {
+     "say": "Three stripes, red, white and blue, in almost the same order.",
+     "flags": [
+      {
+       "iso2": "nl"
+      },
+      {
+       "iso2": "lu"
+      },
+      {
+       "iso2": "ru"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        15,
+        54
+       ],
+       "endKm": 3200,
+       "highlight": [
+        "NLD",
+        "LUX",
+        "RUS"
+       ],
+       "screen": "3 STRIPES"
+      },
+      {
+       "look": "flags",
+       "screen": "RED WHITE BLUE"
+      }
+     ]
+    },
+    {
+     "say": "The Netherlands and Luxembourg look like twins.",
+     "flags": [
+      {
+       "iso2": "nl"
+      },
+      {
+       "iso2": "lu"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Netherlands",
+         "value": 3,
+         "unit": "stripes"
+        },
+        {
+         "text": "Luxembourg",
+         "value": 3,
+         "unit": "stripes"
+        }
+       ],
+       "screen": "TWINS?"
+      }
+     ]
+    },
+    {
+     "say": "Russia looks like the same flag, just turned around.",
+     "flags": [
+      {
+       "iso2": "ru"
+      },
+      {
+       "iso2": "nl"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "TURNED AROUND"
+      },
+      {
+       "look": "map",
+       "target": [
+        21.45,
+        53.900000000000006
+       ],
+       "endKm": 2985,
+       "highlight": [
+        "RUS",
+        "NLD"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "So who copied who?",
+     "flags": [
+      {
+       "iso2": "nl"
+      },
+      {
+       "iso2": "lu"
+      },
+      {
+       "iso2": "ru"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags"
+      },
+      {
+       "look": "map",
+       "target": [
+        20,
+        52
+       ],
+       "endKm": 2600,
+       "highlight": [
+        "NLD",
+        "LUX",
+        "RUS"
+       ],
+       "screen": "WHO COPIED WHO?"
+      }
+     ]
+    },
+    {
+     "say": "The answer starts with a flag that was not red at all.",
+     "flags": [
+      {
+       "iso2": "x-prince",
+       "label": "Prince's Flag"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "NOT RED AT ALL"
+      },
+      {
+       "look": "map",
+       "target": [
+        5.3,
+        52.1
+       ],
+       "endKm": 700,
+       "highlight": [
+        "NLD"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "It was orange.",
+     "flags": [
+      {
+       "iso2": "x-prince",
+       "label": "Prince's Flag"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Orange",
+         "value": 1
+        },
+        {
+         "text": "White",
+         "value": 1
+        },
+        {
+         "text": "Blue",
+         "value": 1
+        }
+       ],
+       "screen": "ORANGE!"
+      }
+     ]
+    },
+    {
+     "say": "Today: a story of rebels, a tsar and a red lion.",
+     "flags": [
+      {
+       "iso2": "nl"
+      },
+      {
+       "iso2": "ru"
+      },
+      {
+       "iso2": "lu"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags"
+      },
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Rebels",
+         "value": 1
+        },
+        {
+         "text": "Tsar",
+         "value": 1
+        },
+        {
+         "text": "Lion",
+         "value": 1
+        }
+       ],
+       "screen": "REBELS, TSAR, LION"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talk",
+   "chapter": "The orange flag",
+   "screen": "PRINCE'S FLAG",
+   "sources": [
+    "Wikipedia: Prince's Flag",
+    "Wikipedia: Flag of the Netherlands",
+    "Flags of the World: Netherlands (crwflags.com/fotw/flags/nl.html)",
+    "Wikipedia: Flag of France, Flag of Italy, Flag of Ireland",
+    "Wikipedia: William the Silent; Principality of Orange"
+   ],
+   "sentences": [
+    {
+     "say": "In the late 1500s, the Dutch rose up against the King of Spain.",
+     "flags": [
+      {
+       "iso2": "nl"
+      },
+      {
+       "iso2": "es"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        5,
+        52.2
+       ],
+       "endKm": 900,
+       "highlight": [
+        "NLD"
+       ],
+       "screen": "DUTCH REVOLT"
+      },
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1568,
+         "text": "Dutch Revolt begins"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Their leader was William of Orange.",
+     "flags": [
+      {
+       "iso2": "x-prince",
+       "label": "Prince's Flag"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "WILLIAM OF ORANGE"
+      }
+     ]
+    },
+    {
+     "say": "The orange came from his title, the Prince of Orange.",
+     "flags": [
+      {
+       "iso2": "x-prince",
+       "label": "Prince's Flag"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        4.8,
+        44.1
+       ],
+       "endKm": 900,
+       "highlight": [
+        "FRA"
+       ],
+       "screen": "PRINCE OF ORANGE"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "His rebels sailed under his colours: orange, white and blue.",
+     "flags": [
+      {
+       "iso2": "x-prince",
+       "label": "Prince's Flag"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Orange",
+         "value": 1,
+         "unit": "stripe"
+        },
+        {
+         "text": "White",
+         "value": 1,
+         "unit": "stripe"
+        },
+        {
+         "text": "Blue",
+         "value": 1,
+         "unit": "stripe"
+        }
+       ],
+       "screen": "ORANGE WHITE BLUE"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "The Dutch called it the Prinsenvlag, the Prince's Flag.",
+     "flags": [
+      {
+       "iso2": "x-prince",
+       "label": "Prince's Flag"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1572,
+         "text": "Rebels at sea"
+        }
+       ],
+       "screen": "PRINSENVLAG"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "Three flat stripes of colour, nothing else.",
+     "flags": [
+      {
+       "iso2": "x-prince",
+       "label": "Prince's Flag"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        5.3,
+        52.1
+       ],
+       "endKm": 700,
+       "highlight": [
+        "NLD"
+       ]
+      },
+      {
+       "look": "flags",
+       "screen": "JUST 3 STRIPES"
+      }
+     ]
+    },
+    {
+     "say": "On a ship far away, sailors could still read it at a glance.",
+     "flags": [
+      {
+       "iso2": "x-prince",
+       "label": "Prince's Flag"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        3,
+        52
+       ],
+       "endKm": 1500,
+       "highlight": [
+        "NLD"
+       ],
+       "screen": "EASY TO SPOT"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "Plain stripes were cheap to sew and hard to mix up.",
+     "flags": [
+      {
+       "iso2": "x-prince",
+       "label": "Prince's Flag"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Cost to sew",
+         "value": 1,
+         "unit": "low"
+        }
+       ],
+       "screen": "CHEAP TO MAKE"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "No crest, no cross, no star.",
+     "flags": [
+      {
+       "iso2": "x-prince",
+       "label": "Prince's Flag"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Crests",
+         "value": 0
+        },
+        {
+         "text": "Crosses",
+         "value": 0
+        },
+        {
+         "text": "Stars",
+         "value": 0
+        }
+       ],
+       "screen": "NOTHING ELSE"
+      }
+     ]
+    },
+    {
+     "say": "That simple idea is what makes it special.",
+     "flags": [
+      {
+       "iso2": "x-prince",
+       "label": "Prince's Flag"
+      },
+      {
+       "iso2": "nl"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "SIMPLE = STRONG"
+      },
+      {
+       "look": "map",
+       "target": [
+        5.3,
+        52.1
+       ],
+       "endKm": 700,
+       "highlight": [
+        "NLD"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The flag of the Netherlands that grew from it is often called the oldest tricolour still in use.",
+     "flags": [
+      {
+       "iso2": "nl"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1572,
+         "text": "Rebels at sea"
+        },
+        {
+         "year": 2026,
+         "text": "Still flying"
+        }
+       ],
+       "screen": "OLDEST TRICOLOUR?"
+      },
+      {
+       "look": "flags"
+      },
+      {
+       "look": "map",
+       "target": [
+        5.3,
+        52.1
+       ],
+       "endKm": 700,
+       "highlight": [
+        "NLD"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "France, Italy and Ireland all came much later.",
+     "flags": [
+      {
+       "iso2": "fr"
+      },
+      {
+       "iso2": "it"
+      },
+      {
+       "iso2": "ie"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags"
+      },
+      {
+       "look": "map",
+       "target": [
+        5,
+        47
+       ],
+       "endKm": 2400,
+       "highlight": [
+        "FRA",
+        "ITA",
+        "IRL"
+       ],
+       "screen": "THEY CAME LATER"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talk",
+   "chapter": "Orange turns red",
+   "screen": "ORANGE TO RED",
+   "sources": [
+    "Wikipedia: Flag of the Netherlands",
+    "Wikipedia: Prince's Flag",
+    "Flags of the World: Netherlands (crwflags.com/fotw/flags/nl.html)"
+   ],
+   "sentences": [
+    {
+     "say": "So why is the flag of the Netherlands red today?",
+     "flags": [
+      {
+       "iso2": "nl"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "WHY RED?"
+      },
+      {
+       "look": "map",
+       "target": [
+        5.3,
+        52.1
+       ],
+       "endKm": 700,
+       "highlight": [
+        "NLD"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "During the 1600s, red slowly took the place of orange on Dutch flags.",
+     "flags": [
+      {
+       "iso2": "x-prince",
+       "label": "Prince's Flag"
+      },
+      {
+       "iso2": "nl"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Late 1500s",
+         "value": 1,
+         "unit": "orange"
+        },
+        {
+         "text": "1600s",
+         "value": 1,
+         "unit": "red"
+        }
+       ],
+       "screen": "THE 1600s"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "One popular story says orange dye faded at sea and turned red anyway.",
+     "flags": [
+      {
+       "iso2": "x-prince",
+       "label": "Prince's Flag"
+      },
+      {
+       "iso2": "nl"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Orange dye at sea",
+         "value": 1
+        },
+        {
+         "text": "Red dye",
+         "value": 3
+        }
+       ],
+       "screen": "A STORY"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "Historians still argue about the real reason.",
+     "flags": [
+      {
+       "iso2": "nl"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        5.3,
+        52.1
+       ],
+       "endKm": 700,
+       "highlight": [
+        "NLD"
+       ]
+      },
+      {
+       "look": "flags",
+       "screen": "NOBODY IS SURE"
+      }
+     ]
+    },
+    {
+     "say": "The argument went on for centuries.",
+     "flags": [
+      {
+       "iso2": "nl"
+      },
+      {
+       "iso2": "x-prince",
+       "label": "Prince's Flag"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1937,
+         "text": "Decided"
+        }
+       ],
+       "screen": "CENTURIES"
+      }
+     ]
+    },
+    {
+     "say": "Some Dutch people still wanted orange back in the 1930s.",
+     "flags": [
+      {
+       "iso2": "x-prince",
+       "label": "Prince's Flag"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "ORANGE FANS"
+      },
+      {
+       "look": "map",
+       "target": [
+        5.3,
+        52.1
+       ],
+       "endKm": 700,
+       "highlight": [
+        "NLD"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "So on 19 February 1937, Queen Wilhelmina settled it.",
+     "flags": [
+      {
+       "iso2": "nl"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1937,
+         "text": "Royal decree"
+        }
+       ],
+       "screen": "19 FEB 1937"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "Her decree says the colours are red, white and blue.",
+     "flags": [
+      {
+       "iso2": "nl"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        5.3,
+        52.1
+       ],
+       "endKm": 700,
+       "highlight": [
+        "NLD"
+       ]
+      },
+      {
+       "look": "flags",
+       "screen": "RED WHITE BLUE"
+      }
+     ]
+    },
+    {
+     "say": "That is the whole rule, one short sentence.",
+     "flags": [
+      {
+       "iso2": "nl"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Sentences in the decree",
+         "value": 1
+        }
+       ],
+       "screen": "ONE SENTENCE"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "Orange did not vanish, though.",
+     "flags": [
+      {
+       "iso2": "x-prince",
+       "label": "Prince's Flag"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        5.3,
+        52.1
+       ],
+       "endKm": 700,
+       "highlight": [
+        "NLD"
+       ]
+      },
+      {
+       "look": "flags",
+       "screen": "ORANGE LIVES ON"
+      }
+     ]
+    },
+    {
+     "say": "It is still the colour of the royal house and the Dutch football team.",
+     "flags": [
+      {
+       "iso2": "nl"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        5,
+        52.2
+       ],
+       "endKm": 600,
+       "highlight": [
+        "NLD"
+       ],
+       "screen": "ORANGE SHIRTS"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talk",
+   "chapter": "Russia's sailor flag",
+   "screen": "PETER'S FLAG",
+   "sources": [
+    "Wikipedia: Flag of Russia",
+    "Flags of the World: Russia, 1697-1705 flags (crwflags.com/fotw/flags/ru~1697.html)",
+    "Presidential Library (prlib.ru): the origins of the tricolor",
+    "Wikipedia: Peter the Great; Grand Embassy of Peter the Great"
+   ],
+   "sentences": [
+    {
+     "say": "Now look at Russia.",
+     "flags": [
+      {
+       "iso2": "ru"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "RUSSIA"
+      }
+     ]
+    },
+    {
+     "say": "The biggest country on Earth flies three simple stripes.",
+     "flags": [
+      {
+       "iso2": "ru"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        90,
+        60
+       ],
+       "endKm": 7000,
+       "highlight": [
+        "RUS"
+       ],
+       "screen": "BIGGEST COUNTRY"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "White on top, blue in the middle, red at the bottom.",
+     "flags": [
+      {
+       "iso2": "ru"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "White",
+         "value": 1,
+         "unit": "top"
+        },
+        {
+         "text": "Blue",
+         "value": 1,
+         "unit": "middle"
+        },
+        {
+         "text": "Red",
+         "value": 1,
+         "unit": "bottom"
+        }
+       ],
+       "screen": "WHITE BLUE RED"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "The man behind it was Tsar Peter the Great.",
+     "flags": [
+      {
+       "iso2": "ru"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1682,
+         "text": "Peter becomes tsar"
+        }
+       ],
+       "screen": "PETER THE GREAT"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "Peter wanted a navy, and he wanted to learn how to build ships.",
+     "flags": [
+      {
+       "iso2": "ru"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        37.6,
+        55.7
+       ],
+       "endKm": 2500,
+       "highlight": [
+        "RUS"
+       ],
+       "screen": "A NAVY"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "In 1697 he travelled to the Netherlands to see Dutch shipyards himself.",
+     "flags": [
+      {
+       "iso2": "ru"
+      },
+      {
+       "iso2": "nl"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1697,
+         "text": "Peter visits the Netherlands"
+        }
+       ],
+       "screen": "1697"
+      },
+      {
+       "look": "map",
+       "target": [
+        4.8,
+        52.4
+       ],
+       "endKm": 700,
+       "highlight": [
+        "NLD"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The Dutch were the best shipbuilders in Europe at the time.",
+     "flags": [
+      {
+       "iso2": "nl"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "BEST SHIPYARDS"
+      },
+      {
+       "look": "map",
+       "target": [
+        5.3,
+        52.1
+       ],
+       "endKm": 700,
+       "highlight": [
+        "NLD"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "He even worked in a Dutch shipyard himself, under a false name.",
+     "flags": [
+      {
+       "iso2": "ru"
+      },
+      {
+       "iso2": "nl"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1697,
+         "text": "Peter at the shipyard"
+        }
+       ],
+       "screen": "UNDER A FALSE NAME"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "In January 1705, Peter made the white, blue and red flag the flag of Russian merchant ships.",
+     "flags": [
+      {
+       "iso2": "ru"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1697,
+         "text": "Peter in the Netherlands"
+        },
+        {
+         "year": 1705,
+         "text": "Merchant ship flag"
+        }
+       ],
+       "screen": "JAN 1705"
+      },
+      {
+       "look": "flags"
+      },
+      {
+       "look": "map",
+       "target": [
+        37.6,
+        55.7
+       ],
+       "endKm": 700,
+       "highlight": [
+        "RUS"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "A famous story says he simply copied the flag of the Netherlands.",
+     "flags": [
+      {
+       "iso2": "ru"
+      },
+      {
+       "iso2": "nl"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Copied?",
+         "value": 1
+        }
+       ],
+       "screen": "COPIED?"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "But Russia had used these colours before his trip, so the story is disputed.",
+     "flags": [
+      {
+       "iso2": "ru"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1667,
+         "text": "Colours used earlier"
+        },
+        {
+         "year": 1697,
+         "text": "The trip"
+        }
+       ],
+       "screen": "DISPUTED"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "What we know is this: the same three-stripe idea, with Russia's own order.",
+     "flags": [
+      {
+       "iso2": "ru"
+      },
+      {
+       "iso2": "nl"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        21.45,
+        53.900000000000006
+       ],
+       "endKm": 2985,
+       "highlight": [
+        "RUS",
+        "NLD"
+       ]
+      },
+      {
+       "look": "flags",
+       "screen": "SAME IDEA"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talk",
+   "chapter": "The Slavic family",
+   "screen": "SLAVIC COLOURS",
+   "sources": [
+    "Wikipedia: Pan-Slavic colors",
+    "Wikipedia: Prague Slavic Congress, 1848",
+    "Wikipedia: Flag of Russia",
+    "Wikipedia: Coat of arms of Croatia"
+   ],
+   "sentences": [
+    {
+     "say": "Then the Russian flag started a family of its own.",
+     "flags": [
+      {
+       "iso2": "ru"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "A NEW FAMILY"
+      },
+      {
+       "look": "map",
+       "target": [
+        37.6,
+        55.7
+       ],
+       "endKm": 700,
+       "highlight": [
+        "RUS"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "In 1848, Slavic leaders met at a congress in Prague.",
+     "flags": [
+      {
+       "iso2": "cz"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags"
+      },
+      {
+       "look": "map",
+       "target": [
+        14.4,
+        50.1
+       ],
+       "endKm": 900,
+       "highlight": [
+        "CZE"
+       ],
+       "screen": "PRAGUE 1848"
+      },
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1848,
+         "text": "Slavic Congress"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "They chose blue, white and red as the Pan-Slavic colours, based on the flag of Russia.",
+     "flags": [
+      {
+       "iso2": "ru"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "PAN-SLAVIC"
+      },
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Blue",
+         "value": 1
+        },
+        {
+         "text": "White",
+         "value": 1
+        },
+        {
+         "text": "Red",
+         "value": 1
+        }
+       ]
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "Look how many flags still use them today.",
+     "flags": [
+      {
+       "iso2": "rs"
+      },
+      {
+       "iso2": "hr"
+      },
+      {
+       "iso2": "si"
+      },
+      {
+       "iso2": "sk"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        17,
+        46
+       ],
+       "endKm": 1600,
+       "highlight": [
+        "SRB",
+        "HRV",
+        "SVN",
+        "SVK"
+       ],
+       "screen": "STILL TODAY"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "Serbia is the Russian flag turned upside down.",
+     "flags": [
+      {
+       "iso2": "rs"
+      },
+      {
+       "iso2": "ru"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        29.25,
+        49.85
+       ],
+       "endKm": 2272,
+       "highlight": [
+        "SRB",
+        "RUS"
+       ]
+      },
+      {
+       "look": "flags",
+       "screen": "UPSIDE DOWN"
+      }
+     ]
+    },
+    {
+     "say": "Flip Russia over, and you get the same three stripes in the order of Serbia.",
+     "flags": [
+      {
+       "iso2": "ru"
+      },
+      {
+       "iso2": "rs"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Russia",
+         "value": 1,
+         "unit": "white on top"
+        },
+        {
+         "text": "Serbia",
+         "value": 1,
+         "unit": "red on top"
+        }
+       ],
+       "screen": "FLIP IT"
+      },
+      {
+       "look": "flags"
+      },
+      {
+       "look": "map",
+       "target": [
+        29.25,
+        49.85
+       ],
+       "endKm": 2272,
+       "highlight": [
+        "RUS",
+        "SRB"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Red on top, then blue, then white, with a coat of arms.",
+     "flags": [
+      {
+       "iso2": "rs"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Red",
+         "value": 1,
+         "unit": "top"
+        },
+        {
+         "text": "Blue",
+         "value": 1,
+         "unit": "middle"
+        },
+        {
+         "text": "White",
+         "value": 1,
+         "unit": "bottom"
+        }
+       ],
+       "screen": "RED BLUE WHITE"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "Croatia keeps red, white and blue, with its red and white checkerboard.",
+     "flags": [
+      {
+       "iso2": "hr"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        15.9,
+        45.1
+       ],
+       "endKm": 700,
+       "highlight": [
+        "HRV"
+       ]
+      },
+      {
+       "look": "flags",
+       "screen": "CHECKERBOARD"
+      }
+     ]
+    },
+    {
+     "say": "That checkerboard has twenty-five squares, five by five.",
+     "flags": [
+      {
+       "iso2": "hr"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Rows",
+         "value": 5
+        },
+        {
+         "text": "Columns",
+         "value": 5
+        },
+        {
+         "text": "Squares",
+         "value": 25
+        }
+       ],
+       "screen": "25 SQUARES"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "Slovenia and Slovakia both use white, blue and red, just like Russia.",
+     "flags": [
+      {
+       "iso2": "si"
+      },
+      {
+       "iso2": "sk"
+      },
+      {
+       "iso2": "ru"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        17,
+        47.5
+       ],
+       "endKm": 900,
+       "highlight": [
+        "SVN",
+        "SVK"
+       ],
+       "screen": "SAME AS RUSSIA"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "So how do you tell them apart? Look at the shield.",
+     "flags": [
+      {
+       "iso2": "si"
+      },
+      {
+       "iso2": "sk"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Slovenia",
+         "value": 1,
+         "unit": "shield"
+        },
+        {
+         "text": "Slovakia",
+         "value": 1,
+         "unit": "shield"
+        }
+       ],
+       "screen": "LOOK AT THE SHIELD"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "Slovenia has a mountain, Slovakia has a double cross on three hills.",
+     "flags": [
+      {
+       "iso2": "si"
+      },
+      {
+       "iso2": "sk"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        17.15,
+        47.400000000000006
+       ],
+       "endKm": 700,
+       "highlight": [
+        "SVN",
+        "SVK"
+       ]
+      },
+      {
+       "look": "flags",
+       "screen": "MOUNTAIN VS CROSS"
+      }
+     ]
+    },
+    {
+     "say": "Two flags from Russia's colours, and both added a shield to stand out.",
+     "flags": [
+      {
+       "iso2": "si"
+      },
+      {
+       "iso2": "sk"
+      },
+      {
+       "iso2": "ru"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1848,
+         "text": "Slavic colours"
+        },
+        {
+         "year": 1991,
+         "text": "Slovenia's flag"
+        }
+       ],
+       "screen": "A SHIELD EACH"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talk",
+   "chapter": "The Luxembourg puzzle",
+   "screen": "LUXEMBOURG",
+   "sources": [
+    "Wikipedia: Flag of Luxembourg",
+    "Flags of the World: Luxembourg (fotw.info/flags/lu.html)",
+    "Wikipedia: History of Luxembourg (personal union with the Netherlands, 1815-1890)",
+    "Wikipedia: Flag of the Netherlands"
+   ],
+   "sentences": [
+    {
+     "say": "Now the hardest pair of all: the Netherlands and Luxembourg.",
+     "flags": [
+      {
+       "iso2": "nl"
+      },
+      {
+       "iso2": "lu"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "HARDEST PAIR"
+      },
+      {
+       "look": "map",
+       "target": [
+        5.699999999999999,
+        50.95
+       ],
+       "endKm": 700,
+       "highlight": [
+        "NLD",
+        "LUX"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Only Belgium sits between them.",
+     "flags": [
+      {
+       "iso2": "nl"
+      },
+      {
+       "iso2": "lu"
+      },
+      {
+       "iso2": "be"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags"
+      },
+      {
+       "look": "map",
+       "target": [
+        5.5,
+        50.8
+       ],
+       "endKm": 700,
+       "highlight": [
+        "NLD",
+        "BEL",
+        "LUX"
+       ],
+       "screen": "CLOSE NEIGHBOURS"
+      }
+     ]
+    },
+    {
+     "say": "Surely Luxembourg copied its big neighbour?",
+     "flags": [
+      {
+       "iso2": "lu"
+      },
+      {
+       "iso2": "nl"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "COPIED?"
+      }
+     ]
+    },
+    {
+     "say": "For a long time, the King of the Netherlands was also the ruler of Luxembourg.",
+     "flags": [
+      {
+       "iso2": "nl"
+      },
+      {
+       "iso2": "lu"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1815,
+         "text": "Same ruler"
+        },
+        {
+         "year": 1890,
+         "text": "Split"
+        }
+       ],
+       "screen": "SAME KING"
+      },
+      {
+       "look": "flags"
+      },
+      {
+       "look": "map",
+       "target": [
+        5.699999999999999,
+        50.95
+       ],
+       "endKm": 700,
+       "highlight": [
+        "NLD",
+        "LUX"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Even so, the flag of Luxembourg tells a different story.",
+     "flags": [
+      {
+       "iso2": "lu"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "ITS OWN STORY"
+      },
+      {
+       "look": "map",
+       "target": [
+        6.1,
+        49.8
+       ],
+       "endKm": 700,
+       "highlight": [
+        "LUX"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "No. Its colours come from the coat of arms of the House of Luxembourg.",
+     "flags": [
+      {
+       "iso2": "lu"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags"
+      },
+      {
+       "look": "map",
+       "target": [
+        6.1,
+        49.8
+       ],
+       "endKm": 500,
+       "highlight": [
+        "LUX"
+       ],
+       "screen": "OWN COLOURS"
+      }
+     ]
+    },
+    {
+     "say": "A red lion on blue and white stripes.",
+     "flags": [
+      {
+       "iso2": "lu"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Red",
+         "value": 1,
+         "unit": "lion"
+        },
+        {
+         "text": "White",
+         "value": 1,
+         "unit": "stripes"
+        },
+        {
+         "text": "Blue",
+         "value": 1,
+         "unit": "stripes"
+        }
+       ],
+       "screen": "RED LION"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "Flag experts call the likeness a coincidence, not a family tie.",
+     "flags": [
+      {
+       "iso2": "lu"
+      },
+      {
+       "iso2": "nl"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        5.699999999999999,
+        50.95
+       ],
+       "endKm": 700,
+       "highlight": [
+        "LUX",
+        "NLD"
+       ]
+      },
+      {
+       "look": "flags",
+       "screen": "COINCIDENCE"
+      }
+     ]
+    },
+    {
+     "say": "So how do you tell them apart?",
+     "flags": [
+      {
+       "iso2": "nl"
+      },
+      {
+       "iso2": "lu"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        5.5,
+        50.8
+       ],
+       "endKm": 500,
+       "highlight": [
+        "NLD",
+        "LUX"
+       ],
+       "screen": "SPOT IT"
+      }
+     ]
+    },
+    {
+     "say": "First, the blue: Luxembourg uses a much lighter, sky blue.",
+     "flags": [
+      {
+       "iso2": "lu"
+      },
+      {
+       "iso2": "nl"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "SKY BLUE"
+      },
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Netherlands",
+         "value": 1,
+         "unit": "dark blue"
+        },
+        {
+         "text": "Luxembourg",
+         "value": 1,
+         "unit": "light blue"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "A law in 1993 wrote that bright blue down officially.",
+     "flags": [
+      {
+       "iso2": "lu"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1993,
+         "text": "The blue is set by law"
+        }
+       ],
+       "screen": "LAW OF 1993"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "Second, the shape: Luxembourg's flag is longer.",
+     "flags": [
+      {
+       "iso2": "lu"
+      },
+      {
+       "iso2": "nl"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Netherlands",
+         "value": 1.5,
+         "unit": "x long"
+        },
+        {
+         "text": "Luxembourg",
+         "value": 1.67,
+         "unit": "x long"
+        }
+       ],
+       "screen": "LONGER FLAG"
+      }
+     ]
+    },
+    {
+     "say": "The flags look so alike that Luxembourg's boats use a different flag, with the red lion.",
+     "flags": [
+      {
+       "iso2": "lu"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "BOATS: RED LION"
+      },
+      {
+       "look": "map",
+       "target": [
+        6.1,
+        49.8
+       ],
+       "endKm": 700,
+       "highlight": [
+        "LUX"
+       ]
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "talk",
+   "chapter": "Guess the kid",
+   "screen": "YOUR TURN",
+   "sources": [
+    "Wikipedia: Flag of Luxembourg",
+    "Wikipedia: Pan-Slavic colors"
+   ],
+   "sentences": [
+    {
+     "say": "Now it is your turn.",
+     "flags": [
+      {
+       "iso2": "nl"
+      },
+      {
+       "iso2": "ru"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "YOUR TURN"
+      }
+     ]
+    },
+    {
+     "say": "Mom and dad share one flag, and the kid has a flag that looks like theirs.",
+     "flags": [
+      {
+       "iso2": "nl"
+      },
+      {
+       "iso2": "ru"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        15,
+        52
+       ],
+       "endKm": 2600,
+       "highlight": [
+        "NLD",
+        "RUS"
+       ],
+       "screen": "GUESS THE KID"
+      },
+      {
+       "look": "flags"
+      },
+      {
+       "look": "map",
+       "target": [
+        21.45,
+        53.900000000000006
+       ],
+       "endKm": 2985,
+       "highlight": [
+        "NLD",
+        "RUS"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Say your guess before the kid shows up.",
+     "flags": [
+      {
+       "iso2": "nl"
+      },
+      {
+       "iso2": "ru"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "BEFORE THE REVEAL"
+      },
+      {
+       "look": "map",
+       "target": [
+        21.45,
+        53.900000000000006
+       ],
+       "endKm": 2985,
+       "highlight": [
+        "NLD",
+        "RUS"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "rounds",
+   "chapter": "Flag Family quiz",
+   "episode": "lf001q",
+   "screen": "Flag Family",
+   "left": "GUESS\nTHE KID"
+  },
+  {
+   "type": "talk",
+   "chapter": "Who copied who?",
+   "screen": "THE ANSWER",
+   "sources": [
+    "Wikipedia: Flag of the Netherlands",
+    "Wikipedia: Flag of Russia",
+    "Wikipedia: Pan-Slavic colors",
+    "Wikipedia: Flag of Luxembourg"
+   ],
+   "sentences": [
+    {
+     "say": "So, who copied who?",
+     "flags": [
+      {
+       "iso2": "nl"
+      },
+      {
+       "iso2": "ru"
+      },
+      {
+       "iso2": "lu"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "WHO COPIED WHO?"
+      }
+     ]
+    },
+    {
+     "say": "The Dutch flag came first, from an orange flag in the 1500s.",
+     "flags": [
+      {
+       "iso2": "nl"
+      },
+      {
+       "iso2": "x-prince",
+       "label": "Prince's Flag"
+      }
+     ],
+     "beats": [
+      {
+       "look": "timeline",
+       "events": [
+        {
+         "year": 1572,
+         "text": "Rebels at sea"
+        },
+        {
+         "year": 1937,
+         "text": "Red by decree"
+        }
+       ],
+       "screen": "DUTCH FIRST"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "Russia's flag may have a Dutch idea in it, but nobody can prove it.",
+     "flags": [
+      {
+       "iso2": "ru"
+      },
+      {
+       "iso2": "nl"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        21.45,
+        53.900000000000006
+       ],
+       "endKm": 2985,
+       "highlight": [
+        "RUS",
+        "NLD"
+       ]
+      },
+      {
+       "look": "flags",
+       "screen": "MAYBE"
+      }
+     ]
+    },
+    {
+     "say": "Serbia, Croatia, Slovenia and Slovakia really are Russia's flag family.",
+     "flags": [
+      {
+       "iso2": "rs"
+      },
+      {
+       "iso2": "hr"
+      },
+      {
+       "iso2": "si"
+      },
+      {
+       "iso2": "sk"
+      },
+      {
+       "iso2": "ru"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        17,
+        46
+       ],
+       "endKm": 1600,
+       "highlight": [
+        "SRB",
+        "HRV",
+        "SVN",
+        "SVK"
+       ],
+       "screen": "REAL FAMILY"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "And Luxembourg only looks like a twin.",
+     "flags": [
+      {
+       "iso2": "lu"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        6.1,
+        49.8
+       ],
+       "endKm": 700,
+       "highlight": [
+        "LUX"
+       ]
+      },
+      {
+       "look": "flags",
+       "screen": "FAKE TWIN"
+      }
+     ]
+    },
+    {
+     "say": "Next time you see red, white and blue stripes, check the order and the shade of blue.",
+     "flags": [
+      {
+       "iso2": "nl"
+      },
+      {
+       "iso2": "lu"
+      },
+      {
+       "iso2": "ru"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Order",
+         "value": 1
+        },
+        {
+         "text": "Blue shade",
+         "value": 1
+        }
+       ],
+       "screen": "CHECK 2 THINGS"
+      },
+      {
+       "look": "flags"
+      },
+      {
+       "look": "map",
+       "target": [
+        16.333333333333332,
+        52.53333333333334
+       ],
+       "endKm": 3977,
+       "highlight": [
+        "NLD",
+        "LUX",
+        "RUS"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Which flag family should we explain next? Tell us in the comments.",
+     "flags": [
+      {
+       "iso2": "nl"
+      },
+      {
+       "iso2": "dk"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Nordic crosses",
+         "value": 1
+        },
+        {
+         "text": "Your idea",
+         "value": 1
+        }
+       ],
+       "screen": "WHICH ONE NEXT?"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

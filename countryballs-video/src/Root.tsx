@@ -20,6 +20,29 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+      {/* long-form quizzes (owner 28 Dec 2026; ci/longform.mjs) */}
+      <Folder name="LongForm">
+        <Composition
+          id="LF001Q"
+          component={FlagFamilyEpisode}
+          durationInFrames={600}
+          fps={30}
+          width={1080}
+          height={1920}
+          defaultProps={{ episodeId: "lf001q", music: "" }}
+          calculateMetadata={calculateFlagFamilyMetadata}
+        />
+        <Composition
+          id="LF002Q"
+          component={FlagFamilyEpisode}
+          durationInFrames={600}
+          fps={30}
+          width={1080}
+          height={1920}
+          defaultProps={{ episodeId: "lf002q", music: "" }}
+          calculateMetadata={calculateFlagFamilyMetadata}
+        />
+      </Folder>
       <Folder name="FlagFamily">
         <Composition
           id="Ep001"

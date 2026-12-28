@@ -1,4 +1,8 @@
 import type { Episode, VoiceManifest } from "../types";
+import { lf001q } from "./lf001q";
+import lf001qVoices from "./lf001q.voices.json";
+import { lf002q } from "./lf002q";
+import lf002qVoices from "./lf002q.voices.json";
 import { ep001 } from "./ep001";
 import ep001Voices from "./ep001.voices.json";
 import { ep001v2 } from "./ep001v2";
@@ -140,4 +144,7 @@ export const EPISODES: Record<string, { episode: Episode; voices: VoiceManifest 
   ep052: { episode: ep052, voices: ep052Voices },
   ep053: { episode: ep053, voices: ep053Voices },
   templatetest: { episode: templatetest, voices: templatetestVoices },
+  // long-form quizzes (owner 28 Dec 2026, OWNER_RULES L1-L5; ci/longform.mjs)
+  lf001q: { episode: lf001q, voices: lf001qVoices },
+  lf002q: { episode: lf002q, voices: lf002qVoices },
 };
