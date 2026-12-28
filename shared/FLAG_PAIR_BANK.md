@@ -206,7 +206,7 @@ Order Ep028-Ep053 (rewritten by weekly review 2026-12-13 for Ep040-Ep053; Twins 
 - Ep051: Classic Flag Family
 - Ep052: Classic Flag Family **(DONE: Ep052)**
 - Ep053: Twins **(DONE: Ep053)**
-- Ep054: Classic Flag Family
+- Ep054: Classic Flag Family **(DONE: Ep054)**
 - Ep055: Classic Flag Family (timely round)
 - Ep056: Classic Flag Family
 - Ep057: Classic Flag Family
@@ -526,7 +526,7 @@ Colours checked in `public/flags/4x3/` SVG fills (ru #0039a6/#d52b1e/#fff; cz #1
 Big-name parents first (Ep043 shape: one big parent, one concrete swap). Facts (colours, bands, emblems) are checked again on the SVG stills when the episode is made. Not yet reviewed by owner.
 | # | Parents | Child | What changed | Punchline | Parents | Child | Tag |
 |---|---|---|---|---|---|---|---|
-| 198 | PT Portugal | BR Brazil | Green and red verticals with a coat of arms become green with a yellow diamond and a blue globe | "I grew a diamond." | shocked | proud | ready, Western-known both (added by weekly review 2026-12-28); verify the globe and diamond on the still |
-| 199 | ES Spain | CO Colombia | Red-yellow-red horizontals with arms become yellow-blue-red, yellow band twice as tall | "I moved my yellow to the top." | squint | smug | ready, Spain Western-known (added by weekly review 2026-12-28); verify band heights on the still |
-| 200 | FI Finland | EE Estonia | White with a blue cross becomes three horizontal bands blue-black-white | "I traded my cross for stripes." | confused | innocent | ready, Finland Western-known (added by weekly review 2026-12-28); verify bands on the still |
-| 201 | DK Denmark | GL Greenland | Red with a white cross becomes white over red with a red-and-white disc | "I flipped and got a sun." | shocked | proud | ready, Denmark Western-known (added by weekly review 2026-12-28); verify the disc on the still; flag look only |
+| 198 | PT Portugal | BR Brazil | Green and red verticals with a coat of arms become green with a yellow diamond and a blue globe | "I grew a diamond." | shocked | proud | ready, Western-known both (added by weekly review 2026-12-28); verify the globe and diamond on the still **(DONE: Ep054)** |
+| 199 | ES Spain | CO Colombia | Red-yellow-red horizontals with arms become yellow-blue-red, yellow band twice as tall | "I moved my yellow to the top." | squint | smug | ready, Spain Western-known (added by weekly review 2026-12-28); verify band heights on the still **(DONE: Ep054)** |
+| 200 | FI Finland | EE Estonia | White with a blue cross becomes three horizontal bands blue-black-white | "I traded my cross for stripes." | confused | innocent | ready, Finland Western-known (added by weekly review 2026-12-28); verify bands on the still **(DONE: Ep054)** |
+| 201 | DK Denmark | GL Greenland | Red with a white cross becomes white over red with a red-and-white disc | "I flipped and got a sun." | shocked | proud | ready, Denmark Western-known (added by weekly review 2026-12-28); verify the disc on the still; flag look only **(DONE: Ep054)** |
