@@ -5,9 +5,23 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-23 ~08:35 WIB (Wed)
+Last update: 2026-12-28 ~08:45 WIB (Mon)
 
 ## NOW
+- 2026-12-28 08:45 WIB: **Weekly review 27 Dec: DONE (rerun).** The Sunday run (52078754299) failed at the
+  allowed-files check; the autofix (7f502e9) fixed the instructions but nothing restarted it. The door now has
+  `dispatch review` (pre-flight: no review/episode/Reels run, no Claude limit; test 2026-12-28-weekly-review-rerun-door);
+  rerun 52202584589 succeeded at 08:36 (commit "weekly review 2026-12-28"). Claude usage at the start: 5 h 19%, weekly 11%.
+  Verdicts: (1) **Long-form proposal** (proposal only, waits for the owner): "Flag Family explained", original 6-10 min
+  Country Flux deep dives, one flag family per video, 3 acts; test 2 episodes (Netherlands family, Nordic cross) at
+  07:30; win = 50% avg viewed and 1,000 views at 7 days, or 10+ watch hours in 14 days; stop = both under 25% or under
+  200 views. (2) **Cast beat stays:** 6 cast episodes median 2,050.5 views vs 1,860 for 7 no-cast (drop rule not met).
+  (3) **End CTA (Country Flux) not decided** (needs 6 videos per side): CTA 5 videos, 2.4 subs per 1,000 vs 1.7, median
+  views 1,844 vs 2,073; early sign it converts. FaktaMantra CTA test is off.
+- **Ep042 (new, 9Qf4tA1z7-g):** public since 26 Dec 18:00, 1,416 views after ~38 h (28 Dec 08:30 WIB): not 0, so
+  no investigation needed. The official 48 h number comes 28 Dec 18:00.
+- Doctor: 3 old failed runs listed, all recovered (weekly review rerun ok; health 503 once; daily resumed, Ep056 queued
+  29 Dec, Ep055 parked). FaktaMantra has 1 day queued + 1 emergency episode.
 - 2026-12-23 08:35 WIB: **Ep042 re-uploaded (owner's OK this morning): DONE.** The old video (idGbCD3FGdM) is private
   (read back). The new one, "Konon kuntilanak ditembak meriam, lalu lahirlah kota ini?!" with a new hook, was queued
   from held stock for 26 Dec 18:00 and uploaded directly at 08:31 as 9Qf4tA1z7-g: private, scheduled 26 Dec 18:00, on
@@ -68,6 +82,8 @@ Last update: 2026-12-23 ~08:35 WIB (Wed)
   watch Claude usage (stop at ~70% weekly and say so); PomProds (whatif) stays paused.
 
 ## OPEN QUESTIONS for the owner
+- Long-form proposal "Flag Family explained" (2 test episodes, see NOW 28 Dec): build it, yes or no? Nothing is built
+  until the owner says yes.
 - For you to click (the API cannot): (1) a channel trailer for visitors: Studio > Customisation > Layout > "Channel
   trailer for people who haven't subscribed"; we can make a 30-45 s "best moments" video for it when you want. (2)
   Community posts: 2 ready-to-paste posts per channel per week will come here (polls: "which flag next?") once the
@@ -76,6 +92,8 @@ Last update: 2026-12-23 ~08:35 WIB (Wed)
   stops running the health job entirely. Needs the owner's signup.
 
 ## PROMPTS RECEIVED
+- (owner, 28 Dec ~08:25, no ID) status check: weekly review rerun DONE, verdicts in NOW; Ep042 48 h views: 1,416 at
+  ~38 h, not 0; HANDOFF updated.
 - (owner, 23 Dec ~08:15, no ID) Ep042 re-upload: DONE (old private; new 9Qf4tA1z7-g scheduled 26 Dec 18:00).
 - (owner, 21 Dec ~08:25, no ID) five items after the week off: DONE. 1 stock + emergency Ep048. 2 direct upload proven on
   Country Flux and FaktaMantra (PomProds paused). 3 DONE. 4 DONE (stopped).
@@ -89,7 +107,7 @@ Last update: 2026-12-23 ~08:35 WIB (Wed)
   descriptions), 7 (weekly review part). Left: FaktaMantra CTA switch-on, cliffhanger pair topics, comment replies
   (item 5: needs Claude per day; plan: max 10 per channel per day in the comment job), Community posts, trailer.
 - [P-1209-c] (9 Dec ~14:00, rest resent ~16:40) monetization strategy: PARTLY. Done: item 1 Country Flux view drop
-  (cause + Western-known round 1 + title rule). Left: long-form proposal (~26 Dec, after 2 weeks of compilation data),
+  (cause + Western-known round 1 + title rule). Left: long-form proposal written 28 Dec (waits for the owner's yes),
   item 2 live (first post 19:40 WIB 9 Dec), item 3 built (first weekly review with it: Sun 13 Dec).
 - [P-1208-c] (8 Dec ~22:00) voice policy: DONE (rules.mjs faktaVoiceModel/faktaFallbackAllowed/compilationVoice,
   fakta-voice.mjs logs every video, OWNER_RULES G8; FaktaMantra compilation test used voice B).
@@ -101,7 +119,9 @@ Last update: 2026-12-23 ~08:35 WIB (Wed)
 - Older prompts (P-1206-c/d/e/g, P-1208-a): see this file's git history (all done or partly, left items in NEXT).
 
 ## NEXT
-- 26 Dec 18:00: Ep042 (new) goes public; 28 Dec: its 48 h views; at 0 again, investigate the cause (G10), no re-upload.
+- 28 Dec 18:00: Ep042 (new) official 48 h views (1,416 at 38 h).
+- 29 Dec: FaktaMantra format mix 3 weeks complete (scenes 1,139 vs old 1,160 median); next review decides.
+- CTA A/B: decided automatically once 6 videos per side have numbers.
 - Voice B proof (non-urgent): cached Ep034 voice B takes through the new trim (0 requests), then one voice B test
   take; report to the owner before FAKTA_VOICE_B=on. Ep034 (parked) gets its voice A repair only when tomorrow is
   covered (one per day, dropped after 3 days).
@@ -116,7 +136,6 @@ Last update: 2026-12-23 ~08:35 WIB (Wed)
 - P-1208-b item 1: after a few episode runs with the "where Claude spent it" table, move the code-able steps out of
   Claude and report the cost per episode before/after.
 - First Fakta episode under F20 (Ep034 by rule, Ep035 machine-checked): check its key moments.
-- ~22 Dec 2026: 2-week cast review (weekly review, WEEKLY_REVIEW 2d).
 - Add a doctor check: an unfinished NON-redo episode vs its publish slot (deadline), like the redo check.
 
 ## DONE (older; full text with undo steps in shared/PROJECT_LOG.md and this file's git history)
