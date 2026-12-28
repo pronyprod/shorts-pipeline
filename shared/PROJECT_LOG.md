@@ -3230,3 +3230,4 @@ GATE: Fakta Unik Ep053 pass, 30 frames scored, lowest 4, rebuilds 1, measured 14
 GATE: Fakta Unik Ep053 pass, 18 frames scored, lowest 4, rebuilds 0, measured 14/14 ok (2026-12-29)
 - **Fakta Unik Ep053 cloud delivery (2026-12-29):** queued for 2026-12-31T18:00:00+07:00; Direct Fakta row 60, Uploads row 139; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep053/Fakta_Ep053.mp4
 - **UPLOADED DIRECTLY (2026-12-29 01:13 WIB):** FaktaMantra Ep053 "Jabodetabek lebih ramai dari seluruh Australia?!" (publishes 2026-12-31 18:00 WIB) as Hrg0gCVL11U, scheduled for 2026-12-31T11:00:00.000Z (read back from YouTube).
+- **DOCTOR (2026-12-29 01:14 WIB):** mailed the owner "Watch: FaktaMantra Ep053, new version (publishes 12-31 18:00 WIB)".
