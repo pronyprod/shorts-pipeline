@@ -3223,3 +3223,10 @@ GATE: Fakta Unik Ep053 pass, 30 frames scored, lowest 4, rebuilds 1, measured 14
 - **Fakta Unik Ep053 kept as EMERGENCY episode (2026-12-28):** evergreen, made, checked and released, not queued; the health job queues it only if a day would otherwise be empty; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep053/Fakta_Ep053.mp4
 - **CATCH-UP (2026-12-29 00:57 WIB):** FaktaMantra builds stock (1 day(s) of stock, 2 emergency episode(s), voice A 10 left) and no episode run was going: its episode run was started by ci/health.mjs.
 - **DOCTOR (2026-12-29 00:57 WIB):** auto-fix run started for: run:52168360658, run:52155954993.
+- **DROPPED (2026-12-29):** fakta-video Ep052 was parked since 2026-12-26 and is dropped (kept in fakta-video/parked/dropped/). Reason: stopped twice (quality gate failed after 2 rebuilds: workflow check: gate (measured): frame at 10.5 s: settled frame 10.75 s next to the transition at 10.30 s: low contrast: l)
+- **Fakta Ep053 (2026-12-29, cloud, resumed repair):** Jabodetabek vs Australia (Indonesia vs dunia, bank D4), 43.2 s, -14.0 LUFS (-2.0 dBTP), voice A, 0 Gemini requests this run (the 28 Dec repair render was re-checked in full: whisper 11/11, joins, scene/story check, 18 scored frames all >= 4, machine flat max 28%), ready for 2026-12-31T18:00:00+07:00.
+  File: fakta-video/renders/Fakta_Ep053.mp4, uploads/Ep053.txt.
+  Uncertain: nothing new (whisper hears Jabodetabek split into words, listed quirk). Also kept as emergency since 28 Dec.
+GATE: Fakta Unik Ep053 pass, 18 frames scored, lowest 4, rebuilds 0, measured 14/14 ok (2026-12-29)
+- **Fakta Unik Ep053 cloud delivery (2026-12-29):** queued for 2026-12-31T18:00:00+07:00; Direct Fakta row 60, Uploads row 139; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep053/Fakta_Ep053.mp4
+- **UPLOADED DIRECTLY (2026-12-29 01:13 WIB):** FaktaMantra Ep053 "Jabodetabek lebih ramai dari seluruh Australia?!" (publishes 2026-12-31 18:00 WIB) as Hrg0gCVL11U, scheduled for 2026-12-31T11:00:00.000Z (read back from YouTube).
