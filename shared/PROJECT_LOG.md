@@ -3221,3 +3221,5 @@ GATE: Fakta Unik Ep052 pass, 22 frames scored, lowest 4, rebuilds 2, measured 14
   Uncertain: nothing (whisper hears Jabodetabek split into words, listed as a quirk).
 GATE: Fakta Unik Ep053 pass, 30 frames scored, lowest 4, rebuilds 1, measured 14/14 ok (2026-12-28)
 - **Fakta Unik Ep053 kept as EMERGENCY episode (2026-12-28):** evergreen, made, checked and released, not queued; the health job queues it only if a day would otherwise be empty; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep053/Fakta_Ep053.mp4
+- **CATCH-UP (2026-12-29 00:57 WIB):** FaktaMantra builds stock (1 day(s) of stock, 2 emergency episode(s), voice A 10 left) and no episode run was going: its episode run was started by ci/health.mjs.
+- **DOCTOR (2026-12-29 00:57 WIB):** auto-fix run started for: run:52168360658, run:52155954993.
