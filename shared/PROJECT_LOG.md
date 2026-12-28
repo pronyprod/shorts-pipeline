@@ -3202,3 +3202,5 @@ GATE: Fakta Unik Ep056 pass, 21 frames scored, lowest 4, rebuilds 1, measured 17
 - **UPLOADED DIRECTLY (2026-12-28 03:14 WIB):** FaktaMantra Ep056 "Hotel ini punya kamar khusus buat Nyi Roro Kidul?!" (publishes 2026-12-29 18:00 WIB) as GR5hPvW-m1c, scheduled for 2026-12-29T11:00:00.000Z (read back from YouTube).
 - **DOCTOR ALERT (2026-12-28 05:36 WIB):** workflow "Health check and catch-up" run 52168360658 ended "failure" (12-28 03:40 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/52168360658 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
 - **DOCTOR (2026-12-28 05:36 WIB):** auto-fix run started for: run:52168360658, run:52155954993.
+- **DOCTOR ALERT (2026-12-28 08:31 WIB):** AT RISK: "Weekly review run 52202584589 succeeds" is due 12-28 10:29 WIB and not met yet. Owner action: none yet.
+- **DOCTOR (2026-12-28 08:31 WIB):** auto-fix run started for: run:52078754299.
