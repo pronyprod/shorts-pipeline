@@ -211,6 +211,17 @@ Order Ep028-Ep053 (rewritten by weekly review 2026-12-13 for Ep040-Ep053; Twins 
 - Ep056: Classic Flag Family
 - Ep057: Classic Flag Family
 - Ep058: Twins
+- Ep059: Classic Flag Family
+- Ep060: Classic Flag Family (timely round)
+- Ep061: Classic Flag Family
+- Ep062: Classic Flag Family
+- Ep063: Twins
+- Ep064: Classic Flag Family
+- Ep065: Classic Flag Family (timely round)
+- Ep066: Classic Flag Family
+- Ep067: Classic Flag Family
+(Ep059-Ep067 added by weekly review 2026-12-28 so the order covers the next 14 episodes Ep054-Ep067: classic about 4 in 5, Twins on Ep058 and Ep063, timely rounds on Ep055, Ep060 and Ep065, no series slots. Ep054-Ep058 are unchanged. Unused ready pairs, biggest-name flags first: #191 HU→MX, #192 BG→IR, the new #198 PT→BR, #199 ES→CO, #200 FI→EE, #201 DK→GL; Twins pairs from the ready Twins-style pairs.)
+Evidence (`shared/WHAT_WORKS.md`, 2026-12-28): classic median 3,182 views (28 episodes with numbers), 2,735 since 17 Nov (20 episodes) with three hits (Ep021 18,079, Ep026 15,385, Ep037 22,189); Twins median 2,726 (7 episodes; since 17 Nov 2,568); subs per 1,000 views: classic median 1.6, Twins 1.3. Ep043 (America's stars replaced by a sun; 3,668) and Ep039 (3,323) are the next best after Ep037; Ep044 (Sweden's blue turned red; 2,766) converted best (11 subs, 4.0 per 1,000; a CTA episode). Ep033-Ep045 (Western-known round 1) median 1,860 views (exact) against 2,962 for Ep024-Ep030: hits, not a better typical episode. Cast episodes (6) median 2,050.5 against 1,860 for no-cast (7): cast is not worse, so it stays. Classic stays the base, Twins about 1 in 5; Reverse quiz (since 17 Nov mean 2,238), Size duel (2,881) and Words (1,161) stay paused, and under the 3 Dec rule no other format enters the order.
 (Ep045-Ep058 rewritten by weekly review 2026-12-20 for the next 14 episodes: classic about 4 in 5, Twins on Ep048, Ep053, Ep058, timely rounds on the numbers divisible by 5, no series slots. Unused pairs in this order, biggest-name flags first: #149 DE→UG, #142 AU→TV, #150 RU→HR, #153 IT→IR, #132 PL→SG, #141 GR→HN; Twins pairs #151 NL↔LU and #152 IT↔IE.)
 Evidence (`shared/WHAT_WORKS.md`, 2026-12-13): classic median 11,107 views (15 episodes with numbers) but 3,041 since 17 Nov (Ep021, 023, 025-028, 030: one hit, Ep026 15,385, plus Ep021 18,079); Twins median 2,966 (5 episodes; since 17 Nov 2,846); subs per 1,000 views: classic median 1.6, Twins 1.5. Since 8 Dec no episode has passed 3,701 (exact views Ep031 3,701, Ep032 1,249, Ep033 Twins 1,578, Ep034 2,541), and average % viewed on Ep028-Ep030 fell to 85-88 (was 94-102). Classic stays the base, Twins stay about 1 in 5 (was 1 in 4: Twins have no hit since Ep010). Reverse quiz (since 17 Nov mean 2,238: Ep013, Ep017, Ep024), Size duel (2,881) and Words (1,161) stay paused, and under the 3 Dec rule no other format enters the order.
 Evidence (`shared/WHAT_WORKS.md`, 2026-12-20): classic median 5,403 views (21 episodes with numbers), 2,954 since 17 Nov (13 episodes) with three hits (Ep021 18,079, Ep026 15,385, Ep037 22,189); Twins median 2,846 (6 episodes; since 17 Nov 2,767, with Ep038 exact 1,860: 2,568); subs per 1,000 views: classic median 1.6, Twins 1.4. Ep037 (Germany title; DE, US, MX, GB parents) is the third-best episode so far (22,189, 100.1% viewed), Ep039 (America, exact 3,310) the best of the other recent ones; the Western-known-rule episodes Ep033-Ep040 have a median of 1,718.5 against 3,041 for Ep024-Ep030, so the rule gives hits, not a better typical episode. Cast episodes (Ep035, Ep036, Ep039, Ep040) have a median of 1,343 against 2,214.5 for no-cast (4 against 4: early sign). Classic stays the base, Twins about 1 in 5; Reverse quiz (since 17 Nov mean 2,238), Size duel (2,881) and Words (1,161) stay paused, and under the 3 Dec rule no other format enters the order.
@@ -509,3 +520,13 @@ Colours checked in `public/flags/4x3/` SVG fills (ru #0039a6/#d52b1e/#fff; cz #1
 | 195 | BR Brazil | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 196 | KR South Korea | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 197 | PT Portugal | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+
+
+## Added by weekly review 2026-12-28
+Big-name parents first (Ep043 shape: one big parent, one concrete swap). Facts (colours, bands, emblems) are checked again on the SVG stills when the episode is made. Not yet reviewed by owner.
+| # | Parents | Child | What changed | Punchline | Parents | Child | Tag |
+|---|---|---|---|---|---|---|---|
+| 198 | PT Portugal | BR Brazil | Green and red verticals with a coat of arms become green with a yellow diamond and a blue globe | "I grew a diamond." | shocked | proud | ready, Western-known both (added by weekly review 2026-12-28); verify the globe and diamond on the still |
+| 199 | ES Spain | CO Colombia | Red-yellow-red horizontals with arms become yellow-blue-red, yellow band twice as tall | "I moved my yellow to the top." | squint | smug | ready, Spain Western-known (added by weekly review 2026-12-28); verify band heights on the still |
+| 200 | FI Finland | EE Estonia | White with a blue cross becomes three horizontal bands blue-black-white | "I traded my cross for stripes." | confused | innocent | ready, Finland Western-known (added by weekly review 2026-12-28); verify bands on the still |
+| 201 | DK Denmark | GL Greenland | Red with a white cross becomes white over red with a red-and-white disc | "I flipped and got a sun." | shocked | proud | ready, Denmark Western-known (added by weekly review 2026-12-28); verify the disc on the still; flag look only |
