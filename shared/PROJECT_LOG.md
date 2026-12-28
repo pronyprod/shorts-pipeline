@@ -3231,3 +3231,9 @@ GATE: Fakta Unik Ep053 pass, 18 frames scored, lowest 4, rebuilds 0, measured 14
 - **Fakta Unik Ep053 cloud delivery (2026-12-29):** queued for 2026-12-31T18:00:00+07:00; Direct Fakta row 60, Uploads row 139; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep053/Fakta_Ep053.mp4
 - **UPLOADED DIRECTLY (2026-12-29 01:13 WIB):** FaktaMantra Ep053 "Jabodetabek lebih ramai dari seluruh Australia?!" (publishes 2026-12-31 18:00 WIB) as Hrg0gCVL11U, scheduled for 2026-12-31T11:00:00.000Z (read back from YouTube).
 - **DOCTOR (2026-12-29 01:14 WIB):** mailed the owner "Watch: FaktaMantra Ep053, new version (publishes 12-31 18:00 WIB)".
+- **Fakta Ep055 REPAIR (2026-12-29, cloud):** the parked gate stop (torn flag looked orange/yellow after the tear, crowded tebak frame) fixed in Ep055's own files: view cuts moved to Mereka-0.6 s and Mereka so the tear sits in a plain view, Anak muda pill and Ayo jawab stamp no longer overlap; script, voice and captions unchanged (0 Gemini requests), re-rendered, 43.1 s, -13.9 LUFS (-1.8 dBTP), voice A, ready for 2027-01-01T18:00:00+07:00.
+  File: fakta-video/renders/Fakta_Ep055.mp4, uploads/Ep055.txt. Frame gate: 20 scored frames all >= 4, rebuilds 1.
+  Uncertain: nothing new (whisper hears "ke Surabaya" as "kesura bahaya" in the clip alone, listed quirk; the Dutch flag colours are common knowledge).
+GATE: Fakta Unik Ep055 pass, 20 frames scored, lowest 4, rebuilds 1 (2026-12-29)
+GATE: Fakta Unik Ep055 pass, 20 frames scored, lowest 4, rebuilds 1, measured 14/14 ok (2026-12-29)
+- **Fakta Unik Ep055 held as stock (2026-12-29):** made, checked and released, not queued yet (last queue row added 12-29 01:12 WIB; the next may go from 12-29 03:12 WIB (at least 2 h between any two rows)); the queue-later job queues it when the gap and the upload window allow; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep055/Fakta_Ep055.mp4

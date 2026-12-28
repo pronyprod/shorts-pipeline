@@ -255,7 +255,7 @@ export const Scenes: React.FC = () => (
     <Shot from={B[4]} to={B[5]} look="numbers" enter="iris" move="pull" amount={0.5} bg="linear-gradient(180deg, #1C2A66 0%, #6C8CD0 100%)">
       <FlagClose />
     </Shot>
-    <Shot from={B[5]} to={B[6]} look="beforeAfter" enter="wipe" move="push" amount={0.5} bg="linear-gradient(180deg, #0E5A78 0%, #A8E6D6 100%)" cuts={[at("reveal", "sobek")]}>
+    <Shot from={B[5]} to={B[6]} look="beforeAfter" enter="wipe" move="push" amount={0.5} bg="linear-gradient(180deg, #0E5A78 0%, #A8E6D6 100%)" cuts={[at("reveal", "Mereka") - 0.6, at("reveal", "Mereka")]}>
       <TearScene tearAt={at("reveal", "sobek")} />
     </Shot>
     <Shot from={B[6]} to={B[7]} look="relief" enter="slide" move="pull" amount={0.5} bg="linear-gradient(180deg, #3A2F7A 0%, #FF9A5C 100%)" cuts={[at("today", "Sekarang")]}>
@@ -328,8 +328,8 @@ export const Overlays: React.FC = () => (
     {/* TEBAK + REVEAL */}
     <Pill x={W / 2} y={190} from={S.tebak} to={S.reveal} size={TXT} bg={C.kunyit}>Tebak dulu di komentar</Pill>
     <Headline x={W / 2} y={380} from={at("tebak", "Coba")} to={S.reveal} size={190} color={C.kunyit}>???</Headline>
-    <Stamp x={W / 2} y={1230} from={at("tebak", "apa")} to={S.reveal} color={C.kunyit} size={64}>Ayo jawab!</Stamp>
-    <Pill x={W / 2} y={1130} from={at("tebak", "dilakukan")} to={S.reveal} size={TXT} bg={C.krim}>Anak muda</Pill>
+    <Pill x={W / 2} y={1150} from={at("tebak", "dilakukan")} to={at("tebak", "para")} size={TXT} bg={C.krim}>Anak muda</Pill>
+    <Stamp x={W / 2} y={1230} from={at("tebak", "para")} to={S.reveal} color={C.kunyit} size={64}>Ayo jawab!</Stamp>
     <Pill x={W / 2} y={190} from={S.reveal} to={B[6]} size={TXT} bg={C.krim}>Hotel Yamato, 1945</Pill>
     <Headline x={W / 2} y={380} from={at("reveal", "sobek") + 0.4} to={B[6]} size={120} color={C.kunyit}>Bendera baru!</Headline>
     <Stamp x={W / 2} y={1230} from={at("reveal", "sobek")} to={at("reveal", "jadi")} color={C.kunyit} size={84}>WOW!</Stamp>

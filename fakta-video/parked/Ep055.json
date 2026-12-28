@@ -13,7 +13,7 @@
   "parked": {
     "since": "2026-12-28",
     "attempts": 0,
-    "lastAttempt": "2026-12-28",
+    "lastAttempt": "2026-12-29",
     "reason": "stopped twice (quality gate failed after 2 rebuilds: workflow check: \"visual\" check did not pass: {\"pass\":false,\"stills\":20,\"beats\":8,\"issues\":[\"after the tear (27-31 s) the r)"
   }
 }
