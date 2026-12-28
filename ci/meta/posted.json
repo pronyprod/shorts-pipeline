@@ -1328,6 +1328,26 @@
       "id": "1457841766338213",
       "link": "https://www.facebook.com/reel/1457841766338213",
       "captionType": "plain"
+    },
+    {
+      "channel": "fakta",
+      "ep": "Ep054",
+      "platform": "instagram",
+      "at": "2026-12-28T12:10:54.740Z",
+      "id": "18116030366260562",
+      "link": "https://www.instagram.com/reel/DhfeE9Wu4NT/",
+      "captionType": "trend",
+      "trend": "Agenda wisata akhir tahun di Prambanan (Ramayana Ballet, Swara Prambanan)"
+    },
+    {
+      "channel": "fakta",
+      "ep": "Ep054",
+      "platform": "facebook",
+      "at": "2026-12-28T12:11:34.385Z",
+      "id": "3220472278149364",
+      "link": "https://www.facebook.com/reel/3220472278149364",
+      "captionType": "trend",
+      "trend": "Agenda wisata akhir tahun di Prambanan (Ramayana Ballet, Swara Prambanan)"
     }
   ],
   "failures": {}
