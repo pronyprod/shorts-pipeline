@@ -5,9 +5,19 @@ Updated after every exchange with the owner where something is decided, asked, t
 the root CLAUDE.md). The full history with undo steps is in shared/PROJECT_LOG.md; the live state (channels, quota,
 tests) is in STATUS.md.
 
-Last update: 2026-12-28 ~08:45 WIB (Mon)
+Last update: 2026-12-28 ~11:15 WIB (Mon)
 
 ## NOW
+- 2026-12-28 11:10 WIB: **Long-form test "Flag Family explained": both episodes built and uploaded PRIVATE, waiting for
+  the owner's OK before anything goes public (L1).** lf001 "Why So Many Flags Look Like the Dutch Flag | Flag Family
+  Explained" (6:20) https://www.youtube.com/watch?v=_HRlL7_L09I ; lf002 "Why the Nordic Countries All Have a Cross on
+  Their Flag | Flag Family Explained" (6:28) https://www.youtube.com/watch?v=2-b5LttxC0Q . Both private, no publish
+  time, read back. Built on the laptop with free tools only (Kokoro voice, the scene library, our countryballs for the
+  closing quiz, YouTube Audio Library music; 0 Gemini requests). Every flag fact checked against a source; the sources
+  are in each description. Code: ci/longform.mjs (check/build/upload; upload is private only and recorded in
+  countryballs-video/longform/uploads.json so it never happens twice), rules longformScriptProblems. Found on the way and
+  fixed with tests: the flag-name check read "Serbia" as an old code; a music track's silent tail made a gap at the
+  loop point; a map country the scene library cannot draw now fails the script check.
 - 2026-12-28 08:45 WIB: **Weekly review 27 Dec: DONE (rerun).** The Sunday run (52078754299) failed at the
   allowed-files check; the autofix (7f502e9) fixed the instructions but nothing restarted it. The door now has
   `dispatch review` (pre-flight: no review/episode/Reels run, no Claude limit; test 2026-12-28-weekly-review-rerun-door);
@@ -22,20 +32,12 @@ Last update: 2026-12-28 ~08:45 WIB (Mon)
   no investigation needed. The official 48 h number comes 28 Dec 18:00.
 - Doctor: 3 old failed runs listed, all recovered (weekly review rerun ok; health 503 once; daily resumed, Ep056 queued
   29 Dec, Ep055 parked). FaktaMantra has 1 day queued + 1 emergency episode.
-- 2026-12-23 08:35 WIB: **Ep042 re-uploaded (owner's OK this morning): DONE.** The old video (idGbCD3FGdM) is private
-  (read back). The new one, "Konon kuntilanak ditembak meriam, lalu lahirlah kota ini?!" with a new hook, was queued
-  from held stock for 26 Dec 18:00 and uploaded directly at 08:31 as 9Qf4tA1z7-g: private, scheduled 26 Dec 18:00, on
-  the channel once, nothing in Zapier's tab. Its 48 h views come on 28 Dec; at 0 again: investigate (G10), no re-upload.
-- **Direct upload proven on both live channels (21 Dec item 2 DONE):** since 21 Dec every daily went straight to YouTube
-  (Country Flux Ep046-Ep048, FaktaMantra Ep046, Ep047, Ep049), each scheduled at its slot, each on the channel once;
-  Zapier's tabs got nothing new. PomProds is paused, so it is not proven there.
-- **Stock and emergency (21 Dec item 1 DONE):** FaktaMantra has 23, 24 and 25 Dec queued and its first emergency episode
-  (Ep048, Pulau Miangas, 22 Dec, voice A). Country Flux has 23-25 Dec queued. The 22 Dec run was marked failed:
-  Ep049 failed one picture check (low contrast at 25.5 s); the next run rebuilt it once and it passed (25 Dec).
-- New rule (OWNER_RULES G10): the next video stuck at 0 views gets a cause investigation, not a re-upload; the doctor
-  alert says so.
-
 ## OWNER DECISIONS (newest first)
+- 2026-12-28 ~09:00 WIB (owner): "Ya, bangun 2 episode uji 'Flag Family explained' (Belanda, salib Nordik). Syarat: (1)
+  upload private dulu, kirim linknya, tunggu OK saya sebelum publik; (2) episode harian dan stok FaktaMantra tetap
+  prioritas; (3) hanya tool gratis, ikuti jam larangan push, stop di ~70% usage mingguan; (4) jangan tiru karakter,
+  lelucon, atau musik channel lain; cek fakta benderanya dari sumber; (5) pakai kriteria berhasil/berhenti yang kamu
+  usulkan." Now OWNER_RULES L1-L5.
 - 2026-12-23 ~08:15 WIB (owner): "Ep042 (0 views): yes, set the old video private and upload it again once as a new video
   with a fresh title and hook, at a normal FaktaMantra slot, through the direct API path. Log it; if another video gets
   0 views, investigate the cause instead of re-uploading."
@@ -82,8 +84,8 @@ Last update: 2026-12-28 ~08:45 WIB (Mon)
   watch Claude usage (stop at ~70% weekly and say so); PomProds (whatif) stays paused.
 
 ## OPEN QUESTIONS for the owner
-- Long-form proposal "Flag Family explained" (2 test episodes, see NOW 28 Dec): build it, yes or no? Nothing is built
-  until the owner says yes.
+- Long-form: the 2 private videos (links in NOW 28 Dec 11:10): OK to make them public, and at which slot? (Proposal:
+  07:30 WIB on two different weekdays, no Short of the same topic that day.) Nothing goes public without this OK.
 - For you to click (the API cannot): (1) a channel trailer for visitors: Studio > Customisation > Layout > "Channel
   trailer for people who haven't subscribed"; we can make a 30-45 s "best moments" video for it when you want. (2)
   Community posts: 2 ready-to-paste posts per channel per week will come here (polls: "which flag next?") once the
@@ -92,6 +94,8 @@ Last update: 2026-12-28 ~08:45 WIB (Mon)
   stops running the health job entirely. Needs the owner's signup.
 
 ## PROMPTS RECEIVED
+- (owner, 28 Dec ~09:00, no ID) build the 2 long-form test episodes: DONE up to the owner's OK (both private, links
+  sent); public + the 7/14-day measurement wait for the OK.
 - (owner, 28 Dec ~08:25, no ID) status check: weekly review rerun DONE, verdicts in NOW; Ep042 48 h views: 1,416 at
   ~38 h, not 0; HANDOFF updated.
 - (owner, 23 Dec ~08:15, no ID) Ep042 re-upload: DONE (old private; new 9Qf4tA1z7-g scheduled 26 Dec 18:00).
@@ -119,6 +123,9 @@ Last update: 2026-12-28 ~08:45 WIB (Mon)
 - Older prompts (P-1206-c/d/e/g, P-1208-a): see this file's git history (all done or partly, left items in NEXT).
 
 ## NEXT
+- After the owner's OK: publish lf001/lf002 at the agreed slots (laptop: tools/yt-local.mjs, status only); then
+  measure per L5: 7 days (average % viewed, views) and 14 days (watch hours). Win = 50% + 1,000 views at 7 days or 10+
+  watch hours in 14 days; stop = both under 25% or under 200 views.
 - 28 Dec 18:00: Ep042 (new) official 48 h views (1,416 at 38 h).
 - 29 Dec: FaktaMantra format mix 3 weeks complete (scenes 1,139 vs old 1,160 median); next review decides.
 - CTA A/B: decided automatically once 6 videos per side have numbers.
@@ -139,6 +146,8 @@ Last update: 2026-12-28 ~08:45 WIB (Mon)
 - Add a doctor check: an unfinished NON-redo episode vs its publish slot (deadline), like the redo check.
 
 ## DONE (older; full text with undo steps in shared/PROJECT_LOG.md and this file's git history)
+- 21-23 Dec: direct YouTube upload proven on Country Flux and FaktaMantra (each daily once, Zapier only fallback);
+  stock + first emergency episode (Fakta Ep048); Ep042 re-uploaded once (old private, new 9Qf4tA1z7-g; rule G10).
 - 10-11 Dec: 11 Dec was missed at first (voice B ad-libs parked Ep034, Ep035 parked on cut words), then rescued the same day
   with Ep036; transition frames are judged by their settled neighbours; spare voice A goes to stock before tests and
   compilations; voice B off; STOCK on. Facebook test B set up (10 Dec) and read out (21 Dec, see NOW).

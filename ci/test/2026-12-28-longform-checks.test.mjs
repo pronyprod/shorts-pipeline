@@ -39,3 +39,11 @@ test("2026-12-28 a map highlight must be a country the map can draw", () => {
   const p = longformScriptProblems({ script: s, mapCodes: new Set(["FIN", "NLD"]) }).join(" ");
   assert.match(p, /ALA/);
 });
+
+// G9 (never twice): the upload record in ci-out is only on this laptop; the committed record stops any later session
+test("long-form uploads are recorded in the repo and never repeated", () => {
+  const src = readFileSync(new URL("../longform.mjs", import.meta.url), "utf8");
+  assert.match(src, /longform\/uploads\.json/);
+  const rec = JSON.parse(readFileSync(new URL("../../countryballs-video/longform/uploads.json", import.meta.url), "utf8"));
+  assert.equal(rec.lf001.privacy, "private");
+});

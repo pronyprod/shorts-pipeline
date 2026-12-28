@@ -52,13 +52,20 @@ if (cmd === "check") {
 // ---------------------------------------------------------------- upload (L1: private, no publish time, once)
 if (cmd === "upload") {
   const done = path.join(work, "upload.json");
+  // the committed record (countryballs-video/longform/uploads.json) stops any session on any machine (G9)
+  const REC = path.join(project, "longform", "uploads.json");
+  const rec = existsSync(REC) ? JSON.parse(readFileSync(REC, "utf8")) : {};
+  if (rec[id]) throw new Error(`already uploaded as ${rec[id].url}: never twice (G9)`);
   if (existsSync(done)) throw new Error(`already uploaded (${JSON.parse(readFileSync(done, "utf8")).url}): never twice (G9)`);
   const up = ["--channel", "countryballs", "--file", path.join(work, "longform.mp4"), "--title-file", path.join(work, "title.txt"), "--description-file", path.join(work, "description.txt"), "--thumbnail", path.join(work, "thumbnail.jpg"), "--privacy", "private", "--out", done];
   const r = process.env.YT_REFRESH_COUNTRYBALLS
     ? spawnSync(process.execPath, [path.join(repo, "ci", "yt-upload.mjs"), ...up], { stdio: "inherit" })
     : spawnSync(process.execPath, [path.join(repo, "tools", "yt-local.mjs"), "upload", ...up], { stdio: "inherit", cwd: repo });
   if (r.status !== 0) throw new Error(`upload failed (exit ${r.status})`);
-  console.log(`uploaded PRIVATE: ${JSON.parse(readFileSync(done, "utf8")).url}`);
+  const u = JSON.parse(readFileSync(done, "utf8"));
+  rec[id] = { id: u.id ?? String(u.url).split("v=")[1], url: u.url, title: u.title, privacy: "private", uploadedAt: new Date().toISOString(), public: "only after the owner's OK (OWNER_RULES L1)" };
+  writeFileSync(REC, `${JSON.stringify(rec, null, 1)}\n`);
+  console.log(`uploaded PRIVATE: ${u.url} (recorded in countryballs-video/longform/uploads.json: commit it)`);
   process.exit(0);
 }
 if (cmd !== "build") throw new Error("check | build | upload");

@@ -621,7 +621,8 @@
     "Wikipedia: Flag of Sweden",
     "sharingsweden.se: The Nordic flags",
     "Wikipedia: Nordic cross flag",
-    "Wikipedia: National Day of Sweden"
+    "Wikipedia: National Day of Sweden",
+    "Wikipedia: Union mark of Norway and Sweden"
    ],
    "sentences": [
     {
@@ -800,7 +801,36 @@
      ]
     },
     {
-     "say": "The flag you see today was set on 22 June 1906.",
+     "say": "During the union, both flags carried a shared union mark in the corner.",
+     "flags": [
+      {
+       "iso2": "se"
+      },
+      {
+       "iso2": "no"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "UNION MARK"
+      },
+      {
+       "look": "map",
+       "target": [
+        12,
+        61.5
+       ],
+       "endKm": 700,
+       "highlight": [
+        "SWE",
+        "NOR"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Sweden took it off when the union ended.",
      "flags": [
       {
        "iso2": "se"
@@ -808,9 +838,29 @@
      ],
      "beats": [
       {
-       "look": "flags",
-       "screen": "22 JUNE 1906"
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Union marks",
+         "value": 0,
+         "unit": "today"
+        }
+       ],
+       "screen": "MARK REMOVED"
       },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "The flag you see today was set on 22 June 1906.",
+     "flags": [
+      {
+       "iso2": "se"
+      }
+     ],
+     "beats": [
       {
        "look": "map",
        "target": [
@@ -821,6 +871,10 @@
        "highlight": [
         "SWE"
        ]
+      },
+      {
+       "look": "flags",
+       "screen": "22 JUNE 1906"
       }
      ]
     },
@@ -1250,6 +1304,41 @@
      ]
     },
     {
+     "say": "The state flag of Finland adds the coat of arms in the middle of the cross.",
+     "flags": [
+      {
+       "iso2": "fi"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "Lion",
+         "value": 1,
+         "unit": "coat of arms"
+        }
+       ],
+       "screen": "STATE FLAG"
+      },
+      {
+       "look": "flags"
+      },
+      {
+       "look": "map",
+       "target": [
+        26,
+        64
+       ],
+       "endKm": 700,
+       "highlight": [
+        "FIN"
+       ]
+      }
+     ]
+    },
+    {
      "say": "The idea of a blue cross on white is older, from the 1800s.",
      "flags": [
       {
@@ -1323,6 +1412,44 @@
       {
        "look": "flags",
        "screen": "A CROSS IN A CROSS"
+      },
+      {
+       "look": "map",
+       "target": [
+        -19,
+        65
+       ],
+       "endKm": 700,
+       "highlight": [
+        "ISL"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Before that, many Icelanders flew a white cross on blue, with no red at all.",
+     "flags": [
+      {
+       "iso2": "is"
+      }
+     ],
+     "beats": [
+      {
+       "look": "numbers",
+       "bars": [
+        {
+         "text": "White cross",
+         "value": 1
+        },
+        {
+         "text": "Red cross",
+         "value": 0
+        }
+       ],
+       "screen": "NO RED YET"
+      },
+      {
+       "look": "flags"
       },
       {
        "look": "map",
@@ -1541,7 +1668,9 @@
    "sources": [
     "Wikipedia: Flag of Åland",
     "Wikipedia: Flag of the Faroe Islands",
-    "Wikipedia: Nordic cross flag"
+    "Wikipedia: Nordic cross flag",
+    "Wikipedia: Åland (autonomous region)",
+    "Wikipedia: Faroe Islands"
    ],
    "sentences": [
     {
@@ -1595,6 +1724,38 @@
         "FRO"
        ],
        "screen": "FAROE ISLANDS"
+      }
+     ]
+    },
+    {
+     "say": "The islands are part of the Kingdom of Denmark, but they fly their own flag.",
+     "flags": [
+      {
+       "iso2": "fo"
+      },
+      {
+       "iso2": "dk"
+      }
+     ],
+     "beats": [
+      {
+       "look": "flags",
+       "screen": "OWN FLAG"
+      },
+      {
+       "look": "map",
+       "target": [
+        1.5,
+        59
+       ],
+       "endKm": 1773,
+       "highlight": [
+        "FRO",
+        "DNK"
+       ]
+      },
+      {
+       "look": "flags"
       }
      ]
     },
@@ -1731,6 +1892,31 @@
         }
        ],
        "screen": "FINNISH, SWEDISH"
+      },
+      {
+       "look": "flags"
+      }
+     ]
+    },
+    {
+     "say": "It governs itself, so it may fly its own flag.",
+     "flags": [
+      {
+       "iso2": "ax"
+      }
+     ],
+     "beats": [
+      {
+       "look": "map",
+       "target": [
+        20,
+        60.2
+       ],
+       "endKm": 500,
+       "highlight": [
+        "FIN"
+       ],
+       "screen": "SELF-GOVERNING"
       },
       {
        "look": "flags"

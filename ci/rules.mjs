@@ -1375,6 +1375,7 @@ export const musicLoopRange = (duration, silences = []) => {
   }
   return { from, to };
 };
-// Kokoro reads long-form scripts faster than the estimate (lf001: 355.8 s real against ~382 s estimated, 0.93x), so
+// Kokoro reads long-form scripts faster than the estimate (lf001: 355.8 s real against ~382 s estimated, 0.93x; lf002:
+// 358.4 s against ~398 s, 0.90x), so
 // the script check wants an estimate of at least 6 min / 0.93
-export const LONGFORM_EST_MIN = 388;
+export const LONGFORM_EST_MIN = 405;
