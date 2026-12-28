@@ -3216,3 +3216,8 @@ GATE: Fakta Unik Ep056 pass, 21 frames scored, lowest 4, rebuilds 1, measured 17
 GATE: Fakta Unik Ep052 pass, 22 frames scored, lowest 4, rebuilds 2, measured 14/14 ok (2026-12-28)
 - **Fakta Unik Ep052 cloud delivery (2026-12-28):** queued for 2026-12-30T18:00:00+07:00; Direct Fakta row 59, Uploads row 138; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep052/Fakta_Ep052.mp4
 - **UPLOADED DIRECTLY (2026-12-28 15:44 WIB):** FaktaMantra Ep052 "Selat Jawa-Sumatra lebih sempit dari Selat Dover?!" (publishes 2026-12-30 18:00 WIB) as wmXAHY1KtKE, scheduled for 2026-12-30T11:00:00.000Z (read back from YouTube).
+- **Fakta Ep053 REPAIR (2026-12-28, cloud):** the parked gate stop (flat background at 28.5 s in the Bali vs Jabodetabek bar scene) fixed: SplitScene got an optional `rich` look (textured Backdrop), used only in Ep053; script, voice and captions unchanged (0 Gemini requests), re-rendered, 43.2 s, -14.0 LUFS (-2.0 dBTP), voice A, ready for 2026-12-31T18:00:00+07:00.
+  File: fakta-video/renders/Fakta_Ep053.mp4, uploads/Ep053.txt. Frame gate: 30 scored frames all >= 4, machine flat max 39%.
+  Uncertain: nothing (whisper hears Jabodetabek split into words, listed as a quirk).
+GATE: Fakta Unik Ep053 pass, 30 frames scored, lowest 4, rebuilds 1, measured 14/14 ok (2026-12-28)
+- **Fakta Unik Ep053 kept as EMERGENCY episode (2026-12-28):** evergreen, made, checked and released, not queued; the health job queues it only if a day would otherwise be empty; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep053/Fakta_Ep053.mp4

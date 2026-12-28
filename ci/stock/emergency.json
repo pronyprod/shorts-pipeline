@@ -7,5 +7,14 @@
     "made": "2026-12-22",
     "run": "51017455591",
     "evergreen": true
+  },
+  {
+    "channel": "fakta",
+    "episode": "Ep053",
+    "url": "https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep053/Fakta_Ep053.mp4",
+    "topic": "Jabodetabek lebih banyak orang dari seluruh Australia, tapi cuma seluas Bali (Indonesia vs dunia, bank D4)",
+    "made": "2026-12-28",
+    "run": "52255149796",
+    "evergreen": true
   }
 ]

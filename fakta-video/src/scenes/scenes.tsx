@@ -17,7 +17,7 @@ import { C, FONT, SHADOW, W, fmt } from "../theme";
 import countriesJson from "../data/countries.json";
 import indonesiaJson from "../data/indonesia.json";
 import usa48Json from "../data/usa48.json";
-import { Grade, Layer, Shot, clamp01, lerp, ramp, useShot, type Enter, type Move } from "./shot";
+import { Backdrop, Grade, Layer, Shot, clamp01, lerp, ramp, useShot, type Enter, type Move } from "./shot";
 
 type Common = { from: number; to: number; enter?: Enter; move?: Move; first?: boolean };
 type Feat = Feature<Geometry, { iso?: string; name?: string }>;
@@ -98,7 +98,8 @@ export const SplitScene: React.FC<Common & {
   countAt?: number; // when the counters start ticking (default from + 0.6)
   overlayAt?: number; // time the right shape slides onto the left one (same scale), for "how big really"
   vertical?: boolean; // top/bottom instead of left/right
-}> = ({ from, to, enter = "wipe", move = "push", first, left, right, countAt, overlayAt, vertical = false }) => {
+  rich?: boolean; // texture, light blobs and contour lines over the colour fields (quality gate Q4; off = old look)
+}> = ({ from, to, enter = "wipe", move = "push", first, left, right, countAt, overlayAt, vertical = false, rich = false }) => {
   const sides = [left, right];
   // shapes TO SCALE: both projected with one km scale, chosen so the bigger one fills its half
   const geo = useMemo(() => {
@@ -116,12 +117,12 @@ export const SplitScene: React.FC<Common & {
   const maxBar = Math.max(left.bar ?? 0, right.bar ?? 0) || 1;
   return (
     <Shot from={from} to={to} look="split" enter={enter} move={move} first={first} amount={0.6}>
-      <SplitInner sides={sides} geo={geo} maxBar={maxBar} from={from} countAt={countAt ?? from + 0.6} overlayAt={overlayAt} vertical={vertical} />
+      <SplitInner sides={sides} geo={geo} maxBar={maxBar} from={from} countAt={countAt ?? from + 0.6} overlayAt={overlayAt} vertical={vertical} rich={rich} />
       <Grade />
     </Shot>
   );
 };
-const SplitInner: React.FC<{ sides: Side[]; geo: string[]; maxBar: number; from: number; countAt: number; overlayAt?: number; vertical: boolean }> = ({ sides, geo, maxBar, from, countAt, overlayAt, vertical }) => {
+const SplitInner: React.FC<{ sides: Side[]; geo: string[]; maxBar: number; from: number; countAt: number; overlayAt?: number; vertical: boolean; rich: boolean }> = ({ sides, geo, maxBar, from, countAt, overlayAt, vertical, rich }) => {
   const { t } = useShot();
   const div = ramp(t, from, from + 0.5);
   const ov = overlayAt ? ramp(t, overlayAt, overlayAt + 1.1) : 0;
@@ -134,6 +135,7 @@ const SplitInner: React.FC<{ sides: Side[]; geo: string[]; maxBar: number; from:
           return <div key={i} style={{ position: "absolute", left: vertical ? 0 : i * 540, top: vertical ? (i === 0 ? 0 : 880) : 0, width: vertical ? W : 540, height: vertical ? 1040 : 1920, background: `radial-gradient(circle at ${vertical ? 50 : 50}% ${vertical ? 60 : 47}%, ${s.color}55 0%, #0B0A16 70%)`, transformOrigin: `${cx}px ${cy}px` }} />;
         })}
       </Layer>
+      {rich && <Backdrop seed={Math.round(from * 7)} texture={0.5} />}
       {/* divider sliding in */}
       <div style={vertical ? { position: "absolute", left: 0, top: 878, height: 8, width: W * div, background: C.krim, boxShadow: "0 0 24px rgba(255,244,224,0.8)" } : { position: "absolute", left: 536, top: 0, width: 8, height: 1920 * div, background: C.krim, boxShadow: "0 0 24px rgba(255,244,224,0.8)" }} />
       <div style={{ position: "absolute", left: W / 2 - 70, top: (vertical ? 882 : 900) - 70, width: 140, height: 140, borderRadius: 70, background: C.tinta, border: `8px solid ${C.krim}`, transform: `scale(${ramp(t, from + 0.3, from + 0.7)})`, ...label(64, C.kunyit), display: "flex", alignItems: "center", justifyContent: "center" }}>VS</div>

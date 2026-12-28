@@ -56,7 +56,7 @@ export const Scenes: React.FC = () => (
     ]} />
     <SplitScene from={B[6]} to={B[7]} enter="slide" move="push"
       left={{ title: "Pulau Bali", color: C.toska, value: 5.6, decimals: 1, unit: "ribu km²", bar: 5.583 }}
-      right={{ title: "Jabodetabek", color: C.kunyit, value: 6.8, decimals: 1, unit: "ribu km²", bar: 6.822 }} countAt={S.reveal + 0.3} />
+      right={{ title: "Jabodetabek", color: C.kunyit, value: 6.8, decimals: 1, unit: "ribu km²", bar: 6.822 }} countAt={S.reveal + 0.3} rich />
     <FaceScene from={B[7]} to={B[8]} shape="AUS" color={C.toska} enter="iris" move="push"
       moods={[{ at: B[7], mood: "smug" }, { at: at("seribu", "seribu"), mood: "shocked" }]}
       says={[{ at: at("seribu", "lebih"), text: "Kok kalah rame?", to: B[8] }]} />
