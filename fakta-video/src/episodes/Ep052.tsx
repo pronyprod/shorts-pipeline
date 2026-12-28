@@ -170,15 +170,15 @@ const FerryDiagram: React.FC<{ from: number; to: number }> = ({ from, to }) => {
 export const Scenes: React.FC = () => (
   <>
     <MapZoomScene from={B[0]} to={B[1]} first target={STRAIT} startKm={22000} endKm={420} zoomShare={0.85} pins={[
-      { at: [105.45, -5.5], text: "Sumatra", from: at("hook", "Sumatra"), dy: -100 },
-      { at: [106.35, -6.4], text: "Jawa", from: at("hook", "Jawa"), dy: -95 },
+      { at: [105.45, -5.5], text: "Sumatra", from: at("hook", "Sumatra"), dy: -175 },
+      { at: [106.35, -6.4], text: "Jawa", from: at("hook", "Jawa"), dy: -80 },
     ]} />
     <PaperScene from={B[1]} to={B[2]} kind="sea" light={["day", "day"]} ships={2} enter="wipe" move="push" />
-    <NumbersScene from={B[2]} to={B[3]} bars={[{ text: "Selat Dover", value: 33, unit: "km", color: C.toska }]} enter="slide" move="drift" />
+    <NumbersScene from={B[2]} to={B[3]} bars={[{ text: "Selat Dover", value: 33, unit: "km", color: C.toska }]} enter="slide" move="drift" bg="linear-gradient(180deg, #4FA3C7 0%, #1B5A82 55%, #0B2438 100%)" />
     <MapZoomScene from={B[3]} to={B[4]} target={STRAIT} startKm={1200} endKm={260} zoomShare={0.8} startAt={[105.5, -5.5]} pins={[
       { at: [105.8, -5.9], text: "Selat Sunda", from: at("reveal", "Cuma"), dy: -100 },
     ]} enter="zoom" move="push" />
-    <NumbersScene from={B[4]} to={B[5]} bars={[{ text: "Dasar Selat Sunda", value: 20, unit: "m", color: C.kunyit }]} enter="iris" move="push" />
+    <NumbersScene from={B[4]} to={B[5]} bars={[{ text: "Dasar Selat Sunda", value: 20, unit: "m", color: C.kunyit }]} enter="iris" move="push" bg="linear-gradient(180deg, #4FA3C7 0%, #1B5A82 55%, #0B2438 100%)" />
     <BeforeAfterScene from={B[5]} to={B[6]} at={at("zamanes", "turun")} before={<StraitView />} after={<StraitView ice />} beforeText="Sekarang" afterText="Zaman es" enter="wipe" move="pull" />
     <Shot from={B[6]} to={B[7]} look="route" enter="slide" move="push" amount={0.4} bg="linear-gradient(180deg, #1F7BA8 0%, #0B3A5E 100%)">
       <FerryDiagram from={S.today + 0.5} to={E.today - 0.3} />
