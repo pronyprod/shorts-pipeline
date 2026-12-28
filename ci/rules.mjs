@@ -1270,8 +1270,17 @@ const DOOR_VALUES = {
   fbposts: ["job", "episode"],
   reels: ["channel", "episode", "category-test"],
   compilation: ["channel"],
+  review: [],
 };
-const DOOR_FLAGS = { episode: ["test", "force"], schedule: ["test", "live"], fbposts: ["live"], compilation: ["live"] };
+const DOOR_FLAGS = { episode: ["test", "force"], schedule: ["test", "live"], fbposts: ["live"], compilation: ["live"], review: ["test"] };
+// 28 Dec 2026: the door's weekly review rerun (the 27 Dec review failed and nothing started it again). Problems that stop
+// it: another review going, an episode or Reels run going (the review must not compete with them), a Claude limit.
+export const reviewPreflight = ({ reviewBusy = 0, episodeBusy = 0, reelsBusy = 0, limit = null }) => [
+  ...(reviewBusy ? [`${reviewBusy} weekly review run(s) going or waiting`] : []),
+  ...(episodeBusy ? [`${episodeBusy} episode run(s) going or waiting`] : []),
+  ...(reelsBusy ? [`${reelsBusy} Reels run(s) going or waiting`] : []),
+  ...(limit ? [`the last run hit a Claude usage limit; not before ${limit.until ?? limit.resetAt}`] : []),
+];
 export const dispatchBadOptions = (cmd, args = []) => {
   const values = DOOR_VALUES[cmd] ?? [], flags = ["dry", ...(DOOR_FLAGS[cmd] ?? [])];
   const bad = [];

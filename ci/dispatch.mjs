@@ -21,13 +21,16 @@
 //            start the weekly compilation workflow (a private test unless --live; a test never counts in the series).
 //            Pre-flight: no compilation run going. Fakta: reads the Fakta queue; only when tomorrow's daily episode is
 //            already queued may voice B use its last requests (owner 9 Dec 2026). Records an expectation (run succeeds).
+//   review [--test]   start the weekly review (ci/WEEKLY_REVIEW.md) again, e.g. after a failed Sunday run. Pre-flight: no
+//            review, episode or Reels run going, no Claude limit. Without --test it commits to main like the Sunday run.
 // --dry: print what would happen, change nothing.
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { CHANNELS } from "./sheet.mjs";
 import { activeCompilationRuns, dispatchCompilation, dispatchEpisode, gh, preflightEpisode, readVarJson, writeVarJson } from "./ops.mjs";
-import { dispatchBadOptions, repo } from "./rules.mjs";
+import { dispatchBadOptions, repo, reviewPreflight } from "./rules.mjs";
+import { activeLimit } from "./claude-limit.mjs";
 
 const args = process.argv.slice(2);
 const cmd = args[0];
@@ -168,6 +171,23 @@ if (cmd === "episode") {
   if (channel === "fakta") console.log(`- tomorrow's daily Fakta episode ${dailyCovered ? "is already queued: voice B may use its last requests" : "is NOT queued yet: the plan keeps its quota (voice B only if enough is left over)"}`);
   console.log(run ? `started: ${run.html_url}` : "dispatched, but the run did not show up within a minute: check Actions");
   await addExpectation({ what: `${live ? "Live" : "Private test"} compilation ${channel}${run ? ` run ${run.id}` : ""} succeeds`, by: new Date(Date.now() + (busy ? 5 : 3) * 3600000).toISOString(), check: { type: "run-ok", workflow: "compilation.yml", after: since } });
+} else if (cmd === "review") {
+  const busyOf = async (wf) => { let n = 0; for (const s of ["in_progress", "queued", "waiting", "pending", "requested"]) n += (await gh("GET", `/actions/workflows/${wf}/runs?status=${s}&per_page=1`)).total_count ?? 0; return n; };
+  const problems = reviewPreflight({ reviewBusy: await busyOf("weekly-review.yml"), episodeBusy: await busyOf("episode.yml"), reelsBusy: await busyOf("meta-post.yml"), limit: activeLimit(Date.now()) });
+  for (const p of problems) console.log(`- PROBLEM: ${p}`);
+  if (problems.length) die("nothing started", 2);
+  const test = flag("test");
+  console.log(`- weekly review, ${test ? "test (commits to a test/... branch)" : "real (commits to main)"}`);
+  if (DRY) { console.log("(dry) nothing started"); process.exit(0); }
+  const since = new Date(Date.now() - 5000).toISOString();
+  await gh("POST", "/actions/workflows/weekly-review.yml/dispatches", { ref: "main", inputs: { test: test ? "true" : "false" } });
+  let run = null;
+  for (let i = 0; i < 12 && !run; i++) {
+    await new Promise((r) => setTimeout(r, 5000));
+    run = ((await gh("GET", "/actions/workflows/weekly-review.yml/runs?event=workflow_dispatch&per_page=5")).workflow_runs ?? []).find((r) => r.created_at >= since.slice(0, 19)) ?? null;
+  }
+  console.log(run ? `started: ${run.html_url}` : "dispatched, but the run did not show up within a minute: check Actions");
+  await addExpectation({ what: `Weekly review${test ? " (test)" : ""}${run ? ` run ${run.id}` : ""} succeeds`, by: new Date(Date.now() + 2 * 3600000).toISOString(), check: { type: "run-ok", workflow: "weekly-review.yml", after: since } });
 } else if (cmd === "drop") {
   // drop --id ID: remove one open expectation or scheduled action (8 Dec 2026: an expectation recorded for a workflow
   // that was not pushed yet made the doctor's whole expectations check fail with a 404)
@@ -192,5 +212,5 @@ if (cmd === "episode") {
     for (const e of list) console.log(`- ${e.id}  ${e[k]}  ${e.what}  ${JSON.stringify(e.check ?? { channel: e.channel, redo: e.redo })}`);
   }
 } else {
-  die("usage: episode | schedule | expect | var | list | drop | compilation  (see the top of ci/dispatch.mjs)");
+  die("usage: episode | schedule | expect | var | list | drop | compilation | review  (see the top of ci/dispatch.mjs)");
 }
