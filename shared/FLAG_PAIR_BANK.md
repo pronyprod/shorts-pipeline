@@ -513,8 +513,8 @@ Colours checked in `public/flags/4x3/` SVG fills (ru #0039a6/#d52b1e/#fff; cz #1
 | 188 | GB-ENG England | CH Switzerland | White with red cross becomes red with white cross | "Red and white swapped." | shocked | defiant | ready **(DONE: Ep052)** |
 | 189 | TR Turkey | DZ Algeria | Red with white crescent and star becomes half green, half white with a red crescent and star | "Half green, red moon." | disappointed | innocent | ready **(DONE: Ep052)** |
 | 190 | IE Ireland | NG Nigeria | Green-white-orange becomes green-white-green | "I lost my orange." | disappointed | smug | ready, Western-known parent | **(DONE: Ep053)**
-| 191 | HU Hungary | MX Mexico | Red-white-green lying down stands up as green-white-red and gets an eagle | "I stood up, got an eagle." | confused | proud | ready, verify emblem on still (childEyes up) |
-| 192 | BG Bulgaria | IR Iran | White-green-red lying bands become green-white-red with a red emblem | "I moved my white, got a logo." | squint | innocent | ready, verify emblem on still |
+| 191 | HU Hungary | MX Mexico | Red-white-green lying down stands up as green-white-red and gets an eagle | "I stood up, got an eagle." | confused | proud | ready, verify emblem on still (childEyes up) **(DONE: Ep055)** |
+| 192 | BG Bulgaria | IR Iran | White-green-red lying bands become green-white-red with a red emblem | "I moved my white, got a logo." | squint | innocent | ready, verify emblem on still **(DONE: Ep055)** |
 | 193 | CZ Czechia | PL Poland | White over red with a blue triangle becomes plain white over red | "I lost my blue triangle." | shocked | defiant | ready | **(DONE: Ep053)**
 | 194 | ES Spain | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 195 | BR Brazil | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
@@ -530,3 +530,18 @@ Big-name parents first (Ep043 shape: one big parent, one concrete swap). Facts (
 | 199 | ES Spain | CO Colombia | Red-yellow-red horizontals with arms become yellow-blue-red, yellow band twice as tall | "I moved my yellow to the top." | squint | smug | ready, Spain Western-known (added by weekly review 2026-12-28); verify band heights on the still **(DONE: Ep054)** |
 | 200 | FI Finland | EE Estonia | White with a blue cross becomes three horizontal bands blue-black-white | "I traded my cross for stripes." | confused | innocent | ready, Finland Western-known (added by weekly review 2026-12-28); verify bands on the still **(DONE: Ep054)** |
 | 201 | DK Denmark | GL Greenland | Red with a white cross becomes white over red with a red-and-white disc | "I flipped and got a sun." | shocked | proud | ready, Denmark Western-known (added by weekly review 2026-12-28); verify the disc on the still; flag look only **(DONE: Ep054)** |
+
+## Auto-added 2026-12-30 (top-up, Ep055 run)
+Colours checked in `public/flags/4x3/` SVG fills (es #ad1519/#c8b100 bands + arms; pe #D91023/#fff; de #000001/red/#fc0; gh #ce1126/#fcd116/#006b3f + black star; dk #c8102e/#fff; fo #003897/#d72828/#fff; ph blue/red/white). **Auto-added, not yet reviewed by owner.**
+| # | Parents | Child | What changed | Punchline | Parents | Child | Tag |
+|---|---|---|---|---|---|---|---|
+| 202 | ES Spain | PE Peru | Red-yellow-red horizontals with arms become red-white-red verticals, no arms | "Stood up. Yellow turned white." | shocked | smug | ready, Spain Western-known **(DONE: Ep055)** |
+| 203 | DE Germany | GH Ghana | Black-red-gold horizontals become red-gold-green horizontals with a black star | "My black became a star." | disappointed | defiant | ready, Germany Western-known **(DONE: Ep055)** |
+| 204 | DK Denmark | FO Faroe Islands | Red with white cross becomes white with a red blue-edged cross | "I painted the walls white." | squint | proud | ready, Denmark Western-known (flag look only) |
+| 205 | US United States | PH Philippines | Stripes and stars become blue over red with a white triangle and a sun | "I traded stars for a triangle." | confused | innocent | ready, US Western-known (verify sun on still) |
+| 206 | FR France | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 207 | GB United Kingdom | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 208 | SE Sweden | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 209 | CA Canada | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 210 | JP Japan | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 211 | IT Italy | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
