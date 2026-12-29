@@ -1282,7 +1282,17 @@
       "at": "2026-12-27T01:20:08.839Z",
       "id": "17878480119637237",
       "link": "https://www.instagram.com/reel/Dhbu1KUszea/",
-      "captionType": "plain"
+      "captionType": "plain",
+      "insights": {
+        "at": "2026-12-29T02:40:53.750Z",
+        "ageH": 49,
+        "reach": 1218,
+        "views": 1545,
+        "ig_reels_avg_watch_time": 12720,
+        "total_interactions": 10,
+        "plays": 1545,
+        "avgWatchMs": 12720
+      }
     },
     {
       "channel": "countryballs",
@@ -1291,7 +1301,18 @@
       "at": "2026-12-27T01:20:47.885Z",
       "id": "1493070436365576",
       "link": "https://www.facebook.com/reel/1493070436365576",
-      "captionType": "plain"
+      "captionType": "plain",
+      "insights": {
+        "at": "2026-12-29T02:40:55.056Z",
+        "ageH": 49,
+        "blue_reels_play_count": 282,
+        "fb_reels_total_plays": 340,
+        "post_video_avg_time_watched": 8906,
+        "post_video_followers": 0,
+        "reach": 282,
+        "plays": 282,
+        "avgWatchMs": 8906
+      }
     },
     {
       "channel": "fakta",
@@ -1348,6 +1369,24 @@
       "link": "https://www.facebook.com/reel/3220472278149364",
       "captionType": "trend",
       "trend": "Agenda wisata akhir tahun di Prambanan (Ramayana Ballet, Swara Prambanan)"
+    },
+    {
+      "channel": "countryballs",
+      "ep": "Ep052",
+      "platform": "instagram",
+      "at": "2026-12-29T02:41:45.018Z",
+      "id": "18125299706086050",
+      "link": "https://www.instagram.com/reel/DhhBwalt6lr/",
+      "captionType": "plain"
+    },
+    {
+      "channel": "countryballs",
+      "ep": "Ep052",
+      "platform": "facebook",
+      "at": "2026-12-29T02:42:09.775Z",
+      "id": "1887357165877138",
+      "link": "https://www.facebook.com/reel/1887357165877138",
+      "captionType": "plain"
     }
   ],
   "failures": {}
