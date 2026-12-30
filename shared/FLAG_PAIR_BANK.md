@@ -208,7 +208,7 @@ Order Ep028-Ep053 (rewritten by weekly review 2026-12-13 for Ep040-Ep053; Twins 
 - Ep053: Twins **(DONE: Ep053)**
 - Ep054: Classic Flag Family **(DONE: Ep054)**
 - Ep055: Classic Flag Family (timely round)
-- Ep056: Classic Flag Family
+- Ep056: Classic Flag Family **(DONE: Ep056)**
 - Ep057: Classic Flag Family
 - Ep058: Twins
 - Ep059: Classic Flag Family
@@ -537,11 +537,26 @@ Colours checked in `public/flags/4x3/` SVG fills (es #ad1519/#c8b100 bands + arm
 |---|---|---|---|---|---|---|---|
 | 202 | ES Spain | PE Peru | Red-yellow-red horizontals with arms become red-white-red verticals, no arms | "Stood up. Yellow turned white." | shocked | smug | ready, Spain Western-known **(DONE: Ep055)** |
 | 203 | DE Germany | GH Ghana | Black-red-gold horizontals become red-gold-green horizontals with a black star | "My black became a star." | disappointed | defiant | ready, Germany Western-known **(DONE: Ep055)** |
-| 204 | DK Denmark | FO Faroe Islands | Red with white cross becomes white with a red blue-edged cross | "I painted the walls white." | squint | proud | ready, Denmark Western-known (flag look only) |
-| 205 | US United States | PH Philippines | Stripes and stars become blue over red with a white triangle and a sun | "I traded stars for a triangle." | confused | innocent | ready, US Western-known (verify sun on still) |
+| 204 | DK Denmark | FO Faroe Islands | Red with white cross becomes white with a red blue-edged cross | "I painted the walls white." | squint | proud | ready, Denmark Western-known (flag look only) **(DONE: Ep056)** |
+| 205 | US United States | PH Philippines | Stripes and stars become blue over red with a white triangle and a sun | "I traded stars for a triangle." | confused | innocent | ready, US Western-known (verify sun on still) **(DONE: Ep056)** |
 | 206 | FR France | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 207 | GB United Kingdom | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 208 | SE Sweden | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 209 | CA Canada | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 210 | JP Japan | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 211 | IT Italy | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+
+## Ep056 pairs and top-up (2026-12-31)
+Colours checked in `public/flags/4x3/` SVG fills (ru #fff/#0039a6/#d52b1e; cl #0039a6/#d52b1e/#fff; sv #0f47af/#fff; at #ed2939/#fff; dk #c8102e/#fff). **auto-added, not yet reviewed by owner.** Only 3 ready items could be verified this run (rule asks 4); more ideas below need a child verified.
+| # | Parents | Child | What changed | Punchline | Parents | Child | Tag |
+|---|---|---|---|---|---|---|---|
+| 212 | RU Russia | CL Chile | White-blue-red stripes become white over red with a blue square and white star | "My blue became a square." | shocked | smug | ready, Russia Western-known **(DONE: Ep056)** |
+| 213 | AR Argentina | SV El Salvador | Light blue-white-light blue with a sun becomes blue-white-blue with national arms | "I swapped my sun for a crest." | disappointed | defiant | ready, Argentina Western-known **(DONE: Ep056)** |
+| 214 | AT Austria | DK Denmark | Red-white-red bands become red with a white cross | "My white band became a cross." | confused | proud | ready, Western-known both; verify on still |
+| 215 | GB United Kingdom | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 216 | FR France | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 217 | CA Canada | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 218 | JP Japan | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 219 | SE Sweden | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 220 | IT Italy | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 221 | NO Norway | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |

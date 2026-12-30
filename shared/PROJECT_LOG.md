@@ -1871,6 +1871,10 @@ AUTO-REWORD: Countryballs Ep041 punch1: "I swapped my colours." -> "I made my cr
   Uncertain: nothing. Bank punchline for AT→EG ("lost a stripe") was wrong (Egypt's bottom stripe turns black), so it now reads "I went black, got an eagle."
 AUTO-REWORD: Countryballs Ep049 punch3: "I turned green, got an eagle." -> "I went green, got an eagle." (old line passed whisper; mix true peak overshot after 2 retakes; new line whisper heard "I went green, got an eagle."; passed)
 
+- **Countryballs Ep056 (2026-12-31, cloud):** US→PH, DK→FO, AR→SV, RU→CL (classic, Western-known round 1; cast hypefan "Faroes! Love that red cross!" + take; CTA arm cta "Follow for more!"; no timely slot, no series); music "Sand Castle" by Quincas Moreira; ready for 2027-01-02T07:30:00+07:00; no Gemini (Kokoro only).
+  countryballs-video/renders/Ep056.mp4, 24.4 s, -13.9 LUFS (true peak -1.34 dBTP); voices 7/7 whisper match, no retries; sameness ok after rewording round 1 punchline and hook (no AUTO-REWORD, pre-voice change); checked on stills + final-MP4 frames.
+  Uncertain: nothing. Bank had only 2 unused ready pairs (#204, #205), so Auto-added items #212-#221 were added (only 3 ready: rule asks 4, could not verify more); #204/#205/#212/#213 used.
+
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
 - Formats #2 and #3: pending the ID scan.
@@ -3265,3 +3269,5 @@ GATE: Fakta Unik Ep057 FAIL, 17 frames scored, lowest 4, rebuilds 2, measured 13
 CHECK NEEDED: Fakta Unik Ep057 workflow check: gate (measured): frame at 19.5 s: flat or empty background: 72% of the picture band has no detail (max 40%; add texture, depth, light, layers); low contrast: luminance spread 26 (min 28); nothing released, state kept at the checks (2026-12-31, https://github.com/pronyprod/shorts-pipeline/actions/runs/52798394980)
 - **DOCTOR ALERT (2026-12-31 00:38 WIB):** workflow "Daily episode" run 52798394980 ended "failure" (12-31 00:05 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/52798394980 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - **DOCTOR (2026-12-31 00:38 WIB):** auto-fix run started for: run:52798394980.
+- **Countryballs Ep056 cloud delivery (2026-12-31):** queued for 2027-01-02T07:30:00+07:00; Direct Countryballs row 60, Uploads row 143; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep056/Ep056.mp4
+- **UPLOADED DIRECTLY (2026-12-31 02:51 WIB):** Country Flux Ep056 "America's stars became a TRIANGLE 🔺 Guess the flag" (publishes 2027-01-02 07:30 WIB) as eBwrD4O0diM, scheduled for 2027-01-02T00:30:00.000Z (read back from YouTube).
