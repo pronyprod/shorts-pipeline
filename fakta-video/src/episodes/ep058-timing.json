@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 5.01,
+    "words": 12
+  },
+  {
+    "id": "context",
+    "start": 5.31,
+    "end": 10.71,
+    "words": 12
+  },
+  {
+    "id": "tim",
+    "start": 11.21,
+    "end": 14.66,
+    "words": 7
+  },
+  {
+    "id": "biasa",
+    "start": 15.16,
+    "end": 17.91,
+    "words": 8
+  },
+  {
+    "id": "tebak",
+    "start": 18.71,
+    "end": 21.36,
+    "words": 7
+  },
+  {
+    "id": "reveal",
+    "start": 22.16,
+    "end": 24.56,
+    "words": 4
+  },
+  {
+    "id": "otak",
+    "start": 25.26,
+    "end": 27.67,
+    "words": 7
+  },
+  {
+    "id": "hidup",
+    "start": 28.27,
+    "end": 31.25,
+    "words": 9
+  },
+  {
+    "id": "today",
+    "start": 31.85,
+    "end": 34.42,
+    "words": 7
+  },
+  {
+    "id": "question",
+    "start": 35.02,
+    "end": 36.28,
+    "words": 4
+  },
+  {
+    "id": "tulis",
+    "start": 36.68,
+    "end": 37.49,
+    "words": 3
+  }
+]
