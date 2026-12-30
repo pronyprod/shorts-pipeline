@@ -1447,6 +1447,26 @@
       "id": "29542911415372453",
       "link": "https://www.facebook.com/reel/29542911415372453",
       "captionType": "plain"
+    },
+    {
+      "channel": "fakta",
+      "ep": "Ep052",
+      "platform": "instagram",
+      "at": "2026-12-30T11:36:55.567Z",
+      "id": "18623598883066616",
+      "link": "https://www.instagram.com/reel/DhkjwYrikEp/",
+      "captionType": "trend",
+      "trend": "Libur Nataru 2026/2027, penyeberangan Merak-Bakauheni ramai"
+    },
+    {
+      "channel": "fakta",
+      "ep": "Ep052",
+      "platform": "facebook",
+      "at": "2026-12-30T11:37:40.420Z",
+      "id": "1865058227867924",
+      "link": "https://www.facebook.com/reel/1865058227867924",
+      "captionType": "trend",
+      "trend": "Libur Nataru 2026/2027, penyeberangan Merak-Bakauheni ramai"
     }
   ],
   "failures": {}
