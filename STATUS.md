@@ -1,6 +1,6 @@
 # Pipeline status
 
-Last change seen 2026-12-30 03:19 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
+Last change seen 2026-12-30 22:27 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
 
 ## Channels
 - **Country Flux**: tomorrow covered; queued up to 2027-01-01, held 0, 2 day(s) of stock, 0 emergency episode(s)
@@ -19,4 +19,4 @@ Last change seen 2026-12-30 03:19 WIB (written by the hourly health job; nothing
 - nothing
 
 ## Doctor (hourly self-check)
-- workflow "Instagram and Facebook Reels" run 52550075563 ended "failure" (12-29 22:15 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/52550075563 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
+- all checks fine

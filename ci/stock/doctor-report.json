@@ -1,6 +1,4 @@
 {
-  "at": "2026-12-29T16:00:31.065Z",
-  "problems": [
-    "workflow \"Instagram and Facebook Reels\" run 52550075563 ended \"failure\" (12-29 22:15 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/52550075563 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md)."
-  ]
+  "at": "2026-12-30T15:27:07.459Z",
+  "problems": []
 }
