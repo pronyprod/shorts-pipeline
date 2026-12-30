@@ -1400,7 +1400,17 @@
       "id": "18116030366260562",
       "link": "https://www.instagram.com/reel/DhfeE9Wu4NT/",
       "captionType": "trend",
-      "trend": "Agenda wisata akhir tahun di Prambanan (Ramayana Ballet, Swara Prambanan)"
+      "trend": "Agenda wisata akhir tahun di Prambanan (Ramayana Ballet, Swara Prambanan)",
+      "insights": {
+        "at": "2026-12-30T13:31:13.465Z",
+        "ageH": 49,
+        "reach": 102,
+        "views": 124,
+        "ig_reels_avg_watch_time": 22784,
+        "total_interactions": 0,
+        "plays": 124,
+        "avgWatchMs": 22784
+      }
     },
     {
       "channel": "fakta",
@@ -1410,7 +1420,18 @@
       "id": "3220472278149364",
       "link": "https://www.facebook.com/reel/3220472278149364",
       "captionType": "trend",
-      "trend": "Agenda wisata akhir tahun di Prambanan (Ramayana Ballet, Swara Prambanan)"
+      "trend": "Agenda wisata akhir tahun di Prambanan (Ramayana Ballet, Swara Prambanan)",
+      "insights": {
+        "at": "2026-12-30T13:31:15.164Z",
+        "ageH": 49,
+        "blue_reels_play_count": 0,
+        "fb_reels_total_plays": 0,
+        "post_video_avg_time_watched": 0,
+        "post_video_followers": 0,
+        "reach": 0,
+        "plays": 0,
+        "avgWatchMs": 0
+      }
     },
     {
       "channel": "countryballs",
