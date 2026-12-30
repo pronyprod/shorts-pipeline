@@ -74,6 +74,7 @@ Tracks from the **YouTube Audio Library**, downloaded on 30 Oct 2026 (320 kbps) 
 | Ep054 (`renders/Fakta_Ep054.mp4`, Prambanan 240 candi) | Brain Trust | Wayne Jones | Music: "Brain Trust" by Wayne Jones (YouTube Audio Library) |
 | Ep055 (`renders/Fakta_Ep055.mp4`, Hotel Yamato: bendera Belanda disobek) | Dog Park | Silent Partner | Music: "Dog Park" by Silent Partner (YouTube Audio Library) |
 | Ep056 (`renders/Fakta_Ep056.mp4`, kamar 308 Nyi Roro Kidul) | Dog and Pony Show | Silent Partner | Music: "Dog and Pony Show" by Silent Partner (YouTube Audio Library) |
+| Ep057 (`renders/Fakta_Ep057.mp4`, bendera Greenland kembar klub dayung) | The Curious Kitten | Aaron Kenny | Music: "The Curious Kitten" by Aaron Kenny (YouTube Audio Library) |
 | Ep036 (`renders/Fakta_Ep036.mp4`, Sulawesi seluas Kamboja) | Cooper Ave | The Westerlies | Music: "Cooper Ave" by The Westerlies (YouTube Audio Library) |
 | Ep001 V1 / V2 (published files) | "Peta Pulse" (generated, retired) | channel | none needed |
 

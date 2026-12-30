@@ -91,6 +91,7 @@ export const USED: Record<number, string> = {
   54: "brain-trust", // Ep054 Prambanan 240 candi (48 s): least recently used
   55: "dog-park", // Ep055 Hotel Yamato bendera (43 s): least recently used
   56: "dog-and-pony-show", // Ep056 kamar 308 Nyi Roro Kidul (51 s): least recently used
+  57: "the-curious-kitten", // Ep057 bendera Greenland kembar klub dayung (43 s): least recently used
 };
 
 // Rotation: an episode that already has a track keeps it. A new episode takes the eligible track that was

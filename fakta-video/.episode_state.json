@@ -1,0 +1,13 @@
+{
+  "episode": "Ep057",
+  "step": 5,
+  "status": "stopped",
+  "publishAt": "2027-01-02T18:00:00+07:00",
+  "redo": false,
+  "reason": "workflow check: gate (measured): frame at 19.5 s: flat or empty background: 72% of the picture band has no detail (max 40%; add texture, depth, light, layers); low contrast: luminance spread 26 (min 28)",
+  "cloudStop": {
+    "reason": "quality gate failed after 2 rebuilds: workflow check: gate (measured): frame at 19.5 s: flat or empty background: 72% of the picture band has no detail (max 40%; add texture, depth, light, layers); low contrast: luminance spread 26 (min 28)",
+    "retried": true,
+    "date": "2026-12-31"
+  }
+}

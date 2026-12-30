@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 5.69,
+    "words": 15
+  },
+  {
+    "id": "context",
+    "start": 5.99,
+    "end": 10.44,
+    "words": 11
+  },
+  {
+    "id": "warna",
+    "start": 10.94,
+    "end": 14.5,
+    "words": 10
+  },
+  {
+    "id": "arti",
+    "start": 15,
+    "end": 19.13,
+    "words": 11
+  },
+  {
+    "id": "unik",
+    "start": 19.73,
+    "end": 23.09,
+    "words": 10
+  },
+  {
+    "id": "tebak",
+    "start": 23.89,
+    "end": 26.09,
+    "words": 5
+  },
+  {
+    "id": "reveal",
+    "start": 26.89,
+    "end": 29.25,
+    "words": 6
+  },
+  {
+    "id": "today",
+    "start": 29.95,
+    "end": 34.63,
+    "words": 12
+  },
+  {
+    "id": "izin",
+    "start": 35.23,
+    "end": 38.47,
+    "words": 8
+  },
+  {
+    "id": "question",
+    "start": 39.07,
+    "end": 41.12,
+    "words": 6
+  },
+  {
+    "id": "tulis",
+    "start": 41.52,
+    "end": 42.45,
+    "words": 3
+  }
+]

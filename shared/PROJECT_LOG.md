@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-26 (Saturday), Fakta Ep053
+Last updated: 2026-12-31 (Thursday), Fakta Ep057
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -3256,3 +3256,10 @@ GATE: Fakta Unik Ep055 pass, 20 frames scored, lowest 4, rebuilds 1, measured 14
 - **CATCH-UP (2026-12-31 00:04 WIB):** FaktaMantra builds stock (1 day(s) of stock, 2 emergency episode(s), voice A 10 left) and no episode run was going: its episode run was started by ci/health.mjs.
 - **DOCTOR ALERT (2026-12-31 00:05 WIB):** workflow "Keeper (starts the health job every hour)" run 52780536203 ended "failure" (12-30 22:26 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/52780536203 Owner action: none: the auto-fix run repairs it (ci/AUTOFIX_RULES.md).
 - **DOCTOR (2026-12-31 00:05 WIB):** auto-fix run started for: run:52780536203.
+- **DROPPED (2026-12-31):** fakta-video Ep053 was parked since 2026-12-27 and is dropped (kept in fakta-video/parked/dropped/). Reason: stopped twice (quality gate failed after 2 rebuilds: workflow check: gate (measured): frame at 28.5 s: flat or empty background: 70% of the picture band has no detail (max 40%)
+- **DROPPED (2026-12-31):** fakta-video Ep055 was parked since 2026-12-28 and is dropped (kept in fakta-video/parked/dropped/). Reason: stopped twice (quality gate failed after 2 rebuilds: workflow check: "visual" check did not pass: {"pass":false,"stills":20,"beats":8,"issues":["after the tear (27-31 s) the r)
+- **Fakta Ep057 (2026-12-31):** Bendera Greenland kembar dengan bendera klub dayung kecil di Denmark (HEI Rosport), baru dilaporkan 1985 dan klub memberi izin (Kenapa/flag, bank V26 Greenland variant), 43.4 s, -13.9 LUFS (-1.5 dBTP), voice A (3.1), 4 Gemini requests this run (take, slower question re-take, whole-block re-take after a join-check failure on line 8, slower question re-take), ready for 2027-01-02T18:00:00+07:00.
+  File: fakta-video/renders/Fakta_Ep057.mp4, uploads/Ep057.txt.
+  Uncertain: sources do not say whether the Greenland flag was copied or a coincidence (script never says copied); the question line was still 3.08 words/s after the 4 requests, fixed locally by slowing that clip (no request), and the 0.7 s pause after "Hah?!" was cut to ~0.1 s (reaction word 0.45 s). Whisper quirks in the clips alone: "Hutihnya itu S" (putihnya itu es), "Ulau", "Benderah", "ijin". No series, no timely slot.
+GATE: Fakta Unik Ep057 FAIL, 17 frames scored, lowest 4, rebuilds 2, measured 13/14 ok (2026-12-31)
+CHECK NEEDED: Fakta Unik Ep057 workflow check: gate (measured): frame at 19.5 s: flat or empty background: 72% of the picture band has no detail (max 40%; add texture, depth, light, layers); low contrast: luminance spread 26 (min 28); nothing released, state kept at the checks (2026-12-31, https://github.com/pronyprod/shorts-pipeline/actions/runs/52798394980)
