@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-31 (Thursday), Fakta Ep057
+Last updated: 2026-12-31 (Thursday), Fakta Ep058
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -3276,3 +3276,9 @@ CHECK NEEDED: Fakta Unik Ep057 workflow check: gate (measured): frame at 19.5 s:
 WAITING FOR QUOTA: Fakta Unik Ep058 cloud run: Gemini quota or per-run request cap (the next run continues): voice pacing: two lines (hidup 3.02, question 3.17 words/s, limit 3.0) and the 4-request run cap was used up; script lines reworded, next  (2026-12-31, https://github.com/pronyprod/shorts-pipeline/actions/runs/52837207135)
 - **DOCTOR (2026-12-31 06:59 WIB):** auto-fix run started for: run:52798394980, run:52780536203.
 - **CATCH-UP (2026-12-31 15:34 WIB):** FaktaMantra builds stock (1 day(s) of stock, 2 emergency episode(s), voice A 10 left) and no episode run was going: its episode run was started by ci/health.mjs.
+- **Fakta Ep058 (2026-12-31):** Homo floresiensis, manusia purba mungil dari Liang Bua, Flores (sejarah, bank S11, place shape), 39.1 s, -14.0 LUFS (-1.68 dBTP), voice A (3.1), 2 Gemini requests this run (whole-block take, slower line 8 re-take; resumed after the earlier CHECK NEEDED on pacing), ready for 2027-01-02T18:00:00+07:00.
+  File: fakta-video/renders/Fakta_Ep058.mp4, fakta-video/uploads/Ep058.txt.
+  Uncertain: brain-size (1.350 cm3 rounded) and sapiens age rows not re-fetched; no claim that floresiensis overlapped with sapiens; 2 gate rebuilds (flat timeline background, clipped label).
+GATE: Fakta Unik Ep058 pass, 19 frames scored, lowest 4, rebuilds 2, measured 13/13 ok (2026-12-31)
+- **Fakta Unik Ep058 cloud delivery (2026-12-31):** queued for 2027-01-02T18:00:00+07:00; Direct Fakta row 62, Uploads row 144; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep058/Fakta_Ep058.mp4
+- **UPLOADED DIRECTLY (2026-12-31 16:09 WIB):** FaktaMantra Ep058 "Manusia purba setinggi 1 meter ada di Flores?!" (publishes 2027-01-02 18:00 WIB) as GDfsHeeKb70, scheduled for 2027-01-02T11:00:00.000Z (read back from YouTube).

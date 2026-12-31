@@ -132,13 +132,13 @@ const Heights: React.FC<{ popAt?: number }> = ({ popAt }) => {
 // ---- time axis: modern humans appear (300.000 years ago), the last floresiensis bones (60.000 years ago), today
 const TimeAxis: React.FC<{ a: number; b: number }> = ({ a, b }) => {
   const { t } = useShot();
-  const x0 = 130, x1 = 950, y = 860;
+  const x0 = 170, x1 = 880, y = 860;
   const xm = x0, xf = x0 + (x1 - x0) * (1 - 60 / 300);
   const pa = Math.min(1, Math.max(0, (t - a) / 0.5));
   const pb = Math.min(1, Math.max(0, (t - b) / 0.5));
   const plate = (cx: number, cy: number, text: string, bg: string, p: number) => (
     <g opacity={p} transform={`translate(${cx},${cy - (1 - p) * 30})`}>
-      <rect x={-210} y={-52} width={420} height={90} rx={45} fill={bg} stroke={C.tinta} strokeWidth={6} />
+      <rect x={-250} y={-52} width={500} height={90} rx={45} fill={bg} stroke={C.tinta} strokeWidth={6} />
       <text x={0} y={14} textAnchor="middle" fontSize={TXT - 8} fontWeight={800} fill={C.tinta} fontFamily={FONT}>{text}</text>
     </g>
   );
@@ -149,14 +149,19 @@ const TimeAxis: React.FC<{ a: number; b: number }> = ({ a, b }) => {
       </Layer>
       <svg width={W} height={1920} style={{ position: "absolute", inset: 0 }} strokeLinejoin="round">
         {Array.from({ length: 40 }, (_, i) => <circle key={i} cx={rnd(i) * W} cy={580 + rnd(i + 1) * 520} r={2 + rnd(i + 5) * 3} fill={`rgba(255,244,224,${0.3 + 0.4 * Math.abs(Math.sin(t * 1.5 + i))})`} />)}
+        <path d="M -100 1180 C 150 1040 320 1120 540 1060 C 760 1000 900 1100 1180 1030 L 1180 1500 L -100 1500 Z" fill="rgba(8,12,30,0.75)" />
+        <path d="M -100 1260 C 200 1170 420 1250 640 1190 C 860 1130 980 1210 1180 1170 L 1180 1500 L -100 1500 Z" fill="rgba(4,6,18,0.85)" />
+        <ellipse cx={540} cy={y} rx={470} ry={230} fill="rgba(255,244,224,0.05)" />
+        {Array.from({ length: 16 }, (_, i) => <path key={i} d={`M ${x0 + (i * (x1 - x0)) / 15} ${y - 26} L ${x0 + (i * (x1 - x0)) / 15} ${y + 26}`} stroke="rgba(255,244,224,0.5)" strokeWidth={5} strokeLinecap="round" />)}
+        {[0, 1, 2].map((i) => <path key={i} d={`M 0 ${540 + i * 90} Q 540 ${480 + i * 90 + Math.sin(t + i) * 20} 1080 ${540 + i * 90}`} stroke="rgba(255,255,255,0.07)" strokeWidth={30} fill="none" />)}
         <path d={`M ${x0} ${y} L ${x1} ${y}`} stroke="#FFF4E0" strokeWidth={14} strokeLinecap="round" />
         <path d={`M ${x0} ${y} L ${x0 + (xf - x0) * pa} ${y}`} stroke={C.toska} strokeWidth={14} strokeLinecap="round" />
         {pb > 0 && <path d={`M ${xf} ${y} L ${xf + (x1 - xf) * pb} ${y}`} stroke={C.kunyit} strokeWidth={14} strokeLinecap="round" />}
         <circle cx={xm} cy={y} r={30} fill={C.toska} stroke={C.tinta} strokeWidth={7} opacity={pa} />
         <circle cx={xf} cy={y} r={30} fill={C.kunyit} stroke={C.tinta} strokeWidth={7} opacity={pb} />
         <circle cx={x1} cy={y} r={22} fill="#FFF4E0" stroke={C.tinta} strokeWidth={6} />
-        {plate(Math.max(300, xm + 170), y - 130, "300.000 tahun lalu", C.toska, pa)}
-        {plate(Math.min(780, xf), y + 150, "60.000 tahun lalu", C.kunyit, pb)}
+        {plate(Math.max(400, xm + 170), y - 130, "300.000 tahun lalu", C.toska, pa)}
+        {plate(Math.min(760, xf), y + 150, "60.000 tahun lalu", C.kunyit, pb)}
         <text x={x1} y={y - 50} textAnchor="middle" fontSize={TXT - 8} fontWeight={800} fill="#FFF4E0" fontFamily={FONT} stroke={C.tinta} strokeWidth={8} paintOrder="stroke">sekarang</text>
       </svg>
       <Grade tint="rgba(100,140,255,0.08)" />
@@ -170,14 +175,14 @@ export const Scenes: React.FC = () => (
     <Shot from={B[1]} to={B[2]} look="relief" enter="zoom" move="push" amount={0.5} bg="linear-gradient(180deg, #3A2418 0%, #150C08 100%)" cuts={[at("tim", "Penelitinya")]}>
       <CaveSkull />
     </Shot>
-    <Shot from={B[2]} to={B[3]} look="numbers" enter="wipe" move="pull" amount={0.4} bg="linear-gradient(180deg, #2D2A55 0%, #1E1A38 100%)">
+    <Shot from={B[2]} to={B[3]} look="numbers" enter="wipe" move="pull" amount={0.4} bg="linear-gradient(180deg, #2D2A55 0%, #1E1A38 100%)" cuts={[at("biasa", "satu")]}>
       <Heights />
     </Shot>
-    <Shot from={B[3]} to={B[4]} look="title" enter="iris" move="push" amount={0.4} bg="linear-gradient(180deg, #2D2A55 0%, #1E1A38 100%)" cuts={[at("reveal", "Cuma")]}>
+    <Shot from={B[3]} to={B[4]} look="title" enter="iris" move="push" amount={0.4} bg="linear-gradient(180deg, #2D2A55 0%, #1E1A38 100%)" cuts={[at("tebak", "setinggi"), at("reveal", "Cuma")]}>
       <Heights popAt={at("reveal", "Cuma")} />
     </Shot>
     <NumbersScene from={B[4]} to={B[5]} bars={[{ text: "Manusia modern", value: 1350, unit: "cm³", color: C.toska }, { text: "Floresiensis", value: 380, unit: "cm³", color: C.kunyit }]} enter="slide" move="drift" bg="linear-gradient(180deg, #4A2A5E 0%, #1B1030 60%, #0B0A16 100%)" />
-    <Shot from={B[5]} to={B[6]} look="timeline" enter="rise" move="panL" amount={0.4} bg="linear-gradient(180deg, #101A3A 0%, #0B0F24 100%)">
+    <Shot from={B[5]} to={B[6]} look="timeline" enter="rise" move="panL" amount={0.15} bg="linear-gradient(180deg, #101A3A 0%, #0B0F24 100%)">
       <TimeAxis a={at("today", "modern") - 0.2} b={at("hidup", "enam")} />
     </Shot>
     <PaperScene from={B[6]} to={B[7]} kind="sea" light={["dusk", "night"]} enter="fade" move="drift" ships={1} />
@@ -229,7 +234,7 @@ export const Overlays: React.FC = () => (
     <Stamp x={W / 2} y={1220} from={at("biasa", "biasanya")} to={B[3]} color={C.kunyit} size={64}>Ukuran normal</Stamp>
 
     {/* TEBAK + REVEAL */}
-    <Pill x={W / 2} y={190} from={S.tebak} to={S.reveal} size={TXT} bg={C.kunyit}>Tebak dulu di komentar</Pill>
+    <Pill x={W / 2} y={190} from={S.tebak} to={S.tebak + 1.5} size={TXT} bg={C.kunyit}>Tebak dulu di komentar</Pill>
     <Headline x={W / 2} y={380} from={at("tebak", "Coba")} to={S.reveal} size={190} color={C.kunyit}>???</Headline>
     <Stamp x={W / 2} y={1250} from={at("tebak", "setinggi")} to={S.reveal} color={C.kunyit} size={64}>Ayo jawab!</Stamp>
     <Headline x={W / 2} y={380} from={at("reveal", "Cuma")} to={B[4]} size={150} color={C.kunyit}>106 cm</Headline>
@@ -246,7 +251,10 @@ export const Overlays: React.FC = () => (
 
     {/* extra beats in the long gaps */}
     <Pill x={W / 2} y={330} from={S.context + 2.6} to={S.tim} size={TXT} bg={C.krim}>Fosil ditemukan</Pill>
-    <Pill x={W / 2} y={330} from={S.hidup + 1.5} to={S.today} size={TXT} bg={C.krim}>Tulang termuda</Pill>
+    <Pill x={W / 2} y={330} from={S.hidup + 1.5} to={S.hidup + 3.0} size={TXT} bg={C.krim}>Tulang termuda</Pill>
+    <Pill x={W / 2} y={330} from={S.hidup + 3.0} to={S.today} size={TXT} bg={C.toska}>Baru banget!</Pill>
+    <Pill x={W / 2} y={330} from={S.biasa + 1.4} to={B[3]} size={TXT} bg={C.krim}>Tinggi rata-rata</Pill>
+    <Pill x={W / 2} y={190} from={S.tebak + 1.5} to={S.reveal} size={TXT} bg={C.krim}>Berapa cm?</Pill>
     <Pill x={W / 2} y={330} from={S.today + 0.2} to={S.question} size={TXT} bg={C.krim}>Zaman modern</Pill>
 
     {/* QUESTION */}
