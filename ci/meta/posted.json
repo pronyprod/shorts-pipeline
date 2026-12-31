@@ -1488,6 +1488,24 @@
       "link": "https://www.facebook.com/reel/1865058227867924",
       "captionType": "trend",
       "trend": "Libur Nataru 2026/2027, penyeberangan Merak-Bakauheni ramai"
+    },
+    {
+      "channel": "countryballs",
+      "ep": "Ep054",
+      "platform": "instagram",
+      "at": "2026-12-31T01:48:54.085Z",
+      "id": "18151269451586436",
+      "link": "https://www.instagram.com/reel/DhmFS3exkQK/",
+      "captionType": "plain"
+    },
+    {
+      "channel": "countryballs",
+      "ep": "Ep054",
+      "platform": "facebook",
+      "at": "2026-12-31T01:49:35.575Z",
+      "id": "1754017322948926",
+      "link": "https://www.facebook.com/reel/1754017322948926",
+      "captionType": "plain"
     }
   ],
   "failures": {}
