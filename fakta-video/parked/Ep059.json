@@ -1,0 +1,20 @@
+{
+  "episode": "Ep059",
+  "topic": "Pulau Sebatik: satu pulau dua negara, tanpa pagar (geography, bank V19)",
+  "step": 3,
+  "status": "check-needed",
+  "publishAt": "2027-01-03T18:00:00+07:00",
+  "reason": "voice line joins (retry after stop): whole-block take 2 matched the script but make-voice JOIN CHECK failed again (lines 3 and 5, last word 0.02 s decay, both lines pace-slowed by PACE-FIX); 3 Gemini requests used this run's two sessions (1 take + 2 line re-takes, then 1 new whole-block take), 1 request left today. Next run: lines in data/tts/ep059 are valid; consider fixing the join/trim on pace-slowed lines in make-voice, or reword line 3/5 to be slower-safe.",
+  "cloudStop": {
+    "fixMark": "a9f62d2cc00075436876196678f5c3349161cf63",
+    "retried": true,
+    "date": "2027-01-01",
+    "reason": "voice line joins (retry after stop): new whole-block take matched script but JOIN CHECK failed again (lines 3 and 5 last word cut off, 0.02 s decay, pace-slowed lines); 1 Gemini request left today"
+  },
+  "parked": {
+    "since": "2027-01-01",
+    "attempts": 0,
+    "lastAttempt": "2027-01-01",
+    "reason": "stopped again after its retry: voice line joins (retry after stop): new whole-block take matched script but JOIN CHECK failed again (lines 3 and 5 last word cut off, 0.02 s decay, pace-slowed lines); 1 Gemini request left today"
+  }
+}
