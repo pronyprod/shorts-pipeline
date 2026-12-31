@@ -1,7 +1,6 @@
 {
-  "at": "2026-12-31T15:43:45.923Z",
+  "at": "2026-12-31T17:16:48.414Z",
   "problems": [
-    "workflow \"Daily episode\" run 52932303461 ended \"failure\" (12-31 15:34 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/52932303461 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.",
-    "workflow \"Daily episode\" run 52798394980 ended \"failure\" (12-31 00:05 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/52798394980 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported."
+    "workflow \"Daily episode\" run 52932303461 ended \"failure\" (12-31 15:34 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/52932303461 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported."
   ]
 }
