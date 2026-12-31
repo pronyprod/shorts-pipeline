@@ -1479,7 +1479,17 @@
       "at": "2026-12-29T12:22:27.429Z",
       "id": "18112479059152643",
       "link": "https://www.instagram.com/reel/DhiEM6TATMA/",
-      "captionType": "plain"
+      "captionType": "plain",
+      "insights": {
+        "at": "2026-12-31T13:24:52.998Z",
+        "ageH": 49,
+        "reach": 117,
+        "views": 134,
+        "ig_reels_avg_watch_time": 17624,
+        "total_interactions": 3,
+        "plays": 134,
+        "avgWatchMs": 17624
+      }
     },
     {
       "channel": "fakta",
@@ -1488,7 +1498,18 @@
       "at": "2026-12-29T12:23:09.209Z",
       "id": "29542911415372453",
       "link": "https://www.facebook.com/reel/29542911415372453",
-      "captionType": "plain"
+      "captionType": "plain",
+      "insights": {
+        "at": "2026-12-31T13:24:54.369Z",
+        "ageH": 49,
+        "blue_reels_play_count": 9,
+        "fb_reels_total_plays": 10,
+        "post_video_avg_time_watched": 6811,
+        "post_video_followers": 0,
+        "reach": 9,
+        "plays": 9,
+        "avgWatchMs": 6811
+      }
     },
     {
       "channel": "fakta",
@@ -1527,6 +1548,26 @@
       "id": "1754017322948926",
       "link": "https://www.facebook.com/reel/1754017322948926",
       "captionType": "plain"
+    },
+    {
+      "channel": "fakta",
+      "ep": "Ep053",
+      "platform": "instagram",
+      "at": "2026-12-31T13:25:57.277Z",
+      "id": "18071326727796436",
+      "link": "https://www.instagram.com/reel/DhnVDHyHGIg/",
+      "captionType": "trend",
+      "trend": "Malam Tahun Baru 2027 di Jakarta (Bundaran HI)"
+    },
+    {
+      "channel": "fakta",
+      "ep": "Ep053",
+      "platform": "facebook",
+      "at": "2026-12-31T13:26:38.861Z",
+      "id": "1498188695780819",
+      "link": "https://www.facebook.com/reel/1498188695780819",
+      "captionType": "trend",
+      "trend": "Malam Tahun Baru 2027 di Jakarta (Bundaran HI)"
     }
   ],
   "failures": {}
