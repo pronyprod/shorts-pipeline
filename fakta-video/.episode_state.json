@@ -1,0 +1,14 @@
+{
+  "episode": "Ep059",
+  "topic": "Pulau Sebatik: satu pulau dua negara, tanpa pagar (geography, bank V19)",
+  "step": 3,
+  "status": "check-needed",
+  "publishAt": "2027-01-03T18:00:00+07:00",
+  "reason": "voice line joins: lines 3 (garis) and 8 (warga) last word cut off (0.02 s decay); run cap of 4 Gemini requests used (1 take + 3 line re-takes). Next run: one whole-block voice take, then make-voice, captions, Ep059.tsx, render, checks. Script ep059-script.ts passes story-check --script; no Ep059.tsx/music/credits yet.",
+  "cloudStop": {
+    "fixMark": "a9f62d2cc00075436876196678f5c3349161cf63",
+    "retried": false,
+    "date": "2026-12-31",
+    "reason": "voice line joins failed (lines garis, warga cut off) and the 4-request run cap was used; script ready, next run takes one whole-block voice take"
+  }
+}
