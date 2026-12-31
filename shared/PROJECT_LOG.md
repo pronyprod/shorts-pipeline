@@ -1875,6 +1875,11 @@ AUTO-REWORD: Countryballs Ep049 punch3: "I turned green, got an eagle." -> "I we
   countryballs-video/renders/Ep056.mp4, 24.4 s, -13.9 LUFS (true peak -1.34 dBTP); voices 7/7 whisper match, no retries; sameness ok after rewording round 1 punchline and hook (no AUTO-REWORD, pre-voice change); checked on stills + final-MP4 frames.
   Uncertain: nothing. Bank had only 2 unused ready pairs (#204, #205), so Auto-added items #212-#221 were added (only 3 ready: rule asks 4, could not verify more); #204/#205/#212/#213 used.
 
+- **Countryballs Ep057 (2026-12-31 run, cloud):** AT→DK, FI→Scotland, NL→YE, FR→SK (classic, Western-known round 1; no cast, no CTA, no timely slot, no series); music "At The Fair" by The Green Orbs; ready for 2027-01-03T07:30:00+07:00.
+  countryballs-video/renders/Ep057.mp4, 20.4 s, -14.0 LUFS (true peak -1.24 dBTP); voices 7/7 whisper match (Kokoro); sameness ok; checked on stills + final-MP4 frames.
+  Uncertain: nothing. Bank had 1 unused ready pair (#214), so Auto-added items #222-#231 were added (4 ready, verified on SVGs and stills).
+AUTO-REWORD: Countryballs Ep057 punch2: "Colours swapped. Cross tilted." -> "Blue and white swapped. Tilted." (whisper heard "Colors swapped, cross tilted." in 3 takes, UK spelling; passed after reword)
+
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
 - Formats #2 and #3: pending the ID scan.
@@ -3285,3 +3290,5 @@ GATE: Fakta Unik Ep058 pass, 19 frames scored, lowest 4, rebuilds 2, measured 13
 - **CHECK NEEDED: Fakta Ep059 (Pulau Sebatik, one island two countries, bank V19, 2026-12-31): voice line joins: lines garis and warga last word cut off, and this run's 4-request cap was used up (voice A, 4 left today). Script is ready (story-check --script ok); next run needs one whole-block voice take, then captions, Ep059.tsx, render and checks.**
 - **DOCTOR ALERT (2026-12-31 16:16 WIB):** workflow "Daily episode" run 52932303461 ended "failure" (12-31 15:34 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/52932303461 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - **DOCTOR (2027-01-01 00:16 WIB):** auto-fix run started for: run:52932303461.
+- **Countryballs Ep057 cloud delivery (2027-01-01):** queued for 2027-01-03T07:30:00+07:00; Direct Countryballs row 61, Uploads row 145; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep057/Ep057.mp4
+- **UPLOADED DIRECTLY (2027-01-01 03:07 WIB):** Country Flux Ep057 "Austria's white stripe became a CROSS ➕ Guess the flag" (publishes 2027-01-03 07:30 WIB) as gN7Y8WMa6oE, scheduled for 2027-01-03T00:30:00.000Z (read back from YouTube).

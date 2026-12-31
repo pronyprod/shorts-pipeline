@@ -209,7 +209,7 @@ Order Ep028-Ep053 (rewritten by weekly review 2026-12-13 for Ep040-Ep053; Twins 
 - Ep054: Classic Flag Family **(DONE: Ep054)**
 - Ep055: Classic Flag Family (timely round)
 - Ep056: Classic Flag Family **(DONE: Ep056)**
-- Ep057: Classic Flag Family
+- Ep057: Classic Flag Family **(DONE: Ep057)**
 - Ep058: Twins
 - Ep059: Classic Flag Family
 - Ep060: Classic Flag Family (timely round)
@@ -552,7 +552,7 @@ Colours checked in `public/flags/4x3/` SVG fills (ru #fff/#0039a6/#d52b1e; cl #0
 |---|---|---|---|---|---|---|---|
 | 212 | RU Russia | CL Chile | White-blue-red stripes become white over red with a blue square and white star | "My blue became a square." | shocked | smug | ready, Russia Western-known **(DONE: Ep056)** |
 | 213 | AR Argentina | SV El Salvador | Light blue-white-light blue with a sun becomes blue-white-blue with national arms | "I swapped my sun for a crest." | disappointed | defiant | ready, Argentina Western-known **(DONE: Ep056)** |
-| 214 | AT Austria | DK Denmark | Red-white-red bands become red with a white cross | "My white band became a cross." | confused | proud | ready, Western-known both; verify on still |
+| 214 | AT Austria | DK Denmark | Red-white-red bands become red with a white cross | "My white band became a cross." | confused | proud | ready, Western-known both; verify on still **(DONE: Ep057)** |
 | 215 | GB United Kingdom | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 216 | FR France | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 217 | CA Canada | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
@@ -560,3 +560,18 @@ Colours checked in `public/flags/4x3/` SVG fills (ru #fff/#0039a6/#d52b1e; cl #0
 | 219 | SE Sweden | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 220 | IT Italy | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 221 | NO Norway | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+
+## Ep057 pairs and top-up (2027-01-01)
+Colours checked in `public/flags/4x3/` SVG fills (fi #002f6c/#fff; gb-sct #0065bd/#fff; nl #ae1c28/#fff/#21468b; ye #f10600/#fff/#000001; fr #000091/#fff/#e1000f; sk #fff/#0b4ea2/#ee1c25). **auto-added, not yet reviewed by owner.** Only 4 ready items (all used by Ep057); the ideas below need a child verified.
+| # | Parents | Child | What changed | Punchline | Parents | Child | Tag |
+|---|---|---|---|---|---|---|---|
+| 222 | FI Finland | gb-sct Scotland | White with a blue cross becomes blue with a white X | "Blue and white swapped. Tilted." | squint | defiant | ready, Western-known both **(DONE: Ep057)** |
+| 223 | NL Netherlands | YE Yemen | Red-white-blue becomes red-white-black | "My blue turned black." | shocked | smug | ready **(DONE: Ep057)** |
+| 224 | FR France | SK Slovakia | Vertical blue-white-red lies down as white-blue-red with a coat of arms | "I lay down, got a shield." | disappointed | innocent | ready, France Western-known; childEyes up **(DONE: Ep057)** |
+| 225 | AT Austria | DK Denmark | (= #214) Red-white-red bands become red with a white cross | "My white became a cross." | confused | proud | ready **(DONE: Ep057)** |
+| 226 | DE Germany | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 227 | ES Spain | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 228 | GB United Kingdom | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 229 | SE Sweden | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 230 | CA Canada | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 231 | BR Brazil | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
