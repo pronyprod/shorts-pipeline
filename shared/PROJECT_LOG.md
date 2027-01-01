@@ -3298,3 +3298,7 @@ GATE: Fakta Unik Ep058 pass, 19 frames scored, lowest 4, rebuilds 2, measured 13
 - **DOCTOR (2027-01-01 04:06 WIB):** auto-fix run started for: run:53037159664.
 - **DOCTOR (2027-01-01 07:03 WIB):** auto-fix run started for: run:52932303461.
 - **CATCH-UP (2027-01-01 15:45 WIB):** FaktaMantra builds stock (1 day(s) of stock, 2 emergency episode(s), voice A 10 left) and no episode run was going: its episode run was started by ci/health.mjs.
+- **Fakta Ep057 REPAIR (2027-01-01):** parked episode repaired (frame at 19.5 s was a flat empty panel in the flag-grid scene; flags now pop in from the scene start with a fade entry and a striped panel; a "Klub santai" pill overlapping the question headline was shortened). Voice unchanged (0 Gemini requests), 43.4 s, -13.9 LUFS (-1.5 dBTP), ready for 2027-01-03T18:00:00+07:00.
+GATE: Fakta Unik Ep057 pass, 22 frames scored, lowest 4, rebuilds 2, measured 14/14 ok (2027-01-01)
+- **Fakta Unik Ep057 cloud delivery (2027-01-01):** queued for 2027-01-03T18:00:00+07:00; Direct Fakta row 63, Uploads row 146; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep057/Fakta_Ep057.mp4
+- **UPLOADED DIRECTLY (2027-01-01 16:13 WIB):** FaktaMantra Ep057 "Bendera pulau terbesar dunia kembar sama klub dayung?!" (publishes 2027-01-03 18:00 WIB) as n-lI4I8Xg0c, scheduled for 2027-01-03T11:00:00.000Z (read back from YouTube).

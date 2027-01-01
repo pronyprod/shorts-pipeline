@@ -13,7 +13,7 @@
   "parked": {
     "since": "2026-12-31",
     "attempts": 0,
-    "lastAttempt": "2026-12-31",
+    "lastAttempt": "2027-01-01",
     "reason": "stopped twice (quality gate failed after 2 rebuilds: workflow check: gate (measured): frame at 19.5 s: flat or empty background: 72% of the picture band has no detail (max 40%)"
   }
 }

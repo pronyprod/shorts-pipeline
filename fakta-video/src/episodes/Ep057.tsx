@@ -242,6 +242,9 @@ const FlagGrid: React.FC<{ starts: number[] }> = ({ starts }) => {
           {Array.from({ length: 30 }, (_, i) => (
             <circle key={i} cx={(i * 211) % W} cy={620 + ((i * 131) % 560)} r={3 + (i % 4)} fill="rgba(255,244,224,0.25)" />
           ))}
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <path key={`b${i}`} d={`M -50 ${1160 - i * 95} Q 270 ${1100 - i * 95} 540 ${1150 - i * 95} T 1130 ${1130 - i * 95} L 1130 ${1300 - i * 95} L -50 ${1300 - i * 95} Z`} fill={`rgba(255,${180 + i * 10},${120 + i * 15},${0.07 + (i % 2) * 0.05})`} />
+          ))}
           <rect x={120} y={600} width={840} height={540} rx={30} fill="rgba(255,244,224,0.12)" stroke="rgba(255,244,224,0.3)" strokeWidth={4} />
           {items.map((it, i) => {
             const k = ramp(t, starts[i], starts[i] + 0.45);
@@ -369,8 +372,8 @@ export const Scenes: React.FC = () => (
     <Shot from={B[3]} to={B[4]} look="numbers" enter="iris" move="push" amount={0.5} bg="linear-gradient(180deg, #3A7BC0 0%, #9ADCF2 100%)">
       <IceSheet growAt={at("arti", "menutupi") - 0.2} />
     </Shot>
-    <Shot from={B[4]} to={B[5]} look="route" enter="rise" move="drift" amount={0.5} bg="linear-gradient(180deg, #2B1F5C 0%, #6E4FA8 100%)">
-      <FlagGrid starts={[at("unik", "Bendera") - 0.1, at("unik", "sebuah"), at("unik", "negeri") + 0.2, at("unik", "itu") + 0.3]} />
+    <Shot from={B[4]} to={B[5]} look="route" enter="fade" move="drift" amount={0.5} bg="linear-gradient(180deg, #2B1F5C 0%, #6E4FA8 100%)">
+      <FlagGrid starts={[B[4] - 0.3, B[4] - 0.2, B[4] - 0.1, B[4]]} />
     </Shot>
     <Shot from={B[5]} to={B[6]} look="beforeAfter" enter="wipe" move="push" amount={0.5} bg="linear-gradient(180deg, #14234F 0%, #3B6BB0 100%)" cuts={[at("reveal", "Sebuah") - 0.2]}>
       <TebakReveal revealAt={at("reveal", "Sebuah")} />
@@ -467,7 +470,7 @@ export const Overlays: React.FC = () => (
     <Stamp x={W / 2} y={1275} from={at("today", "persis")} to={B[7]} color={C.koral} size={72}>Kembar!</Stamp>
 
     {/* IZIN + QUESTION */}
-    <Pill x={W / 2} y={190} from={S.izin + 0.1} to={B[8] - 4.0} size={TXT} bg={C.krim}>Klub santai</Pill>
+    <Pill x={W / 2} y={190} from={S.izin + 0.1} to={S.question} size={TXT} bg={C.krim}>Klub santai</Pill>
     <Stamp x={W / 2} y={1210} from={at("izin", "izin")} to={S.question} color={C.kunyit} size={72}>Boleh dipakai!</Stamp>
     <Headline x={W / 2} y={250} from={S.question + 0.15} to={QEND} size={84}>Bendera favoritmu?</Headline>
     <Pill x={290} y={1150} from={S.question + 0.25} to={QEND} size={TXT} bg={C.kunyit}>Greenland</Pill>
