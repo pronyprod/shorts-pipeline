@@ -1,0 +1,541 @@
+[
+  {
+    "text": "Hah,",
+    "startMs": 50,
+    "endMs": 350,
+    "timestampMs": 180,
+    "confidence": 0.778421
+  },
+  {
+    "text": " tahu",
+    "startMs": 350,
+    "endMs": 800,
+    "timestampMs": 920,
+    "confidence": 0.44738
+  },
+  {
+    "text": " nggak",
+    "startMs": 800,
+    "endMs": 990,
+    "timestampMs": 1060,
+    "confidence": 0.423473
+  },
+  {
+    "text": " sih?",
+    "startMs": 990,
+    "endMs": 1460,
+    "timestampMs": 1260,
+    "confidence": 0.994317
+  },
+  {
+    "text": " Benderah",
+    "startMs": 1460,
+    "endMs": 1950,
+    "timestampMs": 1740,
+    "confidence": 0.582972
+  },
+  {
+    "text": " Belanda",
+    "startMs": 1950,
+    "endMs": 2400,
+    "timestampMs": 2160,
+    "confidence": 0.904112
+  },
+  {
+    "text": " dulu",
+    "startMs": 2400,
+    "endMs": 2660,
+    "timestampMs": 2600,
+    "confidence": 0.938195
+  },
+  {
+    "text": " nggak",
+    "startMs": 2660,
+    "endMs": 2970,
+    "timestampMs": 2800,
+    "confidence": 0.887061
+  },
+  {
+    "text": " merah",
+    "startMs": 2970,
+    "endMs": 3300,
+    "timestampMs": 2960,
+    "confidence": 0.942277
+  },
+  {
+    "text": " putih-biru.",
+    "startMs": 3300,
+    "endMs": 4000,
+    "timestampMs": 3220,
+    "confidence": 0.933611
+  },
+  {
+    "text": " Benderah",
+    "startMs": 4000,
+    "endMs": 4620,
+    "timestampMs": 4320,
+    "confidence": 0.940513
+  },
+  {
+    "text": " itu,",
+    "startMs": 4620,
+    "endMs": 5040,
+    "timestampMs": 4880,
+    "confidence": 0.998511
+  },
+  {
+    "text": " benderah",
+    "startMs": 5040,
+    "endMs": 5670,
+    "timestampMs": 5300,
+    "confidence": 0.466498
+  },
+  {
+    "text": " tiga",
+    "startMs": 5670,
+    "endMs": 5890,
+    "timestampMs": 5720,
+    "confidence": 0.61289
+  },
+  {
+    "text": " warna",
+    "startMs": 5890,
+    "endMs": 6240,
+    "timestampMs": 6120,
+    "confidence": 0.99118
+  },
+  {
+    "text": " tertua",
+    "startMs": 6240,
+    "endMs": 6720,
+    "timestampMs": 6440,
+    "confidence": 0.966964
+  },
+  {
+    "text": " yang",
+    "startMs": 6720,
+    "endMs": 6910,
+    "timestampMs": 6880,
+    "confidence": 0.965733
+  },
+  {
+    "text": " masih",
+    "startMs": 6910,
+    "endMs": 7150,
+    "timestampMs": 7220,
+    "confidence": 0.998193
+  },
+  {
+    "text": " dipake",
+    "startMs": 7150,
+    "endMs": 7430,
+    "timestampMs": 7400,
+    "confidence": 0.94446
+  },
+  {
+    "text": " sampai",
+    "startMs": 7430,
+    "endMs": 7710,
+    "timestampMs": 7740,
+    "confidence": 0.900902
+  },
+  {
+    "text": " sekarang.",
+    "startMs": 7710,
+    "endMs": 8300,
+    "timestampMs": 8060,
+    "confidence": 0.999441
+  },
+  {
+    "text": " Sekarang,",
+    "startMs": 8300,
+    "endMs": 9040,
+    "timestampMs": 8860,
+    "confidence": 0.989289
+  },
+  {
+    "text": " warnanya",
+    "startMs": 9040,
+    "endMs": 9640,
+    "timestampMs": 9380,
+    "confidence": 0.626895
+  },
+  {
+    "text": " merah,",
+    "startMs": 9640,
+    "endMs": 10140,
+    "timestampMs": 9840,
+    "confidence": 0.997423
+  },
+  {
+    "text": " putih,",
+    "startMs": 10140,
+    "endMs": 10680,
+    "timestampMs": 10480,
+    "confidence": 0.990837
+  },
+  {
+    "text": " dan",
+    "startMs": 10680,
+    "endMs": 10920,
+    "timestampMs": 11040,
+    "confidence": 0.991486
+  },
+  {
+    "text": " biru.",
+    "startMs": 10920,
+    "endMs": 11500,
+    "timestampMs": 11200,
+    "confidence": 0.955748
+  },
+  {
+    "text": " Gambar",
+    "startMs": 11500,
+    "endMs": 12500,
+    "timestampMs": 12580,
+    "confidence": 0.869711
+  },
+  {
+    "text": " pertamanya,",
+    "startMs": 12500,
+    "endMs": 14460,
+    "timestampMs": 13140,
+    "confidence": 0.559726
+  },
+  {
+    "text": " udah",
+    "startMs": 14460,
+    "endMs": 14920,
+    "timestampMs": 14680,
+    "confidence": 0.524099
+  },
+  {
+    "text": " ada",
+    "startMs": 14920,
+    "endMs": 15340,
+    "timestampMs": 15220,
+    "confidence": 0.997061
+  },
+  {
+    "text": " tahun",
+    "startMs": 15340,
+    "endMs": 15880,
+    "timestampMs": 15580,
+    "confidence": 0.99783
+  },
+  {
+    "text": " 1575.",
+    "startMs": 15880,
+    "endMs": 17700,
+    "timestampMs": 16220,
+    "confidence": 0.699399
+  },
+  {
+    "text": " Coba",
+    "startMs": 17700,
+    "endMs": 18060,
+    "timestampMs": 18560,
+    "confidence": 0.943987
+  },
+  {
+    "text": " tebak,",
+    "startMs": 18060,
+    "endMs": 18680,
+    "timestampMs": 18760,
+    "confidence": 0.891547
+  },
+  {
+    "text": " strip",
+    "startMs": 18680,
+    "endMs": 19140,
+    "timestampMs": 19520,
+    "confidence": 0.822272
+  },
+  {
+    "text": " atasnya",
+    "startMs": 19140,
+    "endMs": 19830,
+    "timestampMs": 19840,
+    "confidence": 0.99225
+  },
+  {
+    "text": " dulu",
+    "startMs": 19830,
+    "endMs": 20140,
+    "timestampMs": 20360,
+    "confidence": 0.863718
+  },
+  {
+    "text": " warna",
+    "startMs": 20140,
+    "endMs": 20590,
+    "timestampMs": 20620,
+    "confidence": 0.890814
+  },
+  {
+    "text": " apa?",
+    "startMs": 20590,
+    "endMs": 21200,
+    "timestampMs": 20940,
+    "confidence": 0.99571
+  },
+  {
+    "text": " Orang-orangnya",
+    "startMs": 21200,
+    "endMs": 23180,
+    "timestampMs": 22160,
+    "confidence": 0.772185
+  },
+  {
+    "text": " di",
+    "startMs": 23180,
+    "endMs": 23270,
+    "timestampMs": 23320,
+    "confidence": 0.466522
+  },
+  {
+    "text": " kan",
+    "startMs": 23270,
+    "endMs": 23550,
+    "timestampMs": 23480,
+    "confidence": 0.768874
+  },
+  {
+    "text": " merah.",
+    "startMs": 23550,
+    "endMs": 24200,
+    "timestampMs": 23700,
+    "confidence": 0.991367
+  },
+  {
+    "text": " Merahnya,",
+    "startMs": 24200,
+    "endMs": 24840,
+    "timestampMs": 24940,
+    "confidence": 0.957123
+  },
+  {
+    "text": " pelan-pelan",
+    "startMs": 24840,
+    "endMs": 25540,
+    "timestampMs": 25520,
+    "confidence": 0.947205
+  },
+  {
+    "text": " menggantikan",
+    "startMs": 25540,
+    "endMs": 26310,
+    "timestampMs": 25940,
+    "confidence": 0.977822
+  },
+  {
+    "text": " orangnya,",
+    "startMs": 26310,
+    "endMs": 27070,
+    "timestampMs": 26440,
+    "confidence": 0.709163
+  },
+  {
+    "text": " mulai",
+    "startMs": 27070,
+    "endMs": 27430,
+    "timestampMs": 27260,
+    "confidence": 0.783569
+  },
+  {
+    "text": " sekitar",
+    "startMs": 27430,
+    "endMs": 27970,
+    "timestampMs": 27520,
+    "confidence": 0.996404
+  },
+  {
+    "text": " tahun",
+    "startMs": 27970,
+    "endMs": 28350,
+    "timestampMs": 28000,
+    "confidence": 0.970146
+  },
+  {
+    "text": " 1630.",
+    "startMs": 28350,
+    "endMs": 29600,
+    "timestampMs": 28640,
+    "confidence": 0.967584
+  },
+  {
+    "text": " Baru",
+    "startMs": 30000,
+    "endMs": 30070,
+    "timestampMs": 30260,
+    "confidence": 0.926707
+  },
+  {
+    "text": " tahun",
+    "startMs": 30070,
+    "endMs": 30410,
+    "timestampMs": 30680,
+    "confidence": 0.992116
+  },
+  {
+    "text": " 1937,",
+    "startMs": 30410,
+    "endMs": 31670,
+    "timestampMs": 31020,
+    "confidence": 0.969205
+  },
+  {
+    "text": " merah",
+    "startMs": 31670,
+    "endMs": 32120,
+    "timestampMs": 32820,
+    "confidence": 0.856741
+  },
+  {
+    "text": " ditetapkan",
+    "startMs": 32120,
+    "endMs": 33020,
+    "timestampMs": 33200,
+    "confidence": 0.411775
+  },
+  {
+    "text": " secara",
+    "startMs": 33020,
+    "endMs": 33560,
+    "timestampMs": 33680,
+    "confidence": 0.998426
+  },
+  {
+    "text": " resmi.",
+    "startMs": 33560,
+    "endMs": 34300,
+    "timestampMs": 33980,
+    "confidence": 0.978833
+  },
+  {
+    "text": " Sama",
+    "startMs": 34300,
+    "endMs": 34870,
+    "timestampMs": 35000,
+    "confidence": 0.896505
+  },
+  {
+    "text": " kayak",
+    "startMs": 34870,
+    "endMs": 34950,
+    "timestampMs": 35340,
+    "confidence": 0.745947
+  },
+  {
+    "text": " benderah",
+    "startMs": 34950,
+    "endMs": 35430,
+    "timestampMs": 35480,
+    "confidence": 0.71399
+  },
+  {
+    "text": " kita,",
+    "startMs": 35430,
+    "endMs": 35860,
+    "timestampMs": 35880,
+    "confidence": 0.997368
+  },
+  {
+    "text": " benderah",
+    "startMs": 35860,
+    "endMs": 36450,
+    "timestampMs": 36540,
+    "confidence": 0.930019
+  },
+  {
+    "text": " mereka",
+    "startMs": 36450,
+    "endMs": 36770,
+    "timestampMs": 36980,
+    "confidence": 0.996611
+  },
+  {
+    "text": " juga",
+    "startMs": 36770,
+    "endMs": 37060,
+    "timestampMs": 37340,
+    "confidence": 0.91185
+  },
+  {
+    "text": " punya",
+    "startMs": 37060,
+    "endMs": 37380,
+    "timestampMs": 37720,
+    "confidence": 0.998424
+  },
+  {
+    "text": " merah",
+    "startMs": 37380,
+    "endMs": 37710,
+    "timestampMs": 37920,
+    "confidence": 0.991742
+  },
+  {
+    "text": " dan",
+    "startMs": 37710,
+    "endMs": 37910,
+    "timestampMs": 38100,
+    "confidence": 0.990922
+  },
+  {
+    "text": " putih.",
+    "startMs": 37910,
+    "endMs": 38600,
+    "timestampMs": 38300,
+    "confidence": 0.996113
+  },
+  {
+    "text": " Benderah",
+    "startMs": 38600,
+    "endMs": 39210,
+    "timestampMs": 39320,
+    "confidence": 0.986933
+  },
+  {
+    "text": " negara",
+    "startMs": 39210,
+    "endMs": 39530,
+    "timestampMs": 39640,
+    "confidence": 0.77675
+  },
+  {
+    "text": " mana",
+    "startMs": 39530,
+    "endMs": 39800,
+    "timestampMs": 39960,
+    "confidence": 0.996443
+  },
+  {
+    "text": " favoritmu?",
+    "startMs": 39800,
+    "endMs": 40800,
+    "timestampMs": 40240,
+    "confidence": 0.944164
+  },
+  {
+    "text": " Tulis",
+    "startMs": 40800,
+    "endMs": 41060,
+    "timestampMs": 41220,
+    "confidence": 0.546673
+  },
+  {
+    "text": " di",
+    "startMs": 41060,
+    "endMs": 41120,
+    "timestampMs": 41400,
+    "confidence": 0.984033
+  },
+  {
+    "text": " komentar.",
+    "startMs": 41120,
+    "endMs": 41900,
+    "timestampMs": 41500,
+    "confidence": 0.924679
+  }
+]

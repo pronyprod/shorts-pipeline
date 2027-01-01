@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 3.9,
+    "words": 11
+  },
+  {
+    "id": "context",
+    "start": 4.2,
+    "end": 8.18,
+    "words": 11
+  },
+  {
+    "id": "warna",
+    "start": 8.68,
+    "end": 11.41,
+    "words": 6
+  },
+  {
+    "id": "awal",
+    "start": 12.21,
+    "end": 17.65,
+    "words": 11
+  },
+  {
+    "id": "tebak",
+    "start": 18.45,
+    "end": 21.07,
+    "words": 7
+  },
+  {
+    "id": "reveal",
+    "start": 21.87,
+    "end": 24.07,
+    "words": 3
+  },
+  {
+    "id": "ganti",
+    "start": 24.77,
+    "end": 29.44,
+    "words": 12
+  },
+  {
+    "id": "resmi",
+    "start": 30.04,
+    "end": 34.25,
+    "words": 12
+  },
+  {
+    "id": "today",
+    "start": 34.85,
+    "end": 38.58,
+    "words": 11
+  },
+  {
+    "id": "question",
+    "start": 39.18,
+    "end": 40.69,
+    "words": 4
+  },
+  {
+    "id": "tulis",
+    "start": 41.09,
+    "end": 41.81,
+    "words": 3
+  }
+]

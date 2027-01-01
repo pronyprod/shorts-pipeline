@@ -1,5 +1,5 @@
 # PROJECT LOG: AI Shorts Channel Business
-Last updated: 2026-12-31 (Thursday), Fakta Ep058
+Last updated: 2027-01-01 (Friday), Fakta Ep060
 Owner: the channel owner (UTC+7)
 
 > **For any future Claude session:** this is the master record. Read all of it before
@@ -3302,3 +3302,8 @@ GATE: Fakta Unik Ep058 pass, 19 frames scored, lowest 4, rebuilds 2, measured 13
 GATE: Fakta Unik Ep057 pass, 22 frames scored, lowest 4, rebuilds 2, measured 14/14 ok (2027-01-01)
 - **Fakta Unik Ep057 cloud delivery (2027-01-01):** queued for 2027-01-03T18:00:00+07:00; Direct Fakta row 63, Uploads row 146; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep057/Fakta_Ep057.mp4
 - **UPLOADED DIRECTLY (2027-01-01 16:13 WIB):** FaktaMantra Ep057 "Bendera pulau terbesar dunia kembar sama klub dayung?!" (publishes 2027-01-03 18:00 WIB) as n-lI4I8Xg0c, scheduled for 2027-01-03T11:00:00.000Z (read back from YouTube).
+- **Fakta Ep060 (2027-01-01):** Bendera Belanda dulu oranye, merah baru sekitar 1630 dan resmi 1937 (Kenapa/flag, bank V28; timely slot, no timely topic found: Ep050 already did the New Year/Kiribati angle), 42.8 s, -13.9 LUFS (-1.7 dBTP), voice A, 3 Gemini requests (one whole take blocked by SAFETY, retried once; one slower re-take of line 4), ready for 2027-01-04T18:00:00+07:00 (may be held as stock).
+  File: fakta-video\renders\Fakta_Ep060.mp4, uploads\Ep060.txt.
+  Uncertain: the "dye faded" explanation was dropped (not in the source); first red given only as "sekitar 1630"; Whisper plain listen mishears "Oranye" (prompted listen matches).
+GATE: Fakta Unik Ep060 pass, 20 frames scored, lowest 4, rebuilds 1, measured 14/14 ok (2027-01-01)
+- **Fakta Unik Ep060 held as stock (2027-01-01):** made, checked and released, not queued yet (last queue row added 01-01 16:13 WIB; the next may go from 01-01 18:13 WIB (at least 2 h between any two rows)); the queue-later job queues it when the gap and the upload window allow; video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep060/Fakta_Ep060.mp4
