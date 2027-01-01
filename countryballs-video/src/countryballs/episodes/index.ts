@@ -81,6 +81,7 @@ import { ep054 } from "./ep054";
 import { ep055 } from "./ep055";
 import { ep056 } from "./ep056";
 import { ep057 } from "./ep057";
+import { ep058 } from "./ep058";
 import ep038Voices from "./ep038.voices.json";
 import ep039Voices from "./ep039.voices.json";
 import ep040Voices from "./ep040.voices.json";
@@ -101,6 +102,7 @@ import ep054Voices from "./ep054.voices.json";
 import ep055Voices from "./ep055.voices.json";
 import ep056Voices from "./ep056.voices.json";
 import ep057Voices from "./ep057.voices.json";
+import ep058Voices from "./ep058.voices.json";
 import { templatetest } from "./templatetest";
 import templatetestVoices from "./templatetest.voices.json";
 
@@ -155,6 +157,7 @@ export const EPISODES: Record<string, { episode: Episode; voices: VoiceManifest 
   ep055: { episode: ep055, voices: ep055Voices },
   ep056: { episode: ep056, voices: ep056Voices },
   ep057: { episode: ep057, voices: ep057Voices },
+  ep058: { episode: ep058, voices: ep058Voices },
   templatetest: { episode: templatetest, voices: templatetestVoices },
   // long-form quizzes (owner 28 Dec 2026, OWNER_RULES L1-L5; ci/longform.mjs)
   lf001q: { episode: lf001q, voices: lf001qVoices },

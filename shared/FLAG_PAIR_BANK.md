@@ -207,10 +207,10 @@ Order Ep028-Ep053 (rewritten by weekly review 2026-12-13 for Ep040-Ep053; Twins 
 - Ep052: Classic Flag Family **(DONE: Ep052)**
 - Ep053: Twins **(DONE: Ep053)**
 - Ep054: Classic Flag Family **(DONE: Ep054)**
-- Ep055: Classic Flag Family (timely round)
+- Ep055: Classic Flag Family (timely round) **(DONE: Ep055)**
 - Ep056: Classic Flag Family **(DONE: Ep056)**
 - Ep057: Classic Flag Family **(DONE: Ep057)**
-- Ep058: Twins
+- Ep058: Twins **(DONE: Ep058)**
 - Ep059: Classic Flag Family
 - Ep060: Classic Flag Family (timely round)
 - Ep061: Classic Flag Family
@@ -575,3 +575,18 @@ Colours checked in `public/flags/4x3/` SVG fills (fi #002f6c/#fff; gb-sct #0065b
 | 229 | SE Sweden | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 230 | CA Canada | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
 | 231 | BR Brazil | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+
+## Auto-added 2027-01-02 (top-up, Ep058 run)
+Colours checked in `public/flags/4x3/` SVG fills (se #005293/#fecb00; ua #0057b8/gold; ch red/white; ge white/red, five crosses; gb-wls #fff/#00ab39/#d21034; bt #ffd520/#ff4e12/#fff; ma #c1272d/#006233; vn #da251d/#ff0). **auto-added, not yet reviewed by owner.** Only 4 ready items (all used by Ep058); the ideas below need a child verified.
+| # | Parents | Child | What changed | Punchline | Parents | Child | Tag |
+|---|---|---|---|---|---|---|---|
+| 232 | SE Sweden | UA Ukraine | Blue with a yellow cross becomes blue over yellow stripes | "I ditched the cross." | confused | smug | Twins, ready, Western-known both **(DONE: Ep058)** |
+| 233 | CH Switzerland | GE Georgia | Red with one white cross becomes white with a big red cross and four small ones | "I grew four baby crosses." | shocked | proud | Twins, ready, parentEyes up **(DONE: Ep058)** |
+| 234 | GB-WLS Wales | BT Bhutan | White over green with a red dragon becomes yellow-orange with a white dragon | "My dragon turned white." | disappointed | defiant | Twins, ready, eyes up **(DONE: Ep058)** |
+| 235 | MA Morocco | VN Vietnam | Red with a green outlined star becomes red with a solid yellow star | "My green star went gold." | squint | innocent | Twins, ready, eyes up **(DONE: Ep058)** |
+| 236 | DE Germany | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 237 | ES Spain | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 238 | GB United Kingdom | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 239 | CA Canada | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 240 | BR Brazil | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |
+| 241 | JP Japan | idea: verify a child | n/a | n/a | n/a | n/a | needs verification |

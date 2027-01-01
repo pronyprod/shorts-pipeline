@@ -1880,6 +1880,10 @@ AUTO-REWORD: Countryballs Ep049 punch3: "I turned green, got an eagle." -> "I we
   Uncertain: nothing. Bank had 1 unused ready pair (#214), so Auto-added items #222-#231 were added (4 ready, verified on SVGs and stills).
 AUTO-REWORD: Countryballs Ep057 punch2: "Colours swapped. Cross tilted." -> "Blue and white swapped. Tilted." (whisper heard "Colors swapped, cross tilted." in 3 takes, UK spelling; passed after reword)
 
+- **Countryballs Ep058 (2027-01-02):** Twins SE→UA, CH→GE, GB-WLS→BT, MA→VN; music "Rainy Day Games"; end CTA (plan arm cta), no cast; bank top-up #232-#241 (only those 4 ready, used here).
+  countryballs-video/renders/Ep058.mp4, 21.3 s, -13.9 LUFS (true peak -1.42 dBTP); sameness ok; ready for 2027-01-04T07:30+07:00.
+  Nothing uncertain (flag-look only, no outside claims; eyes set up on 4 flags so emblems stay visible).
+
 ## 11. Open questions
 - Countryballs: English or Indonesian? (or both later)
 - Formats #2 and #3: pending the ID scan.
@@ -3310,3 +3314,5 @@ GATE: Fakta Unik Ep060 pass, 20 frames scored, lowest 4, rebuilds 1, measured 14
 - **Fakta Unik Ep060 queued from held stock (2027-01-01):** queued for 2027-01-04T18:00:00+07:00; Direct Fakta row 64, Uploads row 147; busiest 24 h window from 01-01 03:07 WIB would hold 4 uploads (limit 4; 2 in the last 24 h, 1 nightly episode(s) that must still come); video https://github.com/pronyprod/shorts-pipeline/releases/download/fakta-Ep060/Fakta_Ep060.mp4
 - **UPLOADED DIRECTLY (2027-01-01 18:40 WIB):** FaktaMantra Ep060 "Bendera Belanda dulu bukan merah putih biru?!" (publishes 2027-01-04 18:00 WIB) as rtKRqVSwRCQ, scheduled for 2027-01-04T11:00:00.000Z (read back from YouTube).
 - **DOCTOR (2027-01-02 00:27 WIB):** auto-fix run started for: run:53037159664.
+- **Countryballs Ep058 cloud delivery (2027-01-02):** queued for 2027-01-04T07:30:00+07:00; Direct Countryballs row 62, Uploads row 148; video https://github.com/pronyprod/shorts-pipeline/releases/download/countryballs-Ep058/Ep058.mp4
+- **UPLOADED DIRECTLY (2027-01-02 03:12 WIB):** Country Flux Ep058 "Sweden's cross DISAPPEARED 🔵 Guess the flag" (publishes 2027-01-04 07:30 WIB) as vCUjT7Et2Tw, scheduled for 2027-01-04T00:30:00.000Z (read back from YouTube).
