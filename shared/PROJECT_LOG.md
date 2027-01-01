@@ -3296,3 +3296,4 @@ GATE: Fakta Unik Ep058 pass, 19 frames scored, lowest 4, rebuilds 2, measured 13
 - **PARKED (2027-01-01):** fakta-video Ep059: stopped again after its retry: voice line joins (retry after stop): new whole-block take matched script but JOIN CHECK failed again (lines 3 and 5 last word cut off, 0.02 s decay, pace-slowed lines); 1 Gemini request left today. The next run makes the next topic; one repair attempt per day while tomorrow is covered, dropped after 3 days.
 - **DOCTOR ALERT (2027-01-01 04:06 WIB):** workflow "Daily episode" run 53037159664 ended "failure" (01-01 03:57 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/53037159664 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
 - **DOCTOR (2027-01-01 04:06 WIB):** auto-fix run started for: run:53037159664.
+- **DOCTOR (2027-01-01 07:03 WIB):** auto-fix run started for: run:52932303461.
