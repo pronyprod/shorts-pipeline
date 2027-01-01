@@ -1,6 +1,6 @@
 # Pipeline status
 
-Last change seen 2027-01-01 04:07 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
+Last change seen 2027-01-01 15:45 WIB (written by the hourly health job; nothing to do here unless "Needs you" lists something).
 
 ## Channels
 - **Country Flux**: tomorrow covered; queued up to 2027-01-03, held 0, 2 day(s) of stock, 0 emergency episode(s)
@@ -8,7 +8,7 @@ Last change seen 2027-01-01 04:07 WIB (written by the hourly health job; nothing
 - **FaktaMantra**: tomorrow covered; queued up to 2027-01-02, held 0, 1 day(s) of stock, 2 emergency episode(s)
 
 ## Gemini voice (free: 10 requests per model per day, resets 15:00 WIB)
-- gemini-3.1-flash-tts-preview: 1 of 10 left
+- nothing used yet today
 
 ## Test episodes
 - queue empty
@@ -20,4 +20,3 @@ Last change seen 2027-01-01 04:07 WIB (written by the hourly health job; nothing
 
 ## Doctor (hourly self-check)
 - workflow "Daily episode" run 53037159664 ended "failure" (01-01 03:57 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/53037159664 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
-- workflow "Daily episode" run 52932303461 ended "failure" (12-31 15:34 WIB): https://github.com/pronyprod/shorts-pipeline/actions/runs/52932303461 Owner action: none: the next run or the catch-up retries; a stop twice is parked and reported.
