@@ -1568,6 +1568,24 @@
       "link": "https://www.facebook.com/reel/1498188695780819",
       "captionType": "trend",
       "trend": "Malam Tahun Baru 2027 di Jakarta (Bundaran HI)"
+    },
+    {
+      "channel": "countryballs",
+      "ep": "Ep055",
+      "platform": "instagram",
+      "at": "2027-01-01T02:00:36.995Z",
+      "id": "18294158167294523",
+      "link": "https://www.instagram.com/reel/DhorbymRkZ0/",
+      "captionType": "plain"
+    },
+    {
+      "channel": "countryballs",
+      "ep": "Ep055",
+      "platform": "facebook",
+      "at": "2027-01-01T02:01:17.780Z",
+      "id": "1905037197578372",
+      "link": "https://www.facebook.com/reel/1905037197578372",
+      "captionType": "plain"
     }
   ],
   "failures": {}
