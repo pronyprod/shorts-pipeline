@@ -1664,6 +1664,24 @@
       "id": "2715288702238967",
       "link": "https://www.facebook.com/reel/2715288702238967",
       "captionType": "plain"
+    },
+    {
+      "channel": "fakta",
+      "ep": "Ep058",
+      "platform": "instagram",
+      "at": "2027-01-02T11:52:17.600Z",
+      "id": "18095904182249846",
+      "link": "https://www.instagram.com/reel/DhsT7WuK2Nh/",
+      "captionType": "plain"
+    },
+    {
+      "channel": "fakta",
+      "ep": "Ep058",
+      "platform": "facebook",
+      "at": "2027-01-02T11:53:05.159Z",
+      "id": "2570521000024439",
+      "link": "https://www.facebook.com/reel/2570521000024439",
+      "captionType": "plain"
     }
   ],
   "failures": {}
