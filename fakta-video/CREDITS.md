@@ -76,6 +76,7 @@ Tracks from the **YouTube Audio Library**, downloaded on 30 Oct 2026 (320 kbps) 
 | Ep056 (`renders/Fakta_Ep056.mp4`, kamar 308 Nyi Roro Kidul) | Dog and Pony Show | Silent Partner | Music: "Dog and Pony Show" by Silent Partner (YouTube Audio Library) |
 | Ep057 (`renders/Fakta_Ep057.mp4`, bendera Greenland kembar klub dayung) | The Curious Kitten | Aaron Kenny | Music: "The Curious Kitten" by Aaron Kenny (YouTube Audio Library) |
 | Ep058 (`renders/Fakta_Ep058.mp4`, Homo floresiensis Liang Bua) | Good Starts | Jingle Punks | Music: "Good Starts" by Jingle Punks (YouTube Audio Library) |
+| Ep059 (`renders/Fakta_Ep059.mp4`, Pulau Sebatik satu pulau dua negara) | Dog and Pony Show | Silent Partner | Music: "Dog and Pony Show" by Silent Partner (YouTube Audio Library) |
 | Ep060 (`renders/Fakta_Ep060.mp4`, bendera Belanda dulu oranye) | Sneaky Business | Biz Baz Studio | Music: "Sneaky Business" by Biz Baz Studio (YouTube Audio Library) |
 | Ep036 (`renders/Fakta_Ep036.mp4`, Sulawesi seluas Kamboja) | Cooper Ave | The Westerlies | Music: "Cooper Ave" by The Westerlies (YouTube Audio Library) |
 | Ep001 V1 / V2 (published files) | "Peta Pulse" (generated, retired) | channel | none needed |

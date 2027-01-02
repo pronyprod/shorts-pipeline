@@ -14,7 +14,7 @@
   "parked": {
     "since": "2027-01-01",
     "attempts": 0,
-    "lastAttempt": "2027-01-01",
+    "lastAttempt": "2027-01-03",
     "reason": "stopped again after its retry: voice line joins (retry after stop): new whole-block take matched script but JOIN CHECK failed again (lines 3 and 5 last word cut off, 0.02 s decay, pace-slowed lines); 1 Gemini request left today"
   }
 }

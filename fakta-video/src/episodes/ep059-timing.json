@@ -1,0 +1,68 @@
+[
+  {
+    "id": "hook",
+    "start": 0,
+    "end": 4.73,
+    "words": 11
+  },
+  {
+    "id": "context",
+    "start": 5.03,
+    "end": 9.89,
+    "words": 10
+  },
+  {
+    "id": "garis",
+    "start": 10.39,
+    "end": 15.12,
+    "words": 12
+  },
+  {
+    "id": "biasa",
+    "start": 15.62,
+    "end": 19.4,
+    "words": 8
+  },
+  {
+    "id": "tebak",
+    "start": 20.2,
+    "end": 22.59,
+    "words": 6
+  },
+  {
+    "id": "reveal",
+    "start": 23.39,
+    "end": 26.46,
+    "words": 5
+  },
+  {
+    "id": "tugu",
+    "start": 27.16,
+    "end": 29.82,
+    "words": 7
+  },
+  {
+    "id": "warga",
+    "start": 30.42,
+    "end": 34.36,
+    "words": 11
+  },
+  {
+    "id": "today",
+    "start": 34.96,
+    "end": 37.61,
+    "words": 5
+  },
+  {
+    "id": "question",
+    "start": 38.21,
+    "end": 39.11,
+    "words": 3
+  },
+  {
+    "id": "tulis",
+    "start": 39.51,
+    "end": 40.48,
+    "words": 3
+  }
+]
