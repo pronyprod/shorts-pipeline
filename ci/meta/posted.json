@@ -1599,7 +1599,17 @@
       "id": "18071326727796436",
       "link": "https://www.instagram.com/reel/DhnVDHyHGIg/",
       "captionType": "trend",
-      "trend": "Malam Tahun Baru 2027 di Jakarta (Bundaran HI)"
+      "trend": "Malam Tahun Baru 2027 di Jakarta (Bundaran HI)",
+      "insights": {
+        "at": "2027-01-02T13:47:35.157Z",
+        "ageH": 48,
+        "reach": 180,
+        "views": 201,
+        "ig_reels_avg_watch_time": 13862,
+        "total_interactions": 2,
+        "plays": 201,
+        "avgWatchMs": 13862
+      }
     },
     {
       "channel": "fakta",
@@ -1609,7 +1619,18 @@
       "id": "1498188695780819",
       "link": "https://www.facebook.com/reel/1498188695780819",
       "captionType": "trend",
-      "trend": "Malam Tahun Baru 2027 di Jakarta (Bundaran HI)"
+      "trend": "Malam Tahun Baru 2027 di Jakarta (Bundaran HI)",
+      "insights": {
+        "at": "2027-01-02T13:47:36.395Z",
+        "ageH": 48,
+        "blue_reels_play_count": 5,
+        "fb_reels_total_plays": 5,
+        "post_video_avg_time_watched": 467,
+        "post_video_followers": 0,
+        "reach": 5,
+        "plays": 5,
+        "avgWatchMs": 467
+      }
     },
     {
       "channel": "countryballs",
